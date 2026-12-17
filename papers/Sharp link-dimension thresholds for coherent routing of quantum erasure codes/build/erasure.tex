@@ -1,0 +1,83 @@
+\section{Tests and extensions for erasure resources}
+\label{sec:erasure}
+
+\subsection{Two-setting certification}
+
+For an additive code \(C\subset G^k\), let \(P_Z\) check that the output in the computational basis belongs to \(C\). Let \(P_X\) check that the output in the local Fourier bases belongs to the annihilator \(C^\perp\). Equivalently \(P_X\) averages the joint translations by \(C\). These projections commute, and their common range is spanned by \(|C|^{-1/2}\sum_{c\in C}|c\rangle\). The two passing probabilities give
+\begin{equation}
+ F\ge \tr(P_Z\rho)+\tr(P_X\rho)-1 .
+ \label{eq:two-settings}
+\end{equation}
+Compare this lower bound directly to \eqref{eq:finite-f} or \eqref{eq:visibility}. For the test against \eqref{eq:pf}, multiply the fidelity lower bound by the observed success probability. For the four-party AME target, the largest squared Schmidt coefficient over all nontrivial cuts is \(1/d\). A mixed state whose pure components each have Schmidt rank at most \(k_0\) in some nontrivial cut has \(F\le k_0/d\). The same two measurements thus also give an entanglement-dimension witness.
+
+Table~\ref{tab:masks} gives two product-Pauli settings for \(Y_4\) in \eqref{eq:graph-ame}. Encode each physical-qubit eigenvalue \(\pm1\) as \(0,1\) and list the bits in station order. In each setting the passing strings satisfy four mod-two inner products with the masks. The passing projections have rank 16, commute, and intersect in the line of \(Y_4\). These identities follow by the binary sums in Appendix~\ref{app:pauli}.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Local settings in station order & Binary parity masks\\
+\midrule
+\(XX,ZY,ZY,ZY\) & \texttt{00010110, 00101111, 01001010, 10001101}\\
+\(ZY,XX,YZ,YZ\) & \texttt{00010101, 00101110, 01001001, 10001111}\\
+\bottomrule
+\end{tabular}
+\caption{Two product-Pauli settings and parity masks for \(Y_4\). Each setting passes exactly the strings orthogonal to its four masks.}
+\label{tab:masks}
+\end{table}
+
+In the \(d=4,\ R=4\) construction each passing projection maps each unnormalized route component to \(Y_4/2\). Hence both passing probabilities equal \(F_\nu=(1+\nu)/(4-2\nu)\), with \(p_\nu=(2-\nu)/4\). Equation~\eqref{eq:two-settings} exceeds the classical-routing limit \(1/4\) when \(\nu>2/3\). It is larger than \(3/4\) when \(\nu>10/11\), which certifies all four levels across every nontrivial cut under the stated Schmidt-rank witness.
+
+The tensor powers of the same two settings also apply to the saturation construction in \eqref{eq:projection-identity}. Pulled back through the isometry of Section~\ref{sec:saturation}, the two passing projections have orthonormal bases
+\[
+ N^{-1}\sum_{a,b}|a,b,a+t,b\rangle,\qquad
+ N^{-1}\sum_{a,b}|a,b,a,b+t\rangle,\qquad t\in\FF_2^n,
+\]
+respectively. These identities can be evaluated on the binary isometry and then tensored. For \(t\ne0\), the first projection reads entries of \(P,P^\Gamma\) that change only the first label. These entries are zero because any off-diagonal block is skew-symmetric. The second projection changes only the second label within a diagonal block, which is a scalar identity. Thus both passing probabilities equal \(f_\nu(1/m)\). In the \(d=64,\ m=8\) example, the two-setting lower bound exceeds the stabilizer-support limit \(1/2\) for \(\nu>10/11\).
+
+For the code in \eqref{eq:ame}, taking \(A\) as the sender's reference gives the isometry
+\[
+ |a\rangle\ \longmapsto\ d^{-1/2}\sum_{b\in\FF_q^n}|b,a+b,a+\lambda b\rangle .
+\]
+Erasing any one share leaves its joint state with \(A\) maximally mixed before decoding. The Schmidt basis on the two surviving shares can be mapped by a joint decoder to logical and auxiliary registers, with the auxiliary register entangled with the erased share and independent of the logical input. Bell measurement at the sender transmits an external input into this code. Logical addition by \(a_0\) shifts both \(C,D\) by \(a_0\), and logical phase can be read from the linear combination \(c-b=a\). The Weyl corrections can therefore be applied by the receiving stations individually.
+
+\subsection{A six-terminal protocol with two independent inputs}
+
+Two senders hold resource ports \(C,D\) and the receiving shares are \(A,E,B,F\). For \(d\ge3\) a prime power and \(\lambda\in\FF_d\setminus\{0,1\}\), consider
+\begin{equation}
+ |a,b\rangle\ \longmapsto\ d^{-1/2}\sum_{t\in\FF_d}
+ |a+t,\ a+\lambda t,\ b+t,\ b+\lambda t\rangle_{AEBF}.
+ \label{eq:two-input-code}
+\end{equation}
+Its normalized Choi state \(Y_{\mathrm{enc}}\) uses \((a,b)\) as the values on \(C,D\). The two inputs may be mutually entangled and entangled with a reference. If one share in \(A,E\) is erased, the two shares \(B,F\) recover \(b,t\). The surviving first-group share then determines \(a\). As \(t\) varies uniformly, the lost coordinate \(a+ct\), with \(c\in\{1,\lambda\}\), is a reversible reindexing of the auxiliary sum. In the recovered state this index labels a Bell auxiliary pair and is independent of \(a,b\). The argument for a lost share in \(B,F\) exchanges the roles. The code meets the quantum Singleton bound \cite{klapp} for one erasure with four shares and two inputs.
+
+Use the same two raw routes at \(A,B,C,D\). Supply the three fixed Bell pairs \(AB,AE,BF\) as an independent tensor factor in both route components at the path projection. Count them separately from the raw link budget. All subsequent processing is LOCC among individual stations. Given \(\Phi_{AC}\Phi_{BD}\) at the four raw ports, the fixed \(AB\) pair provides \(t\). The sites \(A,B\) implement the two reversible linear maps in \eqref{eq:two-input-code}, and the \(AE,BF\) pairs transmit the new shares by deterministic teleportation \cite{bennett}. The same four-port bounds apply as follows.
+
+\begin{proposition}[Two-input resource exponents]\label{prop:six}
+With the three fixed Bell pairs supplied and counted separately, the region \eqref{eq:circle} and the finite bound \eqref{eq:finite-f} hold for \(Y_{\mathrm{enc}}\). The success bound is \(pF\le \max_i R_i/d^2\), and \eqref{eq:visibility} holds for the same visibility model. If the fixed \(AB\) pair is counted in the route crossing it, the optimal exponent of \(\max(R_+,dR_-)\) is \((1+\sqrt7)/2\).
+\end{proposition}
+
+\begin{proof}
+For achievability use shifted crossing \cite[\emph{Shifted crossing}]{geo} with equal outer exponents and shift \(a_+^2-2\) for a point with \(a_\pm>0\) on the circle. At index \(N\) the two outer Bell dimensions each have log dimension \(N+o(N)\) in base two. Choose the least index \(N(d)\) for which both dimensions are at least \(d\). Then \(N(d)=(1+o(1))\log_2 d\). Project both ends of each Bell line to its first \(d\) labels and normalize the resulting target. These local maps preserve the rank upper bounds. This gives the raw Bell product \(\Phi_{AC}\Phi_{BD}\) at every allowed \(d\), and a single route gives the axis endpoints. Encode as above after the successful path projection. For the converse place \(A,E\) at \(u\), \(B,F\) at \(v\), \(C\) at \(-u\), and \(D\) at \(-v\). Invert the linear maps at the two coincident pairs of sites for pricing. This changes the target to the shared-label product \(\Phi_{AC}\Phi_{BD}\Phi_{AB}\), up to trivial legs. The three fixed Bell pairs have joint price \(\|u-v\|\log_2 d\) and the target has price \(4\log_2 d\) above it. The route prices in excess of the fixed-pair price are bounded by \eqref{eq:route-euclidean-cost}. The shared-label correlation theorem of \cite{arith} now gives the same converse including arbitrary successful product maps, since the fidelity also stays unchanged under the two colocated inverses.
+
+Across the enlarged route cuts \(AEBF\mid CD\) and \(AED\mid BFC\), the normalized target has flat ranks \(d^2\) and \(d^3\), respectively. For the latter cut both sides can recover \((a,b,t)\), and for the former the receiving side determines them while the sender side reads only \((a,b)\). The supplied pairs multiply the route ranks by \(1\) and \(d\). The resulting Schmidt fractions are \(R_i/d^2\) for both routes, so the arguments of Section~\ref{sec:heralding} prove the probability and visibility bounds. Counting the \(AB\) pair minimizes \(\max(a_+,1+a_-)\) subject to \eqref{eq:circle}, leading to \(b^2+(b-1)^2=4\) and the stated root.
+\end{proof}
+
+For even \(d=2^n\ge4\), use \((\id-S_{\rm sw})/2\) and \(S_{\rm sw}/2\) on a binary factor and the identity Bell product on the other factor. At \(R=d^2/4\), \(F=1,\ p=1/4\) attains the bound and the same visibility curve \eqref{eq:visibility}. In the two-setting test on \(Y_{\rm enc}\), the setting on the internal code coordinate \(t\) is always satisfied. The two tests reduce on the unencoded ports to equality checks on \(AC,BD\) in the corresponding basis. In each test the two route components pass into orthogonal vectors of equal squared norm \(1/2\). For the computational basis they are the unequal and equal binary label parts of \(\id/2\). The simultaneous binary Fourier transform on all four ports leaves both components invariant. Thus each test passes with probability \(1/(2-\nu)\) and \eqref{eq:two-settings} yields \(F_\nu\ge\nu/(2-\nu)\).
+
+The two-input resource also gives a cut-by-cut comparison. For every nontrivial cut its Schmidt spectrum is flat. Single and double cuts have ranks \(d,d^2\). Of the ten balanced cuts, the rank is \(d\) on \(AEC\mid BFD\) and \(d^3\) on the other nine. If \(k_{\mathrm L},k_{\mathrm R}\) are the ranks of the label map restricted to either side, the Schmidt rank is \(d^{k_{\mathrm L}+k_{\mathrm R}-3}\). Swapping \(C,D\) in the input Bell product is a rank-one route and reproduces all target cut spectra except the two balanced cuts interchanged by that swap. A constant raw input reproduces the rank \(d\) cut, and the raw product \(\Phi_{AB}\Phi_{CD}\) reproduces the other rank \(d^3\) cut, both using a rank-one route and the same encoding operations.
+
+\subsection{Several senders and erasures}
+
+Fix \(m\ge2\), \(1\le r<m\), and a prime power \(d\) with \(d-1\ge m(r+1)\). Each sender \(j\) has \(r+1\) receiving shares. Choose mutually distinct nonzero field points \(x_{jk}\), with \(0\le k\le r\) and \(1\le j\le m\). Supply \(r\) independent coherent shared labels \(t_1,\ldots,t_r\) across the receiving groups and fixed Bell pairs to deliver shares within each group. These resources are independent of the raw route state and enter both components as the same tensor factor at the path projection. Encode by
+\begin{equation}
+ |a_1,\ldots,a_m\rangle\ \longmapsto\
+ d^{-r/2}\sum_{\mathbf t\in\FF_d^r}\bigotimes_{j=1}^m\bigotimes_{k=0}^r
+ \left|a_j+\sum_{b=1}^{r}x_{jk}^{\,b}t_b\right\rangle .
+ \label{eq:multi-code}
+\end{equation}
+With at most \(r\) erasures some group is intact and its Vandermonde system reads \(\mathbf t\). A share remains in every other group and determines its \(a_j\). Given the inputs, the \(s_0\le r\) lost coordinates have a rank-\(s_0\) coefficient matrix in the first \(s_0\) coordinates of \(\mathbf t\), by the distinct nonzero \(x_{jk}\). One can reindex the auxiliary state by the lost values together with \(r-s_0\) extra coordinates, so it is independent of the input. Erasing any entire group loses that group's input. The logical Weyl corrections act as joint shifts within each group and phases computed from the constant coefficient in its inverse Vandermonde transform. Equation~\eqref{eq:two-settings} applies to the linearly encoded Choi state.
+
+Allow the \(2^{m-1}\) sign-pattern routes that place the two endpoints of each raw Bell line in opposite groups. Route budgets count one Schmidt dimension \(R\) across the corresponding raw cut and are symmetric. With the specified fixed resources and station-local postprocessing, the exponent at any fixed positive conditional fidelity is \(\sqrt m\). To prove the lower bound, colocate the receiving shares of group \(j\) at \(v_j\) and the sender's port at \(-v_j\), with the \(v_j\) orthonormal. Local inverses put the target into independent shared labels. The auxiliary labels contribute the same additive price \(r\Delta(\{v_j\})\log_2 d\) to the target and to the upper bound for each route. The raw contribution to the target price is \(2m\log_2 d\). For a sign pattern \(\sigma\), pulling the two group centers apart by distances \(\ell\) along \(\sum_j\sigma_j v_j/\sqrt m\) has price derivative \(2(\log_d R-\sqrt m)\log_2 d\) at \(\ell=0\). Below the threshold every route has a common positive price deficit proportional to \(\log d\). Summation over \(2^{m-1}\) terms costs a constant at fixed \(m\). The shared-label correlation theorem on the \(m\)-flat gives power-law decay of fidelity in \(d\).
+
+For the reverse inequality, successively join a new raw Bell line to the crossing decomposition on the previous \(k\) lines. Pad the connecting lines of the existing terms with zeros to a common dimension \(d^{\sqrt k+o(1)}\). Apply zero-shift crossing with outer exponents \(\sqrt k,1\) to the connecting line and the new Bell line of dimension \(d\). Choose an index \((1+o(1))\log_2 d\) so that both produced outer dimensions cover the required dimensions, as in the two-line case. Project both ends of each line to its required dimension and contract the internal line's two outer legs into the group tensors. The new rank exponent is \(\sqrt{k+1}\), and the two terms correspond to the two placements of the new endpoints. Fixing the side of the first line's receiving endpoint makes these choices enumerate the \(2^{m-1}\) routes exactly once. The number of recursion steps is fixed as \(d\) grows (cf.\ \cite{sra}). A normalized path projection then gives an exact raw Bell product with positive probability, and deterministic coding gives \eqref{eq:multi-code}. The target across any extended route has flat Schmidt rank equal to \(d^m\) times the fixed auxiliary rank. The supplied resources multiply the route rank by the same auxiliary factor, so \eqref{eq:flat} and Cauchy--Schwarz give \(pF\le R/d^m\).

@@ -6,13 +6,13 @@ Research preprints in quantum information, entanglement, quantum error correctio
 
 ### Sharp link-dimension thresholds for coherent routing of quantum erasure codes
 
-**Xiarui Zhan · Version 1 · 14 December 2026 · Unrefereed preprint**
+**Xiarui Zhan · December 2026 · Unrefereed preprint**
 
-[Paper details](papers/coherent-routing-erasure-codes/README.md) · [Download PDF](papers/coherent-routing-erasure-codes/paper.pdf) · [Canonical Hexagon record](https://hexagonmath.org/2612.02102v1)
+[Paper details](papers/Sharp%20link-dimension%20thresholds%20for%20coherent%20routing%20of%20quantum%20erasure%20codes/README.md) · [Download PDF](papers/Sharp%20link-dimension%20thresholds%20for%20coherent%20routing%20of%20quantum%20erasure%20codes/paper.pdf) · [LaTeX source](papers/Sharp%20link-dimension%20thresholds%20for%20coherent%20routing%20of%20quantum%20erasure%20codes/build/) · [Hexagon record](https://hexagonmath.org/2612.02102)
 
 #### Abstract
 
-We consider a four-party entanglement source with two coherently controlled routes. Each route can act jointly within a pair of groups and has a limited Schmidt dimension across its own cut. For a linear-code absolutely maximally entangled state of local dimension $d=q^n$, the region of asymptotic link-dimension exponents $a_+,a_-$ is exactly $a_+^2+a_-^2\ge 4$. The same threshold holds for exact heralded preparation and for any fixed positive conditional fidelity, with arbitrary complex amplitudes and subsequent local operations and classical communication. A midpoint inequality in the CAT(0) tensor spectrum gives achievability for every fixed four-party tensor. A Gaussian cut price and a boundary-sweep estimate give the fidelity converse for the code states. Heralding separately obeys $pF\le R/d^2$. We compute the optimum at several finite or larger-budget points, including $F=1,\ p=1/8$ with $d=16$ and Schmidt dimension $R=32$ on each route. We also give two-setting fidelity tests and extend the routing construction to erasure codes with several senders. The optimal heralding exponent at the symmetric critical budget $R=d^{\sqrt{2}+o(1)}$ remains open.
+We consider a four-party entanglement source with two coherently controlled routes. Each route can act jointly within a pair of groups and has a limited Schmidt dimension across its own cut. For a linear-code absolutely maximally entangled state of local dimension $d=q^n$, the region of asymptotic link-dimension exponents $a_+,a_-$ is exactly $a_+^2+a_-^2\ge 4$. The same threshold holds for exact heralded preparation and for any fixed positive conditional fidelity, with arbitrary complex amplitudes and subsequent local operations and classical communication. A midpoint inequality in the CAT(0) tensor spectrum gives achievability for every fixed four-party tensor. A Gaussian cut price and a boundary-sweep estimate give the fidelity converse for the code states. With a single accepted path outcome, the heralding bound is $pF\le R/d^2$. We compute the optimum at several finite or larger-budget points, including $F=1,\ p=1/8$ with $d=16$ and Schmidt dimension $R=32$ on each route. We also give two-setting fidelity tests and extend the routing construction to erasure codes with several senders. The optimal heralding exponent at the symmetric critical budget $R=d^{\sqrt{2}+o(1)}$ remains open.
 
 #### Keywords
 
@@ -21,12 +21,12 @@ Quantum information; quantum erasure codes; multipartite entanglement; coherent 
 #### Citation
 
 ```bibtex
-@misc{hexagon:2612.02102v1,
+@misc{hexagon:2612.02102,
   title        = {Sharp link-dimension thresholds for coherent routing of quantum erasure codes},
   author       = {{Xiarui Zhan}},
-  howpublished = {Hexagon preprint 2612.02102v1},
+  howpublished = {Hexagon preprint 2612.02102},
   year         = {2026},
-  url          = {https://hexagonmath.org/2612.02102v1},
+  url          = {https://hexagonmath.org/2612.02102},
   note         = {Unrefereed preprint}
 }
 ```

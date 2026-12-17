@@ -1,8 +1,8 @@
 # Sharp link-dimension thresholds for coherent routing of quantum erasure codes
 
-**Xiarui Zhan · Version 1 · December 2026 · Unrefereed preprint**
+**Xiarui Zhan · December 2026 · Unrefereed preprint**
 
-[Download the paper (PDF)](paper.pdf) · [Hexagon record](https://hexagonmath.org/2612.02102v1)
+[Download the paper (PDF)](paper.pdf) · [LaTeX source](build/) · [Hexagon record](https://hexagonmath.org/2612.02102)
 
 ## Abstract
 
@@ -12,7 +12,7 @@ The optimal heralding exponent at the symmetric critical budget \(R=d^{\sqrt{2}+
 
 ## Citation
 
-Xiarui Zhan, “Sharp link-dimension thresholds for coherent routing of quantum erasure codes,” Hexagon preprint 2612.02102v1 (2026). [https://hexagonmath.org/2612.02102v1](https://hexagonmath.org/2612.02102v1).
+Xiarui Zhan, “Sharp link-dimension thresholds for coherent routing of quantum erasure codes,” Hexagon preprint 2612.02102 (2026). [Hexagon record](https://hexagonmath.org/2612.02102).
 
 ## Status and provenance
 
