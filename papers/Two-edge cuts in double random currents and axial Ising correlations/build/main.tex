@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prc}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ax}{\mathbf e_1}
+
+\title[Two-edge cuts and axial Ising correlations]{Two-edge cuts in double random currents and axial Ising correlations}
+\author{Xiarui Zhan}
+\date{18 December 2026}
+\keywords{Ising model, random currents, edge cuts, reflection positivity, critical correlations}
+\hypersetup{
+  pdftitle={Two-edge cuts in double random currents and axial Ising correlations},
+  pdfauthor={Xiarui Zhan},
+  pdfsubject={An unrefereed research preprint in mathematical statistical mechanics},
+  pdfkeywords={Ising model, random currents, edge cuts, reflection positivity, critical correlations}
+}
+
+\begin{document}
+
+\begin{abstract}
+In the union of two independent sourceless Ising currents, we
+consider cuts formed by the unique lines on two vertex-disjoint
+bonds \(ab\) and \(cd\). Deleting these lines pairs the endpoints
+as \(ac\mid bd\) or \(ad\mid bc\). The sum and difference of the
+two cut probabilities are proportional to a bond covariance and
+a determinant of spin correlations, respectively. For collinear
+bonds oriented along a lattice axis at separation \(r\), let
+\(p_+(r)\) and \(p_-(r)\) be the respective cut probabilities
+given that \(a\) and \(c\) are connected before deletion.
+Their difference \(D_r=p_-(r)-p_+(r)\) determines the second
+difference of the logarithm of the axial spin correlation \(g_r\).
+Using reflection positivity,
+we prove that \(g_r=r^{-a+o(1)}\) with \(a>0\) implies
+\(D_r=r^{-2+o(1)}\), without assuming regular variation.
+At zero exponential decay rate, two weighted sums of cut probabilities
+characterize the spin and bond decay exponents when the spin exponent
+is positive. At criticality in three dimensions,
+\(\sum_{r=2}^R rD_r\) has order \(\log R\) without an exponent
+assumption.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The random-current representation relates Ising correlation
+functions to connectivity events on a graph. In particular, the
+switching lemma represents the square of a two-point function by
+connectivity in two sourceless currents and connects four-point
+functions to intersections of currents with prescribed sources
+\cite{duminil2017currents,aizenman2021marginal}. Ott and Velenik
+\cite[Section~2.1]{ott2019even} give a switching representation for
+truncated even correlations using a current whose source set consists
+of the marked spin sites and a sourceless current. Klausen
+\cite[Theorem~4.1]{klausen2022couplings} samples a uniform even
+subgraph from the trace of a double current, which discards line
+multiplicities. Here we retain the individual lines.
+
+Can one distinguish the spin and bond correlations by observing
+the same two bonds in a sourceless double current? We consider
+two bonds that carry exactly one line each and ask how their
+endpoints are paired when deleting both lines disconnects their
+component.
+Theorem~\ref{thm:finite} identifies the probability of each pairing
+for the finite graphs specified below. The sum records the bond
+covariance. The difference changes sign when one bond is reversed
+and records a determinant of two-point functions. For collinear
+bonds the determinant is a difference of two terms of the same
+leading order under power-law decay. An asymptotic for the spin
+correlation alone cannot simply be differenced twice. We use the
+positive moment representation supplied by reflection positivity
+to control this cancellation.
+
+We first prove the finite-graph identities and specify the
+thermodynamic limits of the probabilities. We then derive pointwise
+and cumulative estimates and apply them at the critical point. The
+three-dimensional result without an exponent assumption is a
+two-sided logarithmic order estimate for a weighted sum of pairing
+differences. The exponent identification uses the stated limits of
+the cumulative statistics or, equivalently, the stated decay
+exponents of the lattice correlations.
+
+\section{Two marked bonds in a double current}\label{sec:finite}
+
+Let \(G=(V,E)\) be a finite connected simple graph with positive
+dimensionless couplings \(K_e\) and zero external field. Write
+\(\langle\,\cdot\,\rangle\) for the Ising expectation with weight
+\(\exp(\sum_{e=xy}K_e\sigma_x\sigma_y)\) and free boundary conditions.
+For \(U\subset V\), write \(\sigma_U=\prod_{x\in U}\sigma_x\). A
+current is \(n\in\Z_{\ge 0}^E\), with source set \(\partial n\) given by
+the vertices incident to an odd number of lines, counted with
+multiplicity. Set
+\[
+ w(n)=\prod_{e\in E}\frac{K_e^{n_e}}{n_e!},
+ \qquad Z_U=\sum_{\partial n=U} w(n).
+\]
+Expansion of the Gibbs weight gives
+\(\langle\sigma_U\rangle=Z_U/Z_\varnothing\). Let \(\Prc^{U,W}\)
+be the law of independent currents \(n^{(1)},n^{(2)}\) with source
+sets \(U,W\) and weights \(w(n^{(1)})/Z_U,w(n^{(2)})/Z_W\). We
+only use sectors with nonzero partition functions. Write \(N\)
+for the union multigraph with \(N_e=n^{(1)}_e+n^{(2)}_e\) lines
+on each bond.
+
+Fix vertex-disjoint bonds \(e=ab\) and \(f=cd\), with a chosen
+order of the endpoints of each bond. Set
+\[
+ G_{xy}=\langle\sigma_x\sigma_y\rangle,\qquad
+ C_{e,f}=\Cov(\sigma_a\sigma_b,\sigma_c\sigma_d),\qquad
+ T_{e,f}=G_{ac}G_{bd}-G_{ad}G_{bc}.
+\]
+Let \(A=\{a\leftrightarrow c\text{ in }N\}\). In the event
+\(B_+\), the bonds \(e,f\) belong to the same component of \(N\),
+each has multiplicity one, and deleting their two lines splits
+that component into two components with marked endpoints \(a,c\)
+in one and \(b,d\) in the other. The event \(B_-\) is defined by
+the split \(a,d\mid b,c\). Both events are contained in \(A\).
+Components other than the one containing \(e,f\) are unrestricted.
+The subscripts label the pairings, and reversing one bond
+interchanges them.
+
+\begin{theorem}\label{thm:finite}
+Under \(\Prc^{\varnothing,\varnothing}\),
+\begin{align}
+ \Prc^{\varnothing,\varnothing}(A)&=G_{ac}^2,\label{eq:connect}\\
+ \Prc^{\varnothing,\varnothing}(B_\pm)
+    &=K_eK_f(C_{e,f}\pm T_{e,f}).\label{eq:cut-identity}
+\end{align}
+In particular, \(C_{e,f}\ge |T_{e,f}|\).
+\end{theorem}
+
+\begin{proof}
+Condition on \(N\) and give its parallel lines distinct labels.
+Colour the lines in the first current with sign \(+1\) and the
+others with sign \(-1\). The factor
+\(\prod_{h\in E}\binom{N_h}{n^{(1)}_h}\) counts the colourings
+having a given first-current multiplicity vector. After this
+multiplicity is taken into account, every admissible labelled
+colouring has the same unnormalised weight
+\(\prod_{h\in E}K_h^{N_h}/N_h!\). Thus for fixed \(N\) the
+first-colour edge set in the sourceless sector is uniform on the
+cycle space \(\mathcal C_N=\ker\partial\) over \(\F_2\), where
+\(\partial\) denotes the incidence map of the labelled multigraph.
+
+For two distinct lines \(i,j\) in \(N\), the product of their signs
+is the character \((-1)^{x_i+x_j}\) of the first-colour edge vector
+\(x\). The average over \(\mathcal C_N\) is \(1\) if the pair
+\(\{i,j\}\) is in the cut space \(\mathcal C_N^\perp\) and is \(0\)
+otherwise. Indeed, \(\mathcal C_N^\perp\) is the image of the
+transpose of the incidence map, so membership means that
+\(\{i,j\}\) is the set of lines crossing some vertex partition.
+
+The multigraph \(N\) has even degree at every vertex. Every cut
+therefore has even size, and any nonempty cut of size two must
+lie in a single component. In that component removing the two
+lines leaves exactly two components. To see this, contract the
+remaining components and keep the two removed lines. The
+contracted graph is connected and has even degrees, so its two
+edges run between the same two vertices. If \(i\) and \(j\) lie
+on different underlying bonds in such a cut, any parallel line
+on either bond would cross the same partition. Each marked
+bond must therefore have multiplicity one. With
+\(L_e=n^{(1)}_e-n^{(2)}_e\) and \(L_f=n^{(1)}_f-n^{(2)}_f\),
+the preceding character calculation gives
+\[
+ \Exp^{\varnothing,\varnothing}[L_eL_f\mid N]
+     =\one_{B_+}+\one_{B_-}.
+\]
+Write \(\Exp^U\) for expectation over one current with sources
+\(U\). Removing a marked line toggles its two endpoints in the
+source set, and \(n_e K_e^{n_e}/n_e!=K_e K_e^{n_e-1}/(n_e-1)!\)
+for \(n_e>0\). Thus, with
+\(\triangle\) denoting symmetric difference,
+\[
+ \Exp^U[n_e]=K_e\frac{Z_{U\triangle\{a,b\}}}{Z_U},
+ \qquad
+ \Exp^U[n_e n_f]=K_eK_f
+          \frac{Z_{U\triangle\{a,b,c,d\}}}{Z_U}.
+\]
+Independence of the two currents yields
+\(\Exp^{\varnothing,\varnothing}[L_eL_f]=2K_eK_f C_{e,f}\).
+
+Now set \(U=\{a,c\}\). In the sector \((U,U)\) the union has
+even degrees, and its admissible first-colour edge sets form a
+coset of \(\mathcal C_N\) when \(A\) occurs. Flipping the colour
+along any \(a\)-to-\(c\) path gives a bijection from the
+sourceless colourings to this coset, with the same weights.
+If \(A\) fails then the coset is empty. Comparing total weights
+gives \eqref{eq:connect} and shows that the law of \(N\) in sector
+\((U,U)\) is its sourceless law conditioned on \(A\).
+
+For a two-line cut with one side \(S\), the sign product in
+the new coset is \((-1)^{|U\cap S|}\), by summing the
+first-colour degree parity over \(S\). Its value is \(+1\)
+on \(B_+\) and \(-1\) on \(B_-\). The other characters still
+average to zero. Line removal in the sector \((U,U)\) and
+independence give
+\[
+ \Exp^{U,U}[L_eL_f]=2K_eK_f\left(
+   \frac{G_{bd}}{G_{ac}}-\frac{G_{bc}G_{ad}}{G_{ac}^2}\right).
+\]
+Multiplying by \(G_{ac}^2\) gives
+\(\Prc^{\varnothing,\varnothing}(B_+)-
+\Prc^{\varnothing,\varnothing}(B_-)=2K_eK_f T_{e,f}\).
+Combining the sum and the difference proves \eqref{eq:cut-identity}.
+\end{proof}
+
+\begin{remark}
+There is a direct relation to the usual four-point switching identity.
+For \((u,v)=(c,d)\) or \((d,c)\), the four-point Ursell identity
+\cite[Eq.~(3.11)]{aizenman2021marginal} and the definition of the
+Ursell function give
+\[
+ C_{e,f}\pm T_{e,f}
+   =2G_{au}G_{bv}\Prc^{\{a,u\},\{b,v\}}
+      (a\not\leftrightarrow b).
+\]
+Indeed, in each ordering the corresponding combination is
+\(2G_{au}G_{bv}\) plus the four-point Ursell function, and
+Eq.~(3.11) represents that function as
+\(-2G_{au}G_{bv}\Prc^{\{a,u\},\{b,v\}}
+ (a\leftrightarrow b)\). Thus the four-point nonconnection formula
+itself is standard. The additional content of
+Eq.~\eqref{eq:cut-identity} is a pairing-resolved decomposition of
+these weights into two specified two-line-cut events in a single
+sourceless ensemble.
+\end{remark}
+
+\section{The axial pairing difference}\label{sec:axial}
+
+Consider the nearest-neighbour Ising model on \(\Z^d\) with common
+coupling \(K>0\) and zero field. All lattice expectations refer to
+the infinite-volume free state. Finite-volume spin moments converge
+along free boxes by the Griffiths inequalities, and the limiting
+state is translation invariant. Set
+\[
+ g_r=\langle\sigma_0\sigma_{r\ax}\rangle,\qquad
+ F_j=\sigma_{j\ax}\sigma_{(j+1)\ax}-
+      \langle\sigma_0\sigma_{\ax}\rangle,\qquad
+ C_r=\langle F_0F_r\rangle .
+\]
+Here \(g_r>0\), by comparison with the Ising model on a
+path of length \(r\). For the ordered bonds
+\((0,\ax)\), \((r\ax,(r+1)\ax)\), \(r\ge 2\), let
+\(p_\pm(r)\) denote the limits of the finite-box probabilities
+of \(B_\pm\) conditioned on \(A\). These limits are taken
+at fixed \(r\) and exist by Theorem~\ref{thm:finite}.
+In the lattice statements that follow, the probability notation
+refers to these scalar thermodynamic limits.
+
+Define \(P_r=p_+(r)+p_-(r)\), \(D_r=p_-(r)-p_+(r)\), and
+\(h_r=\log g_{r-1}-2\log g_r+\log g_{r+1}\). With
+\(S_r=P_r/(2K^2)\), Theorem~\ref{thm:finite} gives
+\begin{equation}
+ S_r=\frac{C_r}{g_r^2},
+ \qquad
+ \frac{D_r}{2K^2}=\frac{g_{r-1}g_{r+1}-g_r^2}{g_r^2}
+                  =e^{h_r}-1 .
+ \label{eq:axial}
+\end{equation}
+In particular \(C_r\ge g_{r-1}g_{r+1}-g_r^2\). The reflection
+positivity used below gives \(h_r\ge0\), so \(P_r\ge D_r\ge0\).
+For \(P_r>0\), the conditional weight of \(B_-\) among the two
+cuts is \(p_-(r)/P_r\), with excess \(D_r/(2P_r)\) above \(1/2\).
+
+\subsection{The moment representation}
+
+We record the reflection positivity facts used in the estimates.
+Reflection about a coordinate plane through vertices gives
+\(\langle H\,\theta H\rangle\ge0\) for real functions \(H\)
+of spins on one closed half-space. In a free symmetric box
+this follows by conditioning on the spins in the plane.
+For a plane through midpoints of bonds, expand each crossing
+weight as \(\cosh K(1+\tanh K\,\sigma_x\sigma_{\theta x})\).
+Every term in the resulting reflection form is a square with
+a nonnegative coefficient. The inequalities pass to the free
+state. This is the usual axial reflection positivity
+\cite[Section~5]{aizenman2021marginal}.
+
+Using \(H=\sum_{j\ge0}c_j\sigma_{-j\ax}\) with finitely many
+terms and reflecting across the planes \(x_1=0\) and \(x_1=1/2\)
+gives positive semidefiniteness of both Hankel matrices
+\((g_{i+j})_{i,j\ge0}\) and \((g_{i+j+1})_{i,j\ge0}\).
+By the Stieltjes moment theorem this gives a positive measure
+\(\mu\) on \([0,\infty)\) with these moments
+\cite[Theorem~3.12]{schmudgen2017moments}. The bound \(g_{2r}\le1\)
+places its support in \([0,1]\). Hence
+\begin{equation}
+ g_r=\int_0^1 t^r\,\mathrm d\mu(t).
+ \label{eq:moment}
+\end{equation}
+In particular \(g_r\) is nonincreasing, and Cauchy--Schwarz
+gives \(g_r^2\le g_{r-1}g_{r+1}\).
+The same reflection applied to linear combinations of \(F_0,F_1\)
+across \(x_1=(r+2)/2\) gives \(C_r^2\le C_{r-1}C_{r+1}\)
+for \(r\ge2\). As \(C_r\) is nonnegative by the Griffiths
+inequalities and bounded, it is nonincreasing for \(r\ge 2\).
+Indeed, a strict increase from a positive value forces all
+subsequent ratios to be bounded below by the same number
+greater than one. A strict increase from zero would itself
+violate the next reflection inequality.
+
+\subsection{Pointwise estimates}
+
+\begin{theorem}\label{thm:pointwise}
+Suppose \(g_r=r^{-a+o(1)}\) for some \(a>0\). Then
+\[
+ \frac{D_r}{2K^2}=r^{-2+o(1)}.
+\]
+Consequently, for every \(\varepsilon>0\) and all sufficiently
+large \(r\), \(C_r/g_r^2\ge r^{-2-\varepsilon}\). If also
+\(C_r=r^{-c+o(1)}\), then
+\[
+ 0\le c-2a\le 2,\qquad
+ \frac{p_-(r)}{P_r}-\frac12
+     = r^{-(2+2a-c)+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(M_r=g_{r-1}g_{r+1}-g_r^2\). Using
+\eqref{eq:moment} twice gives
+\[
+ g_{r-1}g_{r+2k-1}-g_{r+k-1}^{\,2}
+  =\frac12\int_0^1\!\int_0^1
+     t^{r-1}s^{r-1}(t^k-s^k)^2\,\mathrm d\mu(s)\,\mathrm d\mu(t).
+\]
+On \([0,1]\) one has \(|t^k-s^k|\le k|t-s|\) for positive
+integers \(k\). The right-hand side above is therefore at
+most \(k^2M_r\). Fix \(\delta>0\), and take
+\(k=\lceil r^{1+\delta}\rceil\). The product on the left has
+size \(r^{-a(2+\delta)+o(1)}\), and the squared term has size
+\(r^{-2a(1+\delta)+o(1)}\). Hence the latter is negligible
+relative to the former. Dividing by \(k^2g_r^2\) and using
+\eqref{eq:axial} gives a lower bound of order
+\(r^{-2-(2+a)\delta+o(1)}\) on \(D_r/(2K^2)\).
+
+For an upper bound, let \(m=\lfloor(r-1)/2\rfloor\) and
+\(\ell=r-1-m\). Apply the same integral with \(k=1\) and
+use \((t-s)^2\le (1-t)^2+(1-s)^2\) and
+\(\sup_{0\le t\le1}t^\ell(1-t)^2\le4/(\ell+2)^2\). This
+gives
+\[
+ M_r\le g_{r-1}\int_0^1t^{r-1}(1-t)^2\,\mathrm d\mu(t)
+      \le \frac{4}{(\ell+2)^2} g_{r-1}g_m .
+\]
+Dividing by \(g_r^2\) gives the bound \(r^{-2+o(1)}\) from
+above. Letting \(\delta\) decrease to zero proves the first
+assertion. Since \(0\le D_r\le P_r\le1\), \eqref{eq:axial} gives
+\[
+ r^{-2+o(1)}=\frac{D_r}{2K^2}=\frac{M_r}{g_r^2}
+ \le \frac{C_r}{g_r^2}=\frac{P_r}{2K^2}\le\frac{1}{2K^2}.
+\]
+This proves the stated lower bound for every \(\varepsilon>0\).
+If \(C_r=r^{-c+o(1)}\), it also gives \(2a\le c\le2a+2\). Finally,
+\(D_r=r^{-2+o(1)}\) and
+\(P_r=2K^2 C_r/g_r^2=r^{-(c-2a)+o(1)}\), which gives
+the conditional excess exponent.
+\end{proof}
+
+\begin{corollary}\label{cor:amplitude}
+If \(g_{\lfloor tr\rfloor}/g_r\to t^{-a}\) for all \(t>0\),
+with \(a>0\), then
+\[
+ \frac{r^2D_r}{2K^2}\longrightarrow a.
+\]
+\end{corollary}
+
+\begin{proof}
+Tilt \(\mu\) in \eqref{eq:moment} by \(t^r/g_r\) and
+set \(X_r=-r\log t\) under the tilted law, which is supported
+on \(t>0\). For \(z>-1\),
+\(\Exp_r[e^{-zX_r}]\to (1+z)^{-a}\), by the regular variation
+assumption and monotonicity to bracket noninteger powers
+between adjacent integer powers. This is the Laplace
+transform of a gamma variable of shape \(a\) and rate \(1\).
+A fixed negative \(z\in(-1,0)\) also bounds a positive
+exponential moment of \(X_r\) uniformly in \(r\) as \(r\)
+tends to infinity. The Laplace transform convergence and
+uniform integrability give convergence of the first two
+moments and \(\Var_r X_r\to a\).
+Since \(g_{r\pm1}/g_r=\Exp_r[e^{\mp X_r/r}]\), Taylor
+expansion with the same exponential moment bound gives
+\[
+ \frac{g_{r-1}g_{r+1}}{g_r^2}
+   =1+\frac{\Var_r X_r}{r^2}+O(r^{-3}).
+\]
+Now use \eqref{eq:axial}.
+\end{proof}
+
+\section{Cumulative statistics and decay exponents}\label{sec:inversion}
+
+Let \(f_r=-\log g_r\) and \(d_r=f_{r+1}-f_r\). By
+\eqref{eq:moment}, \(d_r\) decreases to a limit \(m\ge0\),
+which also equals \(\lim_{r\to\infty}f_r/r\).
+Because \(h_r=d_{r-1}-d_r\), summing twice gives
+\begin{equation}
+ f_R-f_1=m(R-1)+
+   \sum_{r\ge 2}(\min\{R,r\}-1)h_r .
+ \label{eq:tail-generator}
+\end{equation}
+Here \(d_j-m=\sum_{r\ge j+1}h_r\) and the sum of these
+identities over \(1\le j<R\) yields \eqref{eq:tail-generator}.
+The pairing differences thus determine \(f_R-f_1\) up to
+the linear term with coefficient \(m\).
+
+For integer \(R\ge2\), put
+\begin{equation}
+ U_R=\frac1{2K^2}\sum_{r=2}^{R} rD_r,\qquad
+ V_R=\frac1{2K^2}\sum_{r=2}^{R} rP_r.
+ \label{eq:UV}
+\end{equation}
+
+\begin{theorem}\label{thm:inversion}
+Assume \(m=0\). For \(a>0\) and \(0\le q\le2\), the
+following two assertions are equivalent as \(R\to\infty\).
+\begin{enumerate}
+\item \(U_R/\log R\to a\) and \(\log V_R/\log R\to q\).
+\item \(g_R=R^{-a+o(1)}\) and \(C_R=R^{-(2+2a-q)+o(1)}\).
+\end{enumerate}
+In these assertions logarithms of the cumulative totals are
+taken once they are positive. In particular, the two
+exponents for the axial spin and bond correlations, when
+written as \(2\Delta_\sigma^{\rm lat}\) and
+\(2\Delta_E^{\rm lat}\), are recovered by
+\[
+ \Delta_\sigma^{\rm lat}=\frac a2,\qquad
+ \Delta_E^{\rm lat}=1+a-\frac q2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(W_R=\sum_{r=2}^R rh_r\) and \(H_R=f_R-f_1\).
+Summation by parts and \eqref{eq:tail-generator}, at \(m=0\),
+give respectively
+\begin{align}
+ W_R &= H_R+d_1-Rd_R,\label{eq:parts}\\
+ H_R+d_1 &=R\sum_{k\ge R}\frac{W_k}{k(k+1)}.
+ \label{eq:tail-average}
+\end{align}
+For \eqref{eq:tail-average}, interchanging the nonnegative
+sums on its right gives
+\(\sum_{2\le r<R} r h_r+R\sum_{r\ge R}h_r\), which is
+\(H_R+d_1\) by \eqref{eq:tail-generator} and
+\(\sum_{r\ge2}h_r=d_1\).
+
+If \(H_R=a\log R+o(\log R)\), take \(L=\lfloor R/2\rfloor\).
+Monotonicity of \(d_j\) yields
+\(0\le Rd_R\le R(H_R-H_L)/(R-L)=o(\log R)\).
+Equation~\eqref{eq:parts} implies \(W_R/\log R\to a\).
+Conversely, if \(W_R=a\log R+o(\log R)\), apply
+\eqref{eq:tail-average}. Its weights sum to one, and summation
+by parts gives
+\[
+ R\sum_{k\ge R}\frac{\log(k/R)}{k(k+1)}
+ =R\sum_{k\ge R+1}\frac{\log(k/(k-1))}{k}\le1,
+\]
+using \(\log(k/(k-1))\le1/(k-1)\).
+The \(o(\log k)\) errors divided by \(\log k\) tend
+uniformly to zero for \(k\ge R\), so \(H_R/\log R\to a\).
+Finally \(h_r\to0\). The terms of \(U_R\) are \(r(e^{h_r}-1)\)
+by \eqref{eq:axial}, and in the tail these differ from \(rh_r\)
+by a relative factor tending to one. Thus
+\(U_R/\log R\to a\) is equivalent to \(f_R/\log R\to a\):
+either positive limit forces both sums to diverge, in which
+case \(U_R/W_R\to1\).
+
+Under either assertion we now have \(g_r=r^{-a+o(1)}\) and
+can use \(V_R=\sum_{r=2}^R rC_r/g_r^2\).
+If \(V_R=R^{q+o(1)}\), the terms with
+\(\lfloor R/2\rfloor\le r\le R\) and the monotonicity
+of \(C_r\) give the upper bound
+\(C_R\le R^{-2-2a+q+o(1)}\).
+For a lower bound, fix \(\delta>0\) and put
+\(M=\lfloor R^{1+\delta}\rfloor\). Then
+\[
+ V_M-V_R\le C_R\sum_{r=R+1}^M r/g_r^2
+          \le C_R M^{2+2a+o(1)} .
+\]
+If \(q>0\), the left-hand side is \(M^{q+o(1)}\).
+If \(q=0\), the inequality \(P_r\ge D_r\) gives instead
+\(V_M-V_R\ge U_M-U_R=(a\delta+o(1))\log R\).
+In each case, letting \(\delta\) decrease to zero after the
+limit in \(R\) proves \(C_R=R^{-2-2a+q+o(1)}\).
+
+For the reverse implication, if
+\(C_R=R^{-2-2a+q+o(1)}\), the summands of \(V_R\) have
+size \(r^{q-1+o(1)}\). For \(q>0\), comparison with
+powers and summation over \([R/2,R]\) give
+\(\log V_R/\log R\to q\). At \(q=0\), the summands are
+eventually bounded by \(r^{-1+\varepsilon}\) for every
+\(\varepsilon>0\); use \(V_R\ge U_R\) to obtain
+\(\log V_R/\log R\to0\).
+\end{proof}
+
+\section{Applications at criticality}\label{sec:applications}
+
+\subsection{A logarithmic bound in three dimensions}
+
+\begin{corollary}\label{cor:3d}
+For the critical nearest-neighbour Ising model on \(\Z^3\),
+\[
+ 1\ \le\ \liminf_{R\to\infty}\frac{U_R}{\log R}
+      \ \le\ \limsup_{R\to\infty}\frac{U_R}{\log R}
+      \ \le\ 2 .
+\]
+\end{corollary}
+
+\begin{proof}
+The three-dimensional critical state has zero spontaneous
+magnetization by \cite{aizenman2015continuity}. The infrared
+bound with Messager--Miracle-Sol\'e monotonicity gives
+\(\langle\sigma_0\sigma_x\rangle\le
+C(1+\|x\|_\infty)^{-1}\) at criticality
+\cite[Eq.~(1.6)]{duminil2025lower}. Theorem~1.3 of
+\cite{duminil2025lower}, specialized to \(d=3\) and the critical
+point, gives for all sufficiently large \(r\)
+\[
+ g_r\geq \frac{c}{\chi_{4r}+r\sum_{k=0}^{4r}(k+2)g_k},
+\]
+where \(\chi_{4r}=\sum_{\|x\|_\infty\le4r}
+\langle\sigma_0\sigma_x\rangle\). The preceding infrared bound
+shows that this denominator is
+\(O(r^2)\). In particular \(c_0r^{-2}\le g_r\le C_0r^{-1}\)
+for positive constants \(c_0,C_0\) and sufficiently large \(r\).
+Thus \(m=0\) and \(\log r-O(1)\le f_r\le2\log r+O(1)\).
+The upper bound for \(W_R\) follows from \eqref{eq:parts} and
+\(d_R\ge0\). For the lower bound let \(L=\lfloor R/\log R\rfloor\).
+Then
+\[
+ W_R\ge \frac{R f_L-L f_R}{R-L}+d_1-f_1
+      \ge \log R-\log\log R-O(1),
+\]
+using \((R-L)d_R\le f_R-f_L\) in the first inequality and
+the bounds on \(f_L,f_R\) in the second. In particular
+\(W_R\) diverges. As in the proof of Theorem~\ref{thm:inversion},
+\(U_R/W_R\to1\), yielding the result.
+\end{proof}
+
+\subsection{The critical square lattice}
+
+At the square-lattice critical coupling \(K_c\), Wu's row
+asymptotic \cite{wu1966toeplitz} gives
+\(g_r\sim A_\sigma r^{-1/4}\) with \(A_\sigma>0\).
+Corollary~\ref{cor:amplitude} therefore yields
+\[
+ D_r\sim \frac{K_c^2}{2}\,r^{-2}.
+\]
+To evaluate the sum as well, assume the infinite-volume
+single-bond asymptotic \(C_r\sim A_E r^{-2}\) with \(A_E>0\).
+For comparison, the energy observable of Chelkak, Hongler and
+Izyurov \cite[Section~1.2]{chelkak2022primary} is
+\(\varepsilon_e=\sqrt{2}(\sigma_{e_-}\sigma_{e_+}-1/\sqrt{2})\).
+For \(e_j=(j\ax,(j+1)\ax)\), this gives
+\(\Cov(\varepsilon_{e_0},\varepsilon_{e_r})=2C_r\).
+Their bounded-domain scaling theorem is not used here to
+pass to infinite volume. Under the stated bond assumption,
+\eqref{eq:axial} gives
+\[
+ P_r\sim 2K_c^2 A_E A_\sigma^{-2}r^{-3/2},\qquad
+ \frac{p_-(r)}{P_r}-\frac12
+      \sim\frac{A_\sigma^2}{8 A_E}\,r^{-1/2}.
+\]
+
+\subsection{Conditional three-dimensional predictions}
+
+If the axial lattice dimensions coincide with those of the
+three-dimensional Ising conformal field theory, the bootstrap
+central estimates \(\Delta_\sigma\simeq0.518148806\) and
+\(\Delta_\epsilon\simeq1.41262528\) from
+\cite[Table~1]{chang2025bootstrap} provide numerical targets for the
+cut statistics. The corresponding exponent of \(P_r\) is
+\(2(\Delta_\epsilon-2\Delta_\sigma)\simeq0.7526553\), and
+the conditional pairing excess has exponent
+\(2-2(\Delta_\epsilon-2\Delta_\sigma)\simeq1.2473447\).
+The coefficient of \(\log R\) in \(U_R\) would be
+\(2\Delta_\sigma\simeq1.0362976\). These evaluations use
+the bootstrap values as inputs and assume that the lattice bond
+observable has nonzero overlap with the leading nonidentity
+\(\Z_2\)-even scalar field \(\epsilon\), so its connected
+correlation has the energy-field decay exponent.
+
+\smallskip
+\noindent\textit{Preparation note.}
+AI tools were used to draft this preprint and to check its
+arguments. It has not been peer reviewed.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
