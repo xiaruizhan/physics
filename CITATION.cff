@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation below."
+title: "Physics research preprints"
+authors:
+  - family-names: Zhan
+    given-names: Xiarui
+url: "https://github.com/xiaruizhan/physics"
+keywords:
+  - quantum information
+  - quantum erasure codes
+  - multipartite entanglement
+  - coherent routing
+  - tensor geometry
+preferred-citation:
+  type: generic
+  title: "Sharp link-dimension thresholds for coherent routing of quantum erasure codes"
+  authors:
+    - family-names: Zhan
+      given-names: Xiarui
+  year: 2026
+  url: "https://hexagonmath.org/2612.02102v1"
+  notes: "Hexagon preprint 2612.02102v1. Unrefereed preprint."
