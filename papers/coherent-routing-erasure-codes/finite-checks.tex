@@ -1,0 +1,29 @@
+\section{Finite algebraic certificates}
+\label{app:pauli}
+
+\paragraph{Pauli checks at \(d=4\).}
+Use the unnormalized row matrices for \(Z,X,Y\)
+\[
+ I_2,\qquad
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ \begin{pmatrix}1&-\mathrm i\\1&\mathrm i\end{pmatrix},
+\]
+respectively. Let \(B_s\) be the rows of the tensor product for setting \(s\) selected by Table~\ref{tab:masks}. The integer coefficient array \(T=16Y_4\) is given by the phase in \eqref{eq:graph-ame}. Array \(T_+\) (respectively \(T_-\)) is obtained by reading the four diagonal incidence labels on the unnormalized two-leg Hadamard transform at \(C,D\) of \(I-S_{\rm sw}\) (respectively \(S_{\rm sw}\)), then multiplying by the perimeter phase. In these coordinates \(T=T_++T_-\). Direct summation over the eight bits gives
+\[
+ 2 B_sT_\pm=B_s T,\qquad
+ (B_1^\dagger B_1)(B_2^\dagger B_2)
+ =(B_2^\dagger B_2)(B_1^\dagger B_1)=4TT^{\mathsf T}.
+\]
+For an explicit check, enumerate the 256 eight-bit strings in increasing order. For each string form the twelve incidences by the rule in \eqref{eq:graph-ame}, construct \(T,T_\pm\) as just specified, and construct the rows by indexing the tensor products with the strings selected by the four parity tests. In each setting the selected rows coincide with the support of the transformed \(T\), and have norm squared \(32\). The matrix identity gives \(P_1P_2=|Y_4\rangle\langle Y_4|\) for \(P_s=B_s^\dagger B_s/32\). The route equations give \(P_sT_\pm=T/2\).
+
+The two axes on each bit in the table are different. Rotate them to \(Z,X\) by a one-qubit Clifford and relabel signs. The resulting state has support of size 16 on an affine binary subspace in each of the two conjugate bases. Equality in the Fourier support bound \(16\cdot16\ge256\) forces all terms in a nonzero Fourier coefficient to align, and all computational magnitudes on the support to agree. Thus the state is a constant indicator times a character, which local translations and phases turn into an additive code indicator. Its two-station projections are bijective by the AME condition. On two bits per station such a code is equivalent by local linear transformations to \eqref{eq:ame} over \(\FF_4\). First relabel to make the third coordinate \(a+b\), then the fourth \(a+Tb\), with \(T,T+I\) invertible on \(\FF_2^2\). Such a matrix \(T\) has minimal polynomial \(z^2+z+1\), so it is multiplication by \(t\) in suitable coordinates.
+
+\paragraph{Integer projectors at \(d=16\).}
+Choose field basis \(1,t\) with \(t^2=t+1\) in each \(\FF_4\) coordinate. Use \(E\) for the first \(\FF_4\) coordinate of both \(a,b\), and \(F\) for the second. For \(u_E\) use its binary coordinates in the ordered basis of the two bits of \(b_E\) followed by those of \(a_E\). Use the coordinate vector of the functional \(e\mapsto q(e+u_F)\) for the other half. Let \(k(u)\in\FF_2^8\) be this eight-bit coordinate vector. For the set \(A\) in Appendix~\ref{app:diagonal}, enumerate the 256 translations \(u\) and form the integer matrices
+\[
+ D_+=\sum_u w(u)(-1)^{\phi(u)}X^u Z^{Hu},\qquad
+ D_-=\sum_u w(u)(-1)^{\phi'(u)}X^{Lu} Z^{Hu},
+ \qquad
+ w(u)=\sum_{x\in A}(-1)^{k(u)\cdot x}.
+\]
+Then \(D_i^{\mathsf T}=D_i,\ D_i^2=256D_i,\ \tr D_i=32\cdot256\), and \(\Theta(D_+)+D_-=64I\). These identities also follow by character orthogonality and the evaluation of \((I+\mathcal H)\mathbf1_A\). Integer evaluation checks them directly using the original four-index permutation for \(\Theta\). In the first and second cuts the components of the normalized target are \(4D_+/(256d)\) and \(4D_-/(256d)\), respectively. Their squared norms are both 2 and their sum gives the normalized AME.

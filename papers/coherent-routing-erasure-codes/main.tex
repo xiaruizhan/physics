@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks,linkcolor=blue!46!black,citecolor=blue!46!black,urlcolor=blue!46!black]{hyperref}
+\hypersetup{pdftitle={Sharp link-dimension thresholds for coherent routing of quantum erasure codes}}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Open problem}
+
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathrm I}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Pm}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rtplus}{AB\mid CD}
+\newcommand{\rtminus}{AD\mid BC}
+
+\title{Sharp link-dimension thresholds for\\ coherent routing of quantum erasure codes}
+\IfFileExists{author.tex}{\input{author}}{\author{}}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider a four-party entanglement source with two coherently controlled routes. Each route can act jointly within a pair of groups and has a limited Schmidt dimension across its own cut. For a linear-code absolutely maximally entangled state of local dimension \(d=q^n\), the region of asymptotic link-dimension exponents \(a_+,a_-\) is exactly \(a_+^2+a_-^2\ge4\). The same threshold holds for exact heralded preparation and for any fixed positive conditional fidelity, with arbitrary complex amplitudes and subsequent local operations and classical communication. A midpoint inequality in the CAT(0) tensor spectrum gives achievability for every fixed four-party tensor. A Gaussian cut price and a boundary-sweep estimate give the fidelity converse for the code states. Heralding separately obeys \(pF\le R/d^2\). We compute the optimum at several finite or larger-budget points, including \(F=1,\ p=1/8\) with \(d=16\) and Schmidt dimension \(R=32\) on each route. We also give two-setting fidelity tests and extend the routing construction to erasure codes with several senders. The optimal heralding exponent at the symmetric critical budget \(R=d^{\sqrt2+o(1)}\) remains open.
+\end{abstract}
+
+\section{Routing model and results}
+
+Fix four stations \(A,B,C,D\) and two cuts \(\mathcal C_+=\rtplus\) and \(\mathcal C_-=\rtminus\). A route state \(\psi_i\) has unit norm and \(\SR_{\mathcal C_i}(\psi_i)\le R_i\), where \(\SR_{\mathcal C_i}\) is the matrix rank of the corresponding flattening. Joint operations inside the two groups of a route are available. One ideal link of dimension \(R_i\) connecting its groups can prepare any such state from its Schmidt decomposition. The control is prepared together with the stations in \(\sum_i\sqrt{q_i}\lvert i\rangle\psi_i\), where \(\sum_i q_i=1\). A normalized rank-one path projection onto \(h\) is followed by local operations and classical communication (LOCC) among the individual stations. We include the path projection and any subsequent filters in the total probability \(p\). The conditional squared fidelity to the normalized target \(Y\) is \(F=\langle Y|\rho_{\mathrm{succ}}|Y\rangle\). The link budget counts the dimension within each controlled route. Coherent control of the route and the operations within groups are resources of the model.
+
+Our target is the four-party absolutely maximally entangled (AME) state
+\begin{equation}
+ Y_C=\frac{1}{q}\sum_{a,b\in\FF_q}
+       |a,b,a+b,a+\lambda b\rangle,\qquad \lambda\in\FF_q\setminus\{0,1\},
+ \label{eq:ame}
+\end{equation}
+and its stationwise tensor powers \(Y=Y_C^{\otimes n}\), with \(d=q^n\). The alphabet can be any prime-power field of size \(q\ge3\). The proof also applies to an additive code in \(G^4\) for a finite abelian group \(G\) of order \(q\), provided any two coordinates determine the codeword and range freely. Every two-station marginal is \(\id/d^2\). With one station used as a Choi reference, the three remaining stations encode a \(d\)-level logical input and correct any one erased share \cite{cleve,helwig}.
+
+\begin{theorem}[Exact and fixed-fidelity link exponents]\label{thm:circle}
+For the target \(Y_C^{\otimes n}\), the set of \((a_+,a_-)\) achievable with \(R_i\le d^{a_i+o(1)}\) and any prescribed \(F\ge F_0\in(0,1]\) is
+\begin{equation}
+ a_+,a_-\ge0,\qquad a_+^2+a_-^2\ge4.
+ \label{eq:circle}
+\end{equation}
+Every point is achievable with \(F=1\) and positive heralding probability for each \(n\). The achievability statement holds for the powers of any fixed nonzero four-party tensor of local dimension \(q\), taken as normalized states. For the code targets, if \(a=\log_d\max_i R_i\le\sqrt2\), then
+\begin{equation}
+ F\le \min\!\left\{1,\,
+ 2d^{-\left[\sqrt2-(a+\sqrt{4-a^2})/2\right]}\right\}.
+ \label{eq:finite-f}
+\end{equation}
+\end{theorem}
+
+One route by itself needs a \(d^2\)-dimensional link for exact preparation. The two-route threshold is \(d^{\sqrt2+o(1)}\) per link. Every fixed distance inside the excluded region forces \(F\) to vanish as a power of \(d\), even on successful samples. In contrast, any single cut tested in isolation has an AME Schmidt spectrum that some rank-one route state can reproduce. For a balanced cut one uses a product of two \(d\)-dimensional Bell pairs placed inside the groups of an allowed route that crosses that test cut. A Bell pair incident on the tested station reproduces its single-station spectrum. The obstruction in Theorem~\ref{thm:circle} uses one tensor-spectral quantity on the coherent sum.
+
+The exponent \(\sqrt2\) for two crossed Bell pairs is part of the shifted crossing theorem of OpenAI \cite{geo,khoruzhii}. Related work gives the Euclidean spectral price of stabilizer states and a five-party separation from independent cut tests \cite{diao}. Theorem~\ref{thm:circle} extends the circular achievability region to all fixed four-party targets and matches it with a fidelity converse for a perfect four-party erasure resource. The heralding, noise and finite-dimensional results below use the same operational model throughout.
+
+\begin{figure}[t]
+\centering
+\input{geometry-figure}
+\caption{At the symmetric witnessing placement, the station vectors are \(u,v,-u,-v\) with \(u\perp v\). The group-center displacements follow \(u+v\) and \(u-v\) for the two cuts. The squared lengths always sum to four for unit \(u,v\), giving the circular resource boundary. The region above the arc is achievable.}
+\label{fig:geometry}
+\end{figure}
+
+\section{Euclidean geometry of the threshold}
+\label{sec:geometry}
+
+We use ordinary tensor-spectral prices in base-two logarithms \cite{strassen,geo,arith}. A wire of dimension \(r\) joining sites at distance \(\ell\) has price \(\ell\log_2 r\). Prices add on tensor products and decrease under local linear maps and contractions at a site. Temporarily introducing sites and wires provides upper bounds on the resulting tensor. Given a fixed placement in \(\RR^2\), let \(\Pm(X)\) be the supremum of \(H(X)\) over compatible Euclidean spectral systems on that flat. A sum of \(J\) tensors has price at most the maximum summand price plus \(\Delta\log_2 J\), where
+\[
+ \Delta=\sqrt{2\pi}\,\mathbb E\max_{V\in\{A,B,C,D\}}g\cdot x_V,\qquad
+ g\sim N(0,\id_2).
+\]
+The formula is the price of a common binary label, multiplied by \(\log_2 J\). In the plane \(\Delta\) is half the perimeter of the convex hull, with its continuous value for degenerate configurations. We distinguish a fixed Euclidean spectral system from a general ordinary spectral point, whose two-terminal wire distances admit a complete CAT(0) extension \cite[\emph{Curvature}]{geo}. The former provides our converse witnesses. The latter extension allows an upper bound valid at all ordinary spectral points in the achievability argument.
+
+\subsection{Achievability from a quadrilateral midpoint}
+
+Take an arbitrary ordinary spectral point and extend its wire distances to a CAT(0) space. Write \(XY\) for the distance of two sites. Let \(M_1\) and \(M_2\) be the midpoints of \(AC\) and \(BD\), and let \(O\) be the midpoint of \(M_1M_2\). Applying the CAT(0) midpoint inequality first to \(O\) and then to \(M_1,M_2\) gives
+\begin{equation}
+ \sum_{V\in\{A,B,C,D\}} OV^2
+ \le \tfrac12(AB^2+BC^2+CD^2+DA^2)-M_1M_2^2 .
+ \label{eq:midpoint}
+\end{equation}
+In the second application the two diagonal terms cancel the exact sums \(M_1A^2+M_1C^2=AC^2/2\) and \(M_2B^2+M_2D^2=BD^2/2\). Let \(\ell_+=\max(AD,BC)\) and \(\ell_-=\max(AB,CD)\). A star centered at \(O\), whose four legs have dimension \(q\), prepares an arbitrary tensor \(T\). By Cauchy--Schwarz its price satisfies
+\begin{equation}
+ H(T)\le 2(\log_2 q)\sqrt{\ell_+^2+\ell_-^2}.
+ \label{eq:universal-star}
+\end{equation}
+
+To turn this into a restricted sum, fix \(a_i>0\) with \(A_0=\sqrt{a_+^2+a_-^2}>2\). Choose \(\tau\in(2A_0,A_0^2)\). For a sufficiently large block length \(m\), form the four-way direct sum \(B_m\) of one wire on each perimeter edge. The bit length on an edge crossing route \(i\) is \(b_i=\lfloor m(\log_2 q)\tau/a_i\rfloor\). Each of the four edges crosses just one of the two routes. For \(L=\max_i\ell_i/a_i>0\), eq.~\eqref{eq:universal-star} gives
+\[
+ H(T^{\otimes m})\le 2m(\log_2 q) A_0 L
+ <\max_i b_i\ell_i\le H(B_m).
+\]
+If \(L=0\), all endpoints have zero distance, so \(T^{\otimes m}\) has spectral value 1 and \(B_m\) has spectral value 4. Strict spectral comparison \cite[\emph{Strict spectral comparison}]{geo} yields a constant \(K\) with \(T^{\otimes mk}\) a local linear restriction of \(K\) copies of \(B_m^{\otimes k}\) in direct sum for every \(k\).
+
+Expanding this direct sum gives at most \(K4^k\) terms. Let \(v_i\) be the total bits of wires crossing cut \(i\) in one term. They obey \(a_+v_++a_-v_-\le mk(\log_2 q)\tau\). Since \(\tau<a_+^2+a_-^2\), at least one cut has \(v_i\le a_i mk\log_2 q\). Assign the term to its corresponding route. Summing the assigned terms adds at most \(\log_2 K+2k\) to the log-rank budget of each route. For a point strictly outside the circle we start with slightly smaller exponents and take \(m\) large enough to absorb this cost. The residual copies when \(n\) is not a multiple of \(m\) add a bounded cost. A diagonal choice of decreasing slack reaches the boundary with \(o(n)\) overhead. The endpoints \((2,0),(0,2)\) use a single route. Equation~\eqref{eq:l1} below turns every such finite decomposition into an exact conditional preparation.
+
+\subsection{Converse from two orthogonal loads}
+
+Use the Euclidean positions \(x_A=u,\ x_B=v,\ x_C=-u,\ x_D=-v\) for nonparallel unit \(u,v\). For a generic Gaussian direction the four projected locations have ordering with one member of each opposite pair in the first two positions. The successive nontrivial cuts have log-ranks \(\log_2 d,\ 2\log_2 d,\ \log_2 d\). The Gaussian cut formula \cite[Appendix A]{arith} therefore gives \(w_C=4\log_2 d\), the price of two opposite Bell wires at these placements. The width is \(\Delta=\|u+v\|+\|u-v\|\).
+
+Represent route \(i\) by two group centers, joined by an \(R_i\)-dimensional wire. Put the centers at distance \(\ell\ge0\) from the origin on opposite sides of the unit vector along \(u+v\) for \(i=+\) or \(u-v\) for \(i=-\). Four output wires of dimension \(d\) connect the centers to their respective stations. Writing \(s_\pm=\|u\pm v\|\), their total price in units of \(\log_2 d\) is bounded by
+\begin{equation}
+ L_i(\ell)=4\sqrt{1-s_i\ell+\ell^2}+2\ell\log_d R_i .
+ \label{eq:route-euclidean-cost}
+\end{equation}
+Further product maps at the stations preserve this upper bound. The derivative at the common center is \(L'_i(0)=2(\log_d R_i-s_i)\). The two loads satisfy \(s_+^2+s_-^2=4\) and their lengths can range over the positive quadrant of this circle. Inside \eqref{eq:circle} one can therefore choose both \(s_i>a_i\). Both route prices then fall below \(4\log_2 d\) by a fixed fraction of \(\log_2 d\).
+
+The following fidelity bound supplies the converse for complex amplitudes. Its proof in Appendix~\ref{app:flux} adapts the boundary-flux argument for independent shared labels in \cite{arith} to the four-coordinate code.
+\begin{lemma}[Code overlap and price]\label{lem:code-overlap}
+At the placement above, any nonzero four-party tensor \(X\) of squared overlap \(F_X=|\langle Y,X\rangle|^2/\|X\|_2^2>0\) obeys
+\begin{equation}
+ \Pm(X)+\Delta\log_2(1/F_X)\ \ge\ 4\log_2 d .
+ \label{eq:code-overlap}
+\end{equation}
+\end{lemma}
+
+Each successful LOCC record is a product Kraus operator applied to the two-route sum. Its \(\Pm\) is bounded by the larger of the two route prices plus \(\Delta\). Lemma~\ref{lem:code-overlap} now gives \(F_X\le 2d^{-c}\) for every fixed exponent point inside the excluded region and some \(c>0\). Fidelity to a pure target is affine in the conditional state, so the bound holds after mixing successful records. For a symmetric budget set \(u\perp v\) and minimize \eqref{eq:route-euclidean-cost} on \(\ell\ge0\). For \(a\le\sqrt2\) the minimum is \(\sqrt2(a+\sqrt{4-a^2})\) and \(\Delta=2\sqrt2\), proving \eqref{eq:finite-f}.
+
+\input{heralding}
+\input{erasure}
+
+\section{Discussion}
+
+The circle concerns a link dimension at fixed conditional fidelity. Its origin is the same squared geometry on the two sides of the proof. The two unit displacements add or subtract when a group is moved, and the CAT(0) midpoint redistributes those squared loads on the perimeter to supply a decomposition. The probability bound comes from the fraction of the target's flat Schmidt modes covered by a route. Critical heralding requires the same two low-rank routes to cancel all orthogonal amplitudes while collecting essentially that full fraction. The principal-angle formulation in Appendix~\ref{app:angles} makes this additional condition quantitative.
+
+The model allows independently programmed route states. In spontaneous pair-source models the same source edge can appear in several perfect matchings, so different route amplitudes can depend on the same physical parameters \cite{krenn,pullagurla}. There the unrestricted four-qutrit AME fidelity and the six-photon qutrit GHZ brightness near unit fidelity pose distinct optimization problems. Related work on computational-basis and conjugate-basis correlations \cite{toth,liu,gong} supplies measurement tools for our setting, in which the fidelity threshold certifies the coherent preparation architecture rather than just the entanglement of the output.
+
+\paragraph{Provenance.}
+The human contributor directed the investigation and specified the physical operating task and the distinction between conditional and heralded performance. OpenAI Codex developed the arguments, produced the manuscript, and ran the finite computational checks. The asymptotic results rely on the cited tensor-spectral theorems and the proofs given here. The finite checks concern selected constructions and operator identities. The repository record specifies the level of human verification.
+
+\appendix
+\input{appendices}
+\input{references}
+\end{document}
