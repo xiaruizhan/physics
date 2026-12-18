@@ -1,0 +1,9 @@
+{
+  "id": "blas",
+  "stage": "response",
+  "name": "加速 LU",
+  "language": "Fortran · Accelerate",
+  "description": "保持方程和回代目标，使用 Accelerate 求解。",
+  "check": "保留精度、线程和输出范围，检查浮点标记。",
+  "entry": "FMS/gglu.f90"
+}

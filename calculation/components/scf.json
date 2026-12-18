@@ -1,0 +1,9 @@
+{
+  "id": "scf",
+  "stage": "potential",
+  "name": "自洽势",
+  "language": "Fortran",
+  "description": "自洽更新电荷密度和有效势，收敛后计算相移。",
+  "check": "保持收敛判据并核对电荷距离、势和费米能。",
+  "entry": "POT/scmt.f90"
+}

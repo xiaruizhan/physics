@@ -1,0 +1,9 @@
+{
+  "id": "fsr",
+  "stage": "hole",
+  "name": "终态芯空穴",
+  "language": "Fortran",
+  "description": "采用终态规则 FSR，计算相移和跃迁矩阵元。",
+  "check": "检验跨材料响应和能量偏差，避免重复计入屏蔽。",
+  "entry": "XSPH/xsphsub.f90"
+}

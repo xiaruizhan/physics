@@ -1,0 +1,19 @@
+{
+  "id": "tio",
+  "title": "Ti 氧化物跨方法对照",
+  "status": "design",
+  "systems": [
+    "金红石",
+    "锐钛矿"
+  ],
+  "observable": "预边面积",
+  "methods": [
+    "DFT + BSE",
+    "芯空穴 DFT",
+    "实空间多重散射"
+  ],
+  "summary": "固定晶型与偏振，对照预边强度和主峰结构。",
+  "metric": "预边面积误差 · 峰强比",
+  "requirement": "需要覆盖预边的实测谱、取向、分辨率和统一积分窗。",
+  "source": "https://www.nist.gov/publications/multi-code-benchmark-ti-k-edge-x-ray-absorption-spectra-ti-o-compounds"
+}

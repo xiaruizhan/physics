@@ -1,0 +1,9 @@
+{
+  "id": "none",
+  "stage": "hole",
+  "name": "无芯空穴",
+  "language": "Fortran",
+  "description": "不显式引入芯空穴势，生成相移和矩阵元。",
+  "check": "保持能量参考和寿命展宽。",
+  "entry": "XSPH/xsphsub.f90"
+}

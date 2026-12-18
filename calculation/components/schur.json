@@ -1,0 +1,9 @@
+{
+  "id": "schur",
+  "stage": "response",
+  "name": "Schur 分块",
+  "language": "Fortran · C++17",
+  "description": "消去环境块，只返回吸收位点响应。稠密环境分解仍为三次复杂度。",
+  "check": "用复数双精度稠密参考解和最终吸收谱双重校验。",
+  "entry": "engine/embedding.cpp"
+}

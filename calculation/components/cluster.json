@@ -1,0 +1,9 @@
+{
+  "id": "cluster",
+  "stage": "geometry",
+  "name": "吸收位点与原子团",
+  "language": "Python",
+  "description": "由晶格构造 8 Å 原子团，固定 4 Å 散射范围。",
+  "check": "验证中心元素、配位和对称等价性。",
+  "entry": "inputs/*/base.inp"
+}

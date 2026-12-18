@@ -1,0 +1,10 @@
+**/.DS_Store
+**/__pycache__/
+calculation/.build/
+calculation/.local/
+calculation/dist/
+calculation/runs/
+calculation/node_modules/
+calculation/*.zip
+calculation/.venv/
+calculation/coverage/

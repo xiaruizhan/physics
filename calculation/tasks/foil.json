@@ -1,0 +1,17 @@
+{
+  "id": "foil",
+  "title": "金属箔跨站复现",
+  "status": "design",
+  "systems": [
+    "Cu 箔",
+    "Pd"
+  ],
+  "observable": "边位 E₀",
+  "methods": [
+    "独立能标"
+  ],
+  "summary": "同批金属箔重复装样，分离线站能标与样品漂移。",
+  "metric": "边位偏差 eV · 跨站离散度",
+  "requirement": "同一实物、多次装样及同步参考箔。只有标称成分的谱不能进入。",
+  "source": "https://doi.org/10.1107/S1600577518003752"
+}

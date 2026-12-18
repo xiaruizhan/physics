@@ -1,0 +1,17 @@
+{
+  "id": "kernel",
+  "title": "局域响应求解",
+  "status": "design",
+  "systems": [
+    "FeO",
+    "Pd"
+  ],
+  "observable": "格林函数块",
+  "methods": [
+    "实空间多重散射"
+  ],
+  "summary": "固定物理算符，对比 LU、Schur 和迭代方法。",
+  "metric": "矩阵相对残差 · 单次求解秒数",
+  "requirement": "冻结多尺度真实矩阵、右端项和独立高精度参照。内核时间独立计榜。",
+  "source": "https://times-software.github.io/feff10/"
+}

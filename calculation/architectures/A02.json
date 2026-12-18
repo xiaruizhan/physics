@@ -1,0 +1,77 @@
+{
+  "id": "A02",
+  "title": "自洽多重散射",
+  "tasks": [
+    "xas-k"
+  ],
+  "method": "实空间多重散射",
+  "hypothesis": "用电荷密度反馈更新电子势，检验精度收益能否覆盖迭代成本。",
+  "experiment": "室温透射 · K 边 · 固定标称能量",
+  "stages": [
+    {
+      "id": "geometry",
+      "title": "结构",
+      "inputs": [
+        "structure"
+      ],
+      "output": "sites",
+      "options": [
+        "cluster"
+      ]
+    },
+    {
+      "id": "potential",
+      "title": "电子势",
+      "inputs": [
+        "sites"
+      ],
+      "output": "potential",
+      "options": [
+        "scf"
+      ]
+    },
+    {
+      "id": "hole",
+      "title": "相移",
+      "inputs": [
+        "potential"
+      ],
+      "output": "phases",
+      "options": [
+        "fsr"
+      ]
+    },
+    {
+      "id": "response",
+      "title": "散射求解",
+      "inputs": [
+        "sites",
+        "phases"
+      ],
+      "output": "local-G",
+      "options": [
+        "blas",
+        "schur"
+      ]
+    },
+    {
+      "id": "spectrum",
+      "title": "谱合成",
+      "inputs": [
+        "local-G",
+        "phases"
+      ],
+      "output": "mu",
+      "options": [
+        "xmu"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "stage": "potential",
+      "state": "电荷密度 ρ",
+      "stop": "SCF 收敛且不超过 35 轮"
+    }
+  ]
+}

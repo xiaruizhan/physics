@@ -1,0 +1,18 @@
+{
+  "id": "xas-k",
+  "title": "标准样近边谱",
+  "status": "development",
+  "systems": [
+    "FeO",
+    "Pd"
+  ],
+  "observable": "吸收谱 μ(E)",
+  "methods": [
+    "实空间多重散射",
+    "DFT + BSE"
+  ],
+  "summary": "从结构计算 K 边后 10 至 40 eV 的吸收谱。",
+  "metric": "材料等权 MAE · 整链秒数",
+  "requirement": "冻结结构、实验和计时协议。禁止逐谱平移。",
+  "source": "https://www.lightsource.ca/science/xas-database.php"
+}

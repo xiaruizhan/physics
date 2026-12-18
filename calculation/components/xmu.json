@@ -1,0 +1,9 @@
+{
+  "id": "xmu",
+  "stage": "spectrum",
+  "name": "吸收谱与实验",
+  "language": "Fortran · Python",
+  "description": "合成绝对能量上的 μ(E)，在标称边后固定能区评分。",
+  "check": "禁止对目标实验逐谱平移或拟合展宽。",
+  "entry": "FF2X/ff2xmu.f90"
+}

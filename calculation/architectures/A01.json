@@ -1,0 +1,73 @@
+{
+  "id": "A01",
+  "title": "单程多重散射",
+  "tasks": [
+    "xas-k"
+  ],
+  "method": "实空间多重散射",
+  "hypothesis": "直接叠加原子势，比较芯空穴模型与散射内核的影响。",
+  "experiment": "室温透射 · K 边 · 固定标称能量",
+  "stages": [
+    {
+      "id": "geometry",
+      "title": "结构",
+      "inputs": [
+        "structure"
+      ],
+      "output": "sites",
+      "options": [
+        "cluster"
+      ]
+    },
+    {
+      "id": "potential",
+      "title": "电子势",
+      "inputs": [
+        "sites"
+      ],
+      "output": "potential",
+      "options": [
+        "atomic"
+      ]
+    },
+    {
+      "id": "hole",
+      "title": "相移",
+      "inputs": [
+        "potential"
+      ],
+      "output": "phases",
+      "options": [
+        "none",
+        "fsr"
+      ]
+    },
+    {
+      "id": "response",
+      "title": "散射求解",
+      "inputs": [
+        "sites",
+        "phases"
+      ],
+      "output": "local-G",
+      "options": [
+        "stock",
+        "blas",
+        "schur"
+      ]
+    },
+    {
+      "id": "spectrum",
+      "title": "谱合成",
+      "inputs": [
+        "local-G",
+        "phases"
+      ],
+      "output": "mu",
+      "options": [
+        "xmu"
+      ]
+    }
+  ],
+  "feedback": []
+}

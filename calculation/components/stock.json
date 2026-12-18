@@ -1,0 +1,9 @@
+{
+  "id": "stock",
+  "stage": "response",
+  "name": "原版 LU",
+  "language": "Fortran",
+  "description": "用 FEFF 自带 LU 分解 I − G₀T，回代吸收中心相关列。",
+  "check": "核对矩阵残差与完整输出谱。",
+  "entry": "FMS/gglu.f90"
+}

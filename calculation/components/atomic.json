@@ -1,0 +1,9 @@
+{
+  "id": "atomic",
+  "stage": "potential",
+  "name": "叠加原子势",
+  "language": "Fortran",
+  "description": "组合自由原子密度，构建有效势。",
+  "check": "冻结电子占据与势参考，检查有效势有限性。",
+  "entry": "POT/potsub.f90"
+}

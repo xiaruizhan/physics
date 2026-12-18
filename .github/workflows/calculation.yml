@@ -1,0 +1,56 @@
+name: Calculation
+on:
+  pull_request:
+  push:
+    branches: [main, 'build/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Recompute scores and test website
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: calculation
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate registry and calculate the frontier
+        run: |
+          python3 -B tools/build.py
+          python3 -B -m unittest discover -s tests -v
+      - name: Compile the portable C++ solver interface
+        run: c++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only engine/embedding.cpp
+      - name: Exercise the dashboard in Chrome
+        run: |
+          npm ci --ignore-scripts --no-audit
+          node tests/browser.cjs
+      - name: Prepare the public site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: calculation/dist
+  publish:
+    name: Publish XAS benchmark
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4

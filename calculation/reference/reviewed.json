@@ -1,0 +1,25 @@
+{
+  "ids": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+  ],
+  "files": {
+    "submissions/M01.json": "099ff480677fbef3c8079a940ded1aa8b6b58095b2bf7cbcb12deb9426ac3a9a",
+    "submissions/M02.json": "645af0e5d011e5dae524a3468f59656e8e46ca1224d09a6e8607072b12176fb3",
+    "submissions/M03.json": "8bbd19d11f4ee973f59bce462f7eedd0205c94506d394972b8fbf612b4a9f8c6",
+    "submissions/M04.json": "47e09b37bdc43941552d10d5adb06cabdd21d80f805cceac21fb32f659d91a5b",
+    "submissions/M05.json": "3c01a8692763d450cf51efad930604464d5cc9197da46a90bc249850476f2cd1",
+    "submissions/M06.json": "e2612471da6231a58ef33eb838dace07a79c3534cd04736b9203c607039a08b1",
+    "submissions/M07.json": "c9b94ed58185f6dfa6eaadeebaa60e791ec091e461475af4aa25f4271480d492",
+    "submissions/M08.json": "98cea26519fdf899d7aa51e45d96c60e488ce3fb1d20d5f633fb4f2a3a60f96d",
+    "reference/xas-k.json": "0bbfbf502591dfafbed4dcf1d6e7b317026f1716fec0275837e89453d0dd0270",
+    "reference/runner.json": "6b20ddd076329960a20b6a174ddab1c3e5d5a8ac52c7765305a5d25f50cef1d9",
+    "reference/sensitivity.json": "880f89dda3b60aebc5a48e78ccb8c192bd403cfda57b839d6f49832e7e4ac134"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "os": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M4",
+  "threads": {
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "binaries": {
+    "Seq/rdinp": "0e842a9c6b8ae56fabbc2347760531325f318d8cc3c2c7df6ab0aeb19c416d13",
+    "Seq/atomic": "f75d86ca42fcddc99dd1f0178236d564171eab9ae307c86c701686726709fd23",
+    "Seq/screen": "578420fcafb6d6cd0d12a9900fa43c8fa64e314e20afe44cfa4125e7405d83ed",
+    "Seq/opconsat": "bf63d327d494e34b73d347538a457d5c9f9b02196c476cc3adcc2afabd8cbcd0",
+    "Seq/xsph": "a189f9f8aba831c0ee8a95b590db904c4a7faed2f3338542aed9eaa519e89e8d",
+    "Seq/mkgtr": "6519d90f0d798cb928c62eb89d69f9b39468b9ddd8cb6e831723591e26a6ca76",
+    "Seq/path": "fa5cc4f8b20bfef7e62b3b8dbba1b25be4b1ad99280ada70190e4f48fe548a93",
+    "Seq/genfmt": "44d6ea379232226eadd3d7227a757274e914fa679689e754ecf85620628cdd1f",
+    "Seq/ff2x": "fbfe7757bbaafebbe5baaeca91282da542e620596507a73734c1bb0ba9673c54",
+    "Seq/sfconv": "b138d3bd84e206dec504815d704caed596168701e4ff65d84115df35e2e0a229",
+    "blas/pot": "3dc2eed1e7a31f488fa86fbb7120553386539d9268d80c4e614b8381e06a4f74",
+    "stock/fms": "227cb1b6b168e8b3d6c061808ffb71bc937fcd059ea8b36561f52899d1350738",
+    "blas/fms": "983ffd73cfddfb9551453e690b022cedb6e98e5c1e0b7701d05f56b2a966b4f2",
+    "schur/fms": "bd0b9ccee93a603c644fcd6e0c40fd7451ee5937a015652d424f90df64595eda"
+  },
+  "sources": {
+    "embedding.cpp": "6ffe157ca5b742a27880491f3dafa7a373eb949b7df99eb6e8e8bfa8607e5252",
+    "compile.py": "bf7edc7fe15ed22c5a95c0fbe406de3f4c989e28bbcc4d0e627064a19b4872ac",
+    "run.py": "f1f3a3c656c7b529856bdd008dfaa414419fabfbb7e4a8b447722d0739ce78e2"
+  }
+}

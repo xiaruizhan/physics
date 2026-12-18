@@ -1,0 +1,16 @@
+{
+  "id": "inverse",
+  "title": "混相比例反演",
+  "status": "design",
+  "systems": [
+    "铁氧化物混相"
+  ],
+  "observable": "吸收原子占比",
+  "methods": [
+    "约束反演"
+  ],
+  "summary": "从未知配比的实测谱估计铁原子在各物相中的比例。",
+  "metric": "比例绝对误差 · 区间覆盖率",
+  "requirement": "独立称量和成分表征，按配方盲留。不能只用正演程序合成题目。",
+  "source": "https://journals.iucr.org/s/issues/2015/02/00/rv5027/index.html"
+}
