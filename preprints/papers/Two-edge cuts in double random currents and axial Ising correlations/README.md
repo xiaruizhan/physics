@@ -23,7 +23,7 @@ The bound neither asserts convergence nor determines an exact three-dimensional 
 
 ## Citation
 
-Xiarui Zhan, “[Two-edge cuts in double random currents and axial Ising correlations](https://github.com/xiaruizhan/physics/blob/main/papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/paper.pdf),” unrefereed preprint (2026).
+Xiarui Zhan, “[Two-edge cuts in double random currents and axial Ising correlations](https://github.com/xiaruizhan/physics/blob/main/preprints/papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/paper.pdf),” unrefereed preprint (2026).
 
 ```bibtex
 @misc{zhan2026twoedgecuts,
@@ -32,7 +32,7 @@ Xiarui Zhan, “[Two-edge cuts in double random currents and axial Ising correla
   howpublished = {Unrefereed preprint},
   year         = {2026},
   note         = {Version of 18 December 2026},
-  url          = {https://github.com/xiaruizhan/physics/blob/main/papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/paper.pdf}
+  url          = {https://github.com/xiaruizhan/physics/blob/main/preprints/papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/paper.pdf}
 }
 ```
 

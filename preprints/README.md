@@ -4,6 +4,9 @@ Research preprints in quantum information, entanglement, quantum error correctio
 
 ## Paper index
 
+- [Two-edge cuts in double random currents and axial Ising correlations](papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/)
+- [Sharp link-dimension thresholds for coherent routing of quantum erasure codes](papers/Sharp%20link-dimension%20thresholds%20for%20coherent%20routing%20of%20quantum%20erasure%20codes/)
+
 ### Sharp link-dimension thresholds for coherent routing of quantum erasure codes
 
 **Xiarui Zhan · December 2026 · Unrefereed preprint**
