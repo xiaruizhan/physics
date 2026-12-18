@@ -1,0 +1,151 @@
+{
+  "feff": {
+    "version": 1,
+    "kind": "measured",
+    "protocol": "原版 LU · 无芯空穴",
+    "system": "FeO 与 Pd · K 边",
+    "observable": "mu",
+    "conditions": "同一套六条实验谱，三轮顺序计算，面积均值归一。",
+    "target": "stock-none",
+    "references": {
+      "stock-none": "099ff480677fbef3c8079a940ded1aa8b6b58095b2bf7cbcb12deb9426ac3a9a",
+      "stock-fsr": "47e09b37bdc43941552d10d5adb06cabdd21d80f805cceac21fb32f659d91a5b",
+      "blas-fsr": "3c01a8692763d450cf51efad930604464d5cc9197da46a90bc249850476f2cd1"
+    }
+  },
+  "ocean": {
+    "version": 1,
+    "kind": "paper",
+    "protocol": "OCEAN · 电子与空穴相互作用",
+    "system": "Ti–O–10 · Ti K 边",
+    "observable": "mu",
+    "conditions": "按同一吸收位点与两种程序分别比较。",
+    "target": "interacting"
+  },
+  "exciting": {
+    "version": 1,
+    "kind": "paper",
+    "protocol": "exciting · 电子与空穴相互作用",
+    "system": "Ti–O–10 · Ti K 边",
+    "observable": "mu",
+    "conditions": "按同一吸收位点与两种程序分别比较。",
+    "target": "interacting"
+  },
+  "xspectra": {
+    "version": 1,
+    "kind": "paper",
+    "protocol": "XSpectra · 芯空穴",
+    "system": "Ti–O–10 · Ti K 边",
+    "observable": "mu",
+    "conditions": "按同一吸收位点与两种程序分别比较。",
+    "target": "interacting"
+  },
+  "fdmnes": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "三维有限差分 · 全势",
+    "system": "FeO 与 Pd · K 边",
+    "observable": "mu",
+    "conditions": "固定吸收位点、团簇结构和偏振平均。先报告网格与边界收敛。",
+    "target": "FeO-Fe"
+  },
+  "vasp": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "PAW · 终态芯空穴",
+    "system": "FeO 与 Pd · K 边",
+    "observable": "mu",
+    "conditions": "固定超胞与芯态处理，登记势文件版本与超胞收敛。",
+    "target": "FeO-Fe"
+  },
+  "gpaw": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "PAW · 半芯空穴",
+    "system": "FeO 与 Pd · K 边",
+    "observable": "mu",
+    "conditions": "固定占据、超胞与网格，记录自洽和响应耗时。",
+    "target": "FeO-Fe"
+  },
+  "cp2k": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "XAS_TDP · 线性响应",
+    "system": "H₂O · O K 边",
+    "observable": "mu",
+    "conditions": "单分子几何，登记基组、跃迁空间与气相参考。",
+    "target": "aqua"
+  },
+  "mbxas": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "基态与芯激发态行列式重叠",
+    "system": "H₂O · O K 边",
+    "observable": "mu",
+    "conditions": "固定几何和轨道空间，记录两次电子结构求解。",
+    "target": "aqua"
+  },
+  "quanty": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "八面体 Ni²⁺ · 多重态",
+    "system": "NiO · Ni L₂,₃ 边",
+    "observable": "multiplet",
+    "conditions": "固定电子数与配体场输入，对照峰位和分支比。",
+    "target": "nio"
+  },
+  "crispy": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "同一 Ni²⁺ 配体场输入",
+    "system": "NiO · Ni L₂,₃ 边",
+    "observable": "multiplet",
+    "conditions": "核对导出的 Quanty 输入，作为流程复现，不能重复计作新引擎。",
+    "target": "nio"
+  },
+  "omnixas": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "冻结模型 · 无微调",
+    "system": "FeO 与 Pd · K 边",
+    "observable": "mu",
+    "conditions": "锁定权重版本、结构映射和训练重合，计时含结构特征。",
+    "target": "FeO-Fe"
+  },
+  "xanesnet": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "冻结结构到谱预测",
+    "system": "H₂O · O K 边",
+    "observable": "mu",
+    "conditions": "先核对吸收边与权重适用域，再检验未见分子的独立结果。",
+    "target": "aqua"
+  },
+  "larch": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "非负线性组合 · 两相标准样",
+    "system": "铁氧化物混相 · Fe K 边",
+    "observable": "mix",
+    "conditions": "只使用端元标准样，检验独立配制的吸收原子份额。",
+    "target": "complex"
+  },
+  "fitit": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "一维键长扫描",
+    "system": "FeO · Fe K 边",
+    "observable": "coord",
+    "conditions": "固定候选结构族，对照独立测得的第一壳键长。",
+    "target": "FeO-Fe"
+  },
+  "foil": {
+    "version": 1,
+    "kind": "pending",
+    "protocol": "同步参考箔 · 一阶导数峰",
+    "system": "Cu 箔 · Cu K 边",
+    "observable": "edge",
+    "conditions": "比较独立扫描和同期参照，保留绝对能量轴，不做逐谱拟合。",
+    "target": "foilcu"
+  }
+}

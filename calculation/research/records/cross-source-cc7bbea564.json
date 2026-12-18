@@ -1,0 +1,145 @@
+{
+  "plan": "cross-source",
+  "planHash": "6b8aa587399ddc31311a7b5d6b1996586f33882bf8be884333064dd1a86154a1",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "status": "unreviewed",
+  "parent": "atlas-residuals-b150df17f7",
+  "steps": [
+    {
+      "id": "atlas",
+      "hash": "ba35773c9859b98a93252d07d5a082868e1ebe4bd0c857090e73242610596f6c",
+      "seconds": 2.39573
+    },
+    {
+      "id": "pairs",
+      "hash": "1c5ec9a67974a6406826e6c156409559a8961f2dc5615de1d0ecadfd2fe87f8b",
+      "seconds": 0.14375
+    },
+    {
+      "id": "retrieval",
+      "hash": "bd254524ec3d8439b1e2f5188869b5c14f342fd9fe157c9059d2b7caa5d84d6b",
+      "seconds": 0.18779
+    }
+  ],
+  "files": {
+    "tools/ofp.py": "8d399e66f52d3fd84c154ebb66ccbe3edff0710290d51ad7d9fa239970698ef0",
+    "frozen": "b7ec283fd2bcec178f90d9bbdb566bd2407ecebd14fa66ea09692c7b1a54286e",
+    "tools/xas_study.py": "d3a5020ffe9e4386dac2d32fe9723170a960bb472dff7e55f54793ade67ae2f2",
+    "tools/atlas_data.py": "004efc4d9ea9f4dbed27a6cb6cbc67824a0e6fe6dc4a4cc3ec30916c79e6ecc0",
+    "tools/atlas_pairs.py": "cffbc3d52ebdfea697a683a0afd02886a627d5678db25350e2d39a15c6c10f3e",
+    "index/catalog": "c38a5cfbf4b3434a2d9362ab2a5508f750314eafd17040c4c613776205e43da2",
+    "index/mp": "ccfe6f051afebebbc76c7d84aa8ade3164d053b15a65258ddab68bc5e275599e",
+    "index/physics": "959fc3bf232d0480a4856a1656a0ef7eca247960c69a5a4d1c77378de44e9d9f",
+    "inventory": "31abf4478c780b2d94ac32ad135683eee9091a93964bdf23a7a9fb95f6657000",
+    "support": "f370fffada9ab1eb0271501600da98744d615e5df0c6dae12bc8988a87cb088d",
+    "pairs": "a417f9c5b9343d6b59a24a8a9ed823b19f8bb8b6963b652709490efc68f1ae94",
+    "tools/retrieval.py": "ce46e5e7987834e6a932d39ecabb7a305ea867ca3e311b9b3112859608fa7a35"
+  },
+  "output": {
+    "finding": "训练组 752 条查询中，301 条满足跨来源候选条件。理论谱首选命中 17.3%，实验谱 75.1%，均匀随机期望 21.7%。",
+    "limits": "候选集已包含真标签，同来源和完全相同实验谱不参与检索。材料标签可能来自匹配选择。不能视为未知结构生成、盲样或仪器漂移量。",
+    "next": "由独立结构表征建立候选库，加入库外材料并预注册拒识阈值。",
+    "tables": [
+      {
+        "title": "按查询等权 · 命中率取值 0 至 1",
+        "headers": [
+          "查询来源",
+          "查询",
+          "材料",
+          "候选中位数",
+          "随机期望",
+          "理论谱",
+          "实验谱"
+        ],
+        "rows": [
+          [
+            "全部",
+            301,
+            45,
+            6.0,
+            0.2167,
+            0.1728,
+            0.7508
+          ],
+          [
+            "加拿大",
+            151,
+            42,
+            7.0,
+            0.2002,
+            0.0927,
+            0.7285
+          ],
+          [
+            "北京光源",
+            17,
+            11,
+            16.0,
+            0.1034,
+            0.0,
+            0.7647
+          ],
+          [
+            "日本",
+            99,
+            35,
+            6.0,
+            0.2486,
+            0.2828,
+            0.7475
+          ],
+          [
+            "美国",
+            34,
+            13,
+            4.0,
+            0.2534,
+            0.2941,
+            0.8529
+          ]
+        ]
+      },
+      {
+        "title": "按材料等权 · 实验减理论使用材料重采样",
+        "headers": [
+          "随机期望",
+          "理论谱",
+          "实验谱",
+          "差值",
+          "95% 下界",
+          "95% 上界"
+        ],
+        "rows": [
+          [
+            0.22542,
+            0.19623,
+            0.72837,
+            0.53214,
+            0.39168,
+            0.66114
+          ]
+        ]
+      },
+      {
+        "title": "未覆盖与未决 · 并列计为未命中",
+        "headers": [
+          "缺同材料参照",
+          "仅一个候选",
+          "理论并列",
+          "实验并列"
+        ],
+        "rows": [
+          [
+            418,
+            33,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "proof": "cc7bbea56422f32eee8d5c4d8d4e5de950713106b90fb8e391b2ca268bd35133",
+  "id": "cross-source-cc7bbea564"
+}

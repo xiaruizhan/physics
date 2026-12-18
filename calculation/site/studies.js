@@ -1,12 +1,14 @@
 'use strict'
 // Each displayed research result has a sealed receipt. A submission never confers approval.
 const studiesDB=()=>DB.research
+const decision=r=>Object.values(studiesDB().reviews||{}).find(q=>q.record===r?.id)?.decision
+const reviewTag=r=>!r?tag('研究计划','light'):decision(r)==='accept'?tag('独立通过','green'):decision(r)==='reject'?tag('未通过','amber'):tag('待独立复验','light')
 const planList=()=>Object.values(studiesDB().plans)
 function homeActivity(){
  const entries=Object.values(studiesDB().records)
  const links=`<a href="#research">全部项目 ${arrow}</a>`
  return `<div class="duo worklinks"><section class="panel"><div class="row"><h2>研究进展</h2>${links}</div>
- ${planList().map(p=>`<a href="#research/${p.id}" class="cmd">${esc(p.title)} ${tag(entries.some(r=>r.plan===p.id)?'待复验':'计划','light')}</a>`).join('')}</section>
+ ${planList().filter(p=>['parity-runtime','cross-source','scf-density'].includes(p.id)).map(p=>`<a href="#research/${p.id}" class="cmd">${esc(p.title)} ${reviewTag(entries.find(r=>r.plan===p.id))}</a>`).join('')}</section>
  <section class="panel"><div class="row"><h2>开放问题</h2><a href="#community/open">查看题目 ${arrow}</a></div>
  <a class="cmd" href="#controls/Pd/M07">Pd 的谱形误差来自哪里？ ${arrow}</a>
  <a class="cmd" href="#samples/FeO/M07">FeO 的跨站差异有多大？ ${arrow}</a>
@@ -17,17 +19,20 @@ function studyBar(selected){
 }
 function peopleBoard(author){
  const {people,records,plans}=studiesDB()
- const list=Object.values(people).map(p=>({...p,runs:Object.values(records).filter(t=>t.author===p.id),verified:0}))
+ const list=Object.values(people).map(p=>{
+  const runs=Object.values(records).filter(t=>t.author===p.id)
+  return {...p,runs,verified:new Set(runs.filter(t=>decision(t)==='accept').map(t=>t.plan)).size}
+ })
  list.sort((a,b)=>b.verified-a.verified||a.id.localeCompare(b.id))
  const user=list.find(t=>t.id===author)||list[0]
  main.innerHTML=subtitle('研究者榜',`<a href="#research" class="primary">研究项目 ${arrow}</a>`,'社区　/　独立复验成果')+
  `<div class="researchboard"><section class="panel"><div class="row"><h2>XAS 研究者</h2>${tag('按独立复验成果排序','light')}</div>
  <div class="scroll"><table class="people"><thead><tr><th>排名</th><th>研究者</th><th>登记研究</th><th>待复验</th><th>独立通过</th></tr></thead><tbody>
- ${list.map(t=>`<tr><td>${list.findIndex(q=>q.verified===t.verified)+1}</td><td><a href="#researchers/${t.id}">${esc(t.id)}</a></td><td>${new Set(t.runs.map(r=>r.plan)).size}</td><td>${t.runs.length}</td><td>${t.verified}</td></tr>`).join('')}</tbody></table></div>
- <details><summary>排名规则</summary><p>仅独立通过的成果计入排序。同分并列，同一研究只计一次。当前开发版未开放晋级。登记人经仓库维护者确认，研究提交、个人复算和计算速度均不增加独立通过数。</p></details></section>
+ ${list.map(t=>`<tr><td>${list.findIndex(q=>q.verified===t.verified)+1}</td><td><a href="#researchers/${t.id}">${esc(t.id)}</a></td><td>${new Set(t.runs.map(r=>r.plan)).size}</td><td>${t.runs.filter(r=>!decision(r)).length}</td><td>${t.verified}</td></tr>`).join('')}</tbody></table></div>
+ <details><summary>排名规则</summary><p>仅独立通过的成果计入排序。同分并列，同一研究只计一次。独立复验须关联另一位研究者的证据与具体提交。登记人经仓库维护者确认，研究提交、个人复算和计算速度均不增加独立通过数。</p></details></section>
  <aside class="panel profile"><div class="row"><span class="seal">${esc(user.id[0].toUpperCase())}</span><a href="https://github.com/${user.id}">GitHub ${out}</a></div>
  <h2>${esc(user.id)}</h2><p>${esc(user.role)}</p><strong>${esc(user.project)}</strong></aside></div>
- <section class="panel related"><h2>研究贡献</h2>${user.runs.map(r=>`<a class="cmd" href="#research/${r.plan}">${esc(plans[r.plan].title)} ${tag('待独立复验','amber')}</a>`).join('')||'<p>暂无已登记的运行。</p>'}</section>`
+ <section class="panel related"><h2>研究贡献</h2>${user.runs.map(r=>`<a class="cmd" href="#research/${r.plan}/${r.id}">${esc(plans[r.plan].title)} ${reviewTag(r)}</a>`).join('')||'<p>暂无已登记的运行。</p>'}</section>`
 }
 function agentText(p){
  const localData=p.access==='local'
@@ -40,8 +45,11 @@ function agentText(p){
  '用上一步返回的相对路径替换 RECEIPT，执行 python3 -B tools/ofp.py verify RECEIPT。',
  '回传结果、摘要、限制和下一项可证伪实验。请勿发送原始样品或本机路径，未经授权不提交仓库。'].join('\n')
 }
-function copyStudy(p){
- const snippet=agentText(p)
+function copyStudy(p,context=''){
+ const snippet=[context,agentText(p)].filter(Boolean).join('\n')
+ copyToAgent(snippet)
+}
+function copyToAgent(snippet){
  const show=()=>{
   pop('复制给 Agent','<textarea id="agentPrompt" readonly rows="14" aria-label="Agent 任务">'+esc(snippet)+'</textarea><p>已选中任务说明，使用系统复制快捷键即可。</p>')
   $('#agentPrompt').select()
@@ -52,8 +60,8 @@ function copyStudy(p){
 function studyActions(p){
  return `<button id="copyStudy" class="primary">${icon('Copy')} 复制给 Agent</button><button id="studyFile" class="soft">${icon('Download')} 研究计划</button>`
 }
-function attachStudy(p){
- $('#copyStudy').onclick=()=>copyStudy(p)
+function attachStudy(p,context=()=>'' ){
+ $('#copyStudy').onclick=()=>copyStudy(p,context())
  $('#studyFile').onclick=()=>save(p,p.id)
 }
 function friendly(v){
@@ -66,6 +74,10 @@ function evidenceTable(t){
 function studySummary(r){
  if(!r)return '待运行'
  const o=r.output
+ if(r.plan==='facility-repeat')return '八个可配对组的跨光源差异均更大'
+ if(r.plan==='parity-response')return '方向差异随递推步数增加而消失'
+ if(r.plan==='parity-runtime')return '两种材料，六轮整批计时'
+ if(r.plan==='cross-source')return '同一候选集下，实测参照更容易识别'
  if(r.plan==='atlas-residuals')return '正确配对优于错配，仍需对照恒定谱'
  if(r.plan==='window-control')return '全部开发方案均未胜过恒定谱'
  if(r.plan==='cluster-response')return '网格误差仍会影响物理判断'
@@ -77,7 +89,7 @@ function studyMini(r){
  const o=r.output
  let arrays=o.profiles?[o.profiles[0].lines[1]]:o.fieldProfiles?Object.values(o.fieldProfiles[0].lines):null
  if(!arrays){
-  const scores=o.tables[0].rows.map(row=>+row[r.plan==='scf-density'?4:3])
+  const scores=r.plan==='cross-source'?o.tables[0].rows[0].slice(4):r.plan==='parity-runtime'?o.tables[0].rows.flatMap(row=>row.slice(2,4)):o.tables[0].rows.map(row=>+row[r.plan==='scf-density'?4:3])
   if(!scores.every(Number.isFinite))return ''
   const step=120/scores.length
   return `<svg viewBox="0 0 120 48" aria-hidden="true">${scores.map((v,i)=>`<rect x="${i*step+2}" width="${step-5}" y="${45-42*v/Math.max(...scores)}" height="${42*v/Math.max(...scores)}" rx="2" fill="${i%2?'#4576df':'#a0b9f0'}"/>`).join('')}</svg>`
@@ -94,10 +106,19 @@ function studyVisual(r){
   <div class="plotkey"></div>
   <svg id="evidencePlot" tabindex="0" role="img" aria-label="使用左右箭头查看逐点数据"></svg>
   <output id="plotValues"></output>
-  <div class="axisNote">${atlas?'相对各自首峰的能量 (eV) · 阴影为中间 50% 组合':'相对模型真空势的能量 (eV) · 归一化均值为 1'}</div></section>
+  <div class="axisNote">${atlas?'相对各自首峰的能量 (eV) · 阴影为中间 50% 组合':r.plan==='parity-response'?'相对模型真空势 (eV) · 1536 步两条结果重合，虚线为分块':'相对模型真空势的能量 (eV) · 归一化均值为 1'}</div></section>
   ${atlas?`<section class="panel related"><div class="row"><h2>Atlas 数据覆盖</h2>
   ${options('elementPick','吸收元素',[...new Set(o.coverage.map(x=>x[0].split('|')[0]))].filter(k=>/^[A-Z][a-z]?$/.test(k)).map(k=>[k,k]),'Fe')}</div>
   <div id="elementCounts"></div><details><summary>如何使用这些数据</summary><p>主目录与 MP 中可读且未列入复核的 XAS 系列曲线。条目可能重复，包含多种技术、处理与归一化方式。实验和理论两列的数量不能推算可配对样品数。</p></details></section>`:''}`
+ }
+ if(r.plan==='facility-repeat'){
+  return `<section class="panel related viz"><div class="row"><h2>不同测量条件下的谱形差异</h2>${segments('facility',[['3','中位数'],['4','P90'],['paired','配对组']],'3')}</div><div id="repeatBars"></div><p id="repeatText"></p></section>`
+ }
+ if(['cross-source','parity-runtime'].includes(r.plan)){
+  const cross=r.plan==='cross-source',rows=o.tables[0].rows
+  return `<section class="panel related viz"><div class="row"><h2>${cross?'同候选集首选命中率':'同精度下的双材料总时间'}</h2>
+  ${cross?options('sourcePick','查询来源',rows.map((t,i)=>[String(i),t[0]]),'0'):segments('trialview',[['time','总时间'],['gain','加速比']],'time')}</div>
+  <div id="trials"></div><p id="trialNote"></p></section>`
  }
  const scf=r.plan==='scf-density'
  if(!scf&&r.plan!=='window-control')return ''
@@ -107,6 +128,38 @@ function studyVisual(r){
 }
 function connectVisual(r){
  const o=r.output
+ if($('#repeatBars')){
+  const [groups,,both]=o.tables
+  function update(k){
+   togglePress('facility',k)
+   const paired=k==='paired',rows=paired?both.rows:groups.rows
+   const top=Math.max(...rows.flatMap(t=>paired?t.slice(1):[t[k]]))
+   const bar=(name,y,c)=>`<div class="measure"><span>${esc(name)}</span><div><i style="width:${100*y/top}%;background:${c}"></i></div><b>${fmt(y,6)}</b></div>`
+   $('#repeatBars').innerHTML=rows.map(t=>paired?bar('第 '+t[0]+' 组 · 同光源',t[1],'#098572')+bar('跨光源',t[2],'#255cdf'):bar(t[0]+' · '+t[1]+' 组',t[k],t[0]==='跨光源'?'#255cdf':'#098572')).join('')
+   $('#repeatText').textContent=paired?'仅显示同时覆盖两种条件的组合，逐组比较两两差异的中位数。':'先在各组合内取成对 MAE 中位数。同线站是同光源的子集。'
+  }
+  bind('facility',update);update('3')
+ }
+ if($('#trials')){
+  const rows=o.tables[0].rows
+  const bar=(k,v,unit,max,c)=>`<div class="measure"><span>${esc(k)}</span><div><i style="width:${100*v/max}%;background:${c}"></i></div><b>${fmt(v,unit==='%'?1:3)} ${unit}</b></div>`
+  function paint(mode){
+   if($('#sourcePick')){
+    const t=rows[+$('#sourcePick').value]
+    $('#trials').innerHTML=['均匀随机期望','理论参照','实验参照'].map((k,i)=>bar(k,100*t[i+4],'%',100,['#99a5b8','#315ee4','#11816f'][i])).join('')
+    const dropped=o.tables[2].rows[0]
+    $('#trialNote').textContent=`本组 ${t[1]} 条查询，${t[2]} 种材料。全体训练记录中 ${dropped[0]} 条缺跨来源参照，${dropped[1]} 条只有一个候选。`
+   }else{
+    togglePress('trialview',mode)
+    const gain=mode==='gain',top=Math.max(...rows.map(t=>gain?t[4]:Math.max(t[2],t[3])))
+    $('#trials').innerHTML=rows.map(t=>gain?bar('第 '+t[0]+' 轮',t[4],'×',top,'#275fe0'):bar('第 '+t[0]+' 轮 · 单轴',t[2],'s',top,'#b1bfdc')+bar('分块',t[3],'s',top,'#275fe0')).join('')
+    $('#trialNote').textContent='每轮交替先运行的实现。加速比取全空间单方向时间除以分块时间。'
+   }
+  }
+  if($('#sourcePick'))$('#sourcePick').onchange=paint
+  else bind('trialview',paint)
+  paint('time')
+ }
  if($('#researchBars')){
   function redraw(k){
    togglePress('measure',k)
@@ -136,7 +189,7 @@ function connectVisual(r){
   const ticks=atlas?[-3,0,5,10,15,20,25,30]:[0,5,10,15,20,25,30,35,40]
   const axis=v.map(t=>label(40,y(t)+5,fmt(t,2),'end')+`<path class="gridline" d="M47 ${y(t)}H${w-23}"/>`).join('')+
    ticks.filter(t=>w>=470||t%10===0).map(t=>label(x((t+(atlas?3:0))*4),h-12,t)).join('')
-  const curve=(arr,c)=>`<path d="${line(arr,x,y)}" stroke="${c}" stroke-width="2" fill="none"/>`
+  const curve=(arr,c)=>`<path d="${line(arr,x,y)}" stroke-dasharray="${r.plan==='parity-response'&&c===palette[2]?'5 5':'none'}" stroke="${c}" stroke-width="2" fill="none"/>`
   const band=atlas?`<path d="${line(a[0],x,y)}${line(a[2].slice().reverse(),i=>x(n-1-i),y).replace('M','L')}Z" fill="#dbe8ff"/>
   <path d="M47 ${y(0)}H${w-23}" stroke="#8396b8" stroke-dasharray="4 4"/>${curve(a[1],palette[0])}`:a.map((l,i)=>curve(l,palette[i])).join('')
   svg.innerHTML=axis+band+`<line y1="12" y2="${h-35}" stroke="#6c7994" stroke-dasharray="3 3" id="evidenceCursor"/>`
@@ -161,18 +214,46 @@ function connectVisual(r){
  bind('plotgroup',s=>{selected=+s;togglePress('plotgroup',s);render()})
  draw=render;render()
 }
+function familyTree(){
+ const {plans,records}=studiesDB()
+ function branch(record){
+  const children=Object.values(records).filter(r=>r.parent===record.id)
+  const plan=plans[record.plan]
+  return `<li><a class="lineageItem" href="#research/${record.plan}/${record.id}"><span>${esc(plan.title)}</span><span>${esc(plan.tags.algorithm)} ${arrow}</span></a>
+  ${children.length?`<ul>${children.map(branch).join('')}</ul>`:''}</li>`
+ }
+ return `<section hidden id="lineage" class="panel"><h2>研究分支</h2><ul>${Object.values(records).filter(t=>!t.parent).map(branch).join('')}</ul></section>`
+}
 function studies(id,receipt){
  const {plans,records,ops}=studiesDB()
  const p=has(plans,id)?plans[id]:null
  if(!p){
   main.innerHTML=subtitle('研究项目',`<a href="#researchers" class="soft">研究者榜 ${arrow}</a><a class="primary" href="#join">提交贡献 ${arrow}</a>`,'XAS　/　可复算研究')+studyBar('research')+
-  `<div class="projectgrid">${planList().map(t=>{
+  `<div class="studytools"><div class="finder">${icon('Search')}<input type="search" id="projectQuery" aria-label="搜索研究" placeholder="搜索研究问题、算法、材料或物理量"></div>
+  ${segments('projectview',[['cards','项目'],['graph','分支']],'cards')}</div>
+  <div class="projectgrid">${planList().map(t=>{
    const found=Object.values(records).filter(r=>r.plan===t.id)
    const r=found.at(-1)
-   return `<a href="#research/${t.id}" class="panel projectcard"><div class="row"><b>${esc(t.tags.algorithm)}</b>${tag(r?'待独立复验':'研究计划',r?'light':'')}</div>
+   return `<a href="#research/${t.id}" data-study="${t.id}" class="panel projectcard"><div class="row"><b>${esc(t.tags.algorithm)}</b>${reviewTag(r)}</div>
    <div class="projectbody"><div><h2>${esc(t.title)}</h2><p>${esc(studySummary(r))}</p></div>${studyMini(r)}</div>
    <div class="row"><span>${esc(t.author)}　·　${found.length} 次登记</span>${arrow}</div></a>`
-  }).join('')}</div><div class="row proofnav"><a href="#controls">基准检验 ${arrow}</a><a href="${docs}design.md">研究设计与验收规范 ${out}</a></div>`
+  }).join('')}</div><p id="noProject" hidden>没有匹配的研究。请更换材料、方法或吸收边。</p>
+  ${familyTree()}<div class="row proofnav"><a href="${docs}research.md">复算指南 ${out}</a><a href="${docs}design.md">研究设计与验收规范 ${out}</a></div>`
+  bind('projectview',k=>{
+   togglePress('projectview',k)
+   $('#lineage').hidden=k!=='graph'
+   $('.projectgrid').hidden=k!=='cards'
+   $('.studytools .finder').hidden=k!=='cards'
+   $('#noProject').hidden=k!=='cards'||!!$('.projectcard:not([hidden])')
+  })
+  $('#projectQuery').oninput=e=>{
+   const q=cleanName(e.target.value)
+   for(const a of $$('.projectcard')){
+    const t=plans[a.dataset.study]
+    a.hidden=!cleanName([t.title,t.tags.algorithm,t.tags.observable,t.author,...t.tags.systems].join(' ')).includes(q)
+   }
+   $('#noProject').hidden=!!$('.projectcard:not([hidden])')
+  }
   return
  }
  const entries=Object.values(records).filter(r=>r.plan===p.id)
@@ -180,7 +261,7 @@ function studies(id,receipt){
  const o=r?.output
  const links=r?[records[r.parent],...Object.values(records).filter(t=>t.parent===r.id)].filter(Boolean):[]
  main.innerHTML=subtitle(esc(p.title),studyActions(p),'XAS　/　'+esc(p.tags.algorithm))+studyBar('research')+
- `<section class="panel protocolhero"><div class="row"><a href="#researchers/${p.author}">${esc(p.author)} ${out}</a>${tag(o?'待独立复验':'待运行',o?'amber':'light')}</div>
+ `<section class="panel protocolhero"><div class="row"><a href="#researchers/${p.author}">${esc(p.author)} ${out}</a>${reviewTag(r)}</div>
  <h2>${esc(o?.finding||p.hypothesis)}</h2><p>${esc(o?.limits||p.condition)}</p>
  ${entries.length>1?options('receiptSelect','研究记录',entries.map((t,i)=>[t.id,'登记 '+(i+1)+' · '+t.agent]),r.id):''}</section>
  ${r?studyVisual(r):''}
@@ -195,7 +276,7 @@ function studies(id,receipt){
  ${r?`<div class="panel related"><h2>下一步验证</h2><p>${esc(o.next)}</p>
  ${links.map(t=>`<a class="cmd" href="#research/${t.plan}/${t.id}"><span>${t.id===r.parent?'源自':'后续'}　${esc(plans[t.plan].title)}</span>${arrow}</a>`).join('')}
  <div class="tools"><a href="#join/method">提出方法 ${arrow}</a><a href="${tree}research/records/${r.id}.json">研究凭证 ${out}</a></div></div>`:''}`
- attachStudy(p)
+ attachStudy(p,()=>r?`复算已登记结果 ${r.id}，核对原计划摘要 ${r.planHash}。对比保存的结论，报告版本、数值差异和未复现项。`:'')
  if(r){
   $('#receipt').onclick=()=>save(r,r.id)
   connectVisual(r)
@@ -235,7 +316,7 @@ function controlsView(mat,id,tab){
  ${rows.map(s=>`<div class="row"><b>${esc(s.label)}</b><span>MAE ${fmt(error(s.mu,y),6)}</span></div>`).join('')}</details></section>
  <section class="panel related"><div class="row"><h2>加速能节省多少时间？</h2>${segments('gain',[['2','2×'],['10','10×'],['100','100×'],['max','极限']],String(factor))}</div>
  <div id="savings"></div><p>假定其他耗时不变。每轮先扣减该阶段耗时，再取三轮中位数。</p><a href="#architectures/${v.architecture}/${v.id}/potential?${m}">查看计算图 ${arrow}</a></section>`
- attachStudy(p)
+ attachStudy(p,()=>`重点核对 ${m} K 边，方案 ${display(v)}，${scan==='all'?'全部扫描':rows[Number(scan)].label}。当前视图为${view==='shape'?'叠加':'理论减实验残差'}。`)
  bind('specimen',s=>go(s,id||v.id))
  $('#controlModel').onchange=e=>go(m,e.target.value)
  function performance(){

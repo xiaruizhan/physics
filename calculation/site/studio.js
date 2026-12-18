@@ -12,6 +12,18 @@ async function jobAPI(action,data={}){
 }
 function readSpectrum(text,kind='mu'){
  const ref=text.match(/^#\s*Element.edge_energy:\s*([\d.]+)/im)
+ const cols={}
+ for(const [,col,name] of text.matchAll(/^#\s*Column\.(\d+)\s*:\s*(\S+)/gim))cols[name.toLowerCase()]=+col-1
+ const hasCol=key=>Object.hasOwn(cols,key)
+ const muCol=['mu','mutrans','mufluor','mufluorescence','norm','normalized','mu_norm','mu_raw','xmu','mut','muf','tey'].find(hasCol)
+ const transmitted=['itrans','it','trans'].find(hasCol),incident=['i0','io'].find(hasCol)
+ if(kind==='mu'&&Object.keys(cols).length&&!muCol){
+  if(transmitted&&incident)kind='trans'
+  else if(hasCol('ifluor')&&incident)kind='fluor'
+  else throw Error('无法识别 XDI 通道，请先选择并核对信号列。')
+ }
+ if(kind!=='xmu'&&Object.keys(cols).length&&!hasCol('energy'))throw Error('请提供能量通道。')
+ if(/^#\s*Column\.\d+\s*:\s*energy\s+kev\b/im.test(text))throw Error('该文件使用 keV，请先换算为 eV。')
  let rows=[]
  for(let line of text.replace(/^\uFEFF/,'').split(/\r?\n/)){
   line=line.trim()
@@ -19,13 +31,14 @@ function readSpectrum(text,kind='mu'){
   if(/[,;]\s*(?:[,;]|$)|^[,;]/.test(line))throw Error('数据列有缺失。请检查分隔符。')
   const parts=line.split(/[,\s;]+/).map(x=>Number(x.replace(/[dD]([+-]?\d+)$/,'e$1')))
   if(!rows.length&&Number.isNaN(parts[0])&&/[A-Za-z\u4e00-\u9fff]/.test(line)&&!/^nan/i.test(line))continue
-  const y=kind==='xmu'?parts[3]:kind==='trans'&&parts[1]>0&&parts[2]>0?Math.log(parts[1]/parts[2]):kind==='trans'?NaN:parts[1]
-  if(!Number.isFinite(parts[0])||!Number.isFinite(y))throw Error('包含缺失或无效数值。请检查列格式和非正透射计数。')
-  if(rows.length&&parts[0]<=rows.at(-1)[0])throw Error('能量需严格递增，重复扫描请分成多个文件。')
-  rows.push([parts[0],y])
+  const energy=parts[cols.energy??0],i0=parts[cols[incident]??(kind==='fluor'?2:1)],it=parts[cols[transmitted]??2]
+  const y=kind==='xmu'?parts[3]:kind==='trans'?(i0>0&&it>0?Math.log(i0/it):NaN):kind==='fluor'?(i0>0?parts[cols.ifluor??1]/i0:NaN):parts[cols[muCol]??1]
+  if(!Number.isFinite(energy)||!Number.isFinite(y))throw Error('包含缺失或无效数值。请检查列格式和非正透射计数。')
+  if(rows.length&&energy<=rows.at(-1)[0])throw Error('能量需严格递增，重复扫描请分成多个文件。')
+  rows.push([energy,y])
  }
  if(rows.length<8)throw Error('至少需要 8 个有效能量点。')
- return {rows,edge:ref?+ref[1]:null}
+ return {rows,edge:ref?+ref[1]:null,kind}
 }
 function grid(rows,e0,pre=false,offset=0,peak=false){
  if(!rows?.length)throw Error('需要光谱数据。')
@@ -64,7 +77,7 @@ function studyStore(){
 }
 function validateProject(p){
  const ok=arr=>arr===null||Array.isArray(arr)&&arr.length>=8&&arr.every((row,i)=>Array.isArray(row)&&row.length===2&&row.every(Number.isFinite)&&(!i||row[0]>arr[i-1][0]))
- if(p?.format!=='ofp-xas-project-1'||!byId(p.model)||!Number.isInteger(p.site)||p.site<0||p.site>400||!['FeO','Pd','custom'].includes(p.material)||!Number.isFinite(p.edge)||!ok(p.exp)||!ok(p.pred)||!['name','expName','predName','cif','absorber'].every(k=>typeof p[k]==='string'))throw Error('项目格式或光谱无效。')
+ if(p?.format!=='ofp-xas-project-1'||typeof p.baseline!=='boolean'||(p.material!=='custom'&&p.edge!==systems[p.material]?.edge)||!byId(p.model)||!Number.isInteger(p.site)||p.site<0||p.site>400||!['FeO','Pd','custom'].includes(p.material)||!Number.isFinite(p.edge)||!ok(p.exp)||!ok(p.pred)||!['name','expName','predName','cif','absorber'].every(k=>typeof p[k]==='string'))throw Error('项目格式或光谱无效。')
  return {...p,id:Date.now().toString(),job:null}
 }
 const newStudy=(v,m)=>({id:Date.now().toString(),format:'ofp-xas-project-1',model:v.id,material:m,name:m==='custom'?'自定义 K 边实验':m+' · '+display(v),
@@ -93,7 +106,7 @@ function studio(id,material,source){
  if(nominal&&m==='custom'){p.name=nominal.label;p.absorber=nominal.el}
  let view='overlay',norm='window',axis='absolute',shift=0,info=null,ready=false,job=null,last=null,secondary=null,disposed=false
  const inputFile=(k,title,accept='.txt,.csv,.dat,.xdi,.tsv,.mu,.xmu')=>`<label class="filepick">${icon('Upload',17)} ${title}<input type="file" id="${k}" accept="${accept}"></label>`
- main.innerHTML=subtitle('XAS 工作台',`<button class="soft" id="projectList">${icon('FolderOpen')} 我的实验</button><button class="primary" id="saveStudy">${icon('Save')} 保存项目</button>`,runner?'本机计算　/　FEFF10':'浏览器分析　/　XANES')+
+ main.innerHTML=subtitle('XAS 工作台',`<button class="soft" id="projectList">${icon('FolderOpen')} 我的实验</button><button id="labHandoff" class="soft">${icon('Copy')} 复算与投稿</button><button class="primary" id="saveStudy">${icon('Save')} 保存项目</button>`,runner?'本机计算　/　FEFF10':'浏览器分析　/　XANES')+
  `<div class="workspace"><section class="panel studioset">
  <div class="row"><h2>实验设置</h2><button class="plain" id="fresh">${icon('Plus')} 新建</button></div>
  <label>实验名称<input id="labName" maxlength="112" value="${esc(p.name)}"></label>
@@ -103,7 +116,7 @@ function studio(id,material,source){
  <label>计算方法${options('labMethod','计算方法',models.map(modelChoice),p.model)}</label>
  <div id="compute"></div>
  <details id="dataopts"><summary>导入与预处理</summary>
- <label>实验数据列${options('labFormat','实验数据列',[['mu','能量 (eV) · μ(E)'],['trans','能量 · I₀ · Iₜ']],'mu')}</label>
+ <label>实验数据列${options('labFormat','实验数据列',[['mu','能量 (eV) · μ(E)'],['trans','能量 · I₀ · Iₜ'],['fluor','能量 · Iᶠ · I₀']],'mu')}</label>
  <label>理论数据列${options('theoryFmt','理论数据列',[['mu','能量 (eV) · μ(E)'],['xmu','FEFF xmu.dat · 第 1、4 列']],'mu')}</label>
  <p>接受 XDI、CSV 与空白分隔文件。能量严格递增，需覆盖标称边后 10 至 40 eV。</p>
  <button id="example" class="plain">${icon('Download')} 下载格式示例</button></details></section>
@@ -211,7 +224,7 @@ function studio(id,material,source){
    const element=text.match(/^#\s*Element.symbol:\s*([A-Za-z]+)/im)?.[1]
    if(element&&element!==p.absorber)throw Error('实验元素与吸收位点不一致。')
   }
-  p.exp=d.rows;p.expName=name
+  p.exp=d.rows;p.expName=name+(d.kind==='fluor'?' · Iᶠ / I₀':d.kind==='trans'?' · ln(I₀ / Iₜ)':'')
   if(p.material==='custom'&&d.edge&&!job){p.edge=d.edge;$('#labEdge').value=d.edge}
   p.baseline=!!d.edge&&d.rows[0][0]<=p.edge-75
   inputs();reset()
@@ -233,6 +246,26 @@ function studio(id,material,source){
  })
  session.oninput=$('#labNotes').oninput=updateName
  $('#saveStudy').onclick=sync
+ $('#labHandoff').onclick=()=>{
+  if(!last?.values)return msg('请先准备可比较的实验谱和理论谱。')
+  updateName()
+  const imported=!!(p.pred||p.exp||p.cif||p.material==='custom'),which=byId(p.model)
+  const flat=mean(last.x.map(x=>Math.abs(x-1)))
+  const command=['在本地进入 calculation 目录，复核同一项目。只在有权限的本机读取 project.json，切勿上传项目、谱、标识、笔记或路径。',
+  'python3 -B tools/build.py','python3 -B tools/ofp.py inspect project.json',
+  '报告固定能轴的 MAE、RMSE、重心误差、恒定谱对照和数值告警。不要套用显示平移，不把单谱结果当作全组成绩。',
+  imported?'含个人输入。只用本地数据完成核对。':`公开参考为 ${p.material} K 边和 ${display(which)}，同时参照 window-control。`].join('\n')
+  pop('复算与投稿',`<p>固定能轴 · MAE ${fmt(last.values.mae,5)}　恒定谱 ${fmt(flat,5)}</p>
+  <p>下载文件含本机输入与实验笔记，仅用于本地复算。复制的任务不会包含原始数据或文件名。</p>
+  <div class="tools"><button class="soft" id="privateProject">${icon('Download')} 下载本机项目</button><button class="primary" id="copyLocal">${icon('Copy')} 复制给 Agent</button></div>
+  <details><summary>查看任务说明</summary><pre id="handoffPreview">${esc(command)}</pre></details>
+  <h3>准备贡献</h3><p>${imported?'个人输入不能自动作为标准样复算成绩。可先提交新课题，单独核对数据授权与来源。':'原方案与三维标签会带入结果提案。发布成绩还需全组结果、复算脚本及独立复核。'}</p>
+  <div class="tools"><a id="toProposal" class="soft" href="${imported?'#join/benchmark':'#join/result/'+which.id}">${imported?'提出新课题':'起草复算提案'} ${arrow}</a>
+  <a href="#research/window-control">查看公开对照 ${arrow}</a></div>`)
+  $('#privateProject').onclick=()=>save(p,'project')
+  $('#copyLocal').onclick=()=>copyToAgent(command)
+  $('#toProposal').onclick=e=>{if(!store.save(p)){e.preventDefault();msg('请先保存或导出本机项目。')}}
+ }
  $('#exportStudy').onclick=()=>{updateName();save(p,'XAS-project-'+p.id)}
  $('#reportStudy').onclick=()=>{
   updateName()

@@ -89,3 +89,74 @@ class Engine(unittest.TestCase):
                 self.assertAlmostEqual(norm.value,np.sqrt(1.25))
                 self.assertAlmostEqual(out[0],1.125)
                 self.assertAlmostEqual(out[1],1.875)
+class FinalAudit(unittest.TestCase):
+    def test_parity(self):
+        import octant,real_space
+        with tempfile.TemporaryDirectory() as path:
+            self.assertLess(octant.small_test(real_space.compile_kernel(Path(path))),1e-10)
+        with self.assertRaisesRegex(ValueError,'broken reflection'):
+            octant.restrict(4,.25,np.arange(64.),np.zeros((3,64)))
+        with self.assertRaisesRegex(ValueError,'wrong parity'):
+            octant.restrict(4,.25,np.zeros(64),np.ones((3,64)))
+
+    def test_project(self):
+        from project_check import inspect
+        data=compile_data()
+        p=dict(format='ofp-xas-project-1',edge=7112,material='FeO',model='M01',baseline=False,exp=None,pred=None,scan='mean')
+        r=inspect(p,data)
+        self.assertEqual(r['source'],'frozen')
+        self.assertEqual(r['status'],'personal')
+        exp=[[7112+i,1.] for i in range(45)]
+        clean=inspect(dict(p,exp=exp,pred=exp,notes='PRIVATE_DATA'),data)
+        self.assertEqual(clean['mae'],0)
+        self.assertNotIn('PRIVATE_DATA',str(clean))
+        for q in [dict(p,scan='wrong'),dict(p,exp=exp[:-10]),dict(p,pred=exp[::-1]),dict(p,edge=7113)]:
+            with self.assertRaises(ValueError):inspect(q,data)
+
+    def test_registry_baselines(self):
+        from build import add_baselines
+        data=compile_data()
+        refs=add_baselines(data)
+        self.assertEqual(set(refs),{t['id'] for t in data['catalog']['methods']})
+        self.assertEqual(refs['feff']['model'],'M01')
+        self.assertEqual([len(refs[k]['pairs']) for k in ['exciting','ocean','xspectra']],[2,2,2])
+        data['models'][0]['sha256']='0'*64
+        with self.assertRaises(ValueError):add_baselines(data)
+
+    def test_no_self_review(self):
+        from ofp import approvals,dump
+        data=registry()
+        r=next(iter(data['records'].values()))
+        item=dict(id='review',reviewer=r['author'],record=r['id'],proof=r['proof'],evidence='https://github.com/example/review/commit/'+'a'*40,artifact='1'*64,
+                  decision='accept',checks=dict(replay=True,physics=True,experiment=True,performance=True,independence=True))
+        with tempfile.TemporaryDirectory() as path:
+            base=Path(path)
+            (base/'reviews').mkdir()
+            f=base/'reviews/review.json'
+            f.write_text(dump(item))
+            with self.assertRaises(ValueError):approvals(base,data['people'],data['records'])
+            item['reviewer']='external'
+            people=dict(data['people'],external={})
+            item['checks']['physics']=False
+            f.write_text(dump(item))
+            with self.assertRaises(ValueError):approvals(base,people,data['records'])
+            item['checks']['physics']=True
+            f.write_text(dump(item))
+            self.assertEqual(len(approvals(base,people,data['records'])),1)
+
+    def test_ranking_ties(self):
+        from retrieval import rank
+        q=np.array([1.,.9])
+        self.assertEqual(rank(q,np.stack([q,q]),0),(0,1))
+        self.assertEqual(rank(q,np.stack([q,q+.3]),0),(1,0))
+
+    def test_public_quarantine(self):
+        d=registry()
+        self.assertIsInstance(d['reviews'],dict)
+        o=next(t['output'] for t in d['records'].values() if t['plan']=='facility-repeat')
+        self.assertEqual(sum(o['tables'][1]['rows'][0]),752)
+        self.assertEqual(len(o['tables'][2]['rows']),8)
+        for item in d['records'].values():
+            self.assertNotIn('sample_id',str(item))
+            self.assertNotIn('record_dir',str(item))
+            self.assertEqual(item['status'],'unreviewed')

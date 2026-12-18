@@ -1,0 +1,138 @@
+{
+  "plan": "parity-runtime",
+  "planHash": "a91b0f5b4426380277f602544ae7cb317d85229af666fa6ed0d9dc78c7f1dae5",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "status": "unreviewed",
+  "parent": "parity-response-9aef1b71af",
+  "steps": [
+    {
+      "id": "atoms",
+      "hash": "138f5471aea75fc39da6ef7372864a5ffdf09931f7d3d2c34489838142195b5b",
+      "seconds": 0.34294
+    },
+    {
+      "id": "pipeline",
+      "hash": "63a1c7423926b37c5abf7dbdbe84587d6140d5db41ce6754e45e8eb937a351bb",
+      "seconds": 13.37293
+    }
+  ],
+  "files": {
+    "tools/ofp.py": "bd770d920d98fd8524a6b889b4fbd0269612e810c5bd0c7d3bcddf7e0c674410",
+    "frozen": "b7ec283fd2bcec178f90d9bbdb566bd2407ecebd14fa66ea09692c7b1a54286e",
+    "tools/xas_study.py": "a9cb7ee25f3f28bd5c17670373312d10d6fe27951d08dde3636d2728fb7fe8df",
+    "tools/atlas_data.py": "004efc4d9ea9f4dbed27a6cb6cbc67824a0e6fe6dc4a4cc3ec30916c79e6ecc0",
+    "tools/real_space.py": "cc01f1b538b0323fa8067280371d24a917906c88c71821916f75105ad88c2251",
+    "engine/projected.cpp": "f98f70cafc0a9c0f0e06b28277fbdd16b4d1bf23b2d4eae0a687c0f367d2ae9e",
+    "engine/inputs/FeO/base.inp": "a2e3a44b366e0c36e9be49727e500cdef0c4e517abff9daa7f516d1d8a5d6798",
+    "engine/inputs/Pd/base.inp": "62f1c807b494fa3ec2d6af809ef062e2b4826c05f0535edd333a0ca5bf946ee5",
+    "index/physics": "959fc3bf232d0480a4856a1656a0ef7eca247960c69a5a4d1c77378de44e9d9f",
+    "tools/runtime_trial.py": "7614f65050198ea608b158448263df1613d803c722583fe046024706f82a7c3b",
+    "tools/octant.py": "33ad08bd7d88c9f765dabaff5aa69f99ed05cc4117eb35ff6ffcfedf9ca6807d"
+  },
+  "output": {
+    "finding": "包含原子读取、势场构建、投影和写谱后，六组成对加速比的中位数为 3.06 倍。两材料未归一谱的最大差值与峰值之比为 9.7e-13。",
+    "limits": "预编译的进程内计时，两个立方团簇作为一个批次。仅比较同一物理原型和 1536 步的两种实现。未与 FEFF 或 FDMNES 对标，不能外推到实验误差。",
+    "next": "分别增加盒尺寸、网格密度和低对称结构，纳入物理边界与规模回归。",
+    "machine": {
+      "arch": "arm64",
+      "os": "Darwin",
+      "python": "3.13.0",
+      "numpy": "2.4.6"
+    },
+    "runHash": "2a802bda646a7c65743c050c682d608b7ee4c109e1a22f764908549572466eb2",
+    "tables": [
+      {
+        "title": "双材料全程 · 逐轮总时间",
+        "headers": [
+          "轮次",
+          "先运行",
+          "单轴 / s",
+          "分块 / s",
+          "加速比"
+        ],
+        "rows": [
+          [
+            1,
+            "全空间",
+            1.419343,
+            0.513217,
+            2.7656
+          ],
+          [
+            2,
+            "分块",
+            1.371113,
+            0.448817,
+            3.0549
+          ],
+          [
+            3,
+            "全空间",
+            1.36262,
+            0.454181,
+            3.0002
+          ],
+          [
+            4,
+            "分块",
+            1.355322,
+            0.443317,
+            3.0572
+          ],
+          [
+            5,
+            "全空间",
+            1.385894,
+            0.4404,
+            3.1469
+          ],
+          [
+            6,
+            "分块",
+            1.354618,
+            0.436358,
+            3.1044
+          ]
+        ]
+      },
+      {
+        "title": "分段中位数 · 含对称性检查",
+        "headers": [
+          "实现",
+          "体系",
+          "网格势场 / s",
+          "投影 / s"
+        ],
+        "rows": [
+          [
+            "单方向",
+            "FeO",
+            0.0417,
+            0.52936
+          ],
+          [
+            "单方向",
+            "Pd",
+            0.0295,
+            0.52818
+          ],
+          [
+            "对称分块",
+            "FeO",
+            0.04201,
+            0.07348
+          ],
+          [
+            "对称分块",
+            "Pd",
+            0.02923,
+            0.07288
+          ]
+        ]
+      }
+    ]
+  },
+  "proof": "b8e0414095f1a68683acedd9745b1540cc48b01bc440bb1e784fc981fe1476f4",
+  "id": "parity-runtime-b8e0414095"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "parity-response",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "立方对称能否加快响应计算？",
+  "hypothesis": "仅当势场通过反射与轴交换检查，沿一个方向构造奇宇称、其余方向取偶宇称。固定长递推，比较全空间三方向、全空间单方向与八分之一区域的误差及耗时。",
+  "tags": {
+    "algorithm": "实空间有限差分 · 对称分块",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "偶极投影谱密度"
+  },
+  "condition": "立方对称 · 两档网格 · 中性芯激发 · 三次计时",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "atoms",
+      "op": "atoms",
+      "inputs": []
+    },
+    {
+      "id": "potential",
+      "op": "potential",
+      "inputs": [
+        "atoms"
+      ]
+    },
+    {
+      "id": "octant",
+      "op": "octant",
+      "inputs": [
+        "potential"
+      ]
+    }
+  ]
+}

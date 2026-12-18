@@ -95,14 +95,15 @@ function architecture(id,model,step){
  <p>${meta[4]}</p>${key==='potential'&&a.feedback.length?'<p>电荷密度反馈 · SCF 收敛，上限 35 轮。</p>':''}</div>
  <div class="row"><h3>同条件实现</h3><a href="#modules/${key}/${v.id}/${m}">模块排行 ${arrow}</a></div>
  ${inline.map(({t,tm})=>`<a class="switchimpl ${v===t?'active':''}" href="${url(t,key,m)}"><span>${esc(getStage(t,key).name)}</span><b>${fmt(tm)} s ${v===t?icon('Check',16):icon('ChevronRight',16)}</b></a>`).join('')}
- <div class="tools footactions"><a class="primary" href="#join/component/${v.id}/${key}">${icon('GitFork',17)} 改进此模块</a><a href="#history/${v.id}">版本对照 ${out}</a></div>
+ <div class="tools footactions"><a class="primary" href="#join/component/${v.id}/${key}">${icon('GitFork',17)} 改进此模块</a><a href="#history/${v.id}">版本对照 ${out}</a><button id="copyNode" class="plain">${icon('Copy')} 复制给 Agent</button></div>
  </aside></div>
- <details class="specmeta" open><summary>接口、验收与维护</summary><div class="specgrid">
+ <details class="specmeta"><summary>接口、验收与维护</summary><div class="specgrid">
  <div><h3>数据依赖</h3><p>${esc(s.inputs.join(' + '))} → ${esc(s.output)}</p><code>${esc(c.entry)}</code></div><div><h3>验收条件</h3><p>${esc(c.check)}</p><a href="${docs}reality.md">完整标准 ${out}</a></div>${maintenance(v,key)}</div></details></section>
  <div class="duo"><section class="panel pale"><div class="row"><h2>${m} · 吸收位点</h2>${segments('geom',[['local','局域'],['cell','晶胞']],'local')}</div>
  <svg class="map3d" tabindex="0" aria-label="可拖动旋转的三维结构"></svg><div class="tools"><button class="soft" id="showPath" aria-pressed="false">几何路径</button><button class="plain" id="rotate">旋转</button><button class="plain" id="reset">复位</button></div><p id="dist"></p></section>
  ${runtime(v,m)}</div>
  ${m==='FeO'?'<details class="panel extra" id="probe"><summary>温度、缺氧与磁序对照</summary><div id="study"></div></details>':''}`
+ $('#copyNode').onclick=()=>copyStudy(studiesDB().plans['window-control'],`复核 ${m} K 边的 ${display(v)} 方案中“${meta[0]}”模块。实现 ${c.name}；输入 ${s.inputs.join('、')}，输出 ${s.output}。按 ${c.check} 验收。请对照同物理假设下的完整流程，单独报告该模块占时。`)
  graphBind(v,key,m,(v,k,s)=>location.hash=url(v,k,s))
  lattice(m)
  if($('#probe'))$('#probe').ontoggle=()=>{if($('#probe')?.open)study('thermal')}

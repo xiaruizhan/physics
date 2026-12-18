@@ -1,0 +1,154 @@
+{
+  "plan": "facility-repeat",
+  "planHash": "18f4eb9c5de00f671256ba19f8250f070601b34082d7b06ad9dd45e713506d8b",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "status": "unreviewed",
+  "parent": "atlas-residuals-b150df17f7",
+  "steps": [
+    {
+      "id": "atlas",
+      "hash": "ba35773c9859b98a93252d07d5a082868e1ebe4bd0c857090e73242610596f6c",
+      "seconds": 2.25176
+    },
+    {
+      "id": "pairs",
+      "hash": "1c5ec9a67974a6406826e6c156409559a8961f2dc5615de1d0ecadfd2fe87f8b",
+      "seconds": 0.14219
+    },
+    {
+      "id": "facilities",
+      "hash": "65e07344853aaafbbf169e594c4d57756ac55dadbaf7ad414f7d80eaed1672a7",
+      "seconds": 0.58709
+    }
+  ],
+  "files": {
+    "tools/ofp.py": "fa784de46f33f647319a4d918c6255e68d3dc5e36107eb13cef0393c5e29a500",
+    "frozen": "b7ec283fd2bcec178f90d9bbdb566bd2407ecebd14fa66ea09692c7b1a54286e",
+    "tools/xas_study.py": "0166c7df41f718e0ba7f17f3a6d0e46970866bc2dc882247dfac70fa89aaa245",
+    "tools/atlas_data.py": "004efc4d9ea9f4dbed27a6cb6cbc67824a0e6fe6dc4a4cc3ec30916c79e6ecc0",
+    "tools/atlas_pairs.py": "cffbc3d52ebdfea697a683a0afd02886a627d5678db25350e2d39a15c6c10f3e",
+    "index/catalog": "c38a5cfbf4b3434a2d9362ab2a5508f750314eafd17040c4c613776205e43da2",
+    "index/mp": "ccfe6f051afebebbc76c7d84aa8ade3164d053b15a65258ddab68bc5e275599e",
+    "index/physics": "959fc3bf232d0480a4856a1656a0ef7eca247960c69a5a4d1c77378de44e9d9f",
+    "inventory": "31abf4478c780b2d94ac32ad135683eee9091a93964bdf23a7a9fb95f6657000",
+    "support": "f370fffada9ab1eb0271501600da98744d615e5df0c6dae12bc8988a87cb088d",
+    "pairs": "a417f9c5b9343d6b59a24a8a9ed823b19f8bb8b6963b652709490efc68f1ae94",
+    "tools/facilities.py": "1cdd54fc3a44d66ef63981c6b9d4cdd74fe332df100494a1c48540bfa8541249",
+    "tools/project_check.py": "14491964921a78a24ff17c4577b93da2b750ceb1a3edc775a40975b496fe16b3",
+    "xdi-set": "1fb222a491dcf0ddea68d3511abdc850c484e93d4a69e39191f46f93aa22b4c9"
+  },
+  "output": {
+    "finding": "从 752 条训练记录中筛出 153 条可比透射扫描。同光源组的中位 MAE 为 0.007773，跨光源为 0.036236。只有 8 组同时覆盖两种条件。",
+    "limits": "同材料标签、同吸收元素及标称能量，未确认同一实物和批次。排除 0 对近乎相同的归一谱。组间构成不同，不能直接把差额归因于光源。",
+    "next": "安排同一块标准样连同参考箔在多个线站重复测量，保留测量日期、温度与厚度。",
+    "tables": [
+      {
+        "title": "固定能量窗口 · 组合等权",
+        "headers": [
+          "范围",
+          "组合",
+          "谱对",
+          "中位 MAE",
+          "P90"
+        ],
+        "rows": [
+          [
+            "同光源",
+            23,
+            316,
+            0.007773,
+            0.020275
+          ],
+          [
+            "跨光源",
+            13,
+            105,
+            0.036236,
+            0.092419
+          ],
+          [
+            "同线站",
+            23,
+            264,
+            0.003267,
+            0.019409
+          ]
+        ]
+      },
+      {
+        "title": "训练组筛选 · 每条记录只计一次",
+        "headers": [
+          "未找到 XDI",
+          "未注明光源",
+          "测量条件不符",
+          "能量覆盖不足",
+          "归一化失败",
+          "合格扫描"
+        ],
+        "rows": [
+          [
+            4,
+            476,
+            119,
+            0,
+            0,
+            153
+          ]
+        ]
+      },
+      {
+        "title": "同时具备同光源和跨光源复测的组合",
+        "headers": [
+          "组合序号",
+          "同光源 MAE",
+          "跨光源 MAE"
+        ],
+        "rows": [
+          [
+            1,
+            0.000705,
+            0.051489
+          ],
+          [
+            2,
+            0.083923,
+            0.095912
+          ],
+          [
+            3,
+            0.020296,
+            0.034734
+          ],
+          [
+            4,
+            0.00109,
+            0.034822
+          ],
+          [
+            5,
+            0.020192,
+            0.036236
+          ],
+          [
+            6,
+            0.002376,
+            0.035265
+          ],
+          [
+            7,
+            0.013953,
+            0.169284
+          ],
+          [
+            8,
+            0.00671,
+            0.078448
+          ]
+        ]
+      }
+    ]
+  },
+  "proof": "f9d395a3c2d6cc9cd2e6fc6c7b6af4bcc230e69fda52d10a0c0bfd8c3774d07b",
+  "id": "facility-repeat-f9d395a3c2"
+}

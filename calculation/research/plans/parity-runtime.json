@@ -1,0 +1,32 @@
+{
+  "id": "parity-runtime",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "包含势场构建后，还能快多少？",
+  "hypothesis": "在相同的长递推和全空间单方向基线上，对照从读取原子与团簇到输出谱数组的总时间。每项均须通过逐点数值一致性检查。",
+  "tags": {
+    "algorithm": "三维团簇 · 端到端计时",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "中性芯激发投影谱"
+  },
+  "condition": "固定 40³ 网格 · 两材料同批 · 交替六轮，不含首次编译",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "atoms",
+      "op": "atoms",
+      "inputs": []
+    },
+    {
+      "id": "pipeline",
+      "op": "pipeline",
+      "inputs": [
+        "atoms"
+      ]
+    }
+  ]
+}

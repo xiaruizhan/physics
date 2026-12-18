@@ -201,17 +201,45 @@ def compile_data(root=BASE):
                                 models=models,reference=ref,probes=probes), known, load)
 
 
+def add_baselines(data):
+    catalog=data['catalog']
+    baselines=load(BASE/'catalog/baselines.json')
+    methods={m['id']:m for m in catalog['methods']}
+    require(methods.keys()==baselines.keys(),'every method needs exactly one baseline')
+    by_variant={entry['variant']:entry for entry in data['models']}
+    ti=catalog['ti']
+    for method,b in baselines.items():
+        fields(b,'protocol system conditions target')
+        require(b['version']==1 and b['observable'] in methods[method]['targets'],'baseline target')
+        require(set(b)=={'version','kind','protocol','system','observable','conditions','target'}|({'references'} if method=='feff' else set()),'baseline fields')
+        if b['kind']=='measured':
+            require(method=='feff' and b['target'] in b['references'] and b['target']=='stock-none','wrong scored anchor')
+            for variant,pin in b['references'].items():
+                require(variant in by_variant and by_variant[variant]['sha256']==pin,'changed baseline')
+            b['model']=by_variant[b['target']]['id']
+        elif b['kind']=='paper':
+            require(b['target']=='interacting' and b['observable']=='mu','invalid literature reference')
+            b['pairs']=[i for i,pair in enumerate(ti['pairs']) if method in pair]
+            require(len(b['pairs'])==2,'missing pairwise data')
+        else:
+            require(b['kind']=='pending','unknown baseline status')
+    catalog['baselines']=baselines
+    return baselines
+
+
 def build():
     data = compile_data()
+    add_baselines(data)
     dest = BASE/'dist/calculation'
     dest.mkdir(parents=True,exist_ok=True)
     for file in (BASE/'site').iterdir():
         if file.is_file() and file.suffix in {'.html','.css','.js','.svg'}:
             shutil.copyfile(file, dest/file.name)
-    from ofp import registry as studies, execute
+    from ofp import registry as studies, execute, package, digest as object_digest
     public = studies()
     for record in public['records'].values():
         plan=public['plans'][record['plan']]
+        require(record['files'].get('frozen')==object_digest(package(data)),'reference snapshot drift')
         if plan['access']=='public':
             checked=execute(plan,data,public['people'])
             require(checked['output']==record['output'] and checked['files']['frozen']==record['files']['frozen'],'replay mismatch')

@@ -6,7 +6,7 @@ Compare full XAS calculation pipelines on the same measured spectra and hardware
 
 ## 开始使用
 
-[研究项目](https://xiaruizhan.github.io/physics/calculation/#research) · [研究者榜](https://xiaruizhan.github.io/physics/calculation/#researchers) · [项目设计](docs/design.md) · [首次运行与研究结果](docs/research.md) · [复审](docs/review.md)
+[工具基线](https://xiaruizhan.github.io/physics/calculation/#baselines) · [研究项目](https://xiaruizhan.github.io/physics/calculation/#research) · [研究者榜](https://xiaruizhan.github.io/physics/calculation/#researchers) · [项目设计](docs/design.md) · [首次运行与研究结果](docs/research.md) · [复审](docs/review.md)
 
 [查找计算方法](https://xiaruizhan.github.io/physics/calculation/#methods) · [任务地图](https://xiaruizhan.github.io/physics/calculation/#tasks) · [计算图](https://xiaruizhan.github.io/physics/calculation/#architectures) · [实验工作台](https://xiaruizhan.github.io/physics/calculation/#lab) · [研究社区](https://xiaruizhan.github.io/physics/calculation/#community)
 

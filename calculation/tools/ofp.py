@@ -20,10 +20,14 @@ OPS={
     'report':('汇总研究证据',['test','cost'],'report'),
     'atlas':('只读目录与去重',[],'coverage'),
     'pairs':('配对残差与留出',['coverage'],'residuals'),
+    'facilities':('同步辐射光源分组复测',['residuals'],'report'),
+    'retrieval':('跨来源候选识别',['residuals'],'report'),
     'noise':('噪声与逆问题',['residuals'],'report'),
     'atoms':('原子径向密度',[],'density'),
     'potential':('三维局域势',['density'],'field'),
     'krylov':('投影响应与收敛',['field'],'report'),
+    'pipeline':('端到端原型复算',['density'],'report'),
+    'octant':('对称分块与全空间复验',['field'],'report'),
     'rebuild':('重构电子势迭代',[],'binary'),
     'scf':('自洽收敛与逐谱对照',['binary','scans'],'report')
 }
@@ -105,6 +109,23 @@ def validate(r,p,people):
     require(not re.search(r'(/Users/|/home/|\.sqlite|\.xdi\b|\.cif\b|canada:|file://|record_dir|[A-Z]:\\\\)',dump(r),re.I),'private path or specimen')
     return r
 
+def approvals(base,people,records):
+    reviews=catalog('reviews',base)
+    done=set()
+    for item in reviews.values():
+        require(set(item)=={'id','reviewer','record','proof','evidence','artifact','decision','checks'},'review fields')
+        record=records[item['record']]
+        reviewer=item['reviewer']
+        require(reviewer in people and reviewer!=record['author'] and item['proof']==record['proof'],'independent reviewer and matching evidence required')
+        require(item['decision'] in ('accept','reject') and item['record'] not in done,'one adjudication per record')
+        require(re.fullmatch('https://github.com/[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+/commit/[0-9a-f]{40}',item['evidence'])
+                and re.fullmatch('[0-9a-f]{64}',item['artifact']) and item['artifact']!=record['proof'],'external verification artifact')
+        checks=item['checks']
+        require(set(checks)=={'replay','physics','experiment','performance','independence'} and all(type(v) is bool for v in checks.values()),'review evidence')
+        require(item['decision']=='reject' or all(checks.values()),'incomplete review')
+        done.add(item['record'])
+    return reviews
+
 def registry(base=REG):
     people,plans,records=[catalog(k,base) for k in ('people','plans','records')]
     for p in plans.values():order(p,people)
@@ -121,7 +142,7 @@ def registry(base=REG):
             require(ancestor['parent'] in records and ancestor['id'] not in chain,'missing or cyclic parent')
             chain.add(ancestor['id'])
             ancestor=records[ancestor['parent']]
-    return dict(people=people,plans=plans,records=records,ops={k:v[0] for k,v in OPS.items()})
+    return dict(people=people,plans=plans,records=records,reviews=approvals(base,people,records),ops={k:v[0] for k,v in OPS.items()})
 
 def package(data):
     return {k:data[k] for k in ('reference','models')}
@@ -182,9 +203,12 @@ def execute(p,data,people,local=None,files=None,parent=None,agent='human'):
 
 def main():
     arg=argparse.ArgumentParser()
-    arg.add_argument('action',choices=['list','plan','run','verify','submit','match'])
+    arg.add_argument('action',choices=['list','plan','run','verify','submit','match','inspect'])
     arg.add_argument('target',nargs='?')
     arg.add_argument('--author')
+    arg.add_argument('--algorithm')
+    arg.add_argument('--system')
+    arg.add_argument('--observable')
     arg.add_argument('--agent',default='human')
     arg.add_argument('--parent')
     arg.add_argument('--atlas',type=Path)
@@ -193,14 +217,25 @@ def main():
     d=registry()
     if a.action=='list':
         print(dump(d));return
+    if a.action=='inspect':
+        from project_check import inspect
+        print(dump(inspect(read(a.target),read(ROOT/'dist/calculation/evaluation.json'))))
+        return
     if a.action=='match':
-        print(dump([k for k,p in d['plans'].items() if a.target in [p['tags']['algorithm'],p['tags']['observable'],*p['tags']['systems'],*[n['op'] for n in p['nodes']]]]))
+        def eligible(p):
+            tags=p['tags']
+            return ((not a.target or a.target in [tags['algorithm'],tags['observable'],*tags['systems'],*[n['op'] for n in p['nodes']]])
+                    and (not a.algorithm or a.algorithm==tags['algorithm'])
+                    and (not a.system or a.system in tags['systems'])
+                    and (not a.observable or a.observable==tags['observable']))
+        print(dump([k for k,p in d['plans'].items() if eligible(p)]))
         return
     if a.action in ['submit','verify']:
         r=read(a.target)
         p=d['plans'][r['plan']]
         validate(r,p,d['people'])
         require(not r['parent'] or r['parent'] in d['records'],'parent not registered')
+        require(r['files'].get('frozen')==digest(package(read(ROOT/'dist/calculation/evaluation.json'))),'snapshot mismatch')
         if p['access']=='public':
             data=read(ROOT/'dist/calculation/evaluation.json')
             replay=execute(p,data,d['people'])
@@ -211,7 +246,8 @@ def main():
             target=REG/'records'/(r['id']+'.json')
             target.parent.mkdir(exist_ok=True)
             with target.open('x') as f:f.write(dump(r))
-        print(dump(dict(id=r['id'],status=r['status'],action=a.action)));return
+        print(dump(dict(id=r['id'],status=r['status'],action=a.action,
+                        check='public-replay' if p['access']=='public' else 'metadata-only')));return
     plan=d['plans'][a.target]
     if a.action=='plan':
         print(dump(dict(plan=plan,sha256=digest(plan),order=[n['id'] for n in order(plan,d['people'])])));return

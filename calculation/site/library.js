@@ -25,7 +25,7 @@ function evidence(m,s,o){
 const stateName={score:'实验评分',paper:'文献对照',pending:'待评测',na:'未关联'}
 function searchAll(){
  const {rows,methods,obs}=directory()
- const links=[...Object.entries(pages).map(([id,name])=>[name,'页面','#'+id]),...rows.map(s=>[s.label,'材料体系','#tasks/'+s.id+'/auto']),...methods.map(m=>[m.name+' · '+m.method,'方法','#methods/'+m.id]),...Object.entries(obs).map(([k,v])=>[v[0]+' '+v[1],'物理量','#tasks/auto/'+k]),...models.map(v=>[display(v),'计算图','#architectures/'+v.architecture+'/'+v.id])]
+ const links=[...planList().map(p=>[p.title+' '+p.tags.algorithm,'研究','#research/'+p.id]),...Object.keys(studiesDB().people).map(k=>[k,'研究者','#researchers/'+k]),...Object.entries(pages).map(([id,name])=>[name,'页面','#'+id]),...rows.map(s=>[s.label,'材料体系','#tasks/'+s.id+'/auto']),...methods.map(m=>[m.name+' · '+m.method,'方法','#methods/'+m.id]),...Object.entries(obs).map(([k,v])=>[v[0]+' '+v[1],'物理量','#tasks/auto/'+k]),...models.map(v=>[display(v),'计算图','#architectures/'+v.architecture+'/'+v.id])]
  pop('搜索',`<div class="finder">${icon('Search')}<input id="global" aria-label="全站搜索" placeholder="输入材料、方法或物理量"></div><div id="matches"></div>`)
  const el=$('#global')
  el.focus()
@@ -106,6 +106,7 @@ function catalog(id,quantity,key){
   <div class="insight"><b>${method.name}</b><span>${method.method}</span><p>${method.summary}</p></div>
   <div class="insight"><b>${judged?'最低实验 MAE':paper?'程序间谱形一致性':focus[3]}</b>
   ${judged?`<strong>${fmt(stat(best,site.name).error,6)}</strong><span>${display(best)}</span>`:paper?'<p>Ti–O–10 · '+site.code+'。只比较程序之间的计算谱。</p>':'<p>'+focus[4]+'</p>'}</div>
+  ${baselineLink(method,site,obsId)}
   <div class="actionstack">
   ${judged?`<a class="primary" href="#front/${best.id}/${site.name}/variant">查看排名 ${arrow}</a><a class="soft" href="#samples/${site.name}/${best.id}">样品与残差</a><a class="soft" href="#lab/${best.id}/${site.name}">打开实验</a>`:paper?`<a class="primary" href="#literature/${site.id}">查看文献对照 ${arrow}</a>`:`<a class="primary" href="${request}">补充评测 ${out}</a>`}
   ${!judged&&method.id==='feff'&&site.kind==='solid'&&obsId==='mu'?`<a href="#lab/M05/custom/${site.id}" class="soft">新建实验 ${arrow}</a>`:''}
@@ -253,13 +254,14 @@ function library(id,siteId){
   const m=choice,card=$('#methodcard')
   if(!m){card.innerHTML='<div class="panel empty"><h2>该组合暂无已登记方法</h2><a href="#join/method">补充方法 →</a></div>';return}
   const q=target||m.targets[0]
-  const sys=site||rows.find(s=>s.code&&evidence(m,s,q)==='paper')||rows.find(s=>evidence(m,s,q)!=='na')
+  const sys=site||rows.find(s=>s.id===DB.catalog.baselines[m.id].target&&evidence(m,s,q)!=='na')||rows.find(s=>s.code&&evidence(m,s,q)==='paper')||rows.find(s=>evidence(m,s,q)!=='na')
   const state=evidence(m,sys,q)
   history.replaceState(null,'','#methods/'+m.id+'/'+(site?.id||''))
   const first=m.id==='feff'
   card.innerHTML=`<section class="panel toolcard"><div class="row"><span class="chip">${icon('Layers3')} ${m.category}</span>${tag(stateName[state],state==='score'?'green':state==='paper'?'light':'')}</div>
   <h2>${esc(m.name)}</h2><p>${esc(m.summary)}</p>
   <div class="pathgraph">${m.chain.map((stage,i)=>`<span>${esc(stage)}</span>${i===3?'':icon('ArrowRight',18)}`).join('')}</div>
+  ${baselineLink(m,sys,q)}
   <div class="inforow"><b>所需输入</b><span>${esc(m.inputs)}</span></div>
   <div class="inforow"><b>需要核对</b><span>${esc(m.limits)}</span></div>
   <div class="inforow"><b>研究任务</b><div class="tools">${m.targets.map(k=>`<a class="pill" href="#tasks/${sys.id}/${k}/${m.id}">${obs[k][0]} ${out}</a>`).join('')}</div></div>
@@ -296,5 +298,86 @@ function literature(id,mode='interaction'){
  $('#litSite').onchange=e=>{site=ti.samples.find(t=>t[0]===e.target.value);paint()}
  $('#litMetric').onchange=e=>{metric=e.target.value;paint()}
  bind('particle',key=>{mode=key;togglePress('particle',key);paint()})
+ paint()
+}
+function baselineLink(method,site,obs){
+ const item=DB.catalog.baselines[method.id]
+ const state=evidence(method,site,obs)
+ const value=state==='score'?`MAE ${fmt(stat(byId(item.model),site.name).error,5)}`:
+   state==='paper'?'文献对照':item.kind==='pending'?'待复算':'当前任务待复算'
+ return `<a class="baselineLink" href="#baselines/${method.id}"><span>工具基线</span><b>${value} ${arrow}</b></a>`
+}
+function baselines(id){
+ const {methods,ti,obs,rows}=directory(),refs=DB.catalog.baselines
+ const names={measured:'实验实测',paper:'文献对照',pending:'待复算'}
+ const pick=methods.find(t=>t.id===id)||methods[0]
+ let selected=pick,mode='all',filter='all',text=''
+ main.innerHTML=subtitle('工具基线',`<a class="soft" href="${docs}baselines.md">基线规则 ${out}</a>`)+
+ `<div class="row basefilters"><div class="finder">${icon('Search')}<input id="baseQuery" type="search" aria-label="查找基线" placeholder="搜索工具或材料"></div>
+ ${segments('basefilter',[['all','全部'],['measured','实验实测'],['paper','文献对照'],['pending','待复算']],'all')}</div>
+ <div class="basegrid"><div id="baseTools" aria-label="工具"></div><section class="panel" id="baseInspect"></section></div>`
+ const bar=(title,value,top,units,n,colour)=>`<div class="measure"><span>${esc(title)}</span><div><i style="width:${Math.min(100,value/top*100)}%;background:${colour}"></i></div><b>${fmt(value,n)}${units}</b></div>`
+ function paint(){
+  const list=methods.filter(t=>(filter==='all'||refs[t.id].kind===filter)&&cleanName([t.name,t.category,refs[t.id].system,t.method,obs[refs[t.id].observable][0]].join(' ')).includes(text))
+  if(!list.includes(selected))selected=list[0]
+  $('#baseTools').innerHTML=list.map(m=>`<button data-baseid="${m.id}" aria-pressed="${selected===m}"><span>${esc(m.name)}</span><span class="baseState ${refs[m.id].kind}">${names[refs[m.id].kind]}</span></button>`).join('')
+  if(innerWidth<830&&selected)$('#baseTools').scrollLeft=Math.max(0,$('#baseTools button[aria-pressed=true]').offsetLeft-55)
+  const pane=$('#baseInspect')
+  if(!selected){pane.innerHTML='<h2>未找到基线</h2><p>换一个材料或状态试试。</p>';return}
+  bind('baseid',k=>{selected=methods.find(t=>t.id===k);mode='all';paint();if(innerWidth<800)pane.scrollIntoView({block:'nearest'})})
+  const m=selected,b=refs[m.id],measured=b.kind==='measured',paper=b.kind==='paper'
+  history.replaceState(null,'','#baselines/'+m.id)
+  const sys=measured?'FeO-Fe':paper?'ti1':b.target
+  const parameters={algorithm:m.name,systems:b.system,observable:obs[b.observable][0],target:b.protocol,title:'[baseline] '+m.name}
+  pane.innerHTML=`<div class="row"><h2>${esc(m.name)}</h2>${tag(names[b.kind],measured?'green':paper?'light':'')}</div>
+  <div class="baseintro"><h3>${esc(b.protocol)}</h3><p>${esc(b.system)}　·　${esc(obs[b.observable][0])}</p></div>
+  <div id="baseCompare"></div>
+  <details><summary>基线条件与来源</summary><p>${esc(b.conditions)}</p><a href="${esc(paper?ti.url:m.url)}">${paper?'论文表 V':'工具文档'} ${out}</a></details>
+  <div class="tools footactions"><a class="primary" id="baselineNext" href="${measured?'#front/M05/all/variant?ref='+b.model:paper?'#literature':issueUrl('task',parameters)}">${measured?'在前沿图对比':paper?'逐位点对比':'提出复算'} ${measured||paper?arrow:out}</a>
+  <a href="#tasks/${sys}/${b.observable}/${m.id}" class="soft">对应任务 ${arrow}</a>
+  <button class="plain" id="copyBase">${icon('Copy')} 复制给 Agent</button></div>`
+  $('#copyBase').onclick=()=>copyToAgent([`为 ${m.name} 复核基线版本 ${b.version}。读取 ${tree}catalog/baselines.json 中的 ${m.id}。`,
+   b.protocol,b.system,obs[b.observable][0],b.conditions,
+   measured?agentText(studiesDB().plans['window-control']):paper?`核对 ${ti.url} 中各位点与同一程序对的数据，不换算为实验精度。`:
+   '先确认授权、软件版本、输入、独立参考和环境。缺失条件请明确报告，不要用其他工具代跑或编造耗时。',
+   '回传版本、输入摘要、实验误差与重复计时，保留失败记录。不得上传私有输入。'].join('\n'))
+  const body=$('#baseCompare')
+  if(measured){
+   body.innerHTML=`<div class="row">${segments('basescope',[['all','全部材料'],['FeO','FeO'],['Pd','Pd']],mode)}
+   ${options('baselineCandidate','对比计算方法',models.map(modelChoice),'M05')}</div><div id="baselineValues"></div>`
+   function compare(){
+    const ref=byId(b.model),v=byId($('#baselineCandidate').value)
+    const a=stat(ref,mode),c=stat(v,mode)
+    $('#baselineValues').innerHTML=[['error','谱形 MAE','',6],['seconds','运行时间',' s',3]].map(([k,title,u,n])=>
+     `<div class="row baseMetric"><h3>${title}</h3><b>${relativeDelta(k==='error'?sortKey(c[k]):c[k],k==='error'?sortKey(a[k]):a[k])}</b></div>`+
+     bar('基线',a[k],Math.max(a[k],c[k]),u,n,'#b57221')+bar('当前方法',c[k],Math.max(a[k],c[k]),u,n,'#215ade')).join('')+
+     `<p>同一实验窗口和硬件，数值越低越好。该基线仍未通过恒定谱检验。</p>`
+    $('#baselineNext').href=`#front/${v.id}/${mode}/variant?ref=${b.model}`
+   }
+   bind('basescope',s=>{mode=s;togglePress('basescope',s);compare()})
+   $('#baselineCandidate').onchange=compare;compare()
+  }else if(paper){
+   body.innerHTML=`<h3>与其他程序的谱形相关性</h3><div class="row paperControls">${segments('basephysics',[['3','相互作用'],['2','独立粒子']],'3')}
+   ${options('baseSite','吸收位点',[['all','13 个位点中位数'],...ti.samples.map((s,i)=>[String(i),s[1]])],'all')}</div><div id="baselineValues"></div>
+   <p>Spearman 相关系数由论文表 V 反算。只能读出程序间一致性，实验误差和统一计时均待复算。</p>`
+   let which=3
+   function show(){
+    const site=$('#baseSite').value
+    $('#baselineValues').innerHTML=b.pairs.map(i=>{
+     const other=ti.pairs[i].find(t=>t!==m.id)
+     const rho=t=>1-10**t[which+2*i]
+     const score=site==='all'?num(ti.samples.map(rho)):rho(ti.samples[+site])
+     return bar('与 '+methods.find(x=>x.id===other).name,score,1,'',4,'#3471de')
+    }).join('')
+    $('#baselineNext').href='#literature/'+(site==='all'?'all':'ti'+site)+'/'+(which===3?'interaction':'independent')
+   }
+   bind('basephysics',k=>{which=+k;togglePress('basephysics',k);show()})
+   $('#baseSite').onchange=show;show()
+  }else{
+   body.innerHTML=`<div class="pendingChart"><div><b>${esc(obs[b.observable][3])}</b><span>待复算</span></div><div><b>运行时间</b><span>待计时</span></div></div><p>${esc(b.conditions)} 需固定版本、输入与参考后再计分。</p>`
+  }
+ }
+ bind('basefilter',k=>{filter=k;mode='all';togglePress('basefilter',k);paint()})
+ $('#baseQuery').oninput=e=>{text=cleanName(e.target.value);mode='all';paint()}
  paint()
 }

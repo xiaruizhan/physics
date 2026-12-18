@@ -4,6 +4,8 @@ const main=$('#main'),modal=$('#modal'),repo='https://github.com/xiaruizhan/phys
 const tree=repo+'/tree/main/calculation/',docs=repo+'/blob/main/calculation/docs/'
 const local=document.body.hasAttribute('data-local')
 const {models,components,architectures,tasks,reference}=DB,systems=reference.systems
+const anchor=()=>byId(S.baseline||DB.catalog.baselines.feff.model)
+const anchorIDs=()=>Object.keys(DB.catalog.baselines.feff.references).map(v=>models.find(m=>m.variant===v))
 const byId=id=>models.find(v=>v.id===id),cmp=(a,b)=>a-b,fmt=(n,d=3)=>Number(n).toFixed(d)
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -40,11 +42,11 @@ const display=v=>mName(v)+' · '+targetName(v)
 const titleOf=id=>display(byId(id))
 const arrow=icon('ArrowRight',17),out=icon('ArrowUpRight',17)
 const num=(xs)=>[...xs].sort(cmp)[Math.floor(xs.length/2)]
-const pages={research:'研究项目',researchers:'研究者榜',controls:'基准检验',samples:'样品对照',front:'排行榜',literature:'文献对照',modules:'模块排行',reality:'实验验证',spectra:'光谱对比',tasks:'任务地图',methods:'方法库',architectures:'计算图',design:'架构设计',history:'版本历史',lab:'工作台',community:'社区',join:'提交贡献'}
+const pages={baselines:'工具基线',research:'研究项目',researchers:'研究者榜',controls:'基准检验',samples:'样品对照',front:'排行榜',literature:'文献对照',modules:'模块排行',reality:'实验验证',spectra:'光谱对比',tasks:'任务地图',methods:'方法库',architectures:'计算图',design:'架构设计',history:'版本历史',lab:'工作台',community:'社区',join:'提交贡献'}
 function subnav(keys,selected){
  return '<div class="subnav">'+keys.map(([url,name])=>`<a href="#${url}" class="${url.split('/')[0]===selected?'selected':''}">${name}</a>`).join('')+'</div>'
 }
-const methodsNav=key=>subnav([['methods','方法库'],['architectures','计算图'],['history','版本历史'],['modules','模块排行']],key)
+const methodsNav=key=>subnav([['methods','方法库'],['baselines','工具基线'],['architectures','计算图'],['history','版本历史'],['modules','模块排行']],key)
 const rankNav=key=>subnav([['front','实验评测'],['literature','文献对照'],['reality','实验验证'],['spectra','光谱对比'],['controls','基准检验'],['researchers','研究者']],key)
 function dlText(name,body,type='text/plain'){
  const link=document.createElement('a')
@@ -71,7 +73,7 @@ const byErr=(v,w)=>err(v)-err(w)||secs(v)-secs(w)
 const byTime=(v,w)=>secs(v)-secs(w)||err(v)-err(w)
 const nonDominated=list=>list.filter(v=>!list.some(w=>secs(w)<=secs(v)&&err(w)<=err(v)&&byErr(w,v)<0)).sort(byTime)
 function rated(v){
- const r=byId('M01'),w=S.weight/100
+ const r=anchor(),w=S.weight/100
  return S.gate&&(secs(v)>secs(r)||err(v)>err(r)*(1+S.allow/100))?null:100*(err(r)/Math.max(err(v),1e-10))**w*(secs(r)/secs(v))**(1-w)
 }
 function poolRank(){
@@ -83,6 +85,7 @@ function poolRank(){
 }
 function frontURL(){
  const query=new URLSearchParams({metric:S.metric,sort:S.sort})
+ if(S.baseline)query.set('ref',S.baseline)
  if(S.limit!==null)query.set('budget',S.limit)
  if(S.sort==='score'){query.set('w',S.weight);query.set('gate',S.gate?'1':'0');query.set('allow',S.allow)}
  if(!S.cut)query.set('axis','linear')
@@ -92,6 +95,7 @@ function frontURL(){
 function frontStart(id,a,b){
  const [grp,qs]=(b||'').split('?'),q=new URLSearchParams(qs)
  S.active=byId(id)?.id||S.active
+ S.baseline=anchorIDs().some(m=>m.id===q.get('ref'))?q.get('ref'):DB.catalog.baselines.feff.model
  S.scope=['all','FeO','Pd'].includes(a)?a:'all'
  if(S.scope!=='all')S.material=S.scope
  S.tier=grp==='production'?'production':'research'
@@ -107,15 +111,23 @@ function selectPoint(id){
  S.active=id;renderFront()
  if(innerWidth<840)$('#selection').scrollIntoView({block:'nearest',behavior:'smooth'})
 }
+function relativeDelta(candidate,base){
+ if(candidate===base)return '持平'
+ if(!base)return '基线为零'
+ const pct=(candidate/base-1)*100
+ return Math.abs(pct)<.005?'≈ 持平':(pct>0?'+':'−')+fmt(Math.abs(pct),2)+'%'
+}
 function frontPanel(){
  const v=byId(S.active),m=S.material
  const heading=S.group==='arch'?architectures[v.architecture].title:mName(v)
- const b=v.id==='M05'?'M07':'M05'
+ const b=v===anchor()?(v.id==='M05'?'M07':'M05'):anchor().id
  const best=S.fronts.includes(v)
  return `<aside id="selection" class="focusbox"><div class="row"><span class="status"><i></i>${best?'帕累托最优':'对照方案'}</span><a class="openarrow" aria-label="查看计算图" href="#architectures/${v.architecture}/${v.id}">${icon('Workflow',21)}</a></div>
  <a class="selectname" href="#architectures/${v.architecture}/${v.id}">${heading}</a>
  <div class="byline">FEFF10　/　${S.group==='arch'?display(v):field(v)}</div>
  <div class="scorepair"><div><span>${scoreTypes[S.metric]}</span><strong>${fmt(valueFor(v),4)}</strong></div><div><span>运行时间</span><strong>${fmt(secs(v),2)} <small>s</small></strong></div></div>
+ <div class="baseDelta" id="baseDelta"><a href="#baselines/feff" title="查看工具基线">相对基线 ${out}</a>
+ <span>误差 <b>${relativeDelta(err(v),err(anchor()))}</b></span><span>耗时 <b>${relativeDelta(secs(v),secs(anchor()))}</b></span></div>
  <div class="spark"><div class="row"><b>${m} · ${systems[m].element} K</b><div class="key"><span>理论</span><span>实验</span></div></div><svg id="spark" role="img" aria-label="实验均值与理论预测"></svg></div>
  <div class="actions"><a href="#spectra/${v.id}/${m}/vs=${b}">${icon('Activity')} 对比光谱</a><a href="#lab/${v.id}/${m}">在工作台打开 ${arrow}</a></div></aside>`
 }
@@ -133,6 +145,7 @@ function renderFront(){
   <div class="shelf"><section class="canvaspanel">
   <div class="row cap"><h2>帕累托前沿</h2>${segments('scope',[['all','全部材料'],['FeO','FeO'],['Pd','Pd']],S.scope)}</div>
   <div class="drawing"><svg id="pareto" role="group" aria-label="误差与时间的帕累托前沿，越靠左下越好"></svg><div id="hint" hidden></div></div>
+  <div class="row baselineRow"><label for="frontBaseline"><i></i> FEFF10 基线</label>${options('frontBaseline','切换参考实现',anchorIDs().map(t=>[t.id,display(t)]),anchor().id)}</div>
   <div class="row legendbar"><span>${S.group==='arch'?'<i></i>单程势 <i class="gold"></i>自洽势':'<i></i>最优前沿 <i class="hollow"></i>其他方案'}</span>
   <button class="plain" id="scale">${icon('ChartSpline',17)} ${S.cut?'分段时间轴':'连续时间轴'}</button></div>
   </section>${frontPanel()}</div>
@@ -140,6 +153,7 @@ function renderFront(){
   <div id="board"></div></section>`
   bind('group',g=>{S.group=g;S.sort=g==='variant'?'front':'error';S.full=false;renderFront()})
   bind('scope',k=>{S.scope=k;S.limit=null;if(k!=='all')S.material=k;renderFront()})
+  $('#frontBaseline').onchange=e=>{S.baseline=e.target.value;renderFront();$('#frontBaseline').focus()}
   $('#scale').onclick=()=>{S.cut=!S.cut;renderFront()}
   draw=()=>{
    pareto(S.fronts,v)
@@ -159,7 +173,7 @@ function board(){
  $('#board').innerHTML=`<div class="row toolbar"><div class="tools">${options('sort','排序方式',[['front','前沿优先'],['error','准确性'],['time','速度'],['score','加权评分']],S.sort)}
  ${options('metric','准确性指标',Object.entries(scoreTypes),S.metric)}</div>
  <form class="tools" id="budget"><label for="limit">时间预算</label><input id="limit" type="number" min="0" step="any" placeholder="不限" value="${S.limit??''}">秒<button>应用</button>${S.limit===null?'':'<button type="button" id="clear" class="plain">重置</button>'}</form></div>
- ${S.sort==='score'?`<div class="weight"><label for="weight" id="weightLabel">准确性 ${w}%　速度 ${100-w}%</label><input id="weight" type="range" min="0" max="100" value="${w}"><label><input type="checkbox" id="gate" ${S.gate?'checked':''}> 限于原版耗时</label>${S.gate?options('allow','允许误差增幅',[[0,'误差不增'],[1,'误差上限 +1%'],[5,'误差上限 +5%']],S.allow):''}<a href="${docs}protocol.md">评分公式 ${out}</a></div>`:''}
+ ${S.sort==='score'?`<div class="weight"><label for="weight" id="weightLabel">准确性 ${w}%　速度 ${100-w}%</label><input id="weight" type="range" min="0" max="100" value="${w}"><label><input type="checkbox" id="gate" ${S.gate?'checked':''}> 限于基线耗时</label>${S.gate?options('allow','允许误差增幅',[[0,'误差不增'],[1,'误差上限 +1%'],[5,'误差上限 +5%']],S.allow):''}<a href="${docs}protocol.md">评分公式 ${out}</a></div>`:''}
  <div id="tabledata"></div><div class="row boardfoot"><div class="tools"><button class="plain" id="exportRank">${icon('Download')} 导出排名</button><button class="plain" id="share">${icon('Link2')} 复制链接</button></div><a href="${docs}protocol.md">评分规则 ${out}</a></div>`
  $('#sort').onchange=e=>{S.sort=e.target.value;board()}
  $('#metric').onchange=e=>{S.metric=e.target.value;renderFront()}
@@ -170,7 +184,7 @@ function board(){
   $('#gate').onchange=e=>{S.gate=e.target.checked;board()}
   if($('#allow'))$('#allow').onchange=e=>{S.allow=+e.target.value;ranking()}
  }
- $('#exportRank').onclick=()=>dlText('XAS-ranking.csv','\ufeff'+[['方法','架构','体系',scoreTypes[S.metric],'耗时 (s)','加权分数','精度权重'],...poolRank().map(v=>[display(v),architectures[v.architecture].title,S.scope,err(v),secs(v),rated(v)??'未达标',S.weight/100])].map(r=>r.join(',')).join('\n'),'text/csv')
+ $('#exportRank').onclick=()=>dlText('XAS-ranking.csv','\ufeff'+[['方法','架构','体系',scoreTypes[S.metric],'耗时 (s)','加权分数','精度权重','基线','误差相对基线','时间相对基线'],...poolRank().map(v=>[display(v),architectures[v.architecture].title,S.scope,err(v),secs(v),rated(v)??'未达标',S.weight/100,display(anchor()),relativeDelta(err(v),err(anchor())),relativeDelta(secs(v),secs(anchor()))])].map(r=>r.join(',')).join('\n'),'text/csv')
  $('#share').onclick=copyLink
  ranking()
 }
@@ -200,7 +214,7 @@ function route(){
  if(modal.open)modal.close()
  const [path,id,a,b]=location.hash.slice(1).split('/')
  const tab=({chain:'architectures',evidence:'spectra'})[path]||path||'front'
- const parent=({controls:'front',samples:'tasks',research:'research',researchers:'front',architectures:'methods',design:'methods',modules:'methods',history:'methods',join:'community',reality:'front',spectra:'front',literature:'front'})[tab]||tab
+ const parent=({baselines:'methods',controls:'front',samples:'tasks',research:'research',researchers:'front',architectures:'methods',design:'methods',modules:'methods',history:'methods',join:'community',reality:'front',spectra:'front',literature:'front'})[tab]||tab
  const previous=main.dataset.tab
  main.dataset.tab=tab
  if(tab==='research')studies(id,a)
@@ -213,6 +227,7 @@ function route(){
  else if(tab==='design')designGraph(id)
  else if(tab==='modules')moduleBoard(id,a,b)
  else if(tab==='tasks')catalog(id,a,b)
+ else if(tab==='baselines')baselines(id)
  else if(tab==='methods')library(id,a)
  else if(tab==='lab')studio(id,a,b)
  else if(tab==='community')community(id)
@@ -220,9 +235,11 @@ function route(){
  else if(tab==='join')proposalPage(id,a,b)
  else frontStart(id,a,b)
  if(['reality','spectra','literature','controls','researchers'].includes(tab))$('.title').insertAdjacentHTML('afterend',rankNav(tab))
- if(['architectures','history','modules','methods'].includes(tab))$('.title').insertAdjacentHTML('afterend',methodsNav(tab))
+ if(['architectures','history','modules','methods','baselines'].includes(tab))$('.title').insertAdjacentHTML('afterend',methodsNav(tab))
  $$('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+parent?'page':'false'))
  document.title=($('h1')?.textContent||pages[tab])+' · Open First Principles'
+ const current=$('.subnav .selected')
+ if(current&&current.parentElement.scrollWidth>current.parentElement.clientWidth)current.parentElement.scrollLeft=Math.max(0,current.offsetLeft-current.parentElement.clientWidth/2)
  if(tab!==previous||tab==='research')window.scrollTo(0,0)
 }
 $('#quick').innerHTML=`<button class="searchbtn" aria-label="全站搜索" id="search">${icon('Search',20)} <kbd>⌘ K</kbd></button><a href="#join" class="join" aria-label="提交贡献">${icon('GitPullRequest',18)}<span>提交</span></a>`

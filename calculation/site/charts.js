@@ -72,10 +72,16 @@ function pareto(fronts,selected){
  }
  if(split)html+=`<rect x="${mid-g}" y="${T}" width="${2*g}" height="${B-T+2}" fill="#fff"/><path stroke="#dae0e7" d="M${mid-g} ${T}V${B}M${mid+g} ${T}V${B}"/>`+label(mid,B,'//')
  const nodes=models.map(v=>({x:X(secs(v)),y:Y(err(v)),v,group:groups.findIndex(g=>g.includes(v))})).sort((a,b)=>a.group-b.group)
+ const origin=nodes.find(p=>p.v===anchor())
+ if(origin){
+  const {x,y}=origin
+  html+=`<g class="baseCross" pointer-events="none"><path d="M${L} ${y}H${R} M${x} ${T}V${B}" stroke="#ab6420" stroke-width="1.35" stroke-dasharray="4 5" opacity=".72"/>
+  <path transform="translate(${x} ${y})" d="M0 -12 L12 0 L0 12 L-12 0Z" fill="#fff5df" stroke="#ae5c09" stroke-width="2"/></g>`
+ }
  let used=[]
  for(const p of nodes.slice().sort((a,b)=>(a.v===selected)-(b.v===selected))){
   const active=selected===p.v,c=cs[p.group]||'#94a3bc'
-  html+=`<g class="point" role="button" tabindex="0" transform="translate(${p.x} ${p.y})" data-point="${p.v.id}" aria-label="${display(p.v)}，${fmt(secs(p.v))} 秒，误差 ${fmt(err(p.v),6)}"><circle fill="transparent" r="18"/>
+  html+=`<g class="point" role="button" tabindex="0" transform="translate(${p.x} ${p.y})" data-point="${p.v.id}" aria-label="${p.v===anchor()?'基线，':''}${display(p.v)}，${fmt(secs(p.v))} 秒，误差 ${fmt(err(p.v),6)}"><circle fill="transparent" r="18"/>
   ${active?'<circle r="15" fill="#2b63f921" stroke="#2865f9"/>':''}<circle class="marker" r="${active?8:6}" fill="${p.group<0?'white':c}" stroke="${p.group<0?c:'white'}" stroke-width="2.5"/></g>`
  }
  for(const p of nodes.filter(p=>p.group>=0).sort((a,b)=>(b.v===selected)-(a.v===selected))){
@@ -91,7 +97,7 @@ function pareto(fronts,selected){
   const p=nodes.find(t=>t.v.id===el.dataset.point)
   const near=nodes.filter(t=>Math.abs(t.x-p.x)<19&&Math.abs(t.y-p.y)<19).map(t=>t.v)
   el.onfocus=el.onmouseenter=()=>{
-   tip.innerHTML=near.map(v=>`<b>${display(v)}</b><br>${fmt(secs(v))} s　${fmt(err(v),6)}`).join('<br>')
+   tip.innerHTML=near.map(v=>`<b>${v===anchor()?'基线 · ':''}${display(v)}</b><br>${fmt(secs(v))} s　${fmt(err(v),6)}`).join('<br>')
    tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,p.x+14))+'px';tip.style.top=Math.max(0,Math.min(h-tip.offsetHeight,p.y+12))+'px'
   }
   el.onmouseleave=el.onblur=()=>tip.hidden=true

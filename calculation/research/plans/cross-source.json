@@ -1,0 +1,40 @@
+{
+  "id": "cross-source",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "换一个实验来源，还能认出材料吗？",
+  "hypothesis": "同元素同吸收边下，拿走查询记录的全部同源数据。按完全相同的候选集比较理论谱、其他来源的实验谱与随机猜测，统计未覆盖和无法判别的记录。",
+  "tags": {
+    "algorithm": "跨来源谱库检索",
+    "systems": [
+      "K 边",
+      "L₂ 边",
+      "L₃ 边"
+    ],
+    "observable": "材料候选识别"
+  },
+  "condition": "只用训练分区 · 首峰相对能轴 · 留一来源 · 排除完全重复曲线",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "atlas",
+      "op": "atlas",
+      "inputs": []
+    },
+    {
+      "id": "pairs",
+      "op": "pairs",
+      "inputs": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "op": "retrieval",
+      "inputs": [
+        "pairs"
+      ]
+    }
+  ]
+}

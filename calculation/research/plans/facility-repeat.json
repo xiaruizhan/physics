@@ -1,0 +1,38 @@
+{
+  "id": "facility-repeat",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "同一材料在不同光源相差多少？",
+  "hypothesis": "区分光源、线站和数据库来源。对明确写有光源的 K 边透射记录，在相同标称边能量和固定窗口内比较重复测量差异。",
+  "tags": {
+    "algorithm": "标称边能量 · 透射复测",
+    "systems": [
+      "K 边"
+    ],
+    "observable": "归一化吸收谱的重复性"
+  },
+  "condition": "仅用训练组 · 显式光源与相同标称边 · 10–40 eV",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "atlas",
+      "op": "atlas",
+      "inputs": []
+    },
+    {
+      "id": "pairs",
+      "op": "pairs",
+      "inputs": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "facilities",
+      "op": "facilities",
+      "inputs": [
+        "pairs"
+      ]
+    }
+  ]
+}
