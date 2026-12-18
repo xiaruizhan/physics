@@ -1,0 +1,79 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "schur-fsr",
+  "version": 1,
+  "kind": "implementation",
+  "title": "Schur 分块 · 终态芯空穴",
+  "summary": "FEFF10 单程势。固定电子势和相移，公开构建入口和运行入口。需本机获得 FEFF10。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "implementation"
+    ]
+  },
+  "tags": {
+    "algorithm": "schur-fsr",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "outputs": [
+      {
+        "quantity": "吸收谱 μ(E)",
+        "unit": "窗均值归一",
+        "shape": "121"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "architecture": {
+      "id": "feff-fsr",
+      "sha256": "d2d97b22375255f629bf343a9d8f900b1029ed472e6ee19bcde1853dc836ed13"
+    },
+    "bindings": {
+      "response": {
+        "id": "schur-projector",
+        "sha256": "cdbef1f7143a9d128206ef3a90b48cad242ec741762faecd4985ffed3cd4232a"
+      }
+    },
+    "entry": "engine/compile.py",
+    "build": "参考 engine/compile.py 与 docs/submission-protocol.md。macOS Apple Silicon、GNU Fortran 与 Accelerate。"
+  },
+  "source": [
+    {
+      "path": "engine/compile.py",
+      "sha256": "bf7edc7fe15ed22c5a95c0fbe406de3f4c989e28bbcc4d0e627064a19b4872ac",
+      "language": "Python"
+    },
+    {
+      "path": "engine/run.py",
+      "sha256": "f1f3a3c656c7b529856bdd008dfaa414419fabfbb7e4a8b447722d0739ce78e2",
+      "language": "Python"
+    },
+    {
+      "path": "engine/embedding.cpp",
+      "sha256": "6ffe157ca5b742a27880491f3dafa7a373eb949b7df99eb6e8e8bfa8607e5252",
+      "language": "C++17"
+    }
+  ],
+  "parents": []
+}

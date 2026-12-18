@@ -1,0 +1,58 @@
+{
+  "task": {
+    "id": "xas-window",
+    "sha256": "b370653a576306514b9cdf0bf9eb3e5aadb0edd3e1c8f45b0b64e3eca4bdc866"
+  },
+  "implementation": {
+    "id": "schur-fsr",
+    "sha256": "47b4f188af93b8560dc813903dd8c7e8bb248b41bfa5ca6d7d92eb13ed0ac186"
+  },
+  "inputs": {
+    "FeO": "a2e3a44b366e0c36e9be49727e500cdef0c4e517abff9daa7f516d1d8a5d6798",
+    "Pd": "62f1c807b494fa3ec2d6af809ef062e2b4826c05f0535edd333a0ca5bf946ee5"
+  },
+  "environment": {
+    "platform": null,
+    "hardware": null,
+    "threads": null,
+    "batch": null
+  },
+  "trials": [
+    {
+      "FeO": {
+        "values": [],
+        "seconds": null,
+        "memoryMiB": null
+      },
+      "Pd": {
+        "values": [],
+        "seconds": null,
+        "memoryMiB": null
+      }
+    },
+    {
+      "FeO": {
+        "values": [],
+        "seconds": null,
+        "memoryMiB": null
+      },
+      "Pd": {
+        "values": [],
+        "seconds": null,
+        "memoryMiB": null
+      }
+    },
+    {
+      "FeO": {
+        "values": [],
+        "seconds": null,
+        "memoryMiB": null
+      },
+      "Pd": {
+        "values": [],
+        "seconds": null,
+        "memoryMiB": null
+      }
+    }
+  ]
+}

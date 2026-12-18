@@ -10,6 +10,10 @@ def runner(root,work,plan):
     folder=Path(tempfile.mkdtemp(prefix=plan+'-',dir=work))
     files={k:filehash(ROOT/k) for k in ['tools/xas_study.py','tools/atlas_data.py']}
     def local(op,args,ctx):
+        if op=='atlas-map':
+            import material_map
+            files['tools/material_map.py']=filehash(ROOT/'tools/material_map.py')
+            return material_map.run(root)
         if op=='rebuild':
             import scf_branch
             for k in ['tools/scf_branch.py','tools/workbench.py','engine/mixing.cpp']:

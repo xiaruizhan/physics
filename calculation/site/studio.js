@@ -11,7 +11,7 @@ async function jobAPI(action,data={}){
  return res
 }
 function readSpectrum(text,kind='mu'){
- const ref=text.match(/^#\s*Element.edge_energy:\s*([\d.]+)/im)
+ const ref=text.match(/^#\s*Element\.edge_energy:\s*([\d.]+)/im)
  const cols={}
  for(const [,col,name] of text.matchAll(/^#\s*Column\.(\d+)\s*:\s*(\S+)/gim))cols[name.toLowerCase()]=+col-1
  const hasCol=key=>Object.hasOwn(cols,key)
@@ -78,133 +78,251 @@ function studyStore(){
 function validateProject(p){
  const ok=arr=>arr===null||Array.isArray(arr)&&arr.length>=8&&arr.every((row,i)=>Array.isArray(row)&&row.length===2&&row.every(Number.isFinite)&&(!i||row[0]>arr[i-1][0]))
  if(p?.format!=='ofp-xas-project-1'||typeof p.baseline!=='boolean'||(p.material!=='custom'&&p.edge!==systems[p.material]?.edge)||!byId(p.model)||!Number.isInteger(p.site)||p.site<0||p.site>400||!['FeO','Pd','custom'].includes(p.material)||!Number.isFinite(p.edge)||!ok(p.exp)||!ok(p.pred)||!['name','expName','predName','cif','absorber'].every(k=>typeof p[k]==='string'))throw Error('项目格式或光谱无效。')
- return {...p,id:Date.now().toString(),job:null}
+ const list=(key,main)=>{
+  const a=p[key]??[]
+  if(!Array.isArray(a)||a.length>31||a.length&&!main||!a.every(s=>s&&typeof s.name==='string'&&s.rows&&ok(s.rows)&&typeof s.baseline==='boolean'))throw Error('附加光谱无效。')
+  return a.map(({name,rows,baseline})=>({name,rows,baseline}))
+ }
+ const nominal=p.material==='custom'&&typeof p.source==='string'?safeNominal(p.source):null
+ if(nominal&&nominal.el!==p.absorber)throw Error('吸收元素与材料不一致。')
+ if(p.material!=='custom'&&p.absorber!==systems[p.material].element)throw Error('吸收元素与参考材料不一致。')
+ if(p.edge<0||p.edge>200000||p.absorber&&!/^[A-Z][a-z]?$/.test(p.absorber))throw Error('边能量或元素无效。')
+ return {...p,id:labDrafts.id(),job:null,source:nominal?.id||'',notes:typeof p.notes==='string'?p.notes:'',
+  peers:list('peers',p.exp),others:list('others',p.pred),compare:byId(p.compare)||p.compare==='flat'?p.compare:'',
+  scan:systems[p.material]?.scans.some(r=>r.id===p.scan)?p.scan:'mean'}
 }
-const newStudy=(v,m)=>({id:Date.now().toString(),format:'ofp-xas-project-1',model:v.id,material:m,name:m==='custom'?'自定义 K 边实验':m+' · '+display(v),
- edge:systems[m]?.edge||0,exp:null,expName:'',pred:null,predName:'',cif:'',site:0,absorber:systems[m]?.element||'',scan:'mean',baseline:false,job:null,notes:''})
+const newStudy=(v,m)=>({id:labDrafts.id(),format:'ofp-xas-project-1',model:v.id,material:m,name:m==='custom'?'自定义 K 边实验':m+' · '+display(v),
+ edge:systems[m]?.edge||0,exp:null,expName:'',pred:null,predName:'',peers:[],others:[],compare:'',cif:'',site:0,
+ absorber:systems[m]?.element||'',scan:'mean',baseline:false,job:null,notes:'',source:''})
 let project=null
 function studio(id,material,source){
  if(id==='example'&&local){
-  main.innerHTML=subtitle('XAS 工作台','','载入本机实验')+'<div class="panel" id="pendingExample" role="status">正在载入计算结果和参考谱…</div>'
+  main.innerHTML=subtitle('光谱工作台')+'<div class="panel" id="pendingExample" role="status">正在载入计算结果和参考谱…</div>'
   const pending=$('#pendingExample')
   jobAPI('example',{id:material}).then(data=>{
    if(!pending.isConnected)return
    project=validateProject(data)
-   project.job=data.job;project.id='example-'+material
-   studio()
+   project.job=data.job
+   labDrafts.save(project);studio()
   }).catch(()=>{pending.textContent='无法读取该本机示例，请通过导入项目选择 JSON 文件。'})
   return
  }
- const store=studyStore(),v=byId(id)||byId(S.active),m=has(systems,material)?material:material==='custom'?'custom':S.material
+ const store=studyStore(),v=byId(id)||byId(S.active)||byId('M05'),m=has(systems,material)?material:material==='custom'?'custom':S.material
  if(id==='project'){
-  const saved=store.read().find(p=>p.id===material)
-  if(saved)project=structuredClone(saved)
- }else if(!project||id)project=newStudy(v,m)
- if(!project)project=newStudy(v,m)
- const p=project
- const nominal=source&&directory().rows.find(r=>r.id===source&&r.kind==='solid')
- if(nominal&&m==='custom'){p.name=nominal.label;p.absorber=nominal.el}
- let view='overlay',norm='window',axis='absolute',shift=0,info=null,ready=false,job=null,last=null,secondary=null,disposed=false
- const inputFile=(k,title,accept='.txt,.csv,.dat,.xdi,.tsv,.mu,.xmu')=>`<label class="filepick">${icon('Upload',17)} ${title}<input type="file" id="${k}" accept="${accept}"></label>`
- main.innerHTML=subtitle('XAS 工作台',`<button class="soft" id="projectList">${icon('FolderOpen')} 我的实验</button><button id="labHandoff" class="soft">${icon('Copy')} 复算与投稿</button><button class="primary" id="saveStudy">${icon('Save')} 保存项目</button>`,runner?'本机计算　/　FEFF10':'浏览器分析　/　XANES')+
- `<div class="workspace"><section class="panel studioset">
- <div class="row"><h2>实验设置</h2><button class="plain" id="fresh">${icon('Plus')} 新建</button></div>
+  project=labDrafts.get(material)||store.read().find(p=>p.id===material)
+  if(!project){
+   main.innerHTML=subtitle('光谱工作台')+'<section class="panel"><h2>此项目仅在原浏览器可用</h2><p>如有项目文件，可返回工作台导入。</p><a class="soft" href="#lab">返回工作台</a></section>'
+   return
+  }
+ }else if(id){
+  project=newStudy(v,m)
+  const nominal=m==='custom'?safeNominal(source):null
+  if(nominal){project.name=nominal.label;project.absorber=nominal.el;project.source=nominal.id}
+ }else project=project||labDrafts.get()||newStudy(v,m)
+ const p=project,nominal=p.source?safeNominal(p.source):null
+ p.peers??=[];p.others??=[];p.compare??=''
+ S.active=p.model
+ if(p.material!=='custom')S.material=p.material
+ const sample=systems[p.material]
+ let view='overlay',norm='window',axis='absolute',range='range',shift=0,info=null,ready=false,job=null,last=null
+ const displayState=p.presentation||{}
+ if(['overlay','derivative','diff'].includes(displayState.view))view=displayState.view
+ if(['window','peak'].includes(displayState.norm))norm=displayState.norm
+ if(['relative','absolute'].includes(displayState.axis))axis=displayState.axis
+ if(['range','all','none'].includes(displayState.range))range=displayState.range
+ const viewport={lo:0,hi:120,at:60}
+ const {lo,hi,at}=displayState
+ if([lo,hi,at].every(Number.isInteger)&&lo>=0&&hi<=120&&hi-lo>=8&&at>=lo&&at<=hi)Object.assign(viewport,{lo,hi,at})
+ const inputFile=(k,title,accept='.txt,.csv,.dat,.xdi,.tsv,.mu,.xmu')=>`<label class="filepick">${icon('Upload',16)} ${title}<input type="file" id="${k}" accept="${accept}" ${k.startsWith('upload')?'multiple':''}></label>`
+ main.innerHTML=subtitle('光谱工作台',`<button class="plain" id="fresh">${icon('Plus')} 新建实验</button><button class="soft" id="projectList">${icon('FolderOpen')} 我的实验</button><button id="labHandoff" class="soft">${icon('Copy')} 复算与投稿</button><button class="primary" id="saveStudy">${icon('Save')} 保存项目</button>`)+
+ labTabs('lab')+`<div class="instrument">
+ <div class="spectrumColumn">
+ <section class="panel labchart">
+ <div class="row chartCaption"><h2>${sample?esc(p.material+' · '+p.absorber+' K 边'):nominal?esc(nominal.label):'近边吸收谱'}</h2>${segments('labview',[['overlay','叠加'],['diff','残差'],['derivative','一阶导数']],view)}</div>
+ <div id="labError" role="alert"></div>
+ <div class="labPlot"></div>
+ <div class="tools labfilters">${options('labAxis','能量轴',[['absolute','绝对能量'],['relative','相对能量']],axis)}
+ ${options('labNorm','显示归一化',[['window','窗口均值'],['peak','峰高归一']],norm)}
+ ${options('labRange','多谱显示',[['range','实测范围'],['all','逐条叠加'],['none','仅选中谱']],range)}
+ <button class="plain" id="exportCsv" title="导出固定能轴数据">${icon('Download',16)} 导出 CSV</button></div>
+ <details class="tune"><summary>能量平移与灵敏度</summary><div class="tools"><input type="range" id="shift" aria-label="理论谱平移" min="-5" max="5" step=".05" value="0">
+ <output id="delta">0.00 eV</output><button class="plain" id="zero">复位</button></div><p>平移仅供显示，不改变评分。需导入覆盖额外能区的理论谱。</p></details>
+ </section>
+ <section class="panel statsbox" id="labStats"></section>
+ <section class="panel" id="jobProgress" hidden></section>
+ <section class="panel" id="labScans" hidden></section></div>
+ <aside class="panel studioset">
+ <div class="row"><h2>实验设置</h2><button class="plain" id="pickSample">${icon('Search',16)} 选样</button></div>
  <label>实验名称<input id="labName" maxlength="112" value="${esc(p.name)}"></label>
- <label>材料体系${options('labMat','材料体系',[['FeO','FeO · Fe K 边'],['Pd','Pd · Pd K 边'],['custom','自定义材料']],p.material)}</label>
+ <label>材料体系${options('labMat','材料体系',[['FeO','FeO · Fe K 边'],['Pd','Pd · Pd K 边'],['custom',nominal?nominal.label:'自定义材料']],p.material)}</label>
  <div id="customsetup"></div>
- <div id="inputblock"></div>
- <label>计算方法${options('labMethod','计算方法',models.map(modelChoice),p.model)}</label>
- <div id="compute"></div>
- <details id="dataopts"><summary>导入与预处理</summary>
+ <section class="sourceSet"><div class="row"><b>实测谱</b>${inputFile('uploadExp','导入实验谱')}</div><div id="inputblock"></div></section>
+ <section class="sourceSet"><div class="row"><b>理论谱</b>${inputFile('uploadPred','导入理论谱')}</div>
+ <label id="methodLabel">${sample?'计算方法':'本机计算方法'}${options('labMethod','计算方法',models.map(modelChoice),p.model)}</label>
+ <div id="predblock"></div></section>
+ <details id="dataopts"><summary>导入列与文件格式</summary>
  <label>实验数据列${options('labFormat','实验数据列',[['mu','能量 (eV) · μ(E)'],['trans','能量 · I₀ · Iₜ'],['fluor','能量 · Iᶠ · I₀']],'mu')}</label>
  <label>理论数据列${options('theoryFmt','理论数据列',[['mu','能量 (eV) · μ(E)'],['xmu','FEFF xmu.dat · 第 1、4 列']],'mu')}</label>
- <p>接受 XDI、CSV 与空白分隔文件。能量严格递增，需覆盖标称边后 10 至 40 eV。</p>
- <button id="example" class="plain">${icon('Download')} 下载格式示例</button></details></section>
- <div class="resultspace"><section class="panel labchart"><div class="row"><h2>实验与理论</h2>${segments('labview',[['overlay','叠加'],['diff','残差'],['derivative','一阶导数']],'overlay')}</div>
- <div class="row files">${inputFile('uploadExp','导入实验谱')+inputFile('uploadPred','导入理论谱')}</div>
- <div id="labError" role="alert"></div>
- <div class="labPlot">${plotFrame()}</div>
- <div class="tools labfilters">${options('labAxis','能量轴',[['absolute','绝对能量 (eV)'],['relative','相对能量 (eV)']],axis)}
- ${options('labNorm','显示归一化',[['window','窗口均值'],['peak','峰高归一']],norm)}<button class="plain" id="exportCsv">${icon('Download')} 导出 CSV</button></div>
- <details class="tune"><summary>能量平移与灵敏度</summary><div class="tools"><input type="range" id="shift" min="-5" max="5" step=".05" value="0">
- <output id="delta">0.00 eV</output><button class="plain" id="zero">复位</button></div><p>平移仅作用于理论谱的显示。冻结窗口的评分保持原值。需要额外能区覆盖。</p></details>
- </section><section class="panel statsbox" id="labStats"></section>
- <section class="panel" id="jobProgress" hidden></section></div></div>
- <section class="panel related notebook"><div class="row"><h2>实验记录</h2><div class="tools"><button class="soft" id="exportStudy">${icon('FileDown')} 导出项目</button>${inputFile('openProject','导入项目','.json')}<button id="reportStudy" class="soft">生成实验报告 ${arrow}</button></div></div>
- <textarea id="labNotes" aria-label="实验记录" placeholder="记录样品批次、仪器条件、假设和待复核问题…" maxlength="15000" rows="4">${esc(p.notes||'')}</textarea>
- <p>项目保存在当前浏览器。个人分析不会进入公开排名。</p>
+ <p>同一材料可多选文件。支持 XDI、CSV 和空白分隔的文本，能量严格递增并覆盖标称 K 边后 10 至 40 eV。请自行核对样品身份。</p>
+ <button id="example" class="plain">${icon('Download')} 下载 FeO 示例</button></details><div id="compute"></div></aside>
+ </div>
+ <section class="panel related notebook instrumentNotes"><div class="row"><h2>实验记录</h2><div class="tools"><button class="soft" id="exportStudy">${icon('FileDown')} 导出项目</button>${inputFile('openProject','导入项目','.json')}<button id="reportStudy" class="soft">生成实验报告 ${arrow}</button></div></div>
+ <textarea id="labNotes" aria-label="实验记录" placeholder="记录样品批次、仪器条件、假设和待复核问题…" maxlength="15000" rows="3">${esc(p.notes||'')}</textarea>
+ <p id="labSaveState" role="status">草稿仅在当前标签页保留，保存项目后可在本机浏览器重新打开。</p>
  </section>`
- const alive=()=>!disposed&&main.dataset.tab==='lab'&&p===project&&$('#labName')===session
+ if(!sample)$$('.subnav a[href^="#spectra/"],.subnav a[href^="#samples/"]').forEach(a=>a.remove())
  const session=$('#labName')
+ const alive=()=>main.dataset.tab==='lab'&&p===project&&$('#labName')===session
  const err=e=>{if(alive())$('#labError').textContent=e?.message||e||''}
  const safe=fn=>async e=>{try{await fn(e)}catch(ex){err(ex)}}
- const updateName=()=>{p.name=$('#labName').value.trim()||'未命名实验';p.notes=$('#labNotes').value}
- const sync=()=>{updateName();if(store.save(p))msg('已保存到我的实验')}
- const preserve=()=>{
-  updateName()
-  if(!p.exp&&!p.pred&&!p.cif&&!p.notes)return
-  if(!store.save(p))throw Error('请先导出项目并清理浏览器存储空间。')
-  p.id=Date.now().toString()
+ const updateName=()=>{p.name=session.value.trim()||'未命名实验';p.notes=$('#labNotes').value}
+ const saveView=()=>{p.presentation={view,norm,axis,range,lo:viewport.lo,hi:viewport.hi,at:viewport.at}}
+ const draft=()=>{
+  if(!alive())return
+  updateName();saveView()
+  $('#labSaveState').textContent=labDrafts.save(p)?'草稿保留在本标签页。个人项目不会进入公开排名。':'浏览器存储空间不足，刷新前请导出项目。'
  }
- const detach=()=>{p.job=null;p.pred=null;p.siteNote='';p.flagged=false;$('#jobProgress').hidden=true}
- const reset=()=>{shift=0;$('#shift').value=0;$('#delta').textContent='0.00 eV';renderLab()}
+ const sync=()=>{draft();if(store.save(p)){labDrafts.saved(p.id);msg('已保存到我的实验');$('#labSaveState').textContent='已保存至当前浏览器。'}else msg('浏览器空间不足，请导出项目文件。')}
+ viewport.onzoom=draft
+ const preserve=()=>{
+  updateName();saveView()
+  if(!labDrafts.save(p,false))msg('草稿暂存在本页内存中，刷新前请导出。')
+  history.replaceState(null,'','#lab/project/'+p.id)
+ }
+ const branch=()=>{
+  draft()
+  p.id=labDrafts.id()
+  history.pushState(null,'','#lab/project/'+p.id)
+ }
+ const change=next=>{
+  if(!alive())return
+  preserve()
+  project=next
+  history.pushState(null,'','#lab/project/'+next.id)
+  labDrafts.save(next);studio();window.scrollTo(0,0)
+ }
+ const detach=()=>{p.job=null;p.pred=null;p.predName='';p.others=[];p.compare='';p.siteNote='';p.flagged=false;$('#jobProgress').hidden=true}
+ const reset=()=>{shift=0;$('#shift').value=0;$('#delta').textContent='0.00 eV';draft();renderLab()}
+ const entries=kind=>[{name:p[kind+'Name'],rows:p[kind],baseline:kind==='exp'&&p.baseline},...(kind==='exp'?p.peers:p.others)]
+ function choose(kind,i){
+  if(!i)return
+  const key=kind==='exp'?'peers':'others'
+  const a=entries(kind),[s]=a.splice(i,1)
+  p[kind]=s.rows;p[kind+'Name']=s.name;p[key]=a
+  if(kind==='exp')p.baseline=s.baseline
+  else p.job=null
+  inputs();reset()
+ }
  function inputs(){
-  const sample=systems[p.material]
-  $('#inputblock').innerHTML=`<div class="inset"><div class="row"><b>实验谱</b>${p.exp?'<button id="unload" class="plain">移除</button>':''}</div>
-  ${p.exp?'<p>'+esc(p.expName)+' · '+p.exp.length+' 点</p><label class="inline"><input id="pre" type="checkbox" '+(p.baseline?'checked':'')+'> 扣除线性边前背景</label>':sample?options('labScan','实验谱',[['mean','全部实测均值'],...sample.scans.map(s=>[s.id,s.station+' · '+s.date])],p.scan):'<p>可先导入实验谱或计算理论谱。</p>'}</div>
-  ${p.pred?`<div class="inset"><div class="row"><b>理论谱</b><button class="plain" id="unloadPred">移除</button></div><p>${esc(p.predName)} · ${p.pred.length} 点</p></div>`:''}`
-  if($('#labScan'))$('#labScan').onchange=e=>{p.scan=e.target.value;renderLab()}
-  if($('#pre'))$('#pre').onchange=e=>{p.baseline=e.target.checked;renderLab()}
-  if($('#unload'))$('#unload').onclick=()=>{p.exp=null;p.baseline=false;inputs();reset()}
-  if($('#unloadPred'))$('#unloadPred').onclick=()=>{detach();inputs();reset()}
+  const select=(kind,key,label)=>options(key,label,entries(kind).map((s,i)=>[String(i),s.name]),'0')
+  $('#inputblock').innerHTML=p.exp?`${select('exp','labScan','实测谱')}<div class="row"><span>${p.peers.length+1} 条导入</span><button id="unload" class="plain">移除导入</button></div><label class="inline"><input id="pre" type="checkbox" ${p.baseline?'checked':''}> 扣除线性边前背景</label>`:
+   sample?options('labScan','实测谱',[['mean',sample.scans.length+' 条实测均值'],...sample.scans.map(s=>[s.id,s.station+' · '+s.date])],p.scan):
+   '<p>可多选同一材料的多次扫描。</p>'
+  $('#methodLabel').hidden=!runner&&(!sample||!!p.pred)
+  const publicMethods=sample?models.filter(m=>p.pred||m.id!==p.model).map(modelChoice):[]
+  const compare=sample||p.pred?`<label>对照方法${options('compareModel','对照方法',[['','添加另一种方法'],['flat','恒定谱 · μ = 1'],...publicMethods],p.compare)}</label>`:''
+  $('#predblock').innerHTML=(p.pred?`${select('pred','labPred','理论谱')}<div class="row"><span>${p.others.length+1} 条导入</span><button class="plain" id="unloadPred">移除导入</button></div>`:
+   sample?'':'<p>导入计算结果即可与实测对照。</p>')+compare
+  if($('#labScan'))$('#labScan').onchange=e=>{if(p.exp)choose('exp',+e.target.value);else{p.scan=e.target.value;draft();renderLab()}}
+  if($('#labPred'))$('#labPred').onchange=e=>choose('pred',+e.target.value)
+  if($('#compareModel'))$('#compareModel').onchange=e=>{p.compare=e.target.value;reset()}
+  if($('#pre'))$('#pre').onchange=safe(e=>{try{if(e.target.checked)grid(p.exp,p.edge,true)}catch(ex){e.target.checked=false;throw ex}p.baseline=e.target.checked;reset()})
+  if($('#unload'))$('#unload').onclick=()=>{branch();p.exp=null;p.expName='';p.peers=[];p.baseline=false;inputs();reset()}
+  if($('#unloadPred'))$('#unloadPred').onclick=()=>{branch();detach();inputs();reset()}
  }
  function renderLab(){
   if(!alive())return
   err('')
-  const box=$('.labPlot'),stats=$('#labStats')
-  const v=byId(p.model),sample=systems[p.material]
-  const scan=sample?.scans.find(t=>t.id===p.scan)
-  const theory=p.pred||sample&&fromGrid(v.systems[p.material].mu,p.edge)
-  const exp=p.exp||sample&&fromGrid(scan?.mu||average(sample.scans.map(s=>s.mu)),p.edge)
-  const peak=norm==='peak'
-  last=null;$('#exportCsv').disabled=true;draw=null
-  try{
-   if(!exp&&!theory)throw Error('选择已有标准样，或导入个人数据。')
-   const x=exp&&grid(exp,p.edge,p.baseline),y=theory&&grid(theory,p.edge)
-   const lines=[]
-   const observed=exp&&grid(exp,p.edge,p.baseline,0,peak)
-   let simulated=null
-   if(theory){
-    try{simulated=grid(theory,p.edge,false,shift,peak)}
-    catch(ex){if(!shift)throw ex;err(ex);simulated=grid(theory,p.edge,false,0,peak);shift=0;$('#shift').value=0;$('#delta').textContent='0.00 eV'}
-   }
-   if(view==='diff'){
-    if(!observed||!simulated)throw Error('残差分析需要实验谱和理论谱。')
-    lines.push(['理论 − 实验',simulated.map((v,i)=>v-observed[i])])
-   }else{
-    if(observed)lines.push([p.exp?'导入实验':scan?scan.station+' · '+scan.date:'实验均值',observed])
-    if(simulated)lines.push([p.pred?p.predName:display(v),simulated])
-    if(view==='derivative')for(const pair of lines){
-     const a=pair[1]
-     pair[1]=a.map((_,i)=>{const lo=Math.max(0,i-1),hi=Math.min(120,i+1);return (a[hi]-a[lo])/(.25*(hi-lo))})
-    }
-   }
-   box.innerHTML=plotFrame()
-   draw=()=>plot(lines,axis==='absolute'?p.edge:0)
-   draw()
-   const values=x&&y?metrics(x,y):null
-   last={x,y,lines,values}
-   $('#exportCsv').disabled=false
-   stats.innerHTML=`<div class="row"><h2>固定能轴误差</h2>${tag('个人实验','light')}</div>`+
-   (values?`<div class="labnumbers">${[['MAE',values.mae],['RMSE',values.rmse],['重心误差 (eV)',values.centroid]].map(([label,n])=>`<div><span>${label}</span><strong>${fmt(n,5)}</strong></div>`).join('')}</div>`:'')+
-   `<p>${values?(p.exp||scan?'与所选单条实测谱比较。':'与实验均值比较。排行榜先逐条计算误差，再求平均。'):'补齐另一条谱即可计算误差。'} 标称边后 +10 至 +40 eV，窗口均值归一。</p>
-   ${p.pred&&p.siteNote?`<p class="siteFoot">${esc(p.siteNote)}</p>`:''}
-   ${p.pred&&p.flagged&&!p.job?'<p class="warnbox notice">计算日志含浮点标记，需复核数值稳定性。</p>':''}
-   ${sample&&!p.pred&&!p.exp?`<div class="tools"><a href="#reality/${v.id}/${v.id==='M05'?'M07':'M05'}/${p.material}">查看逐条评分 ${arrow}</a><a href="#architectures/${v.architecture}/${v.id}/response?${p.material}">查看计算图 ${arrow}</a></div>`:''}`
-  }catch(ex){
-   box.innerHTML=`<div class="emptyplot">${icon('ChartSpline',46)}<p>${esc(ex.message)}</p></div>`
-   stats.innerHTML='<h2>待分析</h2><p>导入实验数据和理论结果后，计算固定能轴误差。</p>'
+  const box=$('.labPlot'),stats=$('#labStats'),table=$('#labScans')
+  const primary=byId(p.model),peak=norm==='peak'
+  last=null;draw=null;table.hidden=true;table.innerHTML=''
+  $('#labRange').hidden=true;$('#exportCsv').disabled=true
+  const hasExp=!!(sample||p.exp),hasPred=!!(sample||p.pred)
+  $('[data-labview="diff"]').disabled=!hasExp||!hasPred
+  if(view==='diff'&&(!hasExp||!hasPred)){view='overlay';togglePress('labview',view)}
+  function diagnose(text){
+   const needEdge=(hasExp||hasPred)&&!p.edge
+   const button=needEdge?'填写边能量':'导入实测'
+   box.innerHTML=`<div class="instrumentBlank">${icon('ChartSpline',40)}<h3>${esc(text)}</h3>
+    <div class="tools"><button class="soft" id="pickHere">公开样品</button><button class="primary" id="importHere">${icon(needEdge?'Activity':'Upload',16)} ${button}</button></div></div>`
+   $('#pickHere').onclick=()=>$('#pickSample').click()
+   $('#importHere').onclick=()=>needEdge?$('#labEdge').focus():$('#uploadExp').click()
+   stats.hidden=true
   }
+  if(!hasExp&&!hasPred)return diagnose('导入实验谱或理论谱，开始对照')
+  try{
+   const scans=(p.exp?entries('exp').map((s,i)=>({...s,id:'scan-'+i,label:s.name})):
+    sample?sample.scans.map(s=>({id:s.id,label:s.station,date:s.date,rows:fromGrid(s.mu,p.edge),baseline:false})):[])
+   const selected=p.exp?scans[0]:scans.find(s=>s.id===p.scan)
+   const scanTitle=selected?selected.label+(selected.date?' · '+selected.date:''):'实测均值'
+   const data=selected||sample&&{rows:fromGrid(average(sample.scans.map(s=>s.mu)),p.edge),baseline:false}
+   const x=data&&grid(data.rows,p.edge,data.baseline)
+   const modelSeries=v=>({name:display(v),rows:fromGrid(v.systems[p.material].mu,p.edge)})
+   const theories=p.pred?entries('pred'):sample?[modelSeries(primary)]:[]
+   if(theories.length&&p.compare==='flat')theories.splice(1,0,{name:'恒定谱 · μ = 1',rows:fromGrid(Array(121).fill(1),p.edge),flat:true})
+   else if(sample&&byId(p.compare)&&(p.pred||p.compare!==p.model))theories.splice(1,0,modelSeries(byId(p.compare)))
+   const y=theories[0]&&grid(theories[0].rows,p.edge)
+   const compare=theories.slice(0,5)
+   const values=x&&y?metrics(x,y):null
+   const obs=data&&grid(data.rows,p.edge,data.baseline,0,peak)
+   const transform=a=>view!=='derivative'?a:a.map((_,i)=>{const l=Math.max(0,i-1),h=Math.min(120,i+1);return (a[h]-a[l])/(.25*(h-l))})
+   const shorten=name=>name.length<=29?name:name.slice(0,26)+'…'
+   const lines=[]
+   if(obs&&view!=='diff')lines.push({name:scanTitle,label:shorten(scanTitle),short:'实测',y:transform(obs),color:'#51e5c5'})
+   if(shift){
+    try{for(const t of compare)if(!t.flat)grid(t.rows,p.edge,false,shift,peak)}
+    catch(ex){err('理论谱没有覆盖平移后的完整能窗，已恢复原始能轴。');shift=0;$('#shift').value=0;$('#delta').textContent='0.00 eV'}
+   }
+   const comparisons=theories.map(t=>{
+    const theory=grid(t.rows,p.edge)
+    return {name:t.name,y:theory,values:x?metrics(x,theory):null}
+   })
+   compare.forEach((t,i)=>{
+    const sim=grid(t.rows,p.edge,false,t.flat?0:shift,peak)
+    const diff=view==='diff'
+    lines.push({name:t.name,label:(diff?'Δ ':'')+shorten(t.name),short:t.flat?(diff?'Δ恒定':'恒定谱'):(diff?'Δ':'理论')+(i?i+1:''),y:diff?sim.map((v,j)=>v-obs[j]):transform(sim),
+     color:['#ffbf73','#bab3ff','#fa8eb7','#8fc8ff','#efff90'][i],dash:['7 4','3 4','11 4 3 4','5 3','2 2'][i]})
+   })
+   const records=scans.map(s=>{
+    const a=grid(s.rows,p.edge,s.baseline)
+    return {...s,y:a,shown:transform(grid(s.rows,p.edge,s.baseline,0,peak)),mae:y?metrics(a,y).mae:null,flat:mean(a.map(val=>Math.abs(val-1)))}
+   })
+   const showPeers=records.length>1&&view!=='diff'
+   $('#labRange').hidden=!showPeers
+   const peers=showPeers&&range!=='none'?records.map(r=>({y:r.shown})):[]
+   if(!$('#plot'))box.innerHTML=instrumentFrame()
+   draw=()=>instrumentPlot(lines,peers,range==='range',axis==='absolute'?p.edge:0,view,viewport)
+   draw()
+   last={x,y,lines,values,comparisons,records,scanTitle}
+   saveView()
+   $('#exportCsv').disabled=false
+   stats.hidden=false
+   const flat=x&&mean(x.map(val=>Math.abs(val-1)))
+   const small=values?`<div class="labnumbers">${[['MAE',values.mae],['RMSE',values.rmse],['重心差 (eV)',values.centroid],['恒定谱 MAE',flat]].map(([label,n])=>`<div><span>${label}</span><strong>${fmt(n,5)}</strong></div>`).join('')}</div>`:''
+   const all=records.length>1&&y?mean(records.map(r=>r.mae)):null
+   const compareRows=values&&comparisons.length>1?`<div class="methodCompare">${comparisons.map((c,i)=>{
+    const max=Math.max(...comparisons.map(row=>row.values.mae))||1
+    return `<div><span>${esc(c.name)}</span><div><i style="width:${100*c.values.mae/max}%;background:${i?'#8683d2':'#b9681f'}"></i></div><b>${fmt(c.values.mae,5)}</b></div>`
+   }).join('')}${comparisons.length>5?'<p>主图显示前五条理论谱，表中列出所有方法的误差。</p>':''}</div>`:''
+   const loses=records.filter(r=>r.mae!==null&&r.mae>r.flat+1e-10).length
+   const diagnostic=values&&loses?`<button id="flatCheck" class="plain" aria-pressed="${p.compare==='flat'}">${icon('Activity',16)} ${loses} / ${records.length} 条扫描中，恒定谱误差更小 <span>${p.compare==='flat'?'移除对照':'叠加对照'} ${arrow}</span></button>`:''
+   const details=sample&&!p.pred&&!p.exp?`<div class="tools"><a href="#reality/${primary.id}/${primary.id==='M05'?'M07':'M05'}/${p.material}">逐条评分 ${arrow}</a><a href="#architectures/${primary.architecture}/${primary.id}/response?${p.material}">计算图 ${arrow}</a></div>`:''
+   stats.innerHTML=`<div class="row"><h2>固定能轴误差</h2>${details}</div>${small}${compareRows}${diagnostic}
+    <p>${values?(selected?'所选扫描':'实测均值')+' · +10 至 +40 eV · 窗口均值归一。':'补齐另一条谱即可计算误差。'}${all===null?'':' 逐条 MAE 均值 '+fmt(all,5)+'。'}</p>
+    ${p.pred&&p.siteNote?`<p class="siteFoot">${esc(p.siteNote)}</p>`:''}
+    ${p.pred&&p.flagged&&!p.job?'<p class="warnbox notice">计算日志含浮点标记，需复核数值稳定性。</p>':''}`
+   if($('#flatCheck'))$('#flatCheck').onclick=()=>{p.compare=p.compare==='flat'?'':'flat';inputs();reset();$('#plot')?.scrollIntoView({block:'nearest'})}
+   table.hidden=records.length<2
+   if(!table.hidden){
+    table.innerHTML=instrumentTable(records,selected?.id)
+    $$('#labScans tbody tr').forEach(row=>row.onclick=e=>{if(!e.target.closest('button'))row.querySelector('button').click()})
+    bind('inspect',i=>{
+     if(p.exp)choose('exp',+i)
+     else{p.scan=records[i].id;inputs();draft();renderLab()}
+     $('#plot')?.scrollIntoView({block:'nearest'})
+    })
+   }
+  }catch(ex){diagnose(ex.message)}
  }
  function loadFile(k,fn){
   const input=$('#'+k)
@@ -212,40 +330,73 @@ function studio(id,material,source){
    const file=input.files[0]
    if(!file)return
    input.value=''
-   if(file.size>6000000)throw Error('单个文件最大 6 MB。')
+   if(file.size>(k==='openProject'?64000000:6000000))throw Error('文件过大，请精简后再试。')
    const text=await file.text()
    if(alive())await fn(text,file.name)
   })
  }
- function useExp(text,name){
-  const d=readSpectrum(text,$('#labFormat').value)
-  if(p.exp)preserve()
-  if(p.material==='custom'&&p.absorber){
-   const element=text.match(/^#\s*Element.symbol:\s*([A-Za-z]+)/im)?.[1]
-   if(element&&element!==p.absorber)throw Error('实验元素与吸收位点不一致。')
-  }
-  p.exp=d.rows;p.expName=name+(d.kind==='fluor'?' · Iᶠ / I₀':d.kind==='trans'?' · ln(I₀ / Iₜ)':'')
-  if(p.material==='custom'&&d.edge&&!job){p.edge=d.edge;$('#labEdge').value=d.edge}
-  p.baseline=!!d.edge&&d.rows[0][0]<=p.edge-75
-  inputs();reset()
+ function importSpectra(key,kind){
+  const input=$('#'+key),exp=kind==='exp'
+  let version=0
+  input.onchange=safe(async()=>{
+   const files=[...input.files]
+   input.value=''
+   if(!files.length)return
+   if(files.length>32||files.some(f=>f.size>6000000)||files.reduce((n,f)=>n+f.size,0)>24000000)throw Error('每次最多 32 条、单个文件 6 MB、合计 24 MB。')
+   const pass=++version,format=$(exp?'#labFormat':'#theoryFmt').value
+   const texts=await Promise.all(files.map(f=>f.text()))
+   if(!alive()||version!==pass)return
+   let edge=p.edge,element=p.absorber
+   const imported=texts.map((text,i)=>{
+    const name=files[i].name
+    try{
+     const d=readSpectrum(text,!exp&&/xmu\.dat$/i.test(name)?'xmu':format)
+     const symbol=text.match(/^#\s*Element\.symbol:\s*([A-Za-z]+)/im)?.[1]
+     const shell=text.match(/^#\s*Element\.edge:\s*(\S+)/im)?.[1]
+     if(shell&&shell.toUpperCase()!=='K')throw Error('仅支持 K 边。')
+     if(symbol&&!/^[A-Z][a-z]?$/.test(symbol)||symbol&&element&&symbol!==element)throw Error('吸收元素与当前材料不一致。')
+     if(d.edge&&!Number.isFinite(d.edge)||d.edge&&d.edge>200000)throw Error('边能量无效。')
+     element=element||symbol||''
+     edge=edge||d.edge||0
+     return {name:name+(d.kind==='fluor'?' · Iᶠ / I₀':d.kind==='trans'?' · ln(I₀ / Iₜ)':''),rows:d.rows,baseline:!!(exp&&d.edge&&d.rows[0][0]<=edge-75)}
+    }catch(ex){throw Error(name+' · '+ex.message)}
+   })
+   if(edge){
+    const existing=[...(p.exp?entries('exp'):[]),...(p.pred?entries('pred'):[])]
+    for(const s of [...existing,...imported])grid(s.rows,edge,s.baseline)
+   }
+   const old=p[kind]?entries(kind):[]
+   if(imported.length+old.length>32)throw Error('单个项目每类最多 32 条光谱。请保存当前项目后新建。')
+   if(!exp)detach()
+   const first=imported.shift()
+   p[kind]=first.rows;p[kind+'Name']=first.name
+   p[exp?'peers':'others']=[...imported,...old]
+   if(exp)p.baseline=first.baseline
+   p.absorber=element;p.edge=edge
+   if($('#labEdge'))$('#labEdge').value=edge||''
+   inputs();reset()
+  })
  }
- loadFile('uploadExp',useExp)
- loadFile('uploadPred',(text,name)=>{
-  const rows=readSpectrum(text,/xmu\.dat$/i.test(name)?'xmu':$('#theoryFmt').value).rows
-  if(p.pred)preserve()
-  detach();p.pred=rows;p.predName=name;inputs();reset()
- })
- loadFile('openProject',text=>{const loaded=validateProject(JSON.parse(text));preserve();project=loaded;studio()})
- $('#labMat').onchange=safe(e=>{preserve();project=newStudy(byId(p.model),e.target.value);studio()})
+ importSpectra('uploadExp','exp')
+ importSpectra('uploadPred','pred')
+ loadFile('openProject',text=>change(validateProject(JSON.parse(text))))
+ $('#labMat').onchange=safe(e=>change(newStudy(byId(p.model),e.target.value)))
+ $('#pickSample').onclick=()=>chooseInstrumentSample(p.model,preserve)
  $('#labMethod').onchange=safe(e=>{
-  preserve()
-  p.model=e.target.value;detach()
-  if($('#localOpen'))$('#localOpen').href='http://127.0.0.1:8789/#lab/'+p.model+'/'+p.material
-  if(p.material!=='custom')$('#labName').value=p.name=p.material+' · '+titleOf(p.model)
-  S.active=p.model;inputs();reset()
+  p.model=e.target.value
+  if(!p.pred&&p.job)detach()
+  if(p.model===p.compare)p.compare=''
+  S.active=p.model
+  if(!p.pred&&sample&&session.value.startsWith(p.material+' · '))session.value=p.material+' · '+titleOf(p.model)
+  inputs();reset()
+  for(const a of $$('.subnav a')){
+   if(a.hash.startsWith('#spectra/'))a.href='#spectra/'+p.model+'/'+p.material
+   if(a.hash.startsWith('#samples/'))a.href='#samples/'+p.material+'/'+p.model
+  }
  })
- session.oninput=$('#labNotes').oninput=updateName
+ session.oninput=$('#labNotes').oninput=draft
  $('#saveStudy').onclick=sync
+ $('#labRange').onchange=e=>{range=e.target.value;renderLab();draft()}
  $('#labHandoff').onclick=()=>{
   if(!last?.values)return msg('请先准备可比较的实验谱和理论谱。')
   updateName()
@@ -254,7 +405,7 @@ function studio(id,material,source){
   const command=['在本地进入 calculation 目录，复核同一项目。只在有权限的本机读取 project.json，切勿上传项目、谱、标识、笔记或路径。',
   'python3 -B tools/build.py','python3 -B tools/ofp.py inspect project.json',
   '报告固定能轴的 MAE、RMSE、重心误差、恒定谱对照和数值告警。不要套用显示平移，不把单谱结果当作全组成绩。',
-  imported?'含个人输入。只用本地数据完成核对。':`公开参考为 ${p.material} K 边和 ${display(which)}，同时参照 window-control。`].join('\n')
+  imported?'含个人输入。只用本地数据完成核对。':`公开参考为 ${p.material} 的 ${p.absorber} K 边和 ${display(which)}，同时参照 window-control。`].join('\n')
   pop('复算与投稿',`<p>固定能轴 · MAE ${fmt(last.values.mae,5)}　恒定谱 ${fmt(flat,5)}</p>
   <p>下载文件含本机输入与实验笔记，仅用于本地复算。复制的任务不会包含原始数据或文件名。</p>
   <div class="tools"><button class="soft" id="privateProject">${icon('Download')} 下载本机项目</button><button class="primary" id="copyLocal">${icon('Copy')} 复制给 Agent</button></div>
@@ -264,40 +415,58 @@ function studio(id,material,source){
   <a href="#research/window-control">查看公开对照 ${arrow}</a></div>`)
   $('#privateProject').onclick=()=>save(p,'project')
   $('#copyLocal').onclick=()=>copyToAgent(command)
-  $('#toProposal').onclick=e=>{if(!store.save(p)){e.preventDefault();msg('请先保存或导出本机项目。')}}
+  $('#toProposal').onclick=e=>{draft()}
  }
- $('#exportStudy').onclick=()=>{updateName();save(p,'XAS-project-'+p.id)}
+ $('#exportStudy').onclick=()=>{updateName();saveView();save(p,'XAS-project-'+p.id)}
  $('#reportStudy').onclick=()=>{
   updateName()
   if(!last?.values)return msg('请先准备实验和理论两条光谱。')
   const m=last.values
-  const method=p.pred?p.predName:display(byId(p.model))
+  const method=last.comparisons[0].name
   const record=['# '+p.name,'', '**个人分析 · 未进入公开评分**','',
-   '实测谱　'+(p.exp?p.expName:p.material+(p.scan==='mean'?' · 平均实测谱':' · '+p.scan)),
+   '实测谱　'+last.scanTitle,
    '','理论谱　'+method,p.siteNote||'','','标称 K 边 '+p.edge+' eV，固定 +10 至 +40 eV。每 0.25 eV 采样一次，窗口均值归一。'+(p.baseline?'实验谱已扣除线性边前背景。':''),
    '','| MAE | RMSE | 重心误差 (eV) |','|---:|---:|---:|','| '+[m.mae,m.rmse,m.centroid].map(x=>fmt(x,6)).join(' | ')+' |',
+   '', '恒定谱 MAE　'+fmt(mean(last.x.map(v=>Math.abs(v-1))),6),
+   ...(last.comparisons.length>1?['','## 理论方法与所选实测的 MAE',...last.comparisons.map(c=>'- '+c.name+'　'+fmt(c.values.mae,6))]:[]),
+   ...(last.records.length>1?['','## 所选理论的逐条 MAE',...last.records.map(c=>'- '+c.label+' '+(c.date||'')+'　'+fmt(c.mae,6))]:[]),
    '',p.flagged?'计算日志出现浮点标记，需独立复核。':'',p.notes].join('\n')
   pop('实验报告',`<p class="noteprose">${esc(record)}</p><div class="tools"><button class="primary" id="downloadReport">下载 Markdown</button><a href="#community/write">社区投稿须知与编辑 ${arrow}</a></div>`)
   $('#downloadReport').onclick=()=>dlText('XAS-report-'+p.id+'.md',record,'text/markdown')
  }
  $('#example').onclick=()=>dlText('FeO-example.csv','energy_eV,mu\n'+fromGrid(systems.FeO.scans[0].mu,7112).map(r=>r.join(',')).join('\n'),'text/csv')
- $('#fresh').onclick=safe(()=>{preserve();project=newStudy(byId('M05'),'FeO');studio()})
+ $('#fresh').onclick=safe(()=>change(newStudy(byId(p.model),'custom')))
  $('#exportCsv').onclick=()=>{
   if(!last)return
-  const header=['energy_eV','experimental','calculated','calculated_minus_experimental']
-  dlText('XAS-'+p.id+'.csv',header.join(',')+'\n'+Array.from({length:121},(_,i)=>[p.edge+10+i/4,last.x?.[i]??'',last.y?.[i]??'',last.x&&last.y?last.y[i]-last.x[i]:''].join(',')).join('\n'),'text/csv')
+  const extra=[...last.comparisons.slice(1).map((s,i)=>['calculated_'+(i+2),s.y]),...last.records.map((s,i)=>['scan_'+(i+1),s.y])]
+  const header=['energy_eV','experimental','calculated','calculated_minus_experimental',...extra.map(s=>s[0])]
+  dlText('XAS-'+p.id+'.csv',header.join(',')+'\n'+Array.from({length:121},(_,i)=>[p.edge+10+i/4,last.x?.[i]??'',last.y?.[i]??'',last.x&&last.y?last.y[i]-last.x[i]:'',...extra.map(s=>s[1][i])].join(',')).join('\n'),'text/csv')
  }
- bind('labview',k=>{view=k;togglePress('labview',k);renderLab()})
- $('#labAxis').onchange=e=>{axis=e.target.value;renderLab()}
- $('#labNorm').onchange=e=>{norm=e.target.value;renderLab()}
+ bind('labview',k=>{view=k;togglePress('labview',k);renderLab();draft()})
+ $('#labAxis').onchange=e=>{axis=e.target.value;renderLab();draft()}
+ $('#labNorm').onchange=e=>{norm=e.target.value;renderLab();draft()}
  $('#shift').oninput=e=>{shift=+e.target.value;$('#delta').textContent=fmt(shift,2)+' eV';renderLab()}
  $('#zero').onclick=reset
  $('#projectList').onclick=safe(async()=>{
-  const entries=store.read()
-  pop('我的实验',`<div class="saved">${entries.map((o,i)=>`<div class="row"><button class="plain" data-open="${i}">${esc(o.name)} ${arrow}</button><button class="iconbtn" data-remove="${i}" aria-label="删除保存的实验">${icon('Trash2')}</button></div>`).join('')||'<p>还没有保存的项目。</p>'}</div>${local?'<div class="tools"><a href="#lab/example/co3o4">Co₃O₄ 多位点合成</a><a href="#lab/example/co3o4-single">单个位点对照</a></div>':''}<div id="joblist"></div>`)
-  bind('open',i=>{project=entries[i];modal.close();studio()})
+  const entries=store.read(),drafts=labDrafts.drafts()
+  const recent=drafts.length?`<h3>本标签页的草稿</h3><div class="saved labRecent">${drafts.map((o,i)=>`<div class="row"><button class="plain" data-resume="${i}">${esc(o.name)} ${arrow}</button><button class="iconbtn" data-forgetdraft="${i}" aria-label="移除草稿">${icon('Trash2')}</button></div>`).join('')}</div>`:''
+  pop('我的实验',`<h3>本机保存</h3><div class="saved">${entries.map((o,i)=>`<div class="row"><button class="plain" data-open="${i}">${esc(o.name)} ${arrow}</button><button class="iconbtn" data-remove="${i}" aria-label="删除保存的实验">${icon('Trash2')}</button></div>`).join('')||'<p>还没有保存的项目。</p>'}</div>${recent}${local?'<div class="tools"><a href="#lab/example/co3o4">Co₃O₄ 多位点合成</a><a href="#lab/example/co3o4-single">单个位点对照</a></div>':''}<div id="joblist"></div>`)
+  bind('resume',i=>{
+   const saved=labDrafts.get(drafts[i].id)
+   if(!saved)return msg('该草稿已过期。')
+   modal.close();change(saved)
+  })
+  bind('forgetdraft',(i,el)=>{
+   if(el.dataset.confirm!=='yes'){el.dataset.confirm='yes';el.textContent='确认移除';el.className='soft';return}
+   labDrafts.forget(drafts[i].id);el.parentElement.remove()
+  })
+  bind('open',i=>{
+   const found=entries[i]
+   const duplicate=drafts.some(d=>d.id===found.id)
+   modal.close();change(duplicate?{...found,id:labDrafts.id()}:found)
+  })
   bind('remove',(i,el)=>{if(el.dataset.confirm!=='yes'){el.dataset.confirm='yes';el.textContent='确认删除';el.className='soft';return}
-   store.remove(entries[i].id);el.parentElement.remove()})
+   store.remove(entries[i].id);if(!drafts.some(d=>d.id===entries[i].id))labDrafts.forget(entries[i].id);el.parentElement.remove()})
   $$('#modal a').forEach(a=>a.onclick=()=>modal.close())
   if(runner){
    const jobs=await jobAPI('history')
@@ -308,8 +477,8 @@ function studio(id,material,source){
     const saved=store.read().find(o=>o.job===t.id)
     const {cif}=saved?{}:await jobAPI('recover',{id:t.id})
     if(!alive())return
-    project=saved||{...newStudy(byId(t.model),t.material),edge:t.edge,job:t.id,name:t.name,site:t.site,cif,absorber:t.absorber,weighted:!!t.batch?.length}
-    modal.close();studio()
+    const next=saved||{...newStudy(byId(t.model),t.material),edge:t.edge,job:t.id,name:t.name,site:t.site,cif,absorber:t.absorber,weighted:!!t.batch?.length}
+    modal.close();change(next)
    }))
   }
  })
@@ -336,18 +505,22 @@ function studio(id,material,source){
    <p>${sites.map(s=>esc(s.label)+' × '+s.count).join('　')}<br>计算全部位点后按截面加权。</p>`:''}
    ${sites.length>1&&!p.weighted?'<p class="siteFoot">单个位点的理论谱仅供诊断，不能代表整份样品。</p>':''}`
   if($('#weighted'))$('#weighted').onchange=safe(async e=>{
-   preserve();p.weighted=e.target.checked;detach();inputs();reset();await previewCif()
+   if(p.pred)branch()
+   p.weighted=e.target.checked;detach();inputs();reset();await previewCif()
   })
   $('#absorber').onchange=safe(async e=>{
-   preserve()
-   p.site=+e.target.value;p.weighted=false;detach()
-   if(info.sites[p.site].element!==p.absorber){p.edge=0;$('#labEdge').value='';p.exp=null}
+   const site=+e.target.value,absorber=info.sites[site].element
+   if(absorber!==p.absorber){
+    return change({...newStudy(byId(p.model),'custom'),name:absorber+' K 边',cif:p.cif,absorber,site})
+   }
+   if(p.pred)branch()
+   p.site=site;p.weighted=false;detach()
    inputs();reset();await previewCif()
   })
   updateButton()
  }
  const activeTask=(value)=>{
-  const ids=['labName','labMethod','labMat','labEdge','absorber','weighted','structure','uploadExp','atlasSample','fresh','uploadPred','openProject','projectList']
+  const ids=['labName','labMethod','labMat','labEdge','absorber','weighted','structure','uploadExp','atlasSample','fresh','uploadPred','openProject','projectList','pickSample','labPred','unloadPred']
   for(const k of ids)if($('#'+k))$('#'+k).disabled=value
   updateButton()
  }
@@ -390,10 +563,9 @@ function studio(id,material,source){
   const custom=p.material==='custom'
   const origin=runner?'<div id="atlasSlot"></div>':''
   $('#customsetup').innerHTML=origin+(custom?`<label>标称 K 边 (eV)<input type="number" min="50" step="any" id="labEdge" value="${p.edge||''}" placeholder="请填写绝对边能量"></label><div id="cifbox"></div>`:'')
-  if(custom)$('#labEdge').oninput=e=>{p.edge=+e.target.value;updateButton();renderLab()}
+  if(custom)$('#labEdge').oninput=e=>{p.edge=+e.target.value;updateButton();draft();renderLab()}
   if(!runner){
-   $('#compute').innerHTML=`<a class="primary wide" href="http://127.0.0.1:8789/#lab/${p.model}/${p.material}" id="localOpen">打开本机 FEFF ${out}</a>
-    <details><summary>如何运行新计算</summary><p>本页可直接导入实验谱和理论谱并评分。要执行新计算，请启动本机服务。切换环境前先导出私人项目。</p><a href="${docs}workbench.md">启动说明 ${out}</a></details>`
+   $('#compute').innerHTML=`<details><summary>本机 FEFF 计算</summary><p>网页直接分析光谱。要从结构计算，请先导出项目并启动本机服务。</p><a href="${docs}workbench.md">本机配置说明 ${out}</a></details>`
    return
   }
   $('#compute').innerHTML=`<button class="primary wide" id="runFeff" disabled>${icon('Play')} 运行 FEFF10</button><div class="labstatus" id="ready">检查本机运行环境…</div>`
@@ -415,8 +587,8 @@ function studio(id,material,source){
     if(index<0)throw Error('无法定位吸收元素。')
     if(!alive()||e.target.value!==sample.id)return
     preserve()
-    project={...newStudy(byId(p.model),'custom'),name:sample.name+' · '+sample.element+' K',exp:d.rows,edge:d.edge||0,baseline:true,expName:sample.name+' · 实测',cif:raw.cif,site:index,absorber:sample.element}
-    studio()
+    const next={...newStudy(byId(p.model),'custom'),name:sample.name+' · '+sample.element+' K',exp:d.rows,edge:d.edge||0,baseline:!!(d.edge&&d.rows[0][0]<=d.edge-75),expName:sample.name+' · 实测',cif:raw.cif,site:index,absorber:sample.element}
+    change(next)
    })
   }
   if(custom&&status.cif){
@@ -426,7 +598,7 @@ function studio(id,material,source){
     if(!alive())return
     const index=cifInfo.sites.findIndex(s=>s.element===p.absorber)
     if(p.absorber&&index<0)throw Error('结构中找不到 '+p.absorber+'，请核对材料或新建实验。')
-    preserve()
+    if(p.pred||p.cif)branch()
     p.cif=text;p.site=Math.max(0,index);p.weighted=false;detach();inputs();reset()
     $('#sitebox').innerHTML=''
     await previewCif()
@@ -436,7 +608,7 @@ function studio(id,material,source){
    updateName();err('')
    job={};activeTask(true)
    try{
-    if(p.pred)preserve()
+    if(p.pred)branch()
     const t=await jobAPI('start',{weighted:!!p.weighted,name:p.name,model:p.model,material:p.material,cif:p.cif,site:p.site,edge:p.edge,absorber:p.absorber})
     detach();p.job=t.id;p.predName=''
     store.save(p)
@@ -447,5 +619,5 @@ function studio(id,material,source){
   updateButton()
   if(p.job)await poll(p.job)
  }
- inputs();renderLab();setup().catch(err)
+ labDrafts.save(p,false);inputs();renderLab();setup().catch(err)
 }

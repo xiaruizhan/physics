@@ -1,0 +1,4861 @@
+{
+  "id": "feff10",
+  "name": "FEFF",
+  "version": "10.0.0",
+  "languages": [
+    "Fortran 90",
+    "C++17",
+    "Python"
+  ],
+  "cohort": "feff-20261218-210939",
+  "protocol": "XAS-K/0.2.0",
+  "summary": "实空间多重散射的 K 边计算。原子态给出阈值，势与相移决定电子传播，中心格林函数经跃迁投影后与原子截面汇合。",
+  "scope": "十二个顺序进程共享工作目录。图中连线按文件依赖，函数树展示选定的直接调用。可选路径与库实现均有条件，不能据此断言每次实际进入全部函数。",
+  "runtime": "十个进程使用 FEFF 顺序版。有效势统一使用 Accelerate，最终全多重散射按版本切换实现。每个体系独立目录、单线程运行三轮，耗时中位数含进程启动和文件读写。",
+  "links": [
+    {
+      "name": "FEFF10 官方发布与登记",
+      "url": "https://times-software.github.io/feff10/"
+    },
+    {
+      "name": "FEFF10 手册 · 模块运行",
+      "url": "https://times-software.github.io/feff10/assets/doc/feff10_users_guide.pdf#page=15"
+    },
+    {
+      "name": "FEFF10 手册 · 主输出",
+      "url": "https://times-software.github.io/feff10/assets/doc/feff10_users_guide.pdf#page=115"
+    },
+    {
+      "name": "FEFF10 与 Corvus 论文",
+      "url": "https://arxiv.org/abs/2106.13334"
+    }
+  ],
+  "notes": [
+    "计时与分段复放分开。每种实现与材料各有一次独立分进程记录，逐份核对首轮谱摘要。浮点告警可能来自底层数值或运行库，出现后需定位。",
+    "每个函数的行号指向本次授权发行包中的定义。调用行是父函数中一处直接调用。条件分支、库例程和默认程序可能走不同路径。这里只列与本题相关的接口。",
+    "原生二进制文件由程序自己的读写例程解释。不能单凭扩展名猜测字节序、精度或数组次序。替换模块时需在相同版本上做往返验证。",
+    "代码和计算结果的独立审查分开。此处仅提供名称、位置、摘要及派生指标，授权源码和原始日志留在本地。"
+  ],
+  "stages": [
+    {
+      "id": "rdinp",
+      "name": "结构与输入",
+      "phase": "结构",
+      "component": "geometry",
+      "language": "Fortran 90",
+      "source": "RDINP/rdinp.f90",
+      "entry": "rdinp",
+      "summary": "识别吸收边和势类型，将同一份输入分发给后续计算进程。",
+      "physics": "先确定吸收原子，再展开邻居。等价原子可以共享径向势，中心势必须独立。路径、传播与自洽半径各有用途。",
+      "equation": "R′ᵢ = Rᵢ − R吸收中心",
+      "condition": "每个新结构或吸收位点先生成一份输入。",
+      "scope": "这里读取的是已构造的原子团。结构归属、部分占位和真实制样需要另行核实。",
+      "state": "active",
+      "inputs": [
+        "deck"
+      ],
+      "outputs": [
+        "dimensions",
+        "geometry",
+        "globals",
+        "pot-settings",
+        "screen-settings",
+        "ldos-settings",
+        "optical-settings",
+        "phase-settings",
+        "fms-settings",
+        "path-settings",
+        "gen-settings",
+        "spectrum-settings",
+        "conv-settings"
+      ],
+      "calls": [
+        {
+          "id": "rdinp",
+          "name": "rdinp",
+          "role": "解析主输入并准备各进程所需的文件",
+          "parent": null,
+          "via": null,
+          "file": "RDINP/rdinp.f90",
+          "line": 9
+        },
+        {
+          "id": "set_dimensions_for_rdinp",
+          "name": "set_dimensions_for_rdinp",
+          "role": "在读取原子数前建立临时数组上限",
+          "parent": "rdinp",
+          "via": 124,
+          "file": "COMMON/m_dimsmod.f90",
+          "line": 65
+        },
+        {
+          "id": "iniall",
+          "name": "iniall",
+          "role": "初始化控制卡默认值",
+          "parent": "rdinp",
+          "via": 129,
+          "file": "RDINP/iniall.f90",
+          "line": 8
+        },
+        {
+          "id": "geometry_init",
+          "name": "geometry_init",
+          "role": "初始化吸收位点和几何表",
+          "parent": "iniall",
+          "via": 40,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 93
+        },
+        {
+          "id": "potential_init",
+          "name": "potential_init",
+          "role": "初始化势与自洽控制",
+          "parent": "iniall",
+          "via": 43,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 663
+        },
+        {
+          "id": "fms_init",
+          "name": "fms_init",
+          "role": "初始化散射设置",
+          "parent": "iniall",
+          "via": 48,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1300
+        },
+        {
+          "id": "rdline",
+          "name": "rdline",
+          "role": "逐行处理输入和文件引用",
+          "parent": "rdinp",
+          "via": 264,
+          "file": "RDINP/rdline.f90",
+          "line": 8
+        },
+        {
+          "id": "bwords",
+          "name": "bwords",
+          "role": "切分卡片与取值",
+          "parent": "rdinp",
+          "via": 270,
+          "file": "COMMON/str.f90",
+          "line": 92
+        },
+        {
+          "id": "setedg",
+          "name": "setedg",
+          "role": "解析电子壳层与边标识",
+          "parent": "rdinp",
+          "via": 657,
+          "file": "RDINP/setedg.f90",
+          "line": 8
+        },
+        {
+          "id": "setgam",
+          "name": "setgam",
+          "role": "确定芯空穴寿命展宽",
+          "parent": "rdinp",
+          "via": 2218,
+          "file": "COMMON/setgam.f90",
+          "line": 8
+        },
+        {
+          "id": "write_dimensions",
+          "name": "write_dimensions",
+          "role": "按团簇大小和角动量写入数组维度",
+          "parent": "rdinp",
+          "via": 2278,
+          "file": "COMMON/m_dimsmod.f90",
+          "line": 78
+        },
+        {
+          "id": "consistency_checker",
+          "name": "consistency_checker",
+          "role": "检查控制卡组合",
+          "parent": "rdinp",
+          "via": 2294,
+          "file": "RDINP/consistency.f90",
+          "line": 8
+        },
+        {
+          "id": "wrtall",
+          "name": "wrtall",
+          "role": "分发各计算模块的参数文件",
+          "parent": "rdinp",
+          "via": 2366,
+          "file": "RDINP/wrtall.f90",
+          "line": 8
+        },
+        {
+          "id": "potential_write",
+          "name": "potential_write",
+          "role": "写入势和电子结构参数",
+          "parent": "wrtall",
+          "via": 47,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 579
+        },
+        {
+          "id": "xsph_write",
+          "name": "xsph_write",
+          "role": "写入相移与截面参数",
+          "parent": "wrtall",
+          "via": 51,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1105
+        },
+        {
+          "id": "fms_write",
+          "name": "fms_write",
+          "role": "写入散射求解参数",
+          "parent": "wrtall",
+          "via": 52,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1259
+        },
+        {
+          "id": "ff2x_write",
+          "name": "ff2x_write",
+          "role": "写入谱合成配置",
+          "parent": "wrtall",
+          "via": 55,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1441
+        },
+        {
+          "id": "ffsort",
+          "name": "ffsort",
+          "role": "将吸收位点移至中心并输出几何表",
+          "parent": "rdinp",
+          "via": 2508,
+          "file": "RDINP/ffsort.f90",
+          "line": 8
+        },
+        {
+          "id": "mkptz",
+          "name": "mkptz",
+          "role": "生成偏振张量",
+          "parent": "ffsort",
+          "via": 142,
+          "file": "RDINP/mkptz.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "ffsort",
+          "language": "C++17 / Rust",
+          "idea": "使用晶胞邻居表和确定性排序，按吸收位点缓存团簇与等价类。"
+        },
+        {
+          "target": "consistency_checker",
+          "language": "Python",
+          "idea": "显式声明单位与互斥控制卡，向人和智能体返回同一组错误。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "几何不变性",
+          "criterion": "刚体平移及同类原子重排后，中心元素、配位壳和距离多重集一致。"
+        },
+        {
+          "name": "输入可追溯",
+          "criterion": "模板与实际输入分别留存。逐项核对坐标、势索引、角动量、每类势的权重和实际启用的控制卡。"
+        }
+      ],
+      "metrics": [
+        "团簇原子数",
+        "邻居遗漏数",
+        "输入生成时间"
+      ],
+      "evidence": [
+        {
+          "file": "engine/run.py",
+          "line": 20,
+          "role": "移除模板的 SCF 设置，再按变体重建输入。"
+        },
+        {
+          "file": "RDINP/rdinp.f90",
+          "line": 991,
+          "role": "解析芯空穴模式，决定后续计算分支。"
+        },
+        {
+          "file": "RDINP/ffsort.f90",
+          "line": 210,
+          "role": "记录几何索引和路径标志。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "rdinp",
+          "name": "结构与输入",
+          "language": "Fortran 90",
+          "entry": "rdinp",
+          "source": "RDINP/rdinp.f90",
+          "line": 9,
+          "summary": "识别吸收边和势类型，将同一份输入分发给后续计算进程。",
+          "check": "刚体平移及同类原子重排后，中心元素、配位壳和距离多重集一致。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/rdinp",
+          "sha256": "0e842a9c6b8ae56fabbc2347760531325f318d8cc3c2c7df6ab0aeb19c416d13"
+        }
+      ]
+    },
+    {
+      "id": "atomic",
+      "name": "原子轨道与芯态",
+      "phase": "电子结构",
+      "component": "potential",
+      "language": "Fortran 90",
+      "source": "ATOM/atomic.f90",
+      "entry": "atomic_pot",
+      "summary": "解自由原子径向方程，给出芯轨道、初始电子密度与原子吸收阈值。",
+      "physics": "利用初态和终态原子总能差估计阈值，再处理邻原子势的叠加。该能量与固体自洽求出的化学势必须分开传递。",
+      "equation": "ΔE原子 = E终态 − E初态",
+      "condition": "启用势计算时运行。对每类势及相应初态、终态分别处理。",
+      "scope": "原子总能差含模型近似。更换散射矩阵求解器本身不会修复原子能标。",
+      "state": "active",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "pot-settings"
+      ],
+      "outputs": [
+        "atom"
+      ],
+      "calls": [
+        {
+          "id": "atomic_pot",
+          "name": "atomic_pot",
+          "role": "进入原子势计算",
+          "parent": null,
+          "via": null,
+          "file": "ATOM/atomic.f90",
+          "line": 8
+        },
+        {
+          "id": "init_dimensions",
+          "name": "init_dimensions",
+          "role": "读取本次计算的维度约束",
+          "parent": "atomic_pot",
+          "via": 29,
+          "file": "COMMON/m_dimsmod.f90",
+          "line": 157
+        },
+        {
+          "id": "reapot",
+          "name": "reapot",
+          "role": "读取几何和势控制",
+          "parent": "atomic_pot",
+          "via": 44,
+          "file": "POT/reapot.f90",
+          "line": 8
+        },
+        {
+          "id": "atoms_read",
+          "name": "atoms_read",
+          "role": "装入几何和势索引",
+          "parent": "reapot",
+          "via": 28,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 126
+        },
+        {
+          "id": "potential_read",
+          "name": "potential_read",
+          "role": "读取芯空穴与原子参数",
+          "parent": "reapot",
+          "via": 29,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 630
+        },
+        {
+          "id": "atomicpotentials",
+          "name": "AtomicPotentials",
+          "role": "组织吸收原子与邻原子的初终态计算",
+          "parent": "atomic_pot",
+          "via": 48,
+          "file": "ATOM/apot.f90",
+          "line": 8
+        },
+        {
+          "id": "scfdat",
+          "name": "scfdat",
+          "role": "迭代自由原子轨道和电子组态",
+          "parent": "atomicpotentials",
+          "via": 197,
+          "file": "ATOM/scfdat.f90",
+          "line": 8
+        },
+        {
+          "id": "potrdf",
+          "name": "potrdf",
+          "role": "生成相对论原子径向势",
+          "parent": "scfdat",
+          "via": 173,
+          "file": "ATOM/potrdf.f90",
+          "line": 8
+        },
+        {
+          "id": "soldir",
+          "name": "soldir",
+          "role": "解径向 Dirac 方程",
+          "parent": "scfdat",
+          "via": 181,
+          "file": "ATOM/soldir.f90",
+          "line": 8
+        },
+        {
+          "id": "intdir",
+          "name": "intdir",
+          "role": "推进径向积分",
+          "parent": "soldir",
+          "via": 114,
+          "file": "ATOM/intdir.f90",
+          "line": 8
+        },
+        {
+          "id": "norm",
+          "name": "norm",
+          "role": "归一化径向解",
+          "parent": "soldir",
+          "via": 187,
+          "file": "ATOM/soldir.f90",
+          "line": 349
+        },
+        {
+          "id": "etotal",
+          "name": "etotal",
+          "role": "汇总轨道与相互作用的能量",
+          "parent": "scfdat",
+          "via": 275,
+          "file": "ATOM/etotal.f90",
+          "line": 8
+        },
+        {
+          "id": "getorb",
+          "name": "getorb",
+          "role": "提取所需原子轨道",
+          "parent": "scfdat",
+          "via": 340,
+          "file": "COMMON/getorb.f90",
+          "line": 8
+        },
+        {
+          "id": "s02at",
+          "name": "s02at",
+          "role": "估计原子重叠相关的衰减因子",
+          "parent": "scfdat",
+          "via": 414,
+          "file": "ATOM/s02at.f90",
+          "line": 10
+        },
+        {
+          "id": "potslw",
+          "name": "potslw",
+          "role": "由径向电荷求库仑势",
+          "parent": "atomicpotentials",
+          "via": 302,
+          "file": "ATOM/potslw.f90",
+          "line": 8
+        },
+        {
+          "id": "ovrlp",
+          "name": "ovrlp",
+          "role": "叠加周围原子的电子密度与势",
+          "parent": "atomicpotentials",
+          "via": 338,
+          "file": "POT/ovrlp.f90",
+          "line": 8
+        },
+        {
+          "id": "frnrm",
+          "name": "frnrm",
+          "role": "求电荷归一球半径",
+          "parent": "ovrlp",
+          "via": 83,
+          "file": "POT/frnrm.f90",
+          "line": 8
+        },
+        {
+          "id": "writeatomicpots",
+          "name": "WriteAtomicPots",
+          "role": "保存原子轨道、初始势与阈值",
+          "parent": "atomicpotentials",
+          "via": 355,
+          "file": "POT/m_atomicpotio.f90",
+          "line": 19
+        }
+      ],
+      "replace": [
+        {
+          "target": "soldir",
+          "language": "C++17 / Fortran",
+          "idea": "独立实现自适应径向边值求解，比较原子轨道正交、节点数和结合能。"
+        },
+        {
+          "target": "etotal",
+          "language": "Fortran / C++17",
+          "idea": "替换芯激发能模型，分别输出初态、终态和共同参考零点。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "独立原子解",
+          "criterion": "在可解的单电子极限检查轨道归一、能级次序和网格收敛。"
+        },
+        {
+          "name": "激发能",
+          "criterion": "单列芯态、占据、总能差及势叠加带来的改变量。用独立能量标准检验，不得用目标峰反算。"
+        }
+      ],
+      "metrics": [
+        "原子求解时间",
+        "电子数残差",
+        "芯态阈值误差 / eV"
+      ],
+      "evidence": [
+        {
+          "file": "ATOM/apot.f90",
+          "line": 323,
+          "role": "自由原子初态和终态总能差。"
+        },
+        {
+          "file": "ATOM/apot.f90",
+          "line": 327,
+          "role": "非正估计会触发备用能量取值。"
+        },
+        {
+          "file": "ATOM/apot.f90",
+          "line": 341,
+          "role": "吸收中心势叠加改变边能参考。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "atomic",
+          "name": "原子轨道与芯态",
+          "language": "Fortran 90",
+          "entry": "atomic_pot",
+          "source": "ATOM/atomic.f90",
+          "line": 8,
+          "summary": "解自由原子径向方程，给出芯轨道、初始电子密度与原子吸收阈值。",
+          "check": "在可解的单电子极限检查轨道归一、能级次序和网格收敛。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/atomic",
+          "sha256": "f75d86ca42fcddc99dd1f0178236d564171eab9ae307c86c701686726709fd23"
+        }
+      ]
+    },
+    {
+      "id": "pot",
+      "name": "有效势与密度自洽",
+      "phase": "电子结构",
+      "component": "potential",
+      "language": "Fortran 90",
+      "source": "POT/pot.f90",
+      "entry": "ffmod1",
+      "summary": "从原子叠加势出发，选择单程势或由散射态更新价电子密度。",
+      "physics": "球内保留径向变化，球间用共同势参考。自洽版按复能积分获得各势的占据与密度，混合新旧密度并更新势，直至化学势与电荷同时收敛。",
+      "equation": "ρₙ₊₁ = ρₙ + Bₙ [ρ出(V[ρₙ]) − ρₙ]",
+      "condition": "两种架构都运行 pot。只有自洽分支进入密度更新，未显式设置 SCF 时采用单程势。",
+      "scope": "自洽过程也调用散射求解。冻结方案固定此进程的 BLAS 实现，最终 FMS 内核加速不会自动缩短这里的迭代。",
+      "state": "active",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "pot-settings",
+        "atom"
+      ],
+      "outputs": [
+        "potential",
+        "convergence"
+      ],
+      "calls": [
+        {
+          "id": "ffmod1",
+          "name": "ffmod1",
+          "role": "初始化有效势求解",
+          "parent": null,
+          "via": null,
+          "file": "POT/pot.f90",
+          "line": 8
+        },
+        {
+          "id": "reapot",
+          "name": "reapot",
+          "role": "读取势和几何，转换为原子单位",
+          "parent": "ffmod1",
+          "via": 61,
+          "file": "POT/reapot.f90",
+          "line": 8
+        },
+        {
+          "id": "broydn_workspace_init",
+          "name": "broydn_workspace_init",
+          "role": "分配混合历史缓冲区",
+          "parent": "ffmod1",
+          "via": 63,
+          "file": "POT/m_broydn_workspace.f90",
+          "line": 19
+        },
+        {
+          "id": "pot",
+          "name": "pot",
+          "role": "构建初始势并选择自洽循环",
+          "parent": "ffmod1",
+          "via": 69,
+          "file": "POT/potsub.f90",
+          "line": 8
+        },
+        {
+          "id": "readatomicpots",
+          "name": "ReadAtomicPots",
+          "role": "读取原子轨道和初始电荷",
+          "parent": "pot",
+          "via": 160,
+          "file": "POT/m_atomicpotio.f90",
+          "line": 259
+        },
+        {
+          "id": "istprm",
+          "name": "istprm",
+          "role": "确定球内外势与间隙参数",
+          "parent": "pot",
+          "via": 228,
+          "file": "POT/istprm.f90",
+          "line": 8
+        },
+        {
+          "id": "movrlp",
+          "name": "movrlp",
+          "role": "准备球形势重叠的线性系统",
+          "parent": "istprm",
+          "via": 388,
+          "file": "POT/movrlp.f90",
+          "line": 8
+        },
+        {
+          "id": "ovp2mt",
+          "name": "ovp2mt",
+          "role": "由叠加势得到各球势",
+          "parent": "istprm",
+          "via": 397,
+          "file": "POT/ovp2mt.f90",
+          "line": 8
+        },
+        {
+          "id": "fermi",
+          "name": "fermi",
+          "role": "求费米能与间隙电子参数",
+          "parent": "istprm",
+          "via": 414,
+          "file": "POT/fermi.f90",
+          "line": 8
+        },
+        {
+          "id": "corval",
+          "name": "corval",
+          "role": "划分芯层与价层",
+          "parent": "pot",
+          "via": 280,
+          "file": "POT/corval.f90",
+          "line": 8
+        },
+        {
+          "id": "scmt",
+          "name": "scmt",
+          "role": "零电子温度单进程的自洽更新",
+          "parent": "pot",
+          "via": 404,
+          "file": "POT/scmt.f90",
+          "line": 8
+        },
+        {
+          "id": "grids",
+          "name": "grids",
+          "role": "建立密度积分能网格",
+          "parent": "scmt",
+          "via": 93,
+          "file": "POT/grids.f90",
+          "line": 8
+        },
+        {
+          "id": "rholie",
+          "name": "rholie",
+          "role": "求单中心径向响应",
+          "parent": "scmt",
+          "via": 146,
+          "file": "POT/rholie.f90",
+          "line": 8
+        },
+        {
+          "id": "dfovrg",
+          "name": "dfovrg",
+          "role": "径向相对论波函数求解",
+          "parent": "rholie",
+          "via": 128,
+          "file": "FOVRG/dfovrg.f90",
+          "line": 8
+        },
+        {
+          "id": "fmsie",
+          "name": "fmsie",
+          "role": "按能量与势类型计算多重散射贡献",
+          "parent": "scmt",
+          "via": 161,
+          "file": "POT/fmsie.f90",
+          "line": 8
+        },
+        {
+          "id": "fms",
+          "name": "fms",
+          "role": "调用实空间多重散射内核",
+          "parent": "fmsie",
+          "via": 109,
+          "file": "FMS/fmspack.f90",
+          "line": 8
+        },
+        {
+          "id": "gglu",
+          "name": "gglu",
+          "role": "通过 LU 取得所需格林函数块",
+          "parent": "fms",
+          "via": 531,
+          "file": "FMS/gglu.f90",
+          "line": 8
+        },
+        {
+          "id": "ff2g",
+          "name": "ff2g",
+          "role": "汇总格林函数对密度的贡献",
+          "parent": "scmt",
+          "via": 176,
+          "file": "POT/ff2g.f90",
+          "line": 8
+        },
+        {
+          "id": "broydn",
+          "name": "broydn",
+          "role": "使用历史残差更新价电子密度",
+          "parent": "scmt",
+          "via": 329,
+          "file": "POT/broydn.f90",
+          "line": 10
+        },
+        {
+          "id": "coulom",
+          "name": "coulom",
+          "role": "由更新后的密度重建库仑势",
+          "parent": "scmt",
+          "via": 332,
+          "file": "POT/coulom.f90",
+          "line": 8
+        },
+        {
+          "id": "scmtmp",
+          "name": "scmtmp",
+          "role": "并行自洽备选路径，冻结单线程不走此分支",
+          "parent": "pot",
+          "via": 410,
+          "file": "POT/scmtmp.f90",
+          "line": 10
+        },
+        {
+          "id": "thscf_main",
+          "name": "thscf_main",
+          "role": "有限电子温度的备选自洽分支",
+          "parent": "pot",
+          "via": 396,
+          "file": "POT/m_thermal_scf.f90",
+          "line": 173
+        },
+        {
+          "id": "wrpot",
+          "name": "wrpot",
+          "role": "写出有效势和电子态",
+          "parent": "pot",
+          "via": 642,
+          "file": "POT/wrpot.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "broydn",
+          "language": "C++17",
+          "idea": "已用加权 Anderson 混合替换密度递推。保留电荷修正和收敛门槛，现有研究尚未跨材料确认提速。"
+        },
+        {
+          "target": "fmsie",
+          "language": "C++17 / CUDA",
+          "idea": "复能积分点可独立分批求解，需保留化学势回调与每轮归约的精度。"
+        },
+        {
+          "target": "istprm",
+          "language": "Fortran / C++17",
+          "idea": "若切换为非球形势，需同步更换径向相移与散射接口，单独替换标量势文件不足以表达新模型。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "逐轮停止条件",
+          "criterion": "原版同时约束费米能变化 0.001 Hartree、总电荷变化 0.001 e、分波电荷变化 0.0002 e 和价电荷偏差 0.05 e。保留最小轮数和重启逻辑。"
+        },
+        {
+          "name": "固定点复核",
+          "criterion": "锁定物理假设、网格与初值，对照最终密度、势、化学势、占据和完整吸收谱。未收敛不能只凭谱形通过。"
+        },
+        {
+          "name": "性能",
+          "criterion": "比较全部密度更新、重启、峰值内存和整链耗时。单次迭代缩短需要与实际轮数一起判断。"
+        }
+      ],
+      "metrics": [
+        "势计算时间",
+        "密度更新次数",
+        "末轮电荷距离 / e",
+        "化学势变化 / eV"
+      ],
+      "evidence": [
+        {
+          "file": "POT/potsub.f90",
+          "line": 374,
+          "role": "单程势跳过自洽循环。"
+        },
+        {
+          "file": "POT/potsub.f90",
+          "line": 433,
+          "role": "必要时重启芯价划分和自洽循环。"
+        },
+        {
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 555,
+          "role": "四项自洽阈值定义。"
+        },
+        {
+          "file": "POT/potsub.f90",
+          "line": 445,
+          "role": "逐势检查化学势、净电荷、分波电荷及价电荷。"
+        },
+        {
+          "file": "POT/scmt.f90",
+          "line": 329,
+          "role": "混合接口。"
+        },
+        {
+          "file": "tools/scf_branch.py",
+          "line": 24,
+          "role": "在授权副本中调用 C++ 密度混合器。"
+        },
+        {
+          "file": "engine/mixing.cpp",
+          "line": 12,
+          "role": "独立研究分支的 C++ 混合器。"
+        },
+        {
+          "file": "engine/run.py",
+          "line": 32,
+          "role": "冻结榜的势进程统一使用加速版，不随最终散射后端切换。"
+        }
+      ],
+      "loop": {
+        "state": "价电子密度、化学势与分波占据",
+        "stop": "四项条件同时满足，单轮序列上限 35，允许重启芯价划分。",
+        "feedback": [
+          "scmt",
+          "fmsie",
+          "broydn",
+          "coulom"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "atomic",
+          "name": "叠加原子势",
+          "language": "Fortran 90",
+          "entry": "pot",
+          "source": "POT/potsub.f90",
+          "line": 8,
+          "summary": "生成球形有效势后跳过密度自洽。",
+          "check": "核对电子数、球半径和能量零点。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06"
+          ],
+          "binary": "blas/pot",
+          "sha256": "3dc2eed1e7a31f488fa86fbb7120553386539d9268d80c4e614b8381e06a4f74"
+        },
+        {
+          "id": "scf",
+          "name": "自洽有效势",
+          "language": "Fortran 90 · Accelerate",
+          "entry": "scmt",
+          "source": "POT/scmt.f90",
+          "line": 8,
+          "summary": "以实空间散射态更新电荷，保留 Broyden 混合。",
+          "check": "逐项核对电荷与化学势收敛，检查到达轮数上限的失败。",
+          "models": [
+            "M07",
+            "M08"
+          ],
+          "binary": "blas/pot",
+          "sha256": "3dc2eed1e7a31f488fa86fbb7120553386539d9268d80c4e614b8381e06a4f74"
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "name": "芯空穴屏蔽",
+      "phase": "激发态",
+      "component": "potential",
+      "language": "Fortran 90",
+      "source": "SCREEN/screen.f90",
+      "entry": "ffmod8",
+      "summary": "在随机相近似下求电子重排对芯空穴势的屏蔽。",
+      "physics": "由单粒子态建立密度响应，再解离散介电方程。屏蔽核与裸芯空穴势分开保存，便于检查响应和势的符号。",
+      "equation": "(I − Kχ₀) W = V芯空穴",
+      "condition": "仅 COREHOLE RPA 启用。当前无芯空穴与终态规则方案都跳过屏蔽求解。",
+      "scope": "该模块即使无计算也会启动进程。当前测得的启动开销无法代表 RPA 求解成本。",
+      "state": "disabled",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "pot-settings",
+        "screen-settings",
+        "ldos-settings",
+        "potential"
+      ],
+      "outputs": [
+        "screened"
+      ],
+      "calls": [
+        {
+          "id": "ffmod8",
+          "name": "ffmod8",
+          "role": "检查是否需要随机相近似屏蔽",
+          "parent": null,
+          "via": null,
+          "file": "SCREEN/screen.f90",
+          "line": 12
+        },
+        {
+          "id": "potential_read",
+          "name": "potential_read",
+          "role": "读取芯空穴模式",
+          "parent": "ffmod8",
+          "via": 34,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 630
+        },
+        {
+          "id": "rdgeom",
+          "name": "rdgeom",
+          "role": "读取几何与响应参数",
+          "parent": "ffmod8",
+          "via": 44,
+          "file": "SCREEN/rdgeom.f90",
+          "line": 11
+        },
+        {
+          "id": "screen_read",
+          "name": "screen_read",
+          "role": "取得响应积分和局域场设置",
+          "parent": "rdgeom",
+          "via": 37,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 918
+        },
+        {
+          "id": "setri",
+          "name": "setri",
+          "role": "生成径向网格",
+          "parent": "ffmod8",
+          "via": 52,
+          "file": "SCREEN/frgrid.f90",
+          "line": 11
+        },
+        {
+          "id": "prep",
+          "name": "prep",
+          "role": "从有效势建立裸势和单粒子响应",
+          "parent": "ffmod8",
+          "via": 57,
+          "file": "SCREEN/prep.f90",
+          "line": 11
+        },
+        {
+          "id": "rdpot",
+          "name": "rdpot",
+          "role": "载入固体势与芯态",
+          "parent": "prep",
+          "via": 77,
+          "file": "COMMON/rdpot.f90",
+          "line": 8
+        },
+        {
+          "id": "getph",
+          "name": "getph",
+          "role": "计算屏蔽所需散射相移",
+          "parent": "prep",
+          "via": 137,
+          "file": "SCREEN/getph.f90",
+          "line": 8
+        },
+        {
+          "id": "screen",
+          "name": "screen",
+          "role": "组装屏蔽方程并求解",
+          "parent": "prep",
+          "via": 168,
+          "file": "SCREEN/screensub.f90",
+          "line": 14
+        },
+        {
+          "id": "fms",
+          "name": "fms",
+          "role": "计算响应需要的局域格林函数",
+          "parent": "screen",
+          "via": 205,
+          "file": "FMS/fmspack.f90",
+          "line": 8
+        },
+        {
+          "id": "ldafxc",
+          "name": "ldafxc",
+          "role": "可选的局域交换关联核",
+          "parent": "screen",
+          "via": 432,
+          "file": "SCREEN/fxc.f90",
+          "line": 11
+        },
+        {
+          "id": "dgetrf",
+          "name": "dgetrf",
+          "role": "分解实数介电矩阵",
+          "parent": "screen",
+          "via": 500,
+          "file": "MATH/lu.f90",
+          "line": 6962
+        },
+        {
+          "id": "dgetrs",
+          "name": "dgetrs",
+          "role": "求屏蔽势",
+          "parent": "screen",
+          "via": 503,
+          "file": "MATH/lu.f90",
+          "line": 7122
+        }
+      ],
+      "replace": [
+        {
+          "target": "screen",
+          "language": "Fortran / C++17",
+          "idea": "显式返回响应核和屏蔽势，分离响应压缩误差与物理近似。"
+        },
+        {
+          "target": "getph",
+          "language": "C++17",
+          "idea": "在兼容能网格及势参考下复用单粒子散射数据。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "弱响应极限",
+          "criterion": "将响应核置零时恢复裸芯空穴势，近奇异矩阵须报告残差与条件。"
+        },
+        {
+          "name": "屏蔽归因",
+          "criterion": "在相同结构下对照无芯空穴、终态规则与屏蔽势。逐项记录耗时并检查是否重复计入空穴。"
+        }
+      ],
+      "metrics": [
+        "介电方程残差",
+        "径向势偏差",
+        "屏蔽求解时间"
+      ],
+      "evidence": [
+        {
+          "file": "SCREEN/screen.f90",
+          "line": 35,
+          "role": "未开启随机相近似时直接结束。"
+        },
+        {
+          "file": "SCREEN/screen.f90",
+          "line": 62,
+          "role": "径向屏蔽势输出。"
+        },
+        {
+          "file": "XSPH/xsphsub.f90",
+          "line": 482,
+          "role": "相移阶段按配置读取屏蔽势。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "screen",
+          "name": "芯空穴屏蔽",
+          "language": "Fortran 90",
+          "entry": "ffmod8",
+          "source": "SCREEN/screen.f90",
+          "line": 12,
+          "summary": "在随机相近似下求电子重排对芯空穴势的屏蔽。",
+          "check": "将响应核置零时恢复裸芯空穴势，近奇异矩阵须报告残差与条件。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/screen",
+          "sha256": "578420fcafb6d6cd0d12a9900fa43c8fa64e314e20afe44cfa4125e7405d83ed"
+        }
+      ]
+    },
+    {
+      "id": "opconsat",
+      "name": "介电损失",
+      "phase": "激发态",
+      "component": "potential",
+      "language": "Fortran 90",
+      "source": "OPCONSAT/opconsat.f90",
+      "entry": "opconsAt",
+      "summary": "把各元素介电数据按数密度组合，为可选的多极自能准备损失函数。",
+      "physics": "先把复介电贡献插值到同一个能轴，再按数密度求和，最后对总介电函数取逆。可检查是否在错误的步骤做了平均。",
+      "equation": "L(ω) = −Im [1 / ε(ω)]",
+      "condition": "打开 OPCONS 后运行。冻结方案未启用这条光学支路。",
+      "scope": "原子贡献的加权组合近似材料介电响应。没有独立损失谱时，不能据此判定固体多体效应的绝对精度。",
+      "state": "disabled",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "optical-settings",
+        "pot-settings",
+        "atom"
+      ],
+      "outputs": [
+        "loss"
+      ],
+      "calls": [
+        {
+          "id": "opconsat",
+          "name": "opconsAt",
+          "role": "读取光学控制并选择介电计算",
+          "parent": null,
+          "via": null,
+          "file": "OPCONSAT/opconsat.f90",
+          "line": 1
+        },
+        {
+          "id": "opcons_read",
+          "name": "opcons_read",
+          "role": "读取开关和数密度",
+          "parent": "opconsat",
+          "via": 29,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1060
+        },
+        {
+          "id": "atoms_read",
+          "name": "atoms_read",
+          "role": "读取各类原子分布",
+          "parent": "opconsat",
+          "via": 35,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 126
+        },
+        {
+          "id": "potential_read",
+          "name": "potential_read",
+          "role": "读取元素和化学计量",
+          "parent": "opconsat",
+          "via": 36,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 630
+        },
+        {
+          "id": "readatomicpots",
+          "name": "ReadAtomicPots",
+          "role": "取得原子球半径等信息",
+          "parent": "opconsat",
+          "via": 40,
+          "file": "POT/m_atomicpotio.f90",
+          "line": 259
+        },
+        {
+          "id": "epsdb",
+          "name": "epsdb",
+          "role": "找到元素的介电数据",
+          "parent": "opconsat",
+          "via": 65,
+          "file": "OPCONSAT/epsdb.f90",
+          "line": 2
+        },
+        {
+          "id": "addeps",
+          "name": "AddEps",
+          "role": "插值合成复介电响应与损失谱",
+          "parent": "opconsat",
+          "via": 74,
+          "file": "OPCONSAT/addeps.f90",
+          "line": 5
+        },
+        {
+          "id": "terp",
+          "name": "terp",
+          "role": "在统一能量网格插值",
+          "parent": "addeps",
+          "via": 90,
+          "file": "MATH/terp.f90",
+          "line": 13
+        }
+      ],
+      "replace": [
+        {
+          "target": "AddEps",
+          "language": "C++17 / Python",
+          "idea": "以独立实测或多体介电函数作对照，保留复介电函数和数密度的来源。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "介电一致性",
+          "criterion": "检查被动介质的损失符号以及可用能区内的谱权重，标明截断和外推。"
+        },
+        {
+          "name": "留一组分",
+          "criterion": "单一组分、零权重、网格细化都需符合对应极限。"
+        }
+      ],
+      "metrics": [
+        "损失积分偏差",
+        "插值误差",
+        "光学支路时间"
+      ],
+      "evidence": [
+        {
+          "file": "OPCONSAT/opconsat.f90",
+          "line": 30,
+          "role": "核对光学开关。"
+        },
+        {
+          "file": "OPCONSAT/addeps.f90",
+          "line": 102,
+          "role": "将组合后的介电响应转换为损失函数。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "opconsat",
+          "name": "介电损失",
+          "language": "Fortran 90",
+          "entry": "opconsAt",
+          "source": "OPCONSAT/opconsat.f90",
+          "line": 1,
+          "summary": "把各元素介电数据按数密度组合，为可选的多极自能准备损失函数。",
+          "check": "检查被动介质的损失符号以及可用能区内的谱权重，标明截断和外推。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/opconsat",
+          "sha256": "bf63d327d494e34b73d347538a457d5c9f9b02196c476cc3adcc2afabd8cbcd0"
+        }
+      ]
+    },
+    {
+      "id": "xsph",
+      "name": "跃迁矩阵元与散射相移",
+      "phase": "激发态",
+      "component": "hole",
+      "language": "Fortran 90",
+      "source": "XSPH/xsph.f90",
+      "entry": "ffmod2",
+      "summary": "在同一复能量网格上计算芯态跃迁和各类原子的分波散射相移。",
+      "physics": "径向初态与末态决定跃迁振幅，球面边界匹配决定相移。原子截面、相移和跃迁矩阵元沿不同路径传递，最终在吸收谱中汇合。",
+      "equation": "Mₗ(E) = ⟨ψₗ(E) | ε·r | ψ芯⟩",
+      "condition": "当前为 K 边 XANES。屏蔽势与介电损失仅在指定模式下读取。",
+      "scope": "该式展示电偶极近似。多极跃迁、局域场、自能及芯空穴模型都需单独声明。默认阈值来自原子模块，不能把固体化学势直接当光子阈值。",
+      "state": "active",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "globals",
+        "pot-settings",
+        "phase-settings",
+        "atom",
+        "potential",
+        "screened",
+        "loss"
+      ],
+      "outputs": [
+        "phase",
+        "cross-section",
+        "poles"
+      ],
+      "calls": [
+        {
+          "id": "ffmod2",
+          "name": "ffmod2",
+          "role": "选择截面和相移计算",
+          "parent": null,
+          "via": null,
+          "file": "XSPH/xsph.f90",
+          "line": 8
+        },
+        {
+          "id": "rexsph",
+          "name": "rexsph",
+          "role": "读取谱模式与各模块参数",
+          "parent": "ffmod2",
+          "via": 45,
+          "file": "XSPH/rexsph.f90",
+          "line": 8
+        },
+        {
+          "id": "global_read",
+          "name": "global_read",
+          "role": "恢复全局坐标和偏振",
+          "parent": "rexsph",
+          "via": 32,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 271
+        },
+        {
+          "id": "xsph_read",
+          "name": "xsph_read",
+          "role": "读取能网格和散射相移设置",
+          "parent": "rexsph",
+          "via": 34,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1155
+        },
+        {
+          "id": "xsph",
+          "name": "xsph",
+          "role": "将原子芯态、固体势和激发态选项组合起来",
+          "parent": "ffmod2",
+          "via": 48,
+          "file": "XSPH/xsphsub.f90",
+          "line": 8
+        },
+        {
+          "id": "rdpot",
+          "name": "rdpot",
+          "role": "读取固体势和化学势",
+          "parent": "xsph",
+          "via": 137,
+          "file": "COMMON/rdpot.f90",
+          "line": 8
+        },
+        {
+          "id": "readatomicpots",
+          "name": "ReadAtomicPots",
+          "role": "读取原子阈值与轨道",
+          "parent": "xsph",
+          "via": 147,
+          "file": "POT/m_atomicpotio.f90",
+          "line": 259
+        },
+        {
+          "id": "getedg",
+          "name": "getedg",
+          "role": "按配置读取表列边能",
+          "parent": "xsph",
+          "via": 253,
+          "file": "XSPH/getedg.f90",
+          "line": 9
+        },
+        {
+          "id": "phmesh2",
+          "name": "phmesh2",
+          "role": "生成常规复能量网格",
+          "parent": "xsph",
+          "via": 381,
+          "file": "XSPH/phmesh2.f90",
+          "line": 8
+        },
+        {
+          "id": "xanesgrid84",
+          "name": "xanesgrid84",
+          "role": "建立近边区域的能量与波数网格",
+          "parent": "phmesh2",
+          "via": 138,
+          "file": "XSPH/phmesh2.f90",
+          "line": 435
+        },
+        {
+          "id": "xsect",
+          "name": "xsect",
+          "role": "计算吸收中心截面",
+          "parent": "xsph",
+          "via": 576,
+          "file": "XSPH/xsect.f90",
+          "line": 10
+        },
+        {
+          "id": "bcoef",
+          "name": "bcoef",
+          "role": "计算偏振与角动量系数",
+          "parent": "xsect",
+          "via": 187,
+          "file": "MATH/bcoef.f90",
+          "line": 8
+        },
+        {
+          "id": "mkexc",
+          "name": "MkExc",
+          "role": "可选多极近似，分解介电损失函数",
+          "parent": "xsect",
+          "via": 211,
+          "file": "SELF/m_SelfEnergy.f90",
+          "line": 143
+        },
+        {
+          "id": "xcpot",
+          "name": "xcpot",
+          "role": "构造含自能的复势",
+          "parent": "xsect",
+          "via": 236,
+          "file": "EXCH/xcpot.f90",
+          "line": 8
+        },
+        {
+          "id": "dfovrg",
+          "name": "dfovrg",
+          "role": "积分相对论径向方程",
+          "parent": "xsect",
+          "via": 378,
+          "file": "FOVRG/dfovrg.f90",
+          "line": 8
+        },
+        {
+          "id": "radint",
+          "name": "radint",
+          "role": "计算径向跃迁振幅",
+          "parent": "xsect",
+          "via": 419,
+          "file": "XSPH/radint.f90",
+          "line": 8
+        },
+        {
+          "id": "xscorr",
+          "name": "xscorr",
+          "role": "对截面做能量积分修正",
+          "parent": "xsect",
+          "via": 709,
+          "file": "FF2X/xscorr.f90",
+          "line": 8
+        },
+        {
+          "id": "phase",
+          "name": "phase",
+          "role": "对每类势计算复相移",
+          "parent": "xsph",
+          "via": 676,
+          "file": "XSPH/phase.f90",
+          "line": 10
+        },
+        {
+          "id": "phamp",
+          "name": "phamp",
+          "role": "由径向解确定相移和振幅",
+          "parent": "phase",
+          "via": 282,
+          "file": "MATH/phamp.f90",
+          "line": 8
+        },
+        {
+          "id": "wrxsph",
+          "name": "wrxsph",
+          "role": "保存相移、复能网格与跃迁矩阵元",
+          "parent": "xsph",
+          "via": 734,
+          "file": "XSPH/wrxsph.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "xsect",
+          "language": "C++17 / Fortran",
+          "idea": "把多极跃迁和径向边值求解分离，用同一组初末态检验选择定则。"
+        },
+        {
+          "target": "xcpot",
+          "language": "Fortran / C++17",
+          "idea": "实现能量依赖自能，单独验证实部与虚部约定、因果性及高能极限。"
+        },
+        {
+          "target": "phase",
+          "language": "C++17 / CUDA",
+          "idea": "按势类型与能量并行径向求解，统一相位分支、截断与自旋次序。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "相移连续性",
+          "criterion": "在精细能格上检查散射矩阵和相移的连续性，容许相位按约定跨越等价分支。"
+        },
+        {
+          "name": "选择定则",
+          "criterion": "在球对称 K 边电偶极极限仅保留允许的 p 波贡献。验证偏振旋转及谱权重。"
+        },
+        {
+          "name": "共同参考",
+          "criterion": "进入传播、路径与谱合成的网格、跃迁矩阵元和化学势必须来自同一份计算。"
+        }
+      ],
+      "metrics": [
+        "相移偏差",
+        "跃迁权重误差",
+        "每势每能点耗时"
+      ],
+      "evidence": [
+        {
+          "file": "XSPH/xsphsub.f90",
+          "line": 175,
+          "role": "默认使用原子模块给出的阈值。"
+        },
+        {
+          "file": "XSPH/xsphsub.f90",
+          "line": 271,
+          "role": "化学势与能量零点控制散射阈值。"
+        },
+        {
+          "file": "XSPH/xsect.f90",
+          "line": 200,
+          "role": "多极自能在满足条件时读取损失谱。"
+        },
+        {
+          "file": "XSPH/xsphsub.f90",
+          "line": 700,
+          "role": "写入截面数据的五个实数列。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "none",
+          "name": "无芯空穴",
+          "language": "Fortran 90",
+          "entry": "xsph",
+          "source": "XSPH/xsphsub.f90",
+          "line": 8,
+          "summary": "不显式引入芯空穴势。选择由输入传至原子态、有效势与跃迁环节。",
+          "check": "核对空穴模式与能量参考，独立比较边位和谱形。",
+          "models": [
+            "M01",
+            "M02",
+            "M03"
+          ],
+          "binary": "Seq/xsph",
+          "sha256": "a189f9f8aba831c0ee8a95b590db904c4a7faed2f3338542aed9eaa519e89e8d"
+        },
+        {
+          "id": "fsr",
+          "name": "终态规则",
+          "language": "Fortran 90",
+          "entry": "xsph",
+          "source": "XSPH/xsphsub.f90",
+          "line": 8,
+          "summary": "按终态规则处理芯空穴，可配单程势或自洽势。该分支不读取 RPA 屏蔽文件。",
+          "check": "与无芯空穴对照时固定势构造方法和求解器，避免重复计算屏蔽。",
+          "models": [
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/xsph",
+          "sha256": "a189f9f8aba831c0ee8a95b590db904c4a7faed2f3338542aed9eaa519e89e8d"
+        }
+      ]
+    },
+    {
+      "id": "fms",
+      "name": "全多重散射",
+      "phase": "响应",
+      "component": "response",
+      "language": "Fortran 90 · C++17",
+      "source": "FMS/fms.f90",
+      "entry": "ffmod3",
+      "summary": "按能点建立传播矩阵与单点散射矩阵，求吸收中心的格林函数块。",
+      "physics": "在原子、角动量、磁量子数和自旋组成的基底上，重复散射满足 Dyson 方程。右侧仅保留中心激发的列，解出后提取中心块。",
+      "equation": "(I − G₀T) X = G₀[:,a]，Gₐₐ = X[a,:]",
+      "condition": "当前调用实空间 LU。最终散射进程可切换原版、Accelerate 或 C++ 分块实现。",
+      "scope": "稠密分解的主项仍随状态数的三次方增长。分块消去环境仅改变求解组织。小矩阵一致性、完整轨迹与实验准确性须分开验收。",
+      "state": "active",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "globals",
+        "fms-settings",
+        "phase"
+      ],
+      "outputs": [
+        "green"
+      ],
+      "calls": [
+        {
+          "id": "ffmod3",
+          "name": "ffmod3",
+          "role": "初始化散射基底和传播缓存",
+          "parent": null,
+          "via": null,
+          "file": "FMS/fms.f90",
+          "line": 8
+        },
+        {
+          "id": "reafms",
+          "name": "reafms",
+          "role": "读取几何与散射控制",
+          "parent": "ffmod3",
+          "via": 63,
+          "file": "FMS/reafms.f90",
+          "line": 8
+        },
+        {
+          "id": "fms_read",
+          "name": "fms_read",
+          "role": "取得逆解模式、半径和容差",
+          "parent": "reafms",
+          "via": 30,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1285
+        },
+        {
+          "id": "fmstot",
+          "name": "fmstot",
+          "role": "逐能量组织格林函数计算",
+          "parent": "ffmod3",
+          "via": 71,
+          "file": "FMS/fmstot.f90",
+          "line": 8
+        },
+        {
+          "id": "rdxsph",
+          "name": "rdxsph",
+          "role": "读取相移和能量参考",
+          "parent": "fmstot",
+          "via": 127,
+          "file": "COMMON/rdxsph.f90",
+          "line": 8
+        },
+        {
+          "id": "xprep",
+          "name": "xprep",
+          "role": "为实空间团簇准备几何旋转与振动项",
+          "parent": "fmstot",
+          "via": 178,
+          "file": "FMS/xprep.f90",
+          "line": 8
+        },
+        {
+          "id": "getang",
+          "name": "getang",
+          "role": "计算原子对相对方向",
+          "parent": "xprep",
+          "via": 304,
+          "file": "FMS/xstaff.f90",
+          "line": 126
+        },
+        {
+          "id": "rotxan",
+          "name": "rotxan",
+          "role": "生成角动量空间的旋转系数",
+          "parent": "xprep",
+          "via": 308,
+          "file": "FMS/xstaff.f90",
+          "line": 193
+        },
+        {
+          "id": "sigms",
+          "name": "sigms",
+          "role": "可选热振动均方相对位移",
+          "parent": "xprep",
+          "via": 400,
+          "file": "DEBYE/sigms.f90",
+          "line": 28
+        },
+        {
+          "id": "fms",
+          "name": "fms",
+          "role": "在给定复波数上建立并求解散射问题",
+          "parent": "fmstot",
+          "via": 268,
+          "file": "FMS/fmspack.f90",
+          "line": 8
+        },
+        {
+          "id": "getkts",
+          "name": "getkts",
+          "role": "按原子、角动量、磁量子数、自旋排列状态",
+          "parent": "fms",
+          "via": 219,
+          "file": "COMMON/m_stkets.f90",
+          "line": 35
+        },
+        {
+          "id": "xclmz",
+          "name": "xclmz",
+          "role": "生成球面波传播所需系数",
+          "parent": "fms",
+          "via": 266,
+          "file": "FMS/fmspack.f90",
+          "line": 567
+        },
+        {
+          "id": "xgllm",
+          "name": "xgllm",
+          "role": "构造旋转前的自由传播矩阵元",
+          "parent": "fms",
+          "via": 390,
+          "file": "FMS/fmspack.f90",
+          "line": 649
+        },
+        {
+          "id": "gglu",
+          "name": "gglu",
+          "role": "默认直接解，构造 I − G₀T 后分解并回代",
+          "parent": "fms",
+          "via": 531,
+          "file": "FMS/gglu.f90",
+          "line": 8
+        },
+        {
+          "id": "cgetrf",
+          "name": "cgetrf",
+          "role": "带主元的复单精度 LU 分解，库实现按链接方式选择",
+          "parent": "gglu",
+          "via": 111,
+          "file": "MATH/lu.f90",
+          "line": 1
+        },
+        {
+          "id": "cgetrs",
+          "name": "cgetrs",
+          "role": "对给定源列进行前后代入",
+          "parent": "gglu",
+          "via": 145,
+          "file": "MATH/lu.f90",
+          "line": 298
+        },
+        {
+          "id": "ggbi",
+          "name": "ggbi",
+          "role": "备选 BiCGStab 迭代，冻结组未启用",
+          "parent": "fms",
+          "via": 535,
+          "file": "FMS/ggbi.f90",
+          "line": 8
+        },
+        {
+          "id": "ggrm",
+          "name": "ggrm",
+          "role": "备选迭代求解，冻结组未启用",
+          "parent": "fms",
+          "via": 538,
+          "file": "FMS/ggrm.f90",
+          "line": 8
+        },
+        {
+          "id": "gggm",
+          "name": "gggm",
+          "role": "备选 Lanczos 型迭代，冻结组未启用",
+          "parent": "fms",
+          "via": 541,
+          "file": "FMS/gggm.f90",
+          "line": 8
+        },
+        {
+          "id": "ggtf",
+          "name": "ggtf",
+          "role": "备选 TFQMR 迭代，冻结组未启用",
+          "parent": "fms",
+          "via": 544,
+          "file": "FMS/ggtf.f90",
+          "line": 8
+        },
+        {
+          "id": "fmskspace",
+          "name": "fmskspace",
+          "role": "备选倒空间传播，冻结组未启用",
+          "parent": "fmstot",
+          "via": 265,
+          "file": "FMS/fmskspace.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "gglu",
+          "language": "C++17 · 已实现",
+          "idea": "保留 Fortran 构造的传播与散射矩阵，通过 C 接口消去环境并回传中心块。替换入口为 ofp_schur_。"
+        },
+        {
+          "target": "xgllm",
+          "language": "C++17 / CUDA",
+          "idea": "缓存原子对几何和角向旋转，按能点分块装配。分别验证几何重排不变性和传播误差。"
+        },
+        {
+          "target": "fms",
+          "language": "Fortran / C++17",
+          "idea": "开放稀疏或分层表示的矩阵作用接口，检查近奇异能点、收敛停机与退回直接解的成本。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "独立矩阵解",
+          "criterion": "将中心块与复双精度直接解比较。现有小矩阵测试使用相对容差 0.00004、绝对容差 0.000002，另测奇异块。"
+        },
+        {
+          "name": "完整谱",
+          "criterion": "固定相同物理分支。与加速 LU 对照，全部体系的已归一谱逐点最大差不得超过 0.00002。"
+        },
+        {
+          "name": "失效边界",
+          "criterion": "完整格林函数、多自旋或多输出块不走现有 C++ 快路。环境块奇异须明确失败，不能把无效输出记为提速。"
+        }
+      ],
+      "metrics": [
+        "求解时间",
+        "投影矩阵最大偏差",
+        "归一谱最大偏差",
+        "失败与回退次数"
+      ],
+      "evidence": [
+        {
+          "file": "FMS/fmstot.f90",
+          "line": 268,
+          "role": "实空间逐能点调用。"
+        },
+        {
+          "file": "FMS/fmspack.f90",
+          "line": 531,
+          "role": "直接解入口。"
+        },
+        {
+          "file": "engine/compile.py",
+          "line": 39,
+          "role": "在授权副本的 gglu 内插入 C++ 调用。"
+        },
+        {
+          "file": "engine/embedding.cpp",
+          "line": 12,
+          "role": "列主序、复单精度、按地址传参。"
+        },
+        {
+          "file": "engine/embedding.cpp",
+          "line": 24,
+          "role": "分解环境块并解出多个右端。"
+        },
+        {
+          "file": "engine/embedding.cpp",
+          "line": 27,
+          "role": "形成只含中心的有效响应。"
+        },
+        {
+          "file": "engine/embedding.cpp",
+          "line": 32,
+          "role": "解中心散射系统。"
+        },
+        {
+          "file": "engine/test_schur.py",
+          "line": 25,
+          "role": "复双精度稠密参考与独立比较。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "stock",
+          "name": "原版 LU",
+          "language": "Fortran 90",
+          "entry": "gglu",
+          "source": "FMS/gglu.f90",
+          "line": 8,
+          "summary": "以发行包内的复数 LU 分解和回代计算中心响应。",
+          "check": "与已知解对照，并核对主元、有限性和矩阵残差。",
+          "models": [
+            "M01",
+            "M04"
+          ],
+          "binary": "stock/fms",
+          "sha256": "227cb1b6b168e8b3d6c061808ffb71bc937fcd059ea8b36561f52899d1350738"
+        },
+        {
+          "id": "blas",
+          "name": "加速 LU",
+          "language": "Fortran 90 · Accelerate",
+          "entry": "gglu",
+          "source": "FMS/gglu.f90",
+          "line": 8,
+          "summary": "保持散射方程、复单精度和回代列，链接 Accelerate 的 LAPACK 实现。",
+          "check": "锁定线程、求解问题与编译参数，区分库开销和整链时间。",
+          "models": [
+            "M02",
+            "M05",
+            "M07"
+          ],
+          "binary": "blas/fms",
+          "sha256": "983ffd73cfddfb9551453e690b022cedb6e98e5c1e0b7701d05f56b2a966b4f2"
+        },
+        {
+          "id": "schur",
+          "name": "吸收中心 Schur 分块",
+          "language": "Fortran 90 · C++17",
+          "entry": "ofp_schur_",
+          "source": "engine/embedding.cpp",
+          "line": 12,
+          "summary": "先消去环境自由度，再求中心小系统。仅替换最终全多重散射进程，势自洽内部仍调用统一 LU。",
+          "check": "核对每个能点确实进入 C++，同测独立双精度解、奇异输入和最终归一谱。",
+          "models": [
+            "M03",
+            "M06",
+            "M08"
+          ],
+          "binary": "schur/fms",
+          "sha256": "bd0b9ccee93a603c644fcd6e0c40fd7451ee5937a015652d424f90df64595eda",
+          "interface": {
+            "caller": "FMS/gglu.f90",
+            "bridge": "engine/compile.py",
+            "line": 39,
+            "link": "gfortran · C ABI · Accelerate LP64",
+            "guard": "单自旋，仅一个输出块，吸收中心位于首块，未请求完整格林函数，环境非空。",
+            "failure": "条件不符保留原 LU。进入分块后若 LAPACK 返回错误或结果非有限，当前程序停止。",
+            "layout": "列主序 complex64，尺寸和步长使用 32 位整数。使用实际前导维，数组允许填充。",
+            "inputs": [
+              "状态数 n、中心维数 p、原矩阵前导维、散射步长和输出前导维",
+              "自由传播矩阵 G₀、单自旋对角散射 T、可原地覆盖的 I − G₀T"
+            ],
+            "outputs": [
+              "中心 p × p 复响应块",
+              "整数状态码，0 表示接口返回成功"
+            ],
+            "steps": [
+              {
+                "name": "环境消元",
+                "equation": "D = I − G₀ᵦᵦ Tᵦ，D Y = G₀ᵦₐ",
+                "line": 24
+              },
+              {
+                "name": "投影回中心",
+                "equation": "R = G₀ₐₐ + G₀ₐᵦ Tᵦ Y",
+                "line": 27
+              },
+              {
+                "name": "中心回代",
+                "equation": "(I − R Tₐ) Gₐₐ = R",
+                "line": 32
+              }
+            ],
+            "test": "engine/test_schur.py",
+            "limitations": "环境块奇异时完整系统仍可能可解。该实现没有对这类情况自动回退。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mkgtr",
+      "name": "跃迁加权与投影",
+      "phase": "响应",
+      "component": "spectrum",
+      "language": "Fortran 90",
+      "source": "MKGTR/mkgtr.f90",
+      "entry": "mkgtr",
+      "summary": "把中心格林函数块投影到实验可观测的跃迁通道。",
+      "physics": "径向矩阵元、偏振和角动量耦合系数共同决定每个矩阵元素的权重。只保留格林函数对角元会丢掉通道干涉。",
+      "equation": "g(E) = ∑ᵢⱼ Gᵢⱼ(E) Bⱼᵢ Mᵢ(E) Mⱼ(E)",
+      "condition": "全多重散射开启时运行。冻结组使用 XAS 的 getgtr 分支。",
+      "scope": "这是跃迁加权的复响应。还需结合原子截面、寿命与占据处理才能形成输出谱。",
+      "state": "active",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "globals",
+        "fms-settings",
+        "phase",
+        "green"
+      ],
+      "outputs": [
+        "trace"
+      ],
+      "calls": [
+        {
+          "id": "mkgtr",
+          "name": "mkgtr",
+          "role": "读取散射配置并选择投影方式",
+          "parent": null,
+          "via": null,
+          "file": "MKGTR/mkgtr.f90",
+          "line": 8
+        },
+        {
+          "id": "reafms",
+          "name": "reafms",
+          "role": "恢复散射几何和输出模式",
+          "parent": "mkgtr",
+          "via": 40,
+          "file": "FMS/reafms.f90",
+          "line": 8
+        },
+        {
+          "id": "getgtr",
+          "name": "getgtr",
+          "role": "对中心格林函数进行跃迁加权",
+          "parent": "mkgtr",
+          "via": 49,
+          "file": "MKGTR/getgtr.f90",
+          "line": 8
+        },
+        {
+          "id": "rdxsph",
+          "name": "rdxsph",
+          "role": "读取径向跃迁振幅和角动量上限",
+          "parent": "getgtr",
+          "via": 96,
+          "file": "COMMON/rdxsph.f90",
+          "line": 8
+        },
+        {
+          "id": "setkap",
+          "name": "setkap",
+          "role": "由初态壳层确定相对论角量子数",
+          "parent": "getgtr",
+          "via": 98,
+          "file": "COMMON/setkap.f90",
+          "line": 8
+        },
+        {
+          "id": "bcoef",
+          "name": "bcoef",
+          "role": "组合偏振和角动量耦合系数",
+          "parent": "getgtr",
+          "via": 104,
+          "file": "MATH/bcoef.f90",
+          "line": 8
+        },
+        {
+          "id": "wrpadx",
+          "name": "wrpadx",
+          "role": "按能点保存复响应",
+          "parent": "getgtr",
+          "via": 181,
+          "file": "COMMON/padlib.f90",
+          "line": 81
+        },
+        {
+          "id": "getgtrjas",
+          "name": "getgtrjas",
+          "role": "非共振非弹性散射备选路径，当前未启用",
+          "parent": "mkgtr",
+          "via": 47,
+          "file": "MKGTR/getgtrjas.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "getgtr",
+          "language": "C++17 / CUDA",
+          "idea": "对能点批量收缩通道张量。若与 FMS 在内存中融合，保留可抽查的中心块。"
+        },
+        {
+          "target": "bcoef",
+          "language": "Fortran / C++17",
+          "idea": "缓存离散量子数与偏振方向对应的角动量权重。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "张量收缩",
+          "criterion": "对随机小矩阵用显式多重循环交叉复算，包含非对角通道。"
+        },
+        {
+          "name": "偏振对称性",
+          "criterion": "对立方、无磁、各向同性样本检验三轴平均，并用低对称样例检查方向差异没有被抹去。"
+        }
+      ],
+      "metrics": [
+        "投影时间",
+        "复响应相对误差",
+        "内存与中间文件字节"
+      ],
+      "evidence": [
+        {
+          "file": "MKGTR/getgtr.f90",
+          "line": 116,
+          "role": "逐能点读取中心格林函数块。"
+        },
+        {
+          "file": "MKGTR/getgtr.f90",
+          "line": 118,
+          "role": "检查两维大小。"
+        },
+        {
+          "file": "MKGTR/getgtr.f90",
+          "line": 151,
+          "role": "收缩磁量子数、偏振与跃迁振幅。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "mkgtr",
+          "name": "跃迁加权与投影",
+          "language": "Fortran 90",
+          "entry": "mkgtr",
+          "source": "MKGTR/mkgtr.f90",
+          "line": 8,
+          "summary": "把中心格林函数块投影到实验可观测的跃迁通道。",
+          "check": "对随机小矩阵用显式多重循环交叉复算，包含非对角通道。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/mkgtr",
+          "sha256": "6519d90f0d798cb928c62eb89d69f9b39468b9ddd8cb6e831723591e26a6ca76"
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "name": "显式路径搜索",
+      "phase": "路径展开",
+      "component": "spectrum",
+      "language": "Fortran 90",
+      "source": "PATH/path.f90",
+      "entry": "ffmod4",
+      "summary": "搜索从吸收中心出发并返回的散射路径，合并几何等价项。",
+      "physics": "按路径总长度、估计振幅与几何筛选候选，再将等价路径折合成代表路径和简并度。这一支与全多重散射并列。",
+      "equation": "R有效 = ½ ∑ᵢ |Rᵢ₊₁ − Rᵢ|",
+      "condition": "当前显式路径半程截断为 1 Å，短于两种材料的第一近邻。全部复放日志均保留 0 条路径。",
+      "scope": "零条显式路径不表示材料无散射。当前近边谱的多重散射信息经格林函数支路进入。",
+      "state": "empty",
+      "inputs": [
+        "dimensions",
+        "geometry",
+        "globals",
+        "path-settings",
+        "phase"
+      ],
+      "outputs": [
+        "paths"
+      ],
+      "calls": [
+        {
+          "id": "ffmod4",
+          "name": "ffmod4",
+          "role": "读取路径展开控制",
+          "parent": null,
+          "via": null,
+          "file": "PATH/path.f90",
+          "line": 10
+        },
+        {
+          "id": "repath",
+          "name": "repath",
+          "role": "准备几何和路径设置",
+          "parent": "ffmod4",
+          "via": 59,
+          "file": "PATH/repath.f90",
+          "line": 8
+        },
+        {
+          "id": "paths_read",
+          "name": "paths_read",
+          "role": "载入筛选阈值与半程长度",
+          "parent": "repath",
+          "via": 21,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1348
+        },
+        {
+          "id": "prcrit",
+          "name": "prcrit",
+          "role": "从相移构造快速路径判据",
+          "parent": "ffmod4",
+          "via": 70,
+          "file": "PATH/prcrit.f90",
+          "line": 8
+        },
+        {
+          "id": "rdxsph",
+          "name": "rdxsph",
+          "role": "读取单中心相移",
+          "parent": "prcrit",
+          "via": 72,
+          "file": "COMMON/rdxsph.f90",
+          "line": 8
+        },
+        {
+          "id": "cpl0",
+          "name": "cpl0",
+          "role": "计算粗筛的散射振幅",
+          "parent": "prcrit",
+          "via": 111,
+          "file": "MATH/cpl0.f90",
+          "line": 8
+        },
+        {
+          "id": "paths",
+          "name": "paths",
+          "role": "生成路径并按重要性筛选",
+          "parent": "ffmod4",
+          "via": 96,
+          "file": "PATH/paths.f90",
+          "line": 8
+        },
+        {
+          "id": "ccrit",
+          "name": "ccrit",
+          "role": "估计路径贡献",
+          "parent": "paths",
+          "via": 242,
+          "file": "PATH/ccrit.f90",
+          "line": 8
+        },
+        {
+          "id": "ipack",
+          "name": "ipack",
+          "role": "压缩路径原子索引",
+          "parent": "paths",
+          "via": 288,
+          "file": "PATH/ipack.f90",
+          "line": 8
+        },
+        {
+          "id": "hdown",
+          "name": "hdown",
+          "role": "维护候选路径堆",
+          "parent": "paths",
+          "via": 354,
+          "file": "PATH/heap.f90",
+          "line": 34
+        },
+        {
+          "id": "pathsd",
+          "name": "pathsd",
+          "role": "还原并归并简并路径",
+          "parent": "ffmod4",
+          "via": 98,
+          "file": "PATH/pathsd.f90",
+          "line": 8
+        },
+        {
+          "id": "upack",
+          "name": "upack",
+          "role": "解码路径",
+          "parent": "pathsd",
+          "via": 161,
+          "file": "PATH/ipack.f90",
+          "line": 41
+        },
+        {
+          "id": "timrep",
+          "name": "timrep",
+          "role": "生成路径代表以识别等价项",
+          "parent": "pathsd",
+          "via": 168,
+          "file": "PATH/timrep.f90",
+          "line": 8
+        },
+        {
+          "id": "outcrt",
+          "name": "outcrt",
+          "role": "输出筛选后的路径信息",
+          "parent": "pathsd",
+          "via": 264,
+          "file": "PATH/outcrt.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "paths",
+          "language": "C++17 / Rust",
+          "idea": "以邻接表和优先级队列重写枚举。报告每次剪枝的保守上界。"
+        },
+        {
+          "target": "timrep",
+          "language": "C++17",
+          "idea": "用对称操作归并路径，保留反向等价条件及偏振依赖。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "完整性",
+          "criterion": "用小团簇穷举构造路径真值，核对长度、方向、简并度与保留率。"
+        },
+        {
+          "name": "空路径",
+          "criterion": "当前空表必须安全传递给谱合成。另用非空路径任务评价剪枝和速度。"
+        }
+      ],
+      "metrics": [
+        "候选路径数",
+        "保留路径数",
+        "简并度误差",
+        "搜索耗时"
+      ],
+      "evidence": [
+        {
+          "file": "PATH/path.f90",
+          "line": 96,
+          "role": "搜索显式散射路径。"
+        },
+        {
+          "file": "PATH/path.f90",
+          "line": 98,
+          "role": "折合几何等价项。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "path",
+          "name": "显式路径搜索",
+          "language": "Fortran 90",
+          "entry": "ffmod4",
+          "source": "PATH/path.f90",
+          "line": 10,
+          "summary": "搜索从吸收中心出发并返回的散射路径，合并几何等价项。",
+          "check": "用小团簇穷举构造路径真值，核对长度、方向、简并度与保留率。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/path",
+          "sha256": "fa5cc4f8b20bfef7e62b3b8dbba1b25be4b1ad99280ada70190e4f48fe548a93"
+        }
+      ]
+    },
+    {
+      "id": "genfmt",
+      "name": "路径振幅与相位",
+      "phase": "路径展开",
+      "component": "spectrum",
+      "language": "Fortran 90",
+      "source": "GENFMT/genfmt.f90",
+      "entry": "ffmod5",
+      "summary": "对保留的散射路径组合分波传播、角向旋转和端点跃迁。",
+      "physics": "有序连乘各段传播与散射矩阵，给出每条路径的能量依赖振幅和相位。路径简并度在后续求和使用。",
+      "equation": "A路径 ∝ Tr(M端点 F₁ F₂ … Fₙ)",
+      "condition": "进程照常启动，但当前路径表为空，没有可计分的非空路径振幅。",
+      "scope": "现有样本无法验证逐路径数值和性能。需要含已知单次、多次散射贡献的独立题。",
+      "state": "empty",
+      "inputs": [
+        "dimensions",
+        "globals",
+        "gen-settings",
+        "phase",
+        "paths"
+      ],
+      "outputs": [
+        "amplitudes",
+        "path-index"
+      ],
+      "calls": [
+        {
+          "id": "ffmod5",
+          "name": "ffmod5",
+          "role": "准备显式路径振幅计算",
+          "parent": null,
+          "via": null,
+          "file": "GENFMT/genfmt.f90",
+          "line": 9
+        },
+        {
+          "id": "regenf",
+          "name": "regenf",
+          "role": "读取展开控制并分配路径数组",
+          "parent": "ffmod5",
+          "via": 40,
+          "file": "GENFMT/regenf.f90",
+          "line": 8
+        },
+        {
+          "id": "genfmt_read",
+          "name": "genfmt_read",
+          "role": "恢复曲面波展开参数",
+          "parent": "regenf",
+          "via": 20,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1402
+        },
+        {
+          "id": "genfmt",
+          "name": "genfmt",
+          "role": "循环路径和能量并写入散射信息",
+          "parent": "ffmod5",
+          "via": 46,
+          "file": "GENFMT/genfmtsub.f90",
+          "line": 8
+        },
+        {
+          "id": "rdxsph",
+          "name": "rdxsph",
+          "role": "读取相移及径向跃迁",
+          "parent": "genfmt",
+          "via": 66,
+          "file": "COMMON/rdxsph.f90",
+          "line": 8
+        },
+        {
+          "id": "rdpath",
+          "name": "rdpath",
+          "role": "读取一条路径并恢复几何",
+          "parent": "genfmt",
+          "via": 80,
+          "file": "GENFMT/rdpath.f90",
+          "line": 8
+        },
+        {
+          "id": "trig",
+          "name": "trig",
+          "role": "计算路径段之间的转角",
+          "parent": "rdpath",
+          "via": 108,
+          "file": "GENFMT/rdpath.f90",
+          "line": 180
+        },
+        {
+          "id": "setlam",
+          "name": "setlam",
+          "role": "设置传播展开的通道组合",
+          "parent": "genfmt",
+          "via": 269,
+          "file": "GENFMT/setlam.f90",
+          "line": 8
+        },
+        {
+          "id": "rot3i",
+          "name": "rot3i",
+          "role": "生成三维角动量旋转",
+          "parent": "genfmt",
+          "via": 273,
+          "file": "GENFMT/rot3i.f90",
+          "line": 8
+        },
+        {
+          "id": "sclmz",
+          "name": "sclmz",
+          "role": "生成曲面波展开系数",
+          "parent": "genfmt",
+          "via": 335,
+          "file": "GENFMT/sclmz.f90",
+          "line": 8
+        },
+        {
+          "id": "fmtrxi",
+          "name": "fmtrxi",
+          "role": "形成路径散射矩阵",
+          "parent": "genfmt",
+          "via": 340,
+          "file": "GENFMT/fmtrxi.f90",
+          "line": 8
+        },
+        {
+          "id": "mmtrxi",
+          "name": "mmtrxi",
+          "role": "处理端点矩阵耦合",
+          "parent": "genfmt",
+          "via": 393,
+          "file": "GENFMT/mmtrxi.f90",
+          "line": 8
+        },
+        {
+          "id": "pijump",
+          "name": "pijump",
+          "role": "处理相位跳变",
+          "parent": "genfmt",
+          "via": 473,
+          "file": "COMMON/pijump.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "genfmt",
+          "language": "C++17 / CUDA",
+          "idea": "按路径长度组织小矩阵批次，缓存相同几何和共享路径前缀。"
+        },
+        {
+          "target": "fmtrxi",
+          "language": "Fortran / C++17",
+          "idea": "逐能量检查截断前后的复矩阵，保留相位信息。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "单次散射",
+          "criterion": "与可解析的二原子单次散射结果和高阶展开交叉核对。"
+        },
+        {
+          "name": "路径重构",
+          "criterion": "由独立路径求和重建贡献，对比复振幅及相位连续性，检验简并项未重复。"
+        }
+      ],
+      "metrics": [
+        "每路径每能点耗时",
+        "复振幅偏差",
+        "路径存储量"
+      ],
+      "evidence": [
+        {
+          "file": "GENFMT/genfmtsub.f90",
+          "line": 74,
+          "role": "读取筛选后的路径表。"
+        },
+        {
+          "file": "GENFMT/genfmtsub.f90",
+          "line": 116,
+          "role": "振幅与索引表配对。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "genfmt",
+          "name": "路径振幅与相位",
+          "language": "Fortran 90",
+          "entry": "ffmod5",
+          "source": "GENFMT/genfmt.f90",
+          "line": 9,
+          "summary": "对保留的散射路径组合分波传播、角向旋转和端点跃迁。",
+          "check": "与可解析的二原子单次散射结果和高阶展开交叉核对。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/genfmt",
+          "sha256": "44d6ea379232226eadd3d7227a757274e914fa679689e754ecf85620628cdd1f"
+        }
+      ]
+    },
+    {
+      "id": "ff2x",
+      "name": "吸收谱合成",
+      "phase": "观测",
+      "component": "spectrum",
+      "language": "Fortran 90",
+      "source": "FF2X/ff2x.f90",
+      "entry": "ffmod6",
+      "summary": "把原子截面、格林函数投影与显式路径贡献放到同一光子能轴。",
+      "physics": "根据电子能量、阈值参考和原子边能构造光子能量，再合并散射响应、施加寿命与占据处理。默认归一用阈值上方 50 eV 的截面尺度。",
+      "equation": "ℏω = Re(E电子) − E参考 + E边",
+      "condition": "冻结 XANES 运行使用 ff2xmu。平台在其后用独立的固定实验窗口计算误差。",
+      "scope": "区分光子能量、电子能量和相对阈值的能量。已归一的窗口谱不能证明绝对边能正确。输出差值列也不可直接当作常规定义的 EXAFS χ(k)。",
+      "state": "active",
+      "inputs": [
+        "dimensions",
+        "globals",
+        "spectrum-settings",
+        "cross-section",
+        "trace",
+        "amplitudes",
+        "path-index"
+      ],
+      "outputs": [
+        "spectrum"
+      ],
+      "calls": [
+        {
+          "id": "ffmod6",
+          "name": "ffmod6",
+          "role": "选择近边、精细结构或其他输出",
+          "parent": null,
+          "via": null,
+          "file": "FF2X/ff2x.f90",
+          "line": 9
+        },
+        {
+          "id": "reff2x",
+          "name": "reff2x",
+          "role": "恢复展宽、热振动与谱模式",
+          "parent": "ffmod6",
+          "via": 42,
+          "file": "FF2X/reff2x.f90",
+          "line": 8
+        },
+        {
+          "id": "ff2x_read",
+          "name": "ff2x_read",
+          "role": "读取最终合成参数",
+          "parent": "reff2x",
+          "via": 21,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1464
+        },
+        {
+          "id": "ff2xmu",
+          "name": "ff2xmu",
+          "role": "计算 XANES 并写入六列光谱",
+          "parent": "ffmod6",
+          "via": 64,
+          "file": "FF2X/ff2xmu.f90",
+          "line": 8
+        },
+        {
+          "id": "rdpadx",
+          "name": "rdpadx",
+          "role": "读取多重散射的投影响应",
+          "parent": "ff2xmu",
+          "via": 100,
+          "file": "COMMON/padlib.f90",
+          "line": 289
+        },
+        {
+          "id": "rdxbin",
+          "name": "rdxbin",
+          "role": "读取原子截面，重建波数与光子能量",
+          "parent": "ff2xmu",
+          "via": 115,
+          "file": "FF2X/ff2gen.f90",
+          "line": 8
+        },
+        {
+          "id": "rdfbin",
+          "name": "rdfbin",
+          "role": "读取路径复散射信息",
+          "parent": "ff2xmu",
+          "via": 187,
+          "file": "FF2X/rdfbin.f90",
+          "line": 8
+        },
+        {
+          "id": "dwadd",
+          "name": "dwadd",
+          "role": "累加显式路径与热振动因子",
+          "parent": "ff2xmu",
+          "via": 292,
+          "file": "FF2X/ff2gen.f90",
+          "line": 152
+        },
+        {
+          "id": "sigms",
+          "name": "sigms",
+          "role": "可选相关 Debye 模型",
+          "parent": "dwadd",
+          "via": 377,
+          "file": "DEBYE/sigms.f90",
+          "line": 28
+        },
+        {
+          "id": "terp",
+          "name": "terp",
+          "role": "插值阈值上方的归一尺度",
+          "parent": "ff2xmu",
+          "via": 355,
+          "file": "MATH/terp.f90",
+          "line": 13
+        },
+        {
+          "id": "xscorr",
+          "name": "xscorr",
+          "role": "在常规模式下处理复能量积分",
+          "parent": "ff2xmu",
+          "via": 380,
+          "file": "FF2X/xscorr.f90",
+          "line": 8
+        },
+        {
+          "id": "thermal_xscorr",
+          "name": "thermal_xscorr",
+          "role": "可选有限温度占据修正",
+          "parent": "ff2xmu",
+          "via": 378,
+          "file": "FF2X/m_thermal_xscorr.f90",
+          "line": 18
+        },
+        {
+          "id": "conv",
+          "name": "conv",
+          "role": "按配置增加额外展宽",
+          "parent": "ff2xmu",
+          "via": 405,
+          "file": "MATH/conv.f90",
+          "line": 8
+        },
+        {
+          "id": "ff2chi",
+          "name": "ff2chi",
+          "role": "其他模式下输出 EXAFS 细结构，当前未用",
+          "parent": "ffmod6",
+          "via": 72,
+          "file": "FF2X/ff2chi.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "rdxbin",
+          "language": "Python / C++17",
+          "idea": "显式检查电子能量、阈值与光子能量的转换，保留原始轴和变换后的轴。"
+        },
+        {
+          "target": "xscorr",
+          "language": "Fortran / C++17",
+          "idea": "独立实现复能积分，分离物理寿命展宽和仪器卷积，检验边区与尾部收敛。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "数值闭合",
+          "criterion": "检查总吸收减原子背景等于输出差值，波数零点与头部参考一致，各支能量网格兼容。"
+        },
+        {
+          "name": "实验对照",
+          "criterion": "原始光子能量减标称边后取 10 至 40 eV。按 0.25 eV 插值并作梯形均值归一。分别检查逐扫描误差与恒定谱。"
+        },
+        {
+          "name": "无泄漏",
+          "criterion": "禁止逐谱拟合位置或展宽。相对能标、仪器校准及结构差分需要独立协议与参考数据。"
+        }
+      ],
+      "metrics": [
+        "逐谱 MAE",
+        "窗口重心偏差 / eV",
+        "分区面积偏差",
+        "谱合成时间"
+      ],
+      "evidence": [
+        {
+          "file": "FF2X/ff2gen.f90",
+          "line": 25,
+          "role": "实际读取 xsect.dat。"
+        },
+        {
+          "file": "FF2X/ff2gen.f90",
+          "line": 44,
+          "role": "由电子能量、参考零点与阈值转换为光子能量。"
+        },
+        {
+          "file": "FF2X/ff2xmu.f90",
+          "line": 353,
+          "role": "选择阈值上方 50 eV 的归一位置。"
+        },
+        {
+          "file": "FF2X/ff2xmu.f90",
+          "line": 419,
+          "role": "输出光子能量、电子能量、波数和三列吸收。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "ff2x",
+          "name": "吸收谱合成",
+          "language": "Fortran 90",
+          "entry": "ffmod6",
+          "source": "FF2X/ff2x.f90",
+          "line": 9,
+          "summary": "把原子截面、格林函数投影与显式路径贡献放到同一光子能轴。",
+          "check": "检查总吸收减原子背景等于输出差值，波数零点与头部参考一致，各支能量网格兼容。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/ff2x",
+          "sha256": "fbfe7757bbaafebbe5baaeca91282da542e620596507a73734c1bb0ba9673c54"
+        }
+      ]
+    },
+    {
+      "id": "sfconv",
+      "name": "多电子激发卷积",
+      "phase": "观测",
+      "component": "spectrum",
+      "language": "Fortran 90",
+      "source": "SFCONV/sfconv.f90",
+      "entry": "ffmod9",
+      "summary": "用准粒子与卫星谱权重计算额外的多电子激发贡献。",
+      "physics": "在能量依赖的谱函数上积分，考虑可用激发能与离散准粒子贡献。该过程不同于实验仪器响应。",
+      "equation": "μ卷积(E) = ∫ A(E,ω) μ₀(E − ω) dω",
+      "condition": "需启用谱函数卷积。冻结方案均只读取开关并结束。",
+      "scope": "当前进程时间代表空分支。启用后可能覆盖原谱，比较时必须分别保留输入谱和卷积谱。",
+      "state": "disabled",
+      "inputs": [
+        "conv-settings",
+        "spectrum",
+        "poles",
+        "path-index"
+      ],
+      "outputs": [
+        "broadened"
+      ],
+      "calls": [
+        {
+          "id": "ffmod9",
+          "name": "ffmod9",
+          "role": "根据控制卡决定是否进入附加卷积",
+          "parent": null,
+          "via": null,
+          "file": "SFCONV/sfconv.f90",
+          "line": 9
+        },
+        {
+          "id": "sfconv_read",
+          "name": "sfconv_read",
+          "role": "读取卷积配置",
+          "parent": "ffmod9",
+          "via": 35,
+          "file": "COMMON/m_inpmodules.f90",
+          "line": 1525
+        },
+        {
+          "id": "so2conv",
+          "name": "so2conv",
+          "role": "读取已有谱，组织谱函数计算",
+          "parent": "ffmod9",
+          "via": 39,
+          "file": "SFCONV/so2conv.f90",
+          "line": 9
+        },
+        {
+          "id": "rdeps",
+          "name": "rdeps",
+          "role": "读取介电极点或构造单极近似",
+          "parent": "so2conv",
+          "via": 655,
+          "file": "SFCONV/rdeps.f90",
+          "line": 8
+        },
+        {
+          "id": "mkspectf",
+          "name": "mkspectf",
+          "role": "计算准粒子及卫星谱权重",
+          "parent": "so2conv",
+          "via": 958,
+          "file": "SFCONV/mkspectf.f90",
+          "line": 10
+        },
+        {
+          "id": "brsigma",
+          "name": "brsigma",
+          "role": "计算展宽相关的自能贡献",
+          "parent": "mkspectf",
+          "via": 268,
+          "file": "SFCONV/senergies.f90",
+          "line": 80
+        },
+        {
+          "id": "renergies",
+          "name": "renergies",
+          "role": "计算能量依赖的实部贡献",
+          "parent": "mkspectf",
+          "via": 270,
+          "file": "SFCONV/senergies.f90",
+          "line": 8
+        },
+        {
+          "id": "interpsf",
+          "name": "interpsf",
+          "role": "插值相邻能点的谱函数",
+          "parent": "so2conv",
+          "via": 1092,
+          "file": "SFCONV/interpsf.f90",
+          "line": 8
+        },
+        {
+          "id": "sfconv",
+          "name": "sfconv",
+          "role": "卷积连续项和离散项",
+          "parent": "so2conv",
+          "via": 1130,
+          "file": "SFCONV/sfconvsub.f90",
+          "line": 8
+        }
+      ],
+      "replace": [
+        {
+          "target": "sfconv",
+          "language": "C++17 / CUDA",
+          "idea": "对能量依赖的核做分块求积。先证明平移不变，才能用统一 FFT 卷积替代。"
+        },
+        {
+          "target": "mkspectf",
+          "language": "Fortran / C++17",
+          "idea": "单独保留准粒子与卫星部分，检查截断、权重和相位约定。"
+        }
+      ],
+      "checks": [
+        {
+          "name": "恒等极限",
+          "criterion": "单位权重零损失核应恢复原谱。检查可用激发能截断和有限能窗外的损失。"
+        },
+        {
+          "name": "实测验证",
+          "criterion": "用独立损失谱与仪器分辨函数区分多体卫星和实验展宽。不得重复施加寿命展宽。"
+        }
+      ],
+      "metrics": [
+        "谱权重缺失",
+        "卫星积分偏差",
+        "卷积时间"
+      ],
+      "evidence": [
+        {
+          "file": "SFCONV/sfconv.f90",
+          "line": 37,
+          "role": "只有指定模式运行卷积。"
+        },
+        {
+          "file": "SFCONV/rdeps.f90",
+          "line": 34,
+          "role": "介电极点来源及单极回退。"
+        }
+      ],
+      "implementations": [
+        {
+          "id": "sfconv",
+          "name": "多电子激发卷积",
+          "language": "Fortran 90",
+          "entry": "ffmod9",
+          "source": "SFCONV/sfconv.f90",
+          "line": 9,
+          "summary": "用准粒子与卫星谱权重计算额外的多电子激发贡献。",
+          "check": "单位权重零损失核应恢复原谱。检查可用激发能截断和有限能窗外的损失。",
+          "models": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08"
+          ],
+          "binary": "Seq/sfconv",
+          "sha256": "b138d3bd84e206dec504815d704caed596168701e4ff65d84115df35e2e0a229"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "rdinp",
+      "to": "atomic",
+      "artifact": "dimensions",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "atomic",
+      "artifact": "geometry",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "atomic",
+      "artifact": "pot-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "pot",
+      "artifact": "dimensions",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "pot",
+      "artifact": "geometry",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "pot",
+      "artifact": "pot-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "atomic",
+      "to": "pot",
+      "artifact": "atom",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "screen",
+      "artifact": "dimensions",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "screen",
+      "artifact": "geometry",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "screen",
+      "artifact": "pot-settings",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "screen",
+      "artifact": "screen-settings",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "screen",
+      "artifact": "ldos-settings",
+      "branch": "conditional"
+    },
+    {
+      "from": "pot",
+      "to": "screen",
+      "artifact": "potential",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "opconsat",
+      "artifact": "dimensions",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "opconsat",
+      "artifact": "geometry",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "opconsat",
+      "artifact": "optical-settings",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "opconsat",
+      "artifact": "pot-settings",
+      "branch": "conditional"
+    },
+    {
+      "from": "atomic",
+      "to": "opconsat",
+      "artifact": "atom",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "xsph",
+      "artifact": "dimensions",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "xsph",
+      "artifact": "geometry",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "xsph",
+      "artifact": "globals",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "xsph",
+      "artifact": "pot-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "xsph",
+      "artifact": "phase-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "atomic",
+      "to": "xsph",
+      "artifact": "atom",
+      "branch": "data"
+    },
+    {
+      "from": "pot",
+      "to": "xsph",
+      "artifact": "potential",
+      "branch": "data"
+    },
+    {
+      "from": "screen",
+      "to": "xsph",
+      "artifact": "screened",
+      "branch": "conditional"
+    },
+    {
+      "from": "opconsat",
+      "to": "xsph",
+      "artifact": "loss",
+      "branch": "conditional"
+    },
+    {
+      "from": "rdinp",
+      "to": "fms",
+      "artifact": "dimensions",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "fms",
+      "artifact": "geometry",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "fms",
+      "artifact": "globals",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "fms",
+      "artifact": "fms-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "xsph",
+      "to": "fms",
+      "artifact": "phase",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "mkgtr",
+      "artifact": "dimensions",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "mkgtr",
+      "artifact": "geometry",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "mkgtr",
+      "artifact": "globals",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "mkgtr",
+      "artifact": "fms-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "xsph",
+      "to": "mkgtr",
+      "artifact": "phase",
+      "branch": "data"
+    },
+    {
+      "from": "fms",
+      "to": "mkgtr",
+      "artifact": "green",
+      "branch": "data"
+    },
+    {
+      "from": "rdinp",
+      "to": "path",
+      "artifact": "dimensions",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "path",
+      "artifact": "geometry",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "path",
+      "artifact": "globals",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "path",
+      "artifact": "path-settings",
+      "branch": "paths"
+    },
+    {
+      "from": "xsph",
+      "to": "path",
+      "artifact": "phase",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "genfmt",
+      "artifact": "dimensions",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "genfmt",
+      "artifact": "globals",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "genfmt",
+      "artifact": "gen-settings",
+      "branch": "paths"
+    },
+    {
+      "from": "xsph",
+      "to": "genfmt",
+      "artifact": "phase",
+      "branch": "paths"
+    },
+    {
+      "from": "path",
+      "to": "genfmt",
+      "artifact": "paths",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "ff2x",
+      "artifact": "dimensions",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "ff2x",
+      "artifact": "globals",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "rdinp",
+      "to": "ff2x",
+      "artifact": "spectrum-settings",
+      "branch": "auxiliary"
+    },
+    {
+      "from": "xsph",
+      "to": "ff2x",
+      "artifact": "cross-section",
+      "branch": "data"
+    },
+    {
+      "from": "mkgtr",
+      "to": "ff2x",
+      "artifact": "trace",
+      "branch": "data"
+    },
+    {
+      "from": "genfmt",
+      "to": "ff2x",
+      "artifact": "amplitudes",
+      "branch": "paths"
+    },
+    {
+      "from": "genfmt",
+      "to": "ff2x",
+      "artifact": "path-index",
+      "branch": "paths"
+    },
+    {
+      "from": "rdinp",
+      "to": "sfconv",
+      "artifact": "conv-settings",
+      "branch": "conditional"
+    },
+    {
+      "from": "ff2x",
+      "to": "sfconv",
+      "artifact": "spectrum",
+      "branch": "conditional"
+    },
+    {
+      "from": "xsph",
+      "to": "sfconv",
+      "artifact": "poles",
+      "branch": "conditional"
+    },
+    {
+      "from": "genfmt",
+      "to": "sfconv",
+      "artifact": "path-index",
+      "branch": "conditional"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "deck",
+      "name": "feff.inp",
+      "kind": "geometry",
+      "units": "Å，eV，Å⁻¹",
+      "shape": "控制卡、势表、原子表",
+      "description": "吸收中心势索引为 0。冻结运行先移除模板 SCF，再按分支添加芯空穴与自洽卡。",
+      "file": "RDINP/rdinp.f90",
+      "line": 262
+    },
+    {
+      "id": "dimensions",
+      "name": ".dimensions.dat",
+      "kind": "control",
+      "units": "整数",
+      "shape": "团簇、角动量、势种类、自旋四项上限",
+      "description": "后续进程据此分配内存。角动量、势索引和自旋数共同决定矩阵容量。",
+      "file": "COMMON/m_dimsmod.f90",
+      "line": 12
+    },
+    {
+      "id": "geometry",
+      "name": "geom.dat",
+      "kind": "geometry",
+      "units": "Å",
+      "shape": "每原子一行，含势与路径标志",
+      "description": "以吸收中心为原点的几何表。后续进程由 atoms_read 读取，进入势和传播计算时转换为原子单位。",
+      "file": "RDINP/ffsort.f90",
+      "line": 200
+    },
+    {
+      "id": "globals",
+      "name": "global.inp",
+      "kind": "control",
+      "units": "方向向量与无量纲开关",
+      "shape": "偏振张量、方向、谱种和全局选项",
+      "description": "下游计算统一读取偏振和自旋约定，矩阵元与投影必须使用相同坐标系。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 190
+    },
+    {
+      "id": "pot-settings",
+      "name": "pot.inp",
+      "kind": "control",
+      "units": "输入半径为 Å，能量参数按卡片约定",
+      "shape": "势类型与 SCF 控制",
+      "description": "包含价层划分、势半径、芯空穴和自洽开关。单程与自洽使用不同卡片。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 517
+    },
+    {
+      "id": "screen-settings",
+      "name": "screen.inp",
+      "kind": "control",
+      "units": "能量与网格设置",
+      "shape": "响应网格和截断",
+      "description": "控制芯空穴屏蔽计算。只在对应模式下使用。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 809
+    },
+    {
+      "id": "ldos-settings",
+      "name": "ldos.inp",
+      "kind": "control",
+      "units": "eV",
+      "shape": "局域态密度能区与虚部",
+      "description": "屏蔽程序的几何初始化读取此参数文件。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 726
+    },
+    {
+      "id": "optical-settings",
+      "name": "opcons.inp",
+      "kind": "control",
+      "units": "数密度与开关",
+      "shape": "按势类型给定的介电设置",
+      "description": "控制是否组合原子介电数据及输出介电函数。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1030
+    },
+    {
+      "id": "phase-settings",
+      "name": "xsph.inp",
+      "kind": "control",
+      "units": "eV，Å⁻¹",
+      "shape": "能量网格、相移与截面控制",
+      "description": "XANES 模式与交换、自能的相关选择需随相移一同记录。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1084
+    },
+    {
+      "id": "fms-settings",
+      "name": "fms.inp",
+      "kind": "control",
+      "units": "Å，无量纲",
+      "shape": "散射半径、逆解模式、容差",
+      "description": "FMS 和 MKGTR 共享响应设置。此处的散射范围和势自洽范围是两个独立配置。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1230
+    },
+    {
+      "id": "path-settings",
+      "name": "paths.inp",
+      "kind": "control",
+      "units": "Å，无量纲",
+      "shape": "路径长度与筛选控制",
+      "description": "显式路径展开独立于全多重散射求解，可以没有保留路径。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1325
+    },
+    {
+      "id": "gen-settings",
+      "name": "genfmt.inp",
+      "kind": "control",
+      "units": "整数与开关",
+      "shape": "曲面波展开设置",
+      "description": "控制显式路径振幅计算的输出和展开阶数。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1380
+    },
+    {
+      "id": "spectrum-settings",
+      "name": "ff2x.inp",
+      "kind": "control",
+      "units": "eV，Å²，K",
+      "shape": "谱合成、展宽、温度与路径权重",
+      "description": "影响总谱、路径热振动与输出格式，不允许依据测试实验调节。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1432
+    },
+    {
+      "id": "conv-settings",
+      "name": "sfconv.inp",
+      "kind": "control",
+      "units": "模式开关",
+      "shape": "谱函数卷积开关",
+      "description": "决定是否进入多电子激发谱函数的额外卷积。",
+      "file": "COMMON/m_inpmodules.f90",
+      "line": 1500
+    },
+    {
+      "id": "atom",
+      "name": "apot.bin",
+      "kind": "state",
+      "units": "Hartree，bohr，原子单位",
+      "shape": "势类型 × 径向网格 × 轨道",
+      "description": "原子总能差、径向轨道、价电子、库仑势与叠加电子密度。原子边能与固体化学势分属不同量。",
+      "file": "POT/m_atomicpotio.f90",
+      "line": 69
+    },
+    {
+      "id": "potential",
+      "name": "pot.bin",
+      "kind": "state",
+      "units": "Hartree，bohr，原子单位",
+      "shape": "势类型 × 径向网格，含标量头",
+      "description": "总势、价层势、芯态、密度、球半径、间隙势、化学势与芯空穴选择。必须保持文件内的零点。",
+      "file": "POT/wrpot.f90",
+      "line": 91
+    },
+    {
+      "id": "convergence",
+      "name": "convergence.scf",
+      "kind": "diagnostic",
+      "units": "eV，电子数",
+      "shape": "按轮次记录化学势和电荷距离",
+      "description": "非自洽时可能只有表头。循环重启会重复轮号，应同时检查最后收敛轮号和全部密度更新记录。",
+      "file": "POT/potsub.f90",
+      "line": 143
+    },
+    {
+      "id": "screened",
+      "name": "wscrn.dat",
+      "kind": "state",
+      "units": "bohr，Hartree",
+      "shape": "径向点 × 3 列",
+      "description": "半径、屏蔽后的芯空穴势、裸芯空穴势。只在屏蔽模式下进入相移计算。",
+      "file": "SCREEN/screen.f90",
+      "line": 62
+    },
+    {
+      "id": "loss",
+      "name": "loss.dat",
+      "kind": "state",
+      "units": "eV，无量纲",
+      "shape": "能量 × 损失函数",
+      "description": "原子介电模型得到的介电损失函数。只有启用相应自能模型时才读取，也可由适用外部数据提供。",
+      "file": "OPCONSAT/addeps.f90",
+      "line": 98
+    },
+    {
+      "id": "phase",
+      "name": "phase.bin",
+      "kind": "response",
+      "units": "复相移用弧度，能量为原子单位",
+      "shape": "势 × 能量 × 角动量 × 自旋",
+      "description": "包含复能网格、势的分波相移、径向跃迁矩阵元和角动量截断。传播与显式路径两路共用。",
+      "file": "XSPH/wrxsph.f90",
+      "line": 58
+    },
+    {
+      "id": "cross-section",
+      "name": "xsect.dat",
+      "kind": "response",
+      "units": "数据区能量为 eV，头部参考能为原子单位",
+      "shape": "能点 × 5 列与头部",
+      "description": "复能量实虚部、截面归一因子与原子响应实虚部。能量阈值与 Fermi 参考必须随数据传递。",
+      "file": "XSPH/xsphsub.f90",
+      "line": 419
+    },
+    {
+      "id": "poles",
+      "name": "exc.dat",
+      "kind": "state",
+      "units": "eV，无量纲",
+      "shape": "极点能量、宽度与权重",
+      "description": "多极模型的介电损失表示。卷积例程在缺文件时可建立单极近似，需明确记录来源。",
+      "file": "SELF/m_SelfEnergy.f90",
+      "line": 226
+    },
+    {
+      "id": "green",
+      "name": "gg.bin",
+      "kind": "response",
+      "units": "FEFF 复传播约定",
+      "shape": "每个能点一个 p × p 复矩阵",
+      "description": "吸收中心的多重散射格林函数块。p 是中心分波及自旋态数。MKGTR 读取时校验两维。",
+      "file": "FMS/fmstot.f90",
+      "line": 420
+    },
+    {
+      "id": "trace",
+      "name": "fms.bin",
+      "kind": "response",
+      "units": "含复数的 FEFF 投影约定",
+      "shape": "能量 × 偏振通道",
+      "description": "用角动量系数和径向跃迁振幅收缩后的复响应。仅这一支就能产生多重散射结构。",
+      "file": "MKGTR/getgtr.f90",
+      "line": 168
+    },
+    {
+      "id": "paths",
+      "name": "paths.dat",
+      "kind": "response",
+      "units": "Å，角度与简并度",
+      "shape": "各保留路径的一组顶点与几何量",
+      "description": "吸收中心出发并返回的等价路径代表。只描述显式路径展开，空表不代表没有散射。",
+      "file": "PATH/pathsd.f90",
+      "line": 86
+    },
+    {
+      "id": "amplitudes",
+      "name": "feff.bin",
+      "kind": "response",
+      "units": "原子单位与程序内相位约定",
+      "shape": "路径 × 能点",
+      "description": "路径半程长度、复散射振幅和相位。以列表中的索引关联几何与多重度。",
+      "file": "GENFMT/genfmtsub.f90",
+      "line": 116
+    },
+    {
+      "id": "path-index",
+      "name": "list.dat",
+      "kind": "response",
+      "units": "Å，Å²，无量纲",
+      "shape": "每条选中路径一行",
+      "description": "给出要合成的路径索引与简并度等信息。当前开发组只留下文件结构。",
+      "file": "GENFMT/genfmtsub.f90",
+      "line": 117
+    },
+    {
+      "id": "spectrum",
+      "name": "xmu.dat",
+      "kind": "observation",
+      "units": "eV，Å⁻¹，归一吸收",
+      "shape": "能点 × 6 列",
+      "description": "依次为光子能量、电子能量、带符号波数、总吸收、原子吸收与二者之差。冻结评分固定读取第一和第四列。",
+      "file": "FF2X/ff2xmu.f90",
+      "line": 138
+    },
+    {
+      "id": "broadened",
+      "name": "xmu.dat（卷积后）",
+      "kind": "observation",
+      "units": "eV，归一吸收",
+      "shape": "原文件更新后的谱",
+      "description": "额外谱函数卷积可覆盖同名谱。平台需分别保留卷积前后的版本。冻结方案未启用。",
+      "file": "SFCONV/so2conv.f90",
+      "line": 368
+    }
+  ],
+  "sources": [
+    {
+      "file": "ATOM/apot.f90",
+      "lines": 390,
+      "sha256": "007c2956e4dc9d91d295a39a4540ac71ccdd11fdeb277a60dd69e0eddc1d32a9"
+    },
+    {
+      "file": "ATOM/atomic.f90",
+      "lines": 62,
+      "sha256": "eef078a63a6029091b851de3d32b0649516b369d3421c14a0e51c9242984ffe5"
+    },
+    {
+      "file": "ATOM/etotal.f90",
+      "lines": 170,
+      "sha256": "159b8eda95cd1e42a3320f301e47a678f10d147f2a32bd97015af8c10bb51415"
+    },
+    {
+      "file": "ATOM/intdir.f90",
+      "lines": 176,
+      "sha256": "e2a8ea76589b78174871f35773742ab9bf390c82db6c3c27d81f751b969eb75c"
+    },
+    {
+      "file": "ATOM/potrdf.f90",
+      "lines": 139,
+      "sha256": "3d1eecb5d15d58b97b76cdf9feba3dd5bd1cccdbe363a33e2b91bd33ef3a0de9"
+    },
+    {
+      "file": "ATOM/potslw.f90",
+      "lines": 41,
+      "sha256": "ea2686aeca3c3fb237411b919b853e1e69006d6237c3c7a4b8545f8da1f4fec9"
+    },
+    {
+      "file": "ATOM/s02at.f90",
+      "lines": 98,
+      "sha256": "c1ec841e3a794e58ea2166ccbbbc1cd8bea33fa6c556f9fdb8c267f78aef687f"
+    },
+    {
+      "file": "ATOM/scfdat.f90",
+      "lines": 484,
+      "sha256": "d6f54c1235eeb2186e092a83521060edc85ae684458782f9edafd19fdc2cfe58"
+    },
+    {
+      "file": "ATOM/soldir.f90",
+      "lines": 371,
+      "sha256": "5526ea753e5c7c87d9cf4bcd2e9e8829fa4e37fa0d17fa0824efe02d94233bbf"
+    },
+    {
+      "file": "COMMON/getorb.f90",
+      "lines": 246,
+      "sha256": "8540ca0546c9dab05f49867d8ecc4e5ef898343c3a875231b5dbb4a85e77d425"
+    },
+    {
+      "file": "COMMON/m_dimsmod.f90",
+      "lines": 171,
+      "sha256": "322f4038d5284e05518dfeefc6f9e84870a9ee2636957fd2774486452c566174"
+    },
+    {
+      "file": "COMMON/m_inpmodules.f90",
+      "lines": 2012,
+      "sha256": "458a393d2140fa2d574419040b409e186f72eb05fc7bd42d7a5b539e12a94a5e"
+    },
+    {
+      "file": "COMMON/m_stkets.f90",
+      "lines": 89,
+      "sha256": "0b2cde02c1fdd1f8466eff4bea6c52dffb49ba4be3502a4f51b8a47d972de340"
+    },
+    {
+      "file": "COMMON/padlib.f90",
+      "lines": 495,
+      "sha256": "590d42eb0140f423c452318afd38b6f19da32022195c3c53b47d447285c16a37"
+    },
+    {
+      "file": "COMMON/pijump.f90",
+      "lines": 40,
+      "sha256": "b6c0124d961013e2819e2c1ebda8c84449e05e6b0dfda57d97e0df5189d2646c"
+    },
+    {
+      "file": "COMMON/rdpot.f90",
+      "lines": 345,
+      "sha256": "aeb34f1485c4a6cfad83be0b856dedf6aa943723cd3f4b8261ba8841a3282a11"
+    },
+    {
+      "file": "COMMON/rdxsph.f90",
+      "lines": 115,
+      "sha256": "1b98e43494888b1dbadd7eba93e3974a5d88d5c14020acfd773069528e777770"
+    },
+    {
+      "file": "COMMON/setgam.f90",
+      "lines": 100,
+      "sha256": "de9400adfb2dc3a09e08d7522ea1f7e7172637606def7b8c0a61a58b837ef7ad"
+    },
+    {
+      "file": "COMMON/setkap.f90",
+      "lines": 57,
+      "sha256": "372de356c8aeaf0c4bb4f7cf39fcea7fc6c26e8a8c7838ed38c96f858290d74f"
+    },
+    {
+      "file": "COMMON/str.f90",
+      "lines": 758,
+      "sha256": "0fa811e5b0ad60d030f336eb4eb6da8e6a8a64da62ba3a46d9ad5f873ade5349"
+    },
+    {
+      "file": "DEBYE/sigms.f90",
+      "lines": 238,
+      "sha256": "4fe2ce5a08b123c4a3a2a5bd2eb450c315de4c1a62cb37158982e0a3a2686764"
+    },
+    {
+      "file": "EXCH/xcpot.f90",
+      "lines": 483,
+      "sha256": "745f8e4423a4f13da84b191e3674401bd8a60130d99fa3a62d298bc975121996"
+    },
+    {
+      "file": "FF2X/ff2chi.f90",
+      "lines": 478,
+      "sha256": "e6bc8b414aaf4e702b63886c1671fca992254c3aed2122322dd74f2f15accb42"
+    },
+    {
+      "file": "FF2X/ff2gen.f90",
+      "lines": 607,
+      "sha256": "005853fb1fedf76dacd51f44dc6a0c5e49b90892bc315531618b0e35b9c87120"
+    },
+    {
+      "file": "FF2X/ff2x.f90",
+      "lines": 87,
+      "sha256": "b07d80fd1a066171b2d2ecfcdc57b0715eecbc5d150ea924184ef4d79af66975"
+    },
+    {
+      "file": "FF2X/ff2xmu.f90",
+      "lines": 438,
+      "sha256": "eaf2c2414ec650403d1620e857274817eb530cb215f55e3ce732baede64cbbbd"
+    },
+    {
+      "file": "FF2X/m_thermal_xscorr.f90",
+      "lines": 1384,
+      "sha256": "acd682e484d76f8ce1a8ae4d5cd4a2ec94284e7bf848ca1db6407c5f7bd2ee8b"
+    },
+    {
+      "file": "FF2X/rdfbin.f90",
+      "lines": 219,
+      "sha256": "3a1760da9287c37e82d2d3e7d9fd505971a8f545a1a58d5e36469a01064ad5a1"
+    },
+    {
+      "file": "FF2X/reff2x.f90",
+      "lines": 51,
+      "sha256": "f06be5ba33b01cd581a82c1b65b2707d08bc891583c6815238f44622b04d4330"
+    },
+    {
+      "file": "FF2X/xscorr.f90",
+      "lines": 256,
+      "sha256": "a462016e716a880e163ab9d58620a210022e286798156c7b1712eebcbc9bb834"
+    },
+    {
+      "file": "FMS/fms.f90",
+      "lines": 97,
+      "sha256": "c3e8d160b900e72d57d729996f33b6ca51a6957d1c41165662b3201bac0894ea"
+    },
+    {
+      "file": "FMS/fmskspace.f90",
+      "lines": 676,
+      "sha256": "54d106c5c28105e294233225ec5d6b886e990e9628c2f6603885b15c7117ca55"
+    },
+    {
+      "file": "FMS/fmspack.f90",
+      "lines": 710,
+      "sha256": "0a9997d201292c62e2b8c989ce3686bfa402be602151a76ab53e9746ae776df4"
+    },
+    {
+      "file": "FMS/fmstot.f90",
+      "lines": 544,
+      "sha256": "3f1addb48607a94474f5388c28eb4ee5d28b5ed6b0ea8985e9c573db22f76973"
+    },
+    {
+      "file": "FMS/ggbi.f90",
+      "lines": 248,
+      "sha256": "a9f12503cae4deedf2722736fdaf40cc2c813e016975e24efcd159a100152669"
+    },
+    {
+      "file": "FMS/gggm.f90",
+      "lines": 260,
+      "sha256": "c94b014877630dd6dc210bf380e2da876d221de608910ed3657031a3b8d807e0"
+    },
+    {
+      "file": "FMS/gglu.f90",
+      "lines": 250,
+      "sha256": "94efc8d27f38793d817bf3e8a6ff49709cb85df9b304b1583c35809c3bf8dbc1"
+    },
+    {
+      "file": "FMS/ggrm.f90",
+      "lines": 307,
+      "sha256": "61177edcd280b884114e51d0b61ec46b2ba68ff7ec5c707e1d2686a350660885"
+    },
+    {
+      "file": "FMS/ggtf.f90",
+      "lines": 210,
+      "sha256": "ac2e61313e8b2573fd606502119e46d8e50742bc8e7fdeb890009485de5495dc"
+    },
+    {
+      "file": "FMS/reafms.f90",
+      "lines": 84,
+      "sha256": "b4edde471761f01a5fe500c4fe894a632b9c2306d1d60380f2faf0a4362a78de"
+    },
+    {
+      "file": "FMS/xprep.f90",
+      "lines": 503,
+      "sha256": "dda5ea00a2dfd99bda3531576542635c20654520efd861de9345311719bf0e80"
+    },
+    {
+      "file": "FMS/xstaff.f90",
+      "lines": 681,
+      "sha256": "aa5bb26c181109f4d450aa64614fa3bc2bd6f7f294b56164abf25605880c3826"
+    },
+    {
+      "file": "FOVRG/dfovrg.f90",
+      "lines": 257,
+      "sha256": "63eff075b49600f798878d76774629e34184cf58d2f802dbe903a97cef3a45a8"
+    },
+    {
+      "file": "GENFMT/fmtrxi.f90",
+      "lines": 116,
+      "sha256": "2e388aab75e36cdf424725282e27183bf3cf485ae2602a5d7d79d84348a52fdd"
+    },
+    {
+      "file": "GENFMT/genfmt.f90",
+      "lines": 61,
+      "sha256": "bbe35c62bc408379e4d254374940b0cb7aad73647a657f500e0c22a14f7c3ad0"
+    },
+    {
+      "file": "GENFMT/genfmtsub.f90",
+      "lines": 515,
+      "sha256": "bd7c632c56a6cad91ec4720c06076f87e738dc1b4a6f45d1120523904cb06361"
+    },
+    {
+      "file": "GENFMT/mmtrxi.f90",
+      "lines": 108,
+      "sha256": "9b9628fec038f2f4957f8a09a2d336460e1412df0798a5edbe678cff6879920d"
+    },
+    {
+      "file": "GENFMT/rdpath.f90",
+      "lines": 220,
+      "sha256": "500b96dd9fb5085d9be7c7e3325e6e742ad5ab34a3ec256ec1d1475cecb757ad"
+    },
+    {
+      "file": "GENFMT/regenf.f90",
+      "lines": 37,
+      "sha256": "4ec682ead789bc4d4a380ff268ad83695f4cb9e79924795c0d643c12e89f59eb"
+    },
+    {
+      "file": "GENFMT/rot3i.f90",
+      "lines": 139,
+      "sha256": "835bf8c79b46672a3ceca74113320417f98b3c22ccbffc84c4c69c06f08fd57b"
+    },
+    {
+      "file": "GENFMT/sclmz.f90",
+      "lines": 56,
+      "sha256": "2accdb9fb1c76982555343aa042c3a24bd4ea38c0b6ee8d2fba0557907805a6f"
+    },
+    {
+      "file": "GENFMT/setlam.f90",
+      "lines": 149,
+      "sha256": "e60845312a1ef917c1a4b5701d21e004a84056ff70f219beeb564170a2529a2d"
+    },
+    {
+      "file": "MATH/bcoef.f90",
+      "lines": 303,
+      "sha256": "a034b3e18581d50aeec604c388500021c618eccd5db907bb088995ffe54643ed"
+    },
+    {
+      "file": "MATH/conv.f90",
+      "lines": 79,
+      "sha256": "3f9f96c1de1402874c9547abc0a10829f3f7b1e6b8f9489bb85d98cca1f71849"
+    },
+    {
+      "file": "MATH/cpl0.f90",
+      "lines": 39,
+      "sha256": "09a5e964a39ecb085eb31a0f5fd6928d749f4f1f3b2d716e23055c82d51e8c3d"
+    },
+    {
+      "file": "MATH/lu.f90",
+      "lines": 8574,
+      "sha256": "fdbb514727f504fe7b114d534dbeebd213e6b1681b792d288b7e60f0fabf50e6"
+    },
+    {
+      "file": "MATH/phamp.f90",
+      "lines": 91,
+      "sha256": "e76aef86be240f7dfd77bf03f5f1bc28e9cce839ad939fb0eee8cc8a30ebb39c"
+    },
+    {
+      "file": "MATH/terp.f90",
+      "lines": 106,
+      "sha256": "4d0ee9b43760ca5cc287e05f8d3c60a755c1ea33c71fa995cc40a4c2a98d1dce"
+    },
+    {
+      "file": "MKGTR/getgtr.f90",
+      "lines": 198,
+      "sha256": "e2e46f109ee66c18fa55e95796bc9c7fa9cb0cecf58a8ba91c199b025a22ddff"
+    },
+    {
+      "file": "MKGTR/getgtrjas.f90",
+      "lines": 355,
+      "sha256": "879661f71b85292e7685c380ce6e82f52e7e13dc6b6709bd7e92659cdff0a4be"
+    },
+    {
+      "file": "MKGTR/mkgtr.f90",
+      "lines": 64,
+      "sha256": "c199f0ebfed729dc242da06411fdf55294d91ef60df240af678d0a9dff43c334"
+    },
+    {
+      "file": "OPCONSAT/addeps.f90",
+      "lines": 116,
+      "sha256": "8b5eee7236d28a68e87c479fbb01fd8bd7a98a469189b19d75e00204f154c8cf"
+    },
+    {
+      "file": "OPCONSAT/epsdb.f90",
+      "lines": 23501,
+      "sha256": "bb32395297f6b76fb70fa57a49de1cd0951bad2c3f10fcc98571a432b4f3b567"
+    },
+    {
+      "file": "OPCONSAT/opconsat.f90",
+      "lines": 86,
+      "sha256": "27d76997fc7e32140026cf38886dd2db920682351d9388aaeba39486ad86fe09"
+    },
+    {
+      "file": "PATH/ccrit.f90",
+      "lines": 110,
+      "sha256": "2afa5aa004d9f12e6ef1f0a1fb0eefe0b1d2c30ad12926e6bf880007c36032d9"
+    },
+    {
+      "file": "PATH/heap.f90",
+      "lines": 80,
+      "sha256": "627b81dfffdd5347f490b3292e586d12450516104a3dd42c8899b03e47071e4e"
+    },
+    {
+      "file": "PATH/ipack.f90",
+      "lines": 73,
+      "sha256": "ac671597f4cebaf8dfdfbdfa41e930ee04fd370839b4c8abb7a8d6c99932f0c2"
+    },
+    {
+      "file": "PATH/outcrt.f90",
+      "lines": 115,
+      "sha256": "425cdb81e38f0ef29054cc6df27b48381f1c20c3e02705336028d48ed3fb25ff"
+    },
+    {
+      "file": "PATH/path.f90",
+      "lines": 110,
+      "sha256": "cd5fa68663afbf63f4a5578b01103044c41446e30a2f4d6d8764fa84e6f80b9e"
+    },
+    {
+      "file": "PATH/paths.f90",
+      "lines": 410,
+      "sha256": "5bf564ec26fa0719c8507e2cc04cc4a811bd99390df10d6f1fa2ef96ded210a3"
+    },
+    {
+      "file": "PATH/pathsd.f90",
+      "lines": 384,
+      "sha256": "9a25596be3848e6daf54b53d09395523be60aa939f643c47ec9c4b285e6b8e11"
+    },
+    {
+      "file": "PATH/prcrit.f90",
+      "lines": 180,
+      "sha256": "5ab4b2265e362cb8173a07f74a71a98b70ae07a5e42a23cbd3d6a9e533769b8c"
+    },
+    {
+      "file": "PATH/repath.f90",
+      "lines": 28,
+      "sha256": "bda1cf19318965500035c8454d4351e6895b755e06cb3ac669f77d4b487a1ee8"
+    },
+    {
+      "file": "PATH/timrep.f90",
+      "lines": 104,
+      "sha256": "5d12d983d1aa78951b65e90845e74a8b88ab330233db7113a2b0ca407243af81"
+    },
+    {
+      "file": "POT/broydn.f90",
+      "lines": 149,
+      "sha256": "27c1529ea36362627f3c741e5160cdd8bd3c409ba24bcc2b1e08e1cd38a9bd3a"
+    },
+    {
+      "file": "POT/corval.f90",
+      "lines": 327,
+      "sha256": "475a81e8c6a58142f6b3643358400690ab0b16273c640eb11c98b9c2ed7f72ca"
+    },
+    {
+      "file": "POT/coulom.f90",
+      "lines": 135,
+      "sha256": "7325067f8edd0a10b8bb0795f305397cac5c55c72259e0a54163b8a59f541a28"
+    },
+    {
+      "file": "POT/fermi.f90",
+      "lines": 35,
+      "sha256": "a822b0749b292e3f9c1375e99c11d960c62152d61c8f822c2c49e8fc3340fc8c"
+    },
+    {
+      "file": "POT/ff2g.f90",
+      "lines": 99,
+      "sha256": "28d47663d119515f853fbe9a0cfdf2e2ff52bba957037dd4997bfcff99231da0"
+    },
+    {
+      "file": "POT/fmsie.f90",
+      "lines": 133,
+      "sha256": "f7fa951cc04414e66a2a700af31d84f3e0ae64e41e7698ed19e90d808733b152"
+    },
+    {
+      "file": "POT/frnrm.f90",
+      "lines": 91,
+      "sha256": "5b4c47831fccbfb5cb172018dc09a7bab10c883b22350351522daf83bdf8029e"
+    },
+    {
+      "file": "POT/grids.f90",
+      "lines": 63,
+      "sha256": "27ffb3d2f6463445c3737a310529032dc2d2667d820401ff13fd7cd2c7a39d30"
+    },
+    {
+      "file": "POT/istprm.f90",
+      "lines": 427,
+      "sha256": "760711d5733eac3246a026147ed69731bf7287801462cdfe47b68de73f6ab161"
+    },
+    {
+      "file": "POT/m_atomicpotio.f90",
+      "lines": 756,
+      "sha256": "88517d14d2443cab4aa5226cb1c690609eb0c567bff599a56c1ed8a7a7d921d7"
+    },
+    {
+      "file": "POT/m_broydn_workspace.f90",
+      "lines": 25,
+      "sha256": "78de3ec7fbe0bf59b290fa24f4eda7faa329b03c79d47f0034ec9ee69a12331e"
+    },
+    {
+      "file": "POT/m_thermal_scf.f90",
+      "lines": 1027,
+      "sha256": "8422272dbcec38836f0c388cc6e27d786e524f7b21a571d6d554c2ab4e86b5b6"
+    },
+    {
+      "file": "POT/movrlp.f90",
+      "lines": 244,
+      "sha256": "c8123f4bab887ed2a18a86c70bf15f63362465ef46b2f7e24c61dd8b12611aea"
+    },
+    {
+      "file": "POT/ovp2mt.f90",
+      "lines": 164,
+      "sha256": "5e58ddfb1578891863af5cf7f08021b00afff59e79d06b493fc84467f4f79957"
+    },
+    {
+      "file": "POT/ovrlp.f90",
+      "lines": 99,
+      "sha256": "3b99ab92675bb7f0d432ff8f5cffbaf60173afaf5bdf9b8449276c2f413d3ab9"
+    },
+    {
+      "file": "POT/pot.f90",
+      "lines": 92,
+      "sha256": "2029caf4ac34c49255121ec1c1760cb7d4d89c56c5b3f8be68da155f0888a2e7"
+    },
+    {
+      "file": "POT/potsub.f90",
+      "lines": 668,
+      "sha256": "1e6348756abdb6a51b5ea0519c5613b9407a9615e5240286e37a29732d9c9434"
+    },
+    {
+      "file": "POT/reapot.f90",
+      "lines": 154,
+      "sha256": "eead663f5ee968f037c023d395a58719c3511fbfffe0b9cc40f0661f72816cb3"
+    },
+    {
+      "file": "POT/rholie.f90",
+      "lines": 220,
+      "sha256": "9fd213e11238f3d50beabdc6e8b0d14ce9ea2c1adc9444e897eee0509f8e8495"
+    },
+    {
+      "file": "POT/scmt.f90",
+      "lines": 352,
+      "sha256": "5c23c04fbbe81839b9f898d05ace6765f551cd110968b0a8078983e3adcac8a7"
+    },
+    {
+      "file": "POT/scmtmp.f90",
+      "lines": 463,
+      "sha256": "09c8cd4938b1e0fd6fba623203dc3629cfd2c6de74f0de1ee808eb2d77b96cc6"
+    },
+    {
+      "file": "POT/wrpot.f90",
+      "lines": 244,
+      "sha256": "0a5e996ba20206fe096246b8b490cc72ed9ef971025db983cde830414359d067"
+    },
+    {
+      "file": "RDINP/consistency.f90",
+      "lines": 278,
+      "sha256": "8a1e726a4a91ab8ad1f2282cc9cde77f59c4c5fba1f0deb09845824b9ea6dd33"
+    },
+    {
+      "file": "RDINP/ffsort.f90",
+      "lines": 225,
+      "sha256": "55d44b850409222856fc7b8d55c7ff5c6f57f1f814d78214bef120f3fb30fb3f"
+    },
+    {
+      "file": "RDINP/iniall.f90",
+      "lines": 62,
+      "sha256": "610c56c398ae1eebaef980eee0663f717645b8d3739f51c4376e94c102ef8d11"
+    },
+    {
+      "file": "RDINP/mkptz.f90",
+      "lines": 253,
+      "sha256": "58b4b326669ba1a2e9fc0a84b449e63efeb94503efd8e35a5356b339c0145718"
+    },
+    {
+      "file": "RDINP/rdinp.f90",
+      "lines": 2549,
+      "sha256": "a718d876485580ed58598cc3cf594b5a4c7a804b67ca55da09d841b4df088add"
+    },
+    {
+      "file": "RDINP/rdline.f90",
+      "lines": 215,
+      "sha256": "86b2635ffd5215a690aa2d77742475526a338c9bb7d24cc9c4ae87681b75f79c"
+    },
+    {
+      "file": "RDINP/setedg.f90",
+      "lines": 70,
+      "sha256": "0f28beafcf0864abbb4311c37796f47492648f95e59e5b66ab2f50e7602df6cc"
+    },
+    {
+      "file": "RDINP/wrtall.f90",
+      "lines": 68,
+      "sha256": "b7c346316452d7e51734ae3d766b9754a6b4c3062b88b706c53f0b348d6a1472"
+    },
+    {
+      "file": "SCREEN/frgrid.f90",
+      "lines": 37,
+      "sha256": "e40d5feed4b2464ed10c70b43a534c91f2b3740b635eb6b92e6d363b9a164cec"
+    },
+    {
+      "file": "SCREEN/fxc.f90",
+      "lines": 46,
+      "sha256": "1dfade365b61237ca6e18f81f8cd7f9c78948f804d7dae2f89eb04c782d783f5"
+    },
+    {
+      "file": "SCREEN/getph.f90",
+      "lines": 122,
+      "sha256": "236d09c969f6bf43f8ee52689a4a32db21a22e13a12bf45be36e6e06ae2debda"
+    },
+    {
+      "file": "SCREEN/prep.f90",
+      "lines": 185,
+      "sha256": "31b90e9691a990342dad691400f9d29eef71355805c8b3ea4a7fdca3fe5a2aac"
+    },
+    {
+      "file": "SCREEN/rdgeom.f90",
+      "lines": 56,
+      "sha256": "5eb4202cf7c7ec9c7d374082071553ee95fcb010dfdaf4a168bbe5aaecff9457"
+    },
+    {
+      "file": "SCREEN/screen.f90",
+      "lines": 83,
+      "sha256": "5901bddd2fc3a0e3692d762da7758448e0f19e96bfba97ef2b29c3861f6bac75"
+    },
+    {
+      "file": "SCREEN/screensub.f90",
+      "lines": 521,
+      "sha256": "949d7b51c81b6d8bc6c5b1cd3c9c57eaef12895641c77a6b06d21bc271b3a04e"
+    },
+    {
+      "file": "SELF/m_SelfEnergy.f90",
+      "lines": 232,
+      "sha256": "5b49e0e7b6604da262db1557b082441f6f920993c86ae6d65d44da8b78e8ec66"
+    },
+    {
+      "file": "SFCONV/interpsf.f90",
+      "lines": 50,
+      "sha256": "a332a4b9517f11de2401dde0ce800dbd2b0cc3e5916c3527ad6335468364ab4b"
+    },
+    {
+      "file": "SFCONV/mkspectf.f90",
+      "lines": 857,
+      "sha256": "0b2350c8073f5b73bedbcccfe2717c9f2fb28fcff42c418298e22c94029db7fa"
+    },
+    {
+      "file": "SFCONV/rdeps.f90",
+      "lines": 69,
+      "sha256": "93b8776327154cfcef0e1484ec7b1fe5d0b0440102911b4da754cfdb005e3a76"
+    },
+    {
+      "file": "SFCONV/senergies.f90",
+      "lines": 2352,
+      "sha256": "4f9faa4e14d2b17fed335f6c20eff917d51de1d702e93960ec32205871c38510"
+    },
+    {
+      "file": "SFCONV/sfconv.f90",
+      "lines": 50,
+      "sha256": "b6c53e7af0791d853e9d4de4817785eb5232e59ba4b989220e2ff11acc0a3b66"
+    },
+    {
+      "file": "SFCONV/sfconvsub.f90",
+      "lines": 215,
+      "sha256": "ff4a763b864d9b37b01a43271bb16cc82839c468c6a869bd98cbf879a50d4bda"
+    },
+    {
+      "file": "SFCONV/so2conv.f90",
+      "lines": 1308,
+      "sha256": "e332c358b103227d9bb3b062d6b60032ebef3f76a9bbbf22c5a6c78082b343bd"
+    },
+    {
+      "file": "XSPH/getedg.f90",
+      "lines": 81,
+      "sha256": "a89de3dbeee20f9084e6bda57c8450baa3c2d93ed64863eddd51dd92da0ff4e6"
+    },
+    {
+      "file": "XSPH/phase.f90",
+      "lines": 321,
+      "sha256": "e7801ba45df747a9ff277e3b9626480a09b9fe5c127c6d6e382bca184048e3a4"
+    },
+    {
+      "file": "XSPH/phmesh2.f90",
+      "lines": 883,
+      "sha256": "bc6ea2ad55ddf70cf401af651f3386a97d9d535ec7ccbaf2307289fee1218e88"
+    },
+    {
+      "file": "XSPH/radint.f90",
+      "lines": 208,
+      "sha256": "70f23bf83816845bacdd03cd122909b809c2a3d977f62cb6ad7d7e5d2fc96cec"
+    },
+    {
+      "file": "XSPH/rexsph.f90",
+      "lines": 95,
+      "sha256": "de1f7cecbe02adf79012b97f2a66a96f76cf30db38f622090a3da92e33ceca6d"
+    },
+    {
+      "file": "XSPH/wrxsph.f90",
+      "lines": 154,
+      "sha256": "560db48efab309f670aa61b73a4b047b5acd1bf6f28a3b9f5878df6a6ef5c02e"
+    },
+    {
+      "file": "XSPH/xsect.f90",
+      "lines": 760,
+      "sha256": "2235877c4c6ac0e2da4d25d02c9b81e4b57fea7a3e88732d4627c57c9e1a7b09"
+    },
+    {
+      "file": "XSPH/xsph.f90",
+      "lines": 101,
+      "sha256": "73270dadfd783a8147a325f1967366aefb5aac4a0e4064478ed75adbb1199da6"
+    },
+    {
+      "file": "XSPH/xsphsub.f90",
+      "lines": 750,
+      "sha256": "c4e400fbbb4bba7dc4b6a63f71332c3963e00eb80784ee495765bd5ab2f63761"
+    },
+    {
+      "file": "engine/compile.py",
+      "lines": 48,
+      "sha256": "bf7edc7fe15ed22c5a95c0fbe406de3f4c989e28bbcc4d0e627064a19b4872ac"
+    },
+    {
+      "file": "engine/embedding.cpp",
+      "lines": 35,
+      "sha256": "6ffe157ca5b742a27880491f3dafa7a373eb949b7df99eb6e8e8bfa8607e5252"
+    },
+    {
+      "file": "engine/mixing.cpp",
+      "lines": 57,
+      "sha256": "61a4a4b46a15243a0a6568f993a986db9005545084d85e3f6571c77868411270"
+    },
+    {
+      "file": "engine/run.py",
+      "lines": 80,
+      "sha256": "f1f3a3c656c7b529856bdd008dfaa414419fabfbb7e4a8b447722d0739ce78e2"
+    },
+    {
+      "file": "engine/test_schur.py",
+      "lines": 34,
+      "sha256": "9d20edf1aef0b9e71df5443866eeb76ec0620d9f37de0b684f5fba6f5024cd67"
+    },
+    {
+      "file": "tools/scf_branch.py",
+      "lines": 101,
+      "sha256": "b66676939c43ee28af499abefbb91eb5eb119086c970aad84abfbf719dc6adee"
+    }
+  ],
+  "traces": [
+    {
+      "model": "M01",
+      "system": "FeO",
+      "xmu": "67823583e094f2de6f2dcfbfbdb73f0018c76a4174ce903eeaaf5895ec993a76",
+      "log": "58ded4b300b22d92aa6b29afa93ce210fc42231447d50f950a8749cb4e197da8",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M01",
+      "system": "Pd",
+      "xmu": "2ae6eb64cd1121af2bf3c649401175c9f8a59317ec0ecab77b09ac72945e7370",
+      "log": "0f8cb62e201543b0af257045bbde95adb121a2e10009d5b27b699d34669cc612",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M02",
+      "system": "FeO",
+      "xmu": "4b1507b5bed0e6c00b7f334e704ddfabd5d3cfa7ebe5cb1e4a157eaa6a5858a8",
+      "log": "6c9cdb22180727596beb8ccaf322c6c0e6aaf5905a2be5a62c38153a319fd08c",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M02",
+      "system": "Pd",
+      "xmu": "a929c2fc15c81fe6a55dabbe1eaadc0f4428e4333c473c4e2d4f96bf9ae05aea",
+      "log": "2af6f655f9033c30cf671957d8ee287ba2f0c672c0d06748e95569786f059825",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M03",
+      "system": "FeO",
+      "xmu": "25ffb5d13d685b2ef7561eca5d2b1fd8f1797446ea06d1c6699667b4d93fc705",
+      "log": "112206625be4b94b3aaa403abba9ec5e641816e2a87b806826f236422ed49d30",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 183,
+      "dimensions": [
+        432,
+        16
+      ]
+    },
+    {
+      "model": "M03",
+      "system": "Pd",
+      "xmu": "1453271ca905e4e2ebfa8871740f21fd66adc53c268e67fef3f6b96edbcfa127",
+      "log": "ef7c57a52d5d607faacadc059a36bab44a8db9b95e3ecdcec3c70780f57a5edd",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 145,
+      "dimensions": [
+        304,
+        16
+      ]
+    },
+    {
+      "model": "M04",
+      "system": "FeO",
+      "xmu": "d7cd0779e94db0215bb21749a971204a6784b23fbf9380a8095530a9d694569d",
+      "log": "70fc3e2ea52f60f5bbd2249109304584f4918e29b56283ec00bad2f15fe74e43",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M04",
+      "system": "Pd",
+      "xmu": "579630f800f37d6c5f808cdfd182c3d6191ecfc7f5965d805548fd3eb3732542",
+      "log": "acf9169ccc4801e51be1b2748619636275f9ce2d81d4d79e74ffd49d4a11eb44",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M05",
+      "system": "FeO",
+      "xmu": "18369ddd77969eae5035d8b0a2250a2476ea2342b626b8fa425c85343fdf0d65",
+      "log": "17f93d8cd1ff0f16d0d85b887193ed70a28f6ace75409b8ce8ec7e819fb7a744",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M05",
+      "system": "Pd",
+      "xmu": "c32dca2719eb31ec93cebce45f792a0bc1be4a3584e73d2d53f9e62e203624c2",
+      "log": "fdb8a5e3a5f71c16b26ca4710a5c8047376edfb539b3df3a9f0abc450a03d89e",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M06",
+      "system": "FeO",
+      "xmu": "4cf3d51a8ba141c7a7a1c06a574e07bb3191ce9f5a7a3e81f2b235dad542f756",
+      "log": "4ea70be4a3fc640a69c94e4a1c1ac41899d38587c480b462a775d9c5a1e7a6a6",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 183,
+      "dimensions": [
+        432,
+        16
+      ]
+    },
+    {
+      "model": "M06",
+      "system": "Pd",
+      "xmu": "0fa28533f10c280b08d91378f1d3a81aa6f22512153eed45cf0e2bd9e9139410",
+      "log": "88d5395c2769c2654ccceeb993ef689726200674700134d356490bb1b963cbee",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 0,
+      "updates": 0,
+      "restarts": 0,
+      "solves": 145,
+      "dimensions": [
+        304,
+        16
+      ]
+    },
+    {
+      "model": "M07",
+      "system": "FeO",
+      "xmu": "b719bb20a8fa34042f0b66be326f88bb2c395a1041959183615e616e87662b5e",
+      "log": "5cca47cad640d68ace9bcc555991b78f77e91a634f5f3453f52c4a9168f83128",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 21,
+      "updates": 23,
+      "restarts": 2,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M07",
+      "system": "Pd",
+      "xmu": "852ea764e70670a8a00569bd128ff59739a2bafdb41f3af764e0f19fde1d5cc3",
+      "log": "9fd00c211e954f6aaf4b9bd2956ee2e0f9bab06f8a50f0d38085256ed89586c8",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 10,
+      "updates": 12,
+      "restarts": 2,
+      "solves": 0,
+      "dimensions": []
+    },
+    {
+      "model": "M08",
+      "system": "FeO",
+      "xmu": "421e5f595af4377d87cb7f3db01a698938b97fe8bcd001d659133c25850fdca3",
+      "log": "168e692e5b09afd98ecf5866e5e65d7dfc5471b5057a598865913d83dcd76fa4",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 27,
+      "energies": 183,
+      "iterations": 21,
+      "updates": 23,
+      "restarts": 2,
+      "solves": 183,
+      "dimensions": [
+        432,
+        16
+      ]
+    },
+    {
+      "model": "M08",
+      "system": "Pd",
+      "xmu": "9084536a0af7d98f68346e091221706b9c8cb2a1dc5b9751e7d27ae5d47fe25b",
+      "log": "a490a38d0e337df822e18ffe1214ef2f12554521cf5ac4d2a7ebdcd4505fa9dc",
+      "flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_DIVIDE_BY_ZERO",
+          "IEEE_INVALID_FLAG",
+          "IEEE_OVERFLOW_FLAG",
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "paths": 0,
+      "atoms": 19,
+      "energies": 145,
+      "iterations": 10,
+      "updates": 12,
+      "restarts": 2,
+      "solves": 145,
+      "dimensions": [
+        304,
+        16
+      ]
+    }
+  ]
+}

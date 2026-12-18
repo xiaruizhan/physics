@@ -22,6 +22,7 @@ OPS={
     'pairs':('配对残差与留出',['coverage'],'residuals'),
     'facilities':('同步辐射光源分组复测',['residuals'],'report'),
     'retrieval':('跨来源候选识别',['residuals'],'report'),
+    'atlas-map':('同边检索与误差分解',['residuals'],'report'),
     'noise':('噪声与逆问题',['residuals'],'report'),
     'atoms':('原子径向密度',[],'density'),
     'potential':('三维局域势',['density'],'field'),

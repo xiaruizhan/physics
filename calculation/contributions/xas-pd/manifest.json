@@ -1,0 +1,49 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "xas-pd",
+  "version": 1,
+  "kind": "system",
+  "title": "面心立方钯",
+  "summary": "面心立方钯候选结构，用于 K 边透射实验对照。没有同批实物的独立表征。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "maintainer"
+    ]
+  },
+  "tags": {
+    "algorithm": "*",
+    "systems": [
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [],
+    "outputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "name": "Pd",
+    "structure": {
+      "path": "engine/inputs/Pd/base.inp",
+      "sha256": "62f1c807b494fa3ec2d6af809ef062e2b4826c05f0535edd333a0ca5bf946ee5"
+    }
+  },
+  "source": [],
+  "parents": []
+}

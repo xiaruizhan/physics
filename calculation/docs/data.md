@@ -24,3 +24,9 @@ The model inputs implement cubic rocksalt FeO and fcc Pd with lattice parameters
 Based on or developed using Distribution: FEFF10.0 Copyright (c) 2020 FEFF Project, University of Washington and SLAC National Accelerator Laboratory. All rights reserved.
 
 [FEFF notices and license](../engine/FEFF-LICENSE)
+
+## Atlas 检索、配对与实测的边界
+
+[目录清单](../catalog/index/manifest.json)记录分片摘要和来源口径。主目录 684,238 行和 MP 515,096 行共 1,199,334 条索引行。来源、原件、重处理和不同计算版本可能重复。按类型可见 9,339 行实验记录和 1,186,422 行模拟或计算记录，其余行保留类别。476,307 行从组成字段、结构位点或分子推导出名义式，包含在前述总数内。200,515 行未能确定名义式，保留为未知。47,992 种有名义式的组成不等同于独立样品数。211,270 个通道计数组合含未知项。详细格式与查询见[读入程序](../tools/atlas_index.py)。
+
+固定配对矩阵含 1,111 条关联。用于[分段误差分析](../research/records/atlas-map-177eb9f8c1.json)的 752 条训练配对归为 323 个材料标识、吸收元素、吸收边组合。同名异相、不同结构标识和不同吸收边不能合并。此分析基于相对能量坐标。正式绝对边位评测还需要统一校准与独立样品信息。公开索引只含名义式、通道和计数。研究记录公开派生统计，原始私有数据与受限求解器留在原持有者环境。上文六条有独立许可的参考曲线只服务于指定的固定开发基准。

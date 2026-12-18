@@ -1,0 +1,9 @@
+{
+  "id":"atlas-map","version":1,"author":"xiaruizhan",
+  "title":"谱形能从同元素候选中辨认材料吗？",
+  "hypothesis":"同元素同边内，配对结构的首选率高于随机，谱形误差同时低于恒定预测。",
+  "tags":{"algorithm":"同边结构检索与残差分解","systems":["K 边","L₂ 边","L₃ 边"],"observable":"候选命中率与谱形误差"},
+  "condition":"仅使用训练组，首显著峰归零。按材料整体重采样，保留难例、单候选和重复测量。",
+  "access":"local","budget":1200,
+  "nodes":[{"id":"atlas","op":"atlas","inputs":[]},{"id":"pairs","op":"pairs","inputs":["atlas"]},{"id":"map","op":"atlas-map","inputs":["pairs"]}]
+}

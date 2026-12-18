@@ -1,0 +1,65 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "blas-check",
+  "version": 1,
+  "kind": "result",
+  "title": "加速 LU · 同批复验",
+  "summary": "独立读取已存三轮 FEFF 计算值复核计分，未新增求解或盲测。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "evaluation"
+    ]
+  },
+  "tags": {
+    "algorithm": "blas-fsr",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "outputs": [
+      {
+        "quantity": "吸收谱 μ(E)",
+        "unit": "窗均值归一",
+        "shape": "121"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "task": {
+      "id": "xas-window",
+      "sha256": "b370653a576306514b9cdf0bf9eb3e5aadb0edd3e1c8f45b0b64e3eca4bdc866"
+    },
+    "implementation": {
+      "id": "blas-fsr",
+      "sha256": "44ec04c65d6ccfd08b8b824ec8be602d1d97ab89d057570f00e043107fc478d7"
+    },
+    "evidence": {
+      "path": "branching/records/branch-513c06266070bd148d6f.json",
+      "sha256": "328e4e5c5ae750372343675aaf9ed5525a566035fb89f30c67973003bc7b9700"
+    },
+    "selector": "b",
+    "baseline": null
+  },
+  "source": [],
+  "parents": []
+}

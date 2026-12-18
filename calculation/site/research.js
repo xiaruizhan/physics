@@ -93,7 +93,7 @@ function historyView(first,second){
  const stageName=id=>architectures[v.architecture].stages.find(s=>s.id===id).title
  const diff=change.map(id=>'<div class="difflink"><span>'+esc(stageName(id))+'</span><del>'+esc(components[b.components[id]].name)+'</del><span>→</span><a href="#architectures/'+v.architecture+'/'+v.id+'/'+id+'">'+esc(components[v.components[id]].name)+' ↗</a></div>').join('')
  history.replaceState(null,'','#history/'+v.id+'/'+b.id)
- main.innerHTML=subtitle('版本历史','<a href="#architectures/'+v.architecture+'/'+v.id+'" class="soft">计算图 ↗</a><a class="primary" href="#join/component/'+v.id+'">创建分支 ＋</a>','XAS　/　FEFF10')+
+ main.innerHTML=subtitle('版本历史','<a href="#architectures/'+v.architecture+'/'+v.id+'" class="soft">计算图 ↗</a><a class="soft" href="#join/component/'+v.id+'">起草提案</a><a class="primary" href="#submit/'+v.id+'/all">创建对照分支</a>','XAS　/　FEFF10')+
  '<div class="feature"><section class="panel"><div class="row"><h2>组件组合</h2><div class="tools">'+tag('当前方案','light')+tag('基准方案','green')+'</div></div>'+
  evolution(v,b)+'<p class="detailnote">按已测组件差异重建的关系图，箭头表示改动依赖。选择节点切换方案。</p></section>'+
  '<aside class="panel midnight"><span class="code">FEFF10</span><h2>'+mName(v)+'</h2><p>'+targetName(v)+' · '+esc(architectures[v.architecture].title)+'</p><div class="resultline"><span>实验 MAE</span><b>'+fmt(stat(v,'all').error,6)+'</b></div><div class="resultline"><span>耗时</span><b>'+fmt(stat(v,'all').seconds)+' s</b></div><div class="resultline"><span>父版本</span><span>'+(branch.parents.map(titleOf).join(' + ')||'参考实现')+'</span></div><a class="ghost" href="#reality/'+v.id+'/'+b.id+'/'+S.material+'">核对实验变化 →</a></aside></div>'+
@@ -240,7 +240,7 @@ function localWrite(key,obj){
 function community(section='notes'){
  const notes=DB.catalog.notes,article=notes.find(n=>n.id===section)
  const tab=article?'notes':['notes','open','proposals','write','github'].includes(section)?section:'notes'
- main.innerHTML=subtitle('研究社区',`<a class="soft" href="#community/write">${icon('SquarePen')} 写研究记录</a><a class="primary" href="#join">${icon('Plus')} 提交贡献</a>`,'Open First Principles　/　XAS')+
+ main.innerHTML=subtitle('研究社区',`<a class="soft" href="#community/write">${icon('SquarePen')} 写研究记录</a><a class="primary" href="#reviews/prepare">${icon('Plus')} 提交贡献</a>`,'Open First Principles　/　XAS')+
  subnav([['notes','研究记录'],['open','开放问题'],['proposals','提案'],['github','讨论'],['write','草稿']].map(([key,label])=>['community/'+key,label]),'')+
  `<div class="communitylayout"><div id="feed"></div>
  <aside class="panel contribute"><h2>参与研究</h2><a class="cmd" href="#research">研究项目 ${arrow}</a><a class="cmd" href="#researchers">研究者榜 ${arrow}</a>${kinds.map(([kind,t,title])=>`<a class="cmd" href="#join/${kind}">${title} ${arrow}</a>`).join('')}

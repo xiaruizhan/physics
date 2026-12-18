@@ -15,7 +15,7 @@ const fs=require('node:fs')
  }
  try{
   await go('researchers','.people')
-  assert.equal(await page.locator('.people tbody td:nth-child(2)').first().innerText(),'xiaruizhan')
+  assert.equal(await page.locator('.people tbody a[href="#researchers/xiaruizhan"]').innerText(),'xiaruizhan')
   await go('controls/Pd/M07','#readout')
   assert.match(await page.locator('#lossbars').innerText(),/0\.04988/)
   await page.click('[data-band-mode="residual"],[data-bandmode="residual"],[data-bandMode="residual"]')

@@ -17,30 +17,45 @@ function homeActivity(){
 function studyBar(selected){
  return subnav([['research','研究项目'],['researchers','研究者'],['community','研究记录'],['community/proposals','提案'],['community/github','讨论']],selected)
 }
-function peopleBoard(author){
- const {people,records,plans}=studiesDB()
- const list=Object.values(people).map(p=>{
+function peopleBoard(author,mode='research'){
+ const {people,records,plans}=studiesDB(),c=DB.contributions
+ const names=new Set([...Object.keys(people),...c.items.flatMap(x=>[x.author,...Object.keys(x.roles)])])
+ const list=[...names].map(name=>{
+  const p=has(people,name)?people[name]:{id:name,project:'社区贡献者 · 清单署名'}
   const runs=Object.values(records).filter(t=>t.author===p.id)
-  return {...p,runs,verified:new Set(runs.filter(t=>decision(t)==='accept').map(t=>t.plan)).size}
+  const items=c.items.filter(t=>has(t.roles,p.id))
+  const batches=DB.branches.records.filter(t=>t.request.author===p.id)
+  return {...p,items,batches,runs,verified:new Set(runs.filter(t=>decision(t)==='accept').map(t=>t.plan)).size}
  })
  list.sort((a,b)=>b.verified-a.verified||a.id.localeCompare(b.id))
- const user=list.find(t=>t.id===author)||list[0]
- main.innerHTML=subtitle('研究者榜',`<a href="#research" class="primary">研究项目 ${arrow}</a>`,'社区　/　独立复验成果')+
- `<div class="researchboard"><section class="panel"><div class="row"><h2>XAS 研究者</h2>${tag('按独立复验成果排序','light')}</div>
- <div class="scroll"><table class="people"><thead><tr><th>排名</th><th>研究者</th><th>登记研究</th><th>待复验</th><th>独立通过</th></tr></thead><tbody>
- ${list.map(t=>`<tr><td>${list.findIndex(q=>q.verified===t.verified)+1}</td><td><a href="#researchers/${t.id}">${esc(t.id)}</a></td><td>${new Set(t.runs.map(r=>r.plan)).size}</td><td>${t.runs.filter(r=>!decision(r)).length}</td><td>${t.verified}</td></tr>`).join('')}</tbody></table></div>
- <details><summary>排名规则</summary><p>仅独立通过的成果计入排序。同分并列，同一研究只计一次。独立复验须关联另一位研究者的证据与具体提交。登记人经仓库维护者确认，研究提交、个人复算和计算速度均不增加独立通过数。</p></details></section>
- <aside class="panel profile"><div class="row"><span class="seal">${esc(user.id[0].toUpperCase())}</span><a href="https://github.com/${user.id}">GitHub ${out}</a></div>
- <h2>${esc(user.id)}</h2><p>${esc(user.role)}</p><strong>${esc(user.project)}</strong></aside></div>
- <section class="panel related"><h2>研究贡献</h2>${user.runs.map(r=>`<a class="cmd" href="#research/${r.plan}/${r.id}">${esc(plans[r.plan].title)} ${reviewTag(r)}</a>`).join('')||'<p>暂无已登记的运行。</p>'}</section>`
+ const user=author?list.find(t=>t.id===author):list.find(t=>t.verified)||list.find(t=>t.id==='xiaruizhan')||list[0]
+ if(!user){main.innerHTML=subtitle('未找到这位研究者')+'<a href="#researchers">查看研究者榜 →</a>';return}
+ const programmes=user.items.filter(t=>t.source.length)
+ const humans=user.runs.filter(r=>r.agent==='human').length
+ const path=k=>'#researchers/'+user.id+'/'+k
+ const tabs=[['research','研究'],['source','代码与架构'],['runs','计算与失败'],['agent','Agent 记录'],['all','全部贡献']]
+ const view=tabs.some(t=>t[0]===mode)?mode:'research'
+ const shown=()=>view==='all'?user.items.map(rowItem).join(''):view==='runs'?user.batches.map(t=>`<a href="${trialLink(t)}" class="runentry"><span class="sqic">${icon('GitMerge')}</span><div><b>${esc(t.request.title)}</b><p>${esc(t.decision.reasons[0]||'等待复核')}</p></div>${tag(decisionLabel[t.decision.status],'amber')}${arrow}</a>`).join(''):
+  view==='source'?user.items.filter(t=>['component','method','implementation','architecture'].includes(t.kind)).map(rowItem).join(''):
+  user.runs.filter(t=>view!=='agent'||t.agent!=='human').map(t=>`<a class="runentry" href="#research/${t.plan}/${t.id}"><span class="sqic">${icon(t.parent?'GitBranch':'FlaskConical')}</span><div><b>${esc(plans[t.plan].title)}</b><p>${esc(view==='agent'?t.agent+' · '+t.steps.length+' 个环节 · '+fmt(t.steps.reduce((a,n)=>a+n.seconds,0),2)+' s':studySummary(t))}</p></div>${reviewTag(t)}${arrow}</a>`).join('')
+ main.innerHTML=subtitle('研究者',`<a href="#reviews/prepare" class="primary">${icon('GitPullRequest')} 参与贡献</a>`)+
+ `<section class="profile panel ocean"><div class="personintro">${personIcon(user.id)}<div><h2>${esc(user.id)}</h2><p>${esc(user.project)}</p></div></div>
+ <div class="personcount"><div><b>${new Set(user.runs.map(t=>t.plan)).size}</b>项研究</div><div><b>${programmes.length}</b>项代码贡献</div><div><b>${user.verified}</b>独立通过</div></div>
+ <a href="https://github.com/${user.id}">GitHub ${out}</a></section>
+ <section class="panel related"><div class="row"><h2>研究者榜</h2><span>按独立复验成果排序</span></div>
+ <div class="scroll"><table class="clean people"><thead><tr><th>排名</th><th>研究者</th><th>登记研究</th><th>待复验</th><th>独立通过</th></tr></thead><tbody>
+ ${list.map(t=>`<tr><td>${t.verified?list.findIndex(q=>q.verified===t.verified)+1:'—'}</td><td><a href="#researchers/${t.id}">${esc(t.id)}</a></td><td>${new Set(t.runs.map(r=>r.plan)).size}</td><td>${t.runs.filter(r=>!decision(r)).length}</td><td>${t.verified}</td></tr>`).join('')}</tbody></table></div>
+ <details><summary>排名规则</summary><p>仅按独立通过的不同研究排序，同分并列，未独立通过不授予名次。执行者与作者分别记录。项目采用图示头像，不代表本人照片或身份认证。</p></details></section>
+ <section class="panel related"><div class="subnav">${tabs.map(([k,n])=>`<a href="${path(k)}" class="${k===view?'selected':''}">${n}</a>`).join('')}</div>${view==='agent'?`<p>${user.runs.length-humans} 份研究记录由 Agent 执行。计时为已登记步骤开销，不能代表研究成本或智能体排名。</p>`:''}${shown()||'<p>还没有这一类贡献。</p>'}</section>`
 }
 function agentText(p){
  const localData=p.access==='local'
  return [p.title,p.hypothesis,`方法　${p.tags.algorithm}　体系　${p.tags.systems.join('、')}　物理量　${p.tags.observable}`,
  p.condition,`计算预算 ${p.budget} 秒。保留失败和未覆盖项，严禁逐条利用目标拟合能移、修改冻结记录或自批结果。`,
- `读取 ${tree}research/plans/${p.id}.json，进入 calculation 目录。`,
+ `读取版本 ${DB.publication.revision} 的 ${DB.publication.hub}/research/plans/${p.id}.json，进入 calculation 目录。`,
  'python3 -B tools/build.py',`python3 -B tools/ofp.py plan ${p.id}`,
  localData?'仅使用获授权的本机资源。ATLAS 和 WORKSPACE 分别指向 Atlas 所在数据根目录与私人研究目录。请先阅读研究说明并核实依赖。':'本任务仅需 Python 标准库与公开快照。',
+ '下列命令仅重放原作者的冻结计划，author 是计划所有人。不得据此冒名投稿，提交新研究时需使用自己的计划和署名。',
  `python3 -B tools/ofp.py run ${p.id} --author ${p.author} --agent Agent${localData?' --atlas "$ATLAS" --workspace "$WORKSPACE"':''}`,
  '用上一步返回的相对路径替换 RECEIPT，执行 python3 -B tools/ofp.py verify RECEIPT。',
  '回传结果、摘要、限制和下一项可证伪实验。请勿发送原始样品或本机路径，未经授权不提交仓库。'].join('\n')
@@ -74,6 +89,7 @@ function evidenceTable(t){
 function studySummary(r){
  if(!r)return '待运行'
  const o=r.output
+ if(r.plan==='atlas-map')return '首选命中率 '+barPct(o.hit)+'，随机期望 '+barPct(o.random)
  if(r.plan==='facility-repeat')return '八个可配对组的跨光源差异均更大'
  if(r.plan==='parity-response')return '方向差异随递推步数增加而消失'
  if(r.plan==='parity-runtime')return '两种材料，六轮整批计时'
@@ -89,8 +105,8 @@ function studyMini(r){
  const o=r.output
  let arrays=o.profiles?[o.profiles[0].lines[1]]:o.fieldProfiles?Object.values(o.fieldProfiles[0].lines):null
  if(!arrays){
-  const scores=r.plan==='cross-source'?o.tables[0].rows[0].slice(4):r.plan==='parity-runtime'?o.tables[0].rows.flatMap(row=>row.slice(2,4)):o.tables[0].rows.map(row=>+row[r.plan==='scf-density'?4:3])
-  if(!scores.every(Number.isFinite))return ''
+  const scores=r.plan==='atlas-map'?[o.random,o.hit]:r.plan==='cross-source'?o.tables[0].rows[0].slice(4):r.plan==='parity-runtime'?o.tables[0].rows.flatMap(row=>row.slice(2,4)):o.tables[0].rows.map(row=>+row[r.plan==='scf-density'?4:3])
+  if(!scores.every(v=>Number.isFinite(v)&&v>=0)||Math.max(...scores)<=0)return ''
   const step=120/scores.length
   return `<svg viewBox="0 0 120 48" aria-hidden="true">${scores.map((v,i)=>`<rect x="${i*step+2}" width="${step-5}" y="${45-42*v/Math.max(...scores)}" height="${42*v/Math.max(...scores)}" rx="2" fill="${i%2?'#4576df':'#a0b9f0'}"/>`).join('')}</svg>`
  }
@@ -99,6 +115,7 @@ function studyMini(r){
 }
 function studyVisual(r){
  const o=r.output
+ if(r.plan==='atlas-map')return `<section class="panel related"><a class="cmd" href="#overview">逐项查看 ${o.materials.length} 组配对与误差 ${arrow}</a><a class="cmd" href="#overview/identify">跨来源检索 ${arrow}</a></section>`
  if(o.profiles||o.fieldProfiles){
   const atlas=!!o.profiles,lines=o.profiles||o.fieldProfiles
   return `<section class="panel viz related"><div class="row"><h2>${atlas?'理论减实验':'偶极投影谱密度'}</h2>
@@ -228,7 +245,7 @@ function studies(id,receipt){
  const {plans,records,ops}=studiesDB()
  const p=has(plans,id)?plans[id]:null
  if(!p){
-  main.innerHTML=subtitle('研究项目',`<a href="#researchers" class="soft">研究者榜 ${arrow}</a><a class="primary" href="#join">提交贡献 ${arrow}</a>`,'XAS　/　可复算研究')+studyBar('research')+
+  main.innerHTML=subtitle('研究项目',`<a href="#researchers" class="soft">研究者榜 ${arrow}</a><a class="primary" href="#reviews/prepare">提交贡献 ${arrow}</a>`,'XAS　/　可复算研究')+studyBar('research')+
   `<div class="studytools"><div class="finder">${icon('Search')}<input type="search" id="projectQuery" aria-label="搜索研究" placeholder="搜索研究问题、算法、材料或物理量"></div>
   ${segments('projectview',[['cards','项目'],['graph','分支']],'cards')}</div>
   <div class="projectgrid">${planList().map(t=>{
@@ -261,7 +278,7 @@ function studies(id,receipt){
  const o=r?.output
  const links=r?[records[r.parent],...Object.values(records).filter(t=>t.parent===r.id)].filter(Boolean):[]
  main.innerHTML=subtitle(esc(p.title),studyActions(p),'XAS　/　'+esc(p.tags.algorithm))+studyBar('research')+
- `<section class="panel protocolhero"><div class="row"><a href="#researchers/${p.author}">${esc(p.author)} ${out}</a>${reviewTag(r)}</div>
+ `<section class="panel protocolhero"><div class="row"><a href="#researchers/${p.author}">${esc(p.author)} ${out}</a><div class="tools">${r?revisionLink('research/records/'+r.id+'.json'):''} ${reviewTag(r)}</div></div>
  <h2>${esc(o?.finding||p.hypothesis)}</h2><p>${esc(o?.limits||p.condition)}</p>
  ${entries.length>1?options('receiptSelect','研究记录',entries.map((t,i)=>[t.id,'登记 '+(i+1)+' · '+t.agent]),r.id):''}</section>
  ${r?studyVisual(r):''}
@@ -275,7 +292,7 @@ function studies(id,receipt){
  <a href="${tree}research/plans/${p.id}.json">查看计划 ${out}</a></details></section>
  ${r?`<div class="panel related"><h2>下一步验证</h2><p>${esc(o.next)}</p>
  ${links.map(t=>`<a class="cmd" href="#research/${t.plan}/${t.id}"><span>${t.id===r.parent?'源自':'后续'}　${esc(plans[t.plan].title)}</span>${arrow}</a>`).join('')}
- <div class="tools"><a href="#join/method">提出方法 ${arrow}</a><a href="${tree}research/records/${r.id}.json">研究凭证 ${out}</a></div></div>`:''}`
+ <div class="tools"><a href="#reviews/register/feff-rs">登记新方法 ${arrow}</a><a href="${tree}research/records/${r.id}.json">研究凭证 ${out}</a></div></div>`:''}`
  attachStudy(p,()=>r?`复算已登记结果 ${r.id}，核对原计划摘要 ${r.planHash}。对比保存的结论，报告版本、数值差异和未复现项。`:'')
  if(r){
   $('#receipt').onclick=()=>save(r,r.id)

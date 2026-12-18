@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 import hashlib, itertools, json, math, os, re, secrets, shutil, subprocess
 import sys, tempfile, threading, time, zipfile
 from datetime import datetime
+from branch_queue import BranchQueue
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = 'rdinp atomic pot screen opconsat xsph fms mkgtr path genfmt ff2x sfconv'.split()
@@ -115,6 +116,7 @@ class Jobs:
         self.plan=json.loads((ROOT/'dist/calculation/evaluation.json').read_text())
         self.variants={v['id']:v for v in self.plan['models']}
         self.sources={}
+        self.branches=BranchQueue(self)
 
     def executable(self,backend,mod):
         if mod=='fms':
@@ -145,6 +147,8 @@ class Jobs:
         return info
 
     def request(self,action,value):
+        if action.startswith('branch-'):
+            return self.branches.request(action,value)
         if action=='status':
             return self.status()
         if action=='history':
@@ -291,6 +295,17 @@ class Jobs:
             host=h.headers.get('Host','')
             check(host in ('127.0.0.1:'+str(h.server.server_port),'localhost:'+str(h.server.server_port))
                   and h.headers.get('Origin','http://'+host)=='http://'+host,'仅允许本地工作台。')
+            branch_file=re.fullmatch(r'/api/xas/branch-(archive|outbox)/([0-9a-f]{20})',path)
+            if h.command=='GET' and branch_file:
+                filename,kind,payload=self.branches.download(branch_file[2],branch_file[1])
+                h.send_response(200)
+                h.send_header('Content-Type',kind)
+                h.send_header('Content-Disposition','attachment; filename="'+filename+'"')
+                h.send_header('Content-Length',str(len(payload)))
+                h.send_header('Cache-Control','no-store')
+                h.end_headers()
+                h.wfile.write(payload)
+                return
             if h.command=='GET' and path.startswith('/api/xas/archive/'):
                 key=path.split('/')[-1]
                 check(key not in self.events,'请等待任务结束。')

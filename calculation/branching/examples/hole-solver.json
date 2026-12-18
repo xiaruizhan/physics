@@ -1,0 +1,12 @@
+{
+  "author":"xiaruizhan",
+  "agent":"Codex",
+  "title":"芯空穴会改变 Schur 分块的收益吗？",
+  "hypothesis":"用同一输入交错测量。Schur 与加速 LU 的归一化谱最大偏差应低于 0.00002，若两种芯空穴条件下三轮整链均缩短，才支持稳定的速度收益。",
+  "base":"M02",
+  "changes":[{"response":"schur"},{"hole":"fsr"}],
+  "systems":["FeO","Pd"],
+  "scans":[],
+  "track":"physics",
+  "repeats":3
+}

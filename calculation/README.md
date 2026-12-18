@@ -2,7 +2,17 @@
 
 [评测网站](https://xiaruizhan.github.io/physics/calculation/) · [架构榜](https://xiaruizhan.github.io/physics/calculation/#front/M05/all/arch) · [问题设计](docs/tasks.md) · [验收协议](docs/protocol.md) · [实验准入](docs/reality.md) · [演化与合并](https://xiaruizhan.github.io/physics/calculation/#history) · [数据出处](docs/data.md) · [参与贡献](CONTRIBUTING.md)
 
-Compare full XAS calculation pipelines on the same measured spectra and hardware. The public development set covers six transmission scans, two nominal materials, two graph topologies, eight implementations and three interleaved timing rounds. The build recomputes the accuracy–runtime frontier from machine-readable submissions. All existing scores are exploratory and visible to participants.
+在同一套版本记录里查找 XAS 方法，比较实验误差与资源消耗，提交新架构、组件和复验。GitHub 保存代码和公开证据，Pages 展示交互结果，CI 重放轻量评测。贡献者和复验者在外部完成重计算。
+
+|要解决的问题|从这里开始|可核实的范围|
+|---|---|---|
+|我手中的材料有哪种方法可用|[材料库](https://xiaruizhan.github.io/physics/calculation/#materials) · [基准任务](https://xiaruizhan.github.io/physics/calculation/#tasks/find)|47,992 种可识别名义式。筛到候选后还须检查相、吸收边、样品与条件|
+|理论谱和实验差在哪|[分段误差](https://xiaruizhan.github.io/physics/calculation/#overview) · [材料识别](https://xiaruizhan.github.io/physics/calculation/#overview/identify)|752 条训练配对，323 组。已作相对能量对齐，不能据此评价绝对边位|
+|速度与误差如何取舍|[精度与速度](https://xiaruizhan.github.io/physics/calculation/#front) · [投稿对照](https://xiaruizhan.github.io/physics/calculation/#overview/compare)|只有同机同题的结果可比较。八个 FEFF10 方案的开发基准限 FeO 和 Pd 六条扫描，均未胜过恒定谱|
+|从哪个模块改起|[程序与源码](https://xiaruizhan.github.io/physics/calculation/#software) · [响应接口](https://xiaruizhan.github.io/physics/calculation/#reviews/item/feff-fsr/response) · [派生架构](https://xiaruizhan.github.io/physics/calculation/#reviews/design/feff-fsr)|区分物理假设、通用计算图、已实现的代码与实际执行记录|
+|如何贡献或复验|[投稿与评审](https://xiaruizhan.github.io/physics/calculation/#reviews) · [真实运行](https://xiaruizhan.github.io/physics/calculation/#runs/branch-513c06266070bd148d6f) · [研究者](https://xiaruizhan.github.io/physics/calculation/#researchers/xiaruizhan/all)|提交 GitHub PR 后可跟踪修订。独立验收需另外核实身份、实测和评审|
+
+[逐项验收与未完成项](docs/product-review.md) · [发布架构](docs/redesign.md) · [投稿契约](docs/contributions.md) · [独立复验](docs/adjudication.md)
 
 ## 开始使用
 
@@ -27,8 +37,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 ```sh
 npm ci --ignore-scripts
-node tests/browser.cjs
-node tests/studies.cjs
+for suite in tests/*.cjs; do node "$suite" || exit 1; done
 ```
 
 ## 贡献对象

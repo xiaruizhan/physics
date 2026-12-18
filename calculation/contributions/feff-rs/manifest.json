@@ -1,0 +1,54 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "feff-rs",
+  "version": 1,
+  "kind": "method",
+  "title": "实空间多重散射",
+  "summary": "在原子团中求局域格林函数，对照固定近边窗口。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "evaluation"
+    ]
+  },
+  "tags": {
+    "algorithm": "*",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "outputs": [
+      {
+        "quantity": "吸收谱 μ(E)",
+        "unit": "窗均值归一",
+        "shape": "121"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "equation": "G = (I − G₀T)⁻¹ G₀",
+    "prediction": "同一物理设置下只解吸收位点投影，应保持最终归一化谱。",
+    "failure": "跨样本出现超过 0.00002 的谱差，或无法复现下游输出。"
+  },
+  "source": [],
+  "parents": []
+}

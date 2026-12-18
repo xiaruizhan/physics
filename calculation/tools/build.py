@@ -244,6 +244,21 @@ def build():
             checked=execute(plan,data,public['people'])
             require(checked['output']==record['output'] and checked['files']['frozen']==record['files']['frozen'],'replay mismatch')
     data['research']=public
+    import branches
+    data['branches']=branches.registry()
+    import atlas_index
+    data['index']=atlas_index.install(dest)
+    from software import load_software
+    data['software']=load_software(BASE,data)
+    from contributions import registry as contributions
+    from publication import publication, workflows
+    data['contributions']=contributions()
+    data['publication']=publication(BASE,data)
+    data['workflows']=workflows(BASE,data)
+    from adjudication import public_checks
+    data['checks']=public_checks(data['contributions'])
+    for name in ['contributions','publication','workflows','checks']:
+        (dest/(name+'.json')).write_text(json.dumps(data[name],ensure_ascii=False,allow_nan=False)+'\n', encoding='utf-8')
     (dest/'research.json').write_text(json.dumps(public,ensure_ascii=False,allow_nan=False)+'\n')
     raw = json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     (dest/'evaluation.json').write_text(raw+'\n', encoding='utf-8')

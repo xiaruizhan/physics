@@ -1,0 +1,129 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "feff-fsr",
+  "version": 1,
+  "kind": "architecture",
+  "title": "单程势与终态芯空穴",
+  "summary": "在相同几何、电子势和芯空穴条件下替换散射内核。图表示物理接口，实际进程由 FEFF 执行器调度。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "maintainer"
+    ]
+  },
+  "tags": {
+    "algorithm": "*",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "outputs": [
+      {
+        "quantity": "吸收谱 μ(E)",
+        "unit": "窗均值归一",
+        "shape": "121"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "method": {
+      "id": "feff-rs",
+      "sha256": "4f9d07131c6e4e4d2a4032f55261ddb17fceb0f3f4e112d0c297d4a3bf4d80c1"
+    },
+    "graph": [
+      {
+        "id": "phase",
+        "title": "原子势、终态芯空穴与相移",
+        "inputs": [
+          {
+            "quantity": "结构与吸收位点",
+            "unit": "Å",
+            "shape": "N × 3 + 元素与位点"
+          }
+        ],
+        "outputs": [
+          {
+            "quantity": "自由传播子",
+            "unit": "FEFF10 内部单位",
+            "shape": "N × N · complex64"
+          },
+          {
+            "quantity": "散射矩阵",
+            "unit": "FEFF10 内部单位",
+            "shape": "N · complex64"
+          }
+        ],
+        "iteration": null
+      },
+      {
+        "id": "response",
+        "title": "吸收位点响应",
+        "inputs": [
+          {
+            "quantity": "自由传播子",
+            "unit": "FEFF10 内部单位",
+            "shape": "N × N · complex64"
+          },
+          {
+            "quantity": "散射矩阵",
+            "unit": "FEFF10 内部单位",
+            "shape": "N · complex64"
+          }
+        ],
+        "outputs": [
+          {
+            "quantity": "局域格林函数",
+            "unit": "FEFF10 内部单位",
+            "shape": "P × P · complex64"
+          }
+        ],
+        "iteration": null
+      },
+      {
+        "id": "spectrum",
+        "title": "合成截面与固定窗插值",
+        "inputs": [
+          {
+            "quantity": "局域格林函数",
+            "unit": "FEFF10 内部单位",
+            "shape": "P × P · complex64"
+          },
+          {
+            "quantity": "散射矩阵",
+            "unit": "FEFF10 内部单位",
+            "shape": "N · complex64"
+          }
+        ],
+        "outputs": [
+          {
+            "quantity": "吸收谱 μ(E)",
+            "unit": "窗均值归一",
+            "shape": "121"
+          }
+        ],
+        "iteration": null
+      }
+    ]
+  },
+  "source": [],
+  "parents": []
+}

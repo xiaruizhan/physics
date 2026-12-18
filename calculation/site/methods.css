@@ -1,0 +1,219 @@
+/* Method discovery and the shared material search */
+.methodFilters{position:relative;z-index:9;display:grid;grid-template-columns:minmax(220px,1fr) minmax(150px,18%) minmax(150px,18%) auto;gap:10px;align-items:stretch;margin-bottom:16px}
+.methodFilters .finder,.matrixfilters .finder{z-index:8}
+.methodFilters .finder>input,.matrixfilters .finder>input{outline:0;box-shadow:none}
+.methodFilters .finder:focus-within,.matrixfilters .finder:focus-within{border-color:#9391ef;box-shadow:0 0 0 3px #5553d915}
+#suggest{color:var(--ink);inset:calc(100% + 6px) auto auto -1px;max-height:min(475px,59vh);min-width:min(385px,100%);width:100%;overflow:auto;border-radius:11px;overscroll-behavior:contain}
+#suggest .cmd{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;min-height:37px;padding:8px 10px;line-height:1.4;font-weight:530;color:var(--ink);font-size:14px;background:white;border-color:transparent;box-shadow:none;border-radius:7px;text-align:left}
+#suggest .cmd:hover,#suggest .cmd:focus-visible{background:#f2f2ff;color:#3530b5}
+#suggest .cmd b{overflow-wrap:anywhere;font-weight:530}
+#suggest .cmd span{display:flex;align-items:center;gap:8px;color:#656c81;flex-shrink:0;font-size:13px;font-weight:440}
+#suggest .cmd :is(svg,.ic){color:#777da4}
+.suggestTitle{background:#f5f6fa;color:#5b647b;padding:6px 10px;font-size:13px;border-radius:6px;margin:4px 0}
+.suggestPages{padding:9px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.suggestPages a{display:flex;align-items:center;gap:4px;color:var(--blue);font-size:13px;margin-left:auto}
+.focusSample{display:flex;align-items:center;gap:10px 16px;background:#efeffd;border-radius:10px;padding:10px 15px 10px 8px;flex-wrap:wrap;margin:0 0 16px;color:#303461}
+.focusSample strong{font-size:14px;font-weight:590;overflow-wrap:anywhere}
+.focusSample .tools{gap:9px}
+.focusSample #dropSite{min-height:27px;width:28px;border-radius:7px;padding:4px}
+.focusSample #dropSite:hover{background:#dddffb}
+.focusSample select{font-size:13px;min-height:31px;max-width:100%;padding:4px 8px;background:white}
+.focusSample span{color:#535979;font-size:13px}
+.focusSample a{display:inline-flex;align-items:center;gap:5px;font-size:13px;margin-left:auto}
+.methodDiscovery{display:grid;grid-template-columns:minmax(280px,29%) minmax(0,1fr);align-items:start;gap:16px}
+.methodDiscovery .methodShelf{padding:8px;min-width:0}
+.methodDiscovery #filterfeedback{margin:0;padding:10px 10px 13px;gap:8px;border-bottom:1px solid var(--border)}
+.methodDiscovery #filterfeedback h2{font-size:15px;color:#272942}
+.methodDiscovery #filterfeedback a,.methodDiscovery .toolcard .row>a,.methodDiscovery .footactions>a:not(.soft,.primary){display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--blue)}
+.methodDiscovery #methodrows{gap:4px;display:grid;max-height:clamp(385px,56vh,665px);overflow:auto;margin-top:8px;scrollbar-width:thin}
+.methodDiscovery .toolitem{display:grid;width:100%;min-width:0;grid-template-columns:34px minmax(0,1fr) 16px;text-align:left;align-items:center;gap:11px;padding:10px 9px;background:white;border:0;box-shadow:none;border-radius:8px;color:#1c2030}
+.methodDiscovery .toolitem span{font-size:13px;color:#636d83;white-space:normal;line-height:1.45;margin-top:2px;font-weight:430;overflow-wrap:anywhere}
+.methodDiscovery .toolitem strong{font-size:14px;letter-spacing:0;font-weight:605}
+.methodDiscovery .toolitem .symbol{display:grid;width:34px;height:34px;border:0;background:#f3f4f9;box-shadow:none;border-radius:8px;color:#656d8d}
+.methodDiscovery .toolitem>.ic{color:#9ba3bb}
+.methodDiscovery .toolitem:hover{background:#f7f8fd;border-color:transparent;box-shadow:none}
+.methodDiscovery .toolitem:focus-visible{outline-offset:-2px}
+.methodDiscovery .toolitem.active{color:#3731ae;background:#eeedff}
+.methodDiscovery .active .symbol{background:white;color:var(--accent)}
+.methodDiscovery .active>.ic{color:var(--accent)}
+.methodDiscovery .active span{color:#5b5f92}
+.methodDiscovery #methodcard{scroll-margin-top:80px;min-width:0}
+.methodDiscovery .toolcard{position:static;overflow-wrap:anywhere}
+.methodDiscovery .toolcard .row h2{margin:0;font-size:23px}
+.methodDiscovery .toolcard p{font-size:14px;margin:9px 0}
+.methodDiscovery .toolcard .methodChange{padding:8px 11px;margin:0 0 15px;color:#605531;background:#fff7e5;font-size:13px;border-radius:8px}
+.methodDiscovery .pathgraph{display:flex;align-items:center;gap:5px;color:#919dc4;flex-direction:row;background:#171f3a;border-radius:10px;padding:22px 15px;margin:17px 0}
+.methodDiscovery .pathgraph span{display:grid;align-items:center;min-height:40px;min-width:0;line-height:1.45;flex:1;padding:9px 4px;font-size:13px;font-weight:510;color:#e8ebff;background:#2a3556;border-color:#425074;border-radius:7px;box-shadow:none}
+.methodDiscovery .pathgraph span:first-child{color:#b4d7ff}
+.methodDiscovery .pathgraph span:last-child{color:#8beed8;background:#1c3f4c;border-color:#2b6467}
+.methodDiscovery .pathgraph .ic{transform:none;flex:none}
+.methodReadout{margin:14px 0 5px;padding:14px 16px;background:#f6f7fb;border-radius:10px}
+.methodReadout .row{gap:8px}
+.methodReadout .row+.row{margin-top:7px;font-size:13px;color:#404761}
+.methodReadout b{font-weight:590}
+.methodDiscovery .toolcard .methodReadout p{color:#805114;font-size:13px;margin:7px 0 0}
+.methodDiscovery .inforow{grid-template-columns:88px 1fr;align-items:center;gap:10px;padding:12px 0}
+.methodDiscovery .inforow b{font-size:14px;font-weight:560}
+.methodDiscovery .inforow .tools{gap:6px}
+.methodDiscovery .inforow .pill{font-size:13px;padding:4px 8px;border-radius:6px;gap:4px}
+.methodDiscovery .inforow .pill:hover{background:#dfdffd;text-decoration:none}
+.methodDiscovery .footactions{gap:10px 15px;flex-wrap:wrap;margin-top:18px}
+.methodDiscovery .discoveryBlank{display:grid;min-height:280px;place-content:center;gap:16px;text-align:center}
+.discoveryBlank .tools{justify-content:center}
+.methodDiscovery .discoveryBlank h2{font-size:18px}
+@media(max-width:1000px){
+ .methodFilters .finder{grid-column:auto}
+ .methodDiscovery{grid-template-columns:255px minmax(0,1fr)}
+ .methodDiscovery .toolcard{padding:18px}
+ .methodDiscovery .pathgraph{padding:15px 9px}
+ .methodDiscovery .inforow{grid-template-columns:76px 1fr}
+}
+@media(max-width:840px){
+ .methodFilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .methodFilters .finder{grid-column:1/-1}
+ .methodDiscovery{grid-template-columns:minmax(0,1fr)}
+ .methodDiscovery #methodrows{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+ .methodDiscovery .toolitem{display:flex;width:auto;flex:none;min-width:126px;max-width:245px;scroll-snap-align:start;padding:8px 10px}
+ .methodDiscovery .toolitem>.ic{display:none}
+ .methodDiscovery .toolitem .symbol{flex-shrink:0}
+ .methodDiscovery .toolitem .ic{display:block}
+ .methodDiscovery .toolitem span{font-size:12px}
+ .methodDiscovery .toolitem.active{position:relative}
+ .methodDiscovery .pathgraph{padding:19px 13px}
+ .methodDiscovery .toolcard .row h2{font-size:21px}
+}
+@media(max-width:550px){
+ .methodFilters{gap:7px}
+ .methodFilters>:where(select,button){padding-inline:7px;font-size:13px}
+ .focusSample{padding:9px;gap:8px}
+ .methodDiscovery .methodShelf{padding:7px}
+ .methodDiscovery .toolcard{padding:16px}
+ .methodDiscovery .pathgraph{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);padding:13px;gap:7px}
+ .methodDiscovery .pathgraph span{align-self:stretch}
+ .methodDiscovery .pathgraph .ic:nth-child(4){grid-column:3;grid-row:2;transform:rotate(90deg);justify-self:center}
+ .methodDiscovery .pathgraph span:nth-child(5){grid-column:3;grid-row:3}
+ .methodDiscovery .pathgraph .ic:nth-child(6){grid-column:2;grid-row:3;transform:rotate(180deg)}
+ .methodDiscovery .pathgraph span:nth-child(7){grid-column:1;grid-row:3}
+ .methodDiscovery .toolitem{min-width:132px;max-width:175px}
+ .methodDiscovery .toolitem .symbol{display:none}
+ .methodDiscovery .inforow{grid-template-columns:72px minmax(0,1fr);align-items:start;gap:8px}
+ .methodDiscovery .inforow :is(b,span){font-size:13px}
+ .methodDiscovery .footactions{gap:10px}
+ .methodDiscovery .toolcard .methodReadout{padding:11px}
+ #suggest .cmd{padding:8px;font-size:13px}
+ #suggest .cmd span{font-size:12px}
+}
+.methodDiscovery .toolQuery{margin:8px 3px 0;border:1px solid #e7e9f0;min-height:33px;background:#f9fafd;padding-inline:10px}
+.methodDiscovery .toolQuery input{outline:0;box-shadow:none;font-size:13px;min-height:28px;padding-block:4px}
+.methodDiscovery #methodrows{max-height:clamp(345px,51vh,615px)}
+#modal .searchGroups{max-height:min(65vh,650px);overflow-y:auto;overscroll-behavior:contain}
+#modal .searchGroups h3{font-size:13px;margin:14px 8px 4px;color:#6f7791;font-weight:520}
+#modal .searchGroups .cmd{padding:10px;min-width:0;gap:8px;border-radius:7px;font-size:14px;font-weight:525}
+#modal .searchGroups .cmd span{overflow-wrap:anywhere}
+#modal .searchGroups .cmd small{min-width:fit-content;font-size:12.5px;font-weight:445;color:#646b85}
+#modal .searchGroups .cmd:focus-visible{outline-offset:-2px}
+#modal .searchGroups .cmd:hover{color:#423fc2;background:#efefff}
+.methodNotice{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f1f2fb;color:#565d7c;padding:9px 12px;border-radius:8px;margin-top:12px;font-size:13px}
+.methodNotice a{display:inline-flex;align-items:center;gap:4px}
+
+/* Typed architecture proposals. The diagram and node form share one model. */
+.archProposal{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.archProposal .panel{min-width:0;padding:19px 21px}
+.archProposal .panel h2{font-size:16px}
+.archProposal .panel h3{font-size:14px;margin:0}
+.archProposal .panel :is(p,summary,label),#draftNotice{font-size:13px;color:#525c74;line-height:1.6}
+.archProposal .panel :is(label,input,select){min-width:0;max-width:100%}
+.archProposal label{display:grid;align-content:start;gap:5px;text-align:left;font-weight:510}
+.archProposal .panel :is(input,select){width:100%;font-weight:430;color:#1c233c;min-height:36px;text-overflow:ellipsis}
+.archProposal .panel .plain{font-size:13px;color:#4547ad;padding:5px;min-height:32px}
+.archProposal .panel .row a{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.archProposal summary{cursor:pointer}
+.archPair,.portFields,.archEditor,.portSource{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.archPair{margin:14px 0}
+.archPair:has(>:nth-child(2):last-child){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.archEditor{grid-template-columns:minmax(288px,35%) minmax(0,1fr);align-items:start;gap:16px}
+.archProposal .diagramColumn{padding:14px}
+.diagramColumn>.row:first-child{margin:0 4px 10px}
+.diagramScroll{background:#141c37;border-radius:11px;overflow-y:auto;max-height:495px;scrollbar-width:thin;scrollbar-color:#51648a #17203c}
+#proposalMap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:relative;padding:16px 16px 16px 52px;color:white}
+#proposalEdges{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#proposalMap .archNode,.archEnd{display:grid;text-align:left;gap:3px;width:100%;line-height:1.45;min-width:0;overflow-wrap:anywhere;white-space:normal;padding:10px 12px;border-radius:8px}
+.archEnd{color:#aebedc;font-size:13px;background:#1e2848}
+#proposalMap .archNode{justify-content:stretch;color:#fff;background:#283453;border:1px solid #495471;font-size:14px}
+#proposalMap .archNode:hover{background:#34426a;border-color:#8b95b5}
+#proposalMap .archNode[aria-pressed=true]{background:#263e54;border-color:#6ee5ca;box-shadow:0 0 0 2px #60efd226}
+#proposalMap .archNode b{font-weight:550}
+#proposalMap .archNode span{color:#bac9e3;font-size:13px;font-weight:430}
+#proposalMap .archNode em{font-size:12px;color:#74e7c9;font-weight:490;font-style:normal}
+#proposalMap .archNode:focus-visible{outline:2px solid #b0baff;outline-offset:3px}
+.archProposal .archOps{margin-top:12px;gap:7px;justify-content:flex-start}
+.archProposal .archOps .soft{font-size:13px;padding:5px 9px;gap:4px}
+.archProposal #archDelete{color:#994338;margin-left:auto}
+.archProposal #stepEditor{scroll-margin-top:84px}
+#stepEditor .row:not(:first-child){margin-top:13px;padding-top:8px;border-top:1px solid #e9ecf4}
+.portSource{grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:6px 0;align-items:center}
+.portFields{grid-template-columns:1.1fr 1fr 1.4fr auto;gap:9px;align-items:end;margin-bottom:11px}
+#stepEditor .portFields input{padding-inline:9px}
+#stepEditor button:is([data-cut],[data-cutout]){color:#68718e}
+#stepEditor button:is([data-cut],[data-cutout]):hover:not(:disabled){color:#974134;background:#ffefee}
+#stepEditor .requiredPorts button:disabled{display:none}
+#stepEditor .requiredPorts:has(button:not(:disabled)){margin:9px 0}
+#stepEditor label.archLoop{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink)}
+#stepEditor .archLoop input{min-height:0;height:16px;width:16px;padding:0;margin:0}
+.archProposal .panel [role=alert]:empty{display:none}
+.archProposal .panel [role=alert]:not(:empty){padding:9px 12px;background:#fff1db;color:#8b4d20;border-radius:8px;margin:12px 0 0}
+.archProposal .archArchive .row:last-child{margin-top:13px}
+.archProposal .archArchive .archPair{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:1000px){
+ .archEditor{grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:11px}
+ .archProposal .panel{padding:15px}
+ .archProposal .diagramColumn{padding:11px}
+ .archProposal .archOps{gap:3px}
+ .archProposal .archOps .soft{padding:5px 8px}
+}
+@media(max-width:820px){
+ .archEditor{grid-template-columns:minmax(0,1fr)}
+ .archProposal .panel{padding:16px}
+ .diagramScroll{max-height:390px}
+ .archProposal .archOps{gap:9px}
+ .archProposal .archOps .soft{padding:6px 10px}
+}
+@media(max-width:620px){
+ .archProposal .archPair,.archProposal .archArchive .archPair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ .archPair:has(>:nth-child(3))>:first-child{grid-column:1/-1}
+ .archProposal .panel{padding:13px}
+ #proposalMap{padding:13px 13px 13px 45px;gap:11px}
+ #proposalMap .archNode,.archEnd{padding:8px 10px}
+ .portFields{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto;gap:7px}
+ .portFields label:nth-child(3){grid-row:2;grid-column:1/3}
+ .portFields button{grid-column:3;grid-row:1}
+ .archProposal .archArchive .row:last-child .tools{width:100%}
+ .archProposal .archArchive .row:last-child button{flex:1 0 auto}
+ .archProposal .archPair,.archProposal .archArchive .archPair{overflow-wrap:anywhere}
+}
+.archProposal .wireChoice{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.archProposal .wireChoice label{flex:1 1 120px;gap:4px}
+.archProposal .wireChoice select{padding:4px 7px;min-height:32px;font-size:13px}
+.archProposal .archOps{justify-content:flex-start;gap:6px}
+.archProposal #archDelete{margin-left:0;padding-inline:4px}
+#proposalMap .archNode{position:relative}
+@media(max-width:1285px){
+ .archProposal .archOps .soft{padding-inline:7px}
+ .archProposal .archOps .soft svg{display:none}
+}
+.archProposal .contractChanges{margin:9px 0 0;background:#f4f5fb;color:#535c76;font-size:13px;border-radius:8px;padding:4px 12px}
+.archProposal .contractChanges .plain{display:inline-flex;align-items:center;gap:5px}
+.portSource>span{display:none;color:#576082;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1260px){.portSource>span{display:block;grid-column:1/-1}}
+#componentBindings[hidden]{display:none}
+#componentBindings{border-radius:11px;background:#f4f5fb;padding:14px 16px;margin:12px 0 17px;min-width:0}
+#componentBindings .row>b{font-size:14px;font-weight:590}
+#bindingStatus,#componentBindings :is(summary,p,.bindingSet a,.bindingPort span){font-size:13px;color:#5a657c;overflow-wrap:anywhere}
+#componentBindings .bindingSet label{margin:10px 0 7px;font-size:13px}
+#componentBindings select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#componentBindings .bindingSet a,#componentBindings details a{display:inline-flex;align-items:center;gap:6px;color:var(--blue)}
+#componentBindings p{margin:5px 0}
+#componentBindings details{margin-top:8px;padding:0}
+#componentBindings summary{cursor:pointer}
+.bindingPort{margin:9px 0;border-top:1px solid var(--border);padding-top:9px}
+.bindingPort span{margin-left:10px}

@@ -39,7 +39,7 @@ function moduleBoard(step,id,mat){
  const go=(next,s,t)=>location.hash='#modules/'+s+'/'+next.id+'/'+t
  const rows=moduleRows(v,key,m),[stage,_,codes,,,note]=stagesInfo[key],ms=key==='geometry'
  const base=rows[0].ref
- main.innerHTML=subtitle('模块排行',`<a class="primary" href="#join/component/${v.id}/${key}">${icon('GitFork')} 提交实现</a>`,'FEFF10　/　同条件比较')+
+ main.innerHTML=subtitle('模块排行',`<a class="soft" href="#join/component/${v.id}/${key}">提议替换</a><a class="primary" href="#reviews/prepare">${icon('GitFork')} 提交实现</a>`,'FEFF10　/　同条件比较')+
  `<section class="panel"><div class="row">${operating(v)}${segments('mat',[['FeO','FeO'],['Pd','Pd']],m)}</div>
  <div class="stagebar">${stageKeys.map(k=>`<button data-module="${k}" class="${k===key?'active':''}">${icon(stagesInfo[k][1])} ${stagesInfo[k][0]}</button>`).join('')}</div>
  <div class="row"><h2>${stage} · ${m}</h2><a href="#architectures/${v.architecture}/${v.id}/${key}">在计算图查看 ${arrow}</a></div>
@@ -49,7 +49,7 @@ function moduleBoard(step,id,mat){
  <td>${t===ref?'基准':fmt(factor,3)+'×'}</td><td>${fmt(stat(t,m).seconds)} s</td><td>${fmt(stat(t,m).error,6)}</td>
  <td>${key==='response'?diff.toExponential(2):moveMetric(stat(t,m).error-stat(ref,m).error,'',6)}</td></tr>`).join('')}</tbody></table></div>
  <div class="toolbar"><span>${rows.length===1?'本组只有一种实现，尚无同条件对照。':'固定其他组件，三轮取中位数。基准为 '+getStage(base,key).name+'。'}</span>
- <a href="#join/component/${v.id}/${key}">新增对照 ${arrow}</a></div>
+ <a href="#software/${stageProcess[key]}/${v.id}/${m}?tab=review">源码与验收 ${arrow}</a></div>
  <details><summary>计时边界与单次结果</summary><p>${note} 时间波动与中间浮点标记仍需独立核查。</p>${rows.map(({t})=>`<p>${display(t)}　${t.systems[m].trials.map(tr=>fmt(codes.reduce((n,c)=>n+tr.stages[c],0),5)+' s').join('　')}</p>`).join('')}</details></section>
  <section class="panel related"><h2>模块维护</h2><div id="shortlist">${rows.map(({t})=>maintenance(t,key)).join('')}</div></section>`
  graphBind(v,key,m,go);bind('module',k=>go(v,k,m))
@@ -76,7 +76,7 @@ function architecture(id,model,step){
  const url=(t,k,mat)=>'#architectures/'+t.architecture+'/'+t.id+'/'+k+'?'+mat
  history.replaceState(null,'',url(v,key,m))
  const total=stat(v,m).seconds,inline=moduleRows(v,key,m)
- const run=`<a class="primary" href="#lab/${v.id}/${m}">${icon('Play',16)} 运行此方案</a>`
+ const run=`<a class="primary" href="#submit/${v.id}/${m}">${icon('GitBranch',16)} 创建分支</a>`
  main.innerHTML=subtitle('计算图',`<a class="soft" href="#design/${a.id}">${icon('GitFork')} 设计新架构</a>${run}`,'XAS　/　FEFF10')+
  `<section class="panel composer"><div class="row">${operating(v)}${segments('mat',[['FeO','FeO'],['Pd','Pd']],m)}</div>
  <div class="graphlayout"><div class="workflow"><div class="floatrow"><div class="tools"><button class="iconbtn" id="zoomout" aria-label="缩小">${icon('ZoomOut')}</button><button id="fit" class="iconbtn" aria-label="适应画布">${icon('Maximize2')}</button><button class="iconbtn" id="zoomin" aria-label="放大">${icon('ZoomIn')}</button></div><button class="iconbtn" id="arrange" aria-label="重置布局">${icon('RotateCcw')}</button></div>
@@ -95,7 +95,8 @@ function architecture(id,model,step){
  <p>${meta[4]}</p>${key==='potential'&&a.feedback.length?'<p>电荷密度反馈 · SCF 收敛，上限 35 轮。</p>':''}</div>
  <div class="row"><h3>同条件实现</h3><a href="#modules/${key}/${v.id}/${m}">模块排行 ${arrow}</a></div>
  ${inline.map(({t,tm})=>`<a class="switchimpl ${v===t?'active':''}" href="${url(t,key,m)}"><span>${esc(getStage(t,key).name)}</span><b>${fmt(tm)} s ${v===t?icon('Check',16):icon('ChevronRight',16)}</b></a>`).join('')}
- <div class="tools footactions"><a class="primary" href="#join/component/${v.id}/${key}">${icon('GitFork',17)} 改进此模块</a><a href="#history/${v.id}">版本对照 ${out}</a><button id="copyNode" class="plain">${icon('Copy')} 复制给 Agent</button></div>
+ <a class="cmd" href="#software/${stageProcess[key]}/${v.id}/${m}">源码与调用 ${arrow}</a>
+ <div class="tools footactions"><a class="primary" href="#join/component/${v.id}/${key}">${icon('GitFork',17)} 提议替换</a><a href="#history/${v.id}">版本对照 ${out}</a><button id="copyNode" class="plain">${icon('Copy')} 复制给 Agent</button></div>
  </aside></div>
  <details class="specmeta"><summary>接口、验收与维护</summary><div class="specgrid">
  <div><h3>数据依赖</h3><p>${esc(s.inputs.join(' + '))} → ${esc(s.output)}</p><code>${esc(c.entry)}</code></div><div><h3>验收条件</h3><p>${esc(c.check)}</p><a href="${docs}reality.md">完整标准 ${out}</a></div>${maintenance(v,key)}</div></details></section>
@@ -220,7 +221,7 @@ function designGraph(start){
   return ''
  }
  const box=(label,name,value,max=500)=>`<label>${label}<input id="${name}" value="${esc(value)}" maxlength="${max}" autocomplete="off"></label>`
- main.innerHTML=subtitle('架构设计',`<a class="soft" href="#architectures/${origin.id}">返回计算图</a><button class="primary" id="validateGraph">${icon('Check')} 校验并导出</button>`,'XAS　/　'+esc(origin.title))+
+ main.innerHTML=subtitle('架构设计',`<a class="soft" href="#reviews/design">通用架构投稿 ${arrow}</a><a class="soft" href="#architectures/${origin.id}">返回计算图</a><button class="primary" id="validateGraph">${icon('Check')} 校验并导出</button>`,'XAS　/　'+esc(origin.title))+
  `<section class="panel designbase"><div class="designfields">${box('架构名称','titleInput',a.title)}${box('新版本标识','idInput',a.id,64)}${box('算法或方法','methodInput',a.method)}${box('实验条件','experimentInput',a.experiment)}</div>
  <label>研究假设<input id="hypothesisInput" maxlength="500" value="${esc(a.hypothesis)}"></label><div class="row"><span id="designstate" role="status">草稿保存在当前浏览器</span><button class="plain" id="restartGraph">${icon('RotateCcw')} 恢复原图</button></div></section>
  <div class="designer related"><section class="panel"><div class="row"><h2>计算步骤</h2><button class="plain" id="insertStage">${icon('Plus')} 插入节点</button></div><div id="stageList"></div></section>
@@ -315,7 +316,7 @@ function designGraph(start){
   const files=[a,...extras.filter(c=>a.stages.some(t=>t.options.includes(c.id)))]
   pop('计算图结构检查通过',`<p>下载图的声明和新增的组件接口。与实现代码、实验对照和验收提案一起提交。</p>
   ${files.map((x,i)=>`<button class="cmd" data-graphfile="${i}">${i?'components':'architectures'}/${esc(x.id)}.json ${icon('Download')}</button>`).join('')}
-  <a class="primary" href="#join/architecture/xas-k">填写验收提案 ${arrow}</a>`)
+  <a class="soft" href="#reviews/prepare">提交架构代码</a><a class="primary" href="#join/architecture/xas-k">填写验收提案 ${arrow}</a>`)
   bind('graphfile',i=>save(files[i],files[i].id))
  }
  edit()

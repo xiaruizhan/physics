@@ -1,0 +1,58 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "xas-window",
+  "version": 1,
+  "kind": "task",
+  "title": "公开标准样近边谱",
+  "summary": "两材料六扫描，冻结开发数据。先按材料内扫描平均，再对材料等权平均。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "evaluation"
+    ]
+  },
+  "tags": {
+    "algorithm": "*",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "outputs": [
+      {
+        "quantity": "吸收谱 μ(E)",
+        "unit": "窗均值归一",
+        "shape": "121"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "evaluator": "xas-k/1",
+    "protocol": "XAS-K/0.2.0",
+    "reference": {
+      "path": "reference/xas-k.json",
+      "sha256": "0bbfbf502591dfafbed4dcf1d6e7b317026f1716fec0275837e89453d0dd0270"
+    },
+    "repeats": 3
+  },
+  "source": [],
+  "parents": []
+}

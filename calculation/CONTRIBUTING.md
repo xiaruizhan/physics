@@ -16,6 +16,16 @@
 
 ## 从网页到拉取请求
 
+1. 在[题目与方法](https://xiaruizhan.github.io/physics/calculation/#reviews/register)定义适用材料、观测量和验收协议，或选择一个已有任务。核对参考值、单位、形状和使用条款。要改变计算过程，可[编辑计算图](https://xiaruizhan.github.io/physics/calculation/#reviews/design/feff-fsr)或[登记源码](https://xiaruizhan.github.io/physics/calculation/#reviews/prepare/feff-fsr)。新增体系或物理量可随同一份 PR 一起申报。
+2. [领取外部计算任务](https://xiaruizhan.github.io/physics/calculation/#reviews/measure)取得版本化输入、计分规则和提交模板。研究者与 Agent 使用相同的[任务清单](https://xiaruizhan.github.io/physics/calculation/workflows.json)。在自己的受信环境中计算，在网页预检结果。
+3. 下载 ZIP 后按[投稿契约](docs/contributions.md)本地核对。将审核过的目录放进仓库副本的 calculation/contributions 下。在独立分支提交源码、使用条款、环境说明、评测输入和可公开的派生物。在 GitHub 向 xiaruizhan/physics 的 main 开 PR，保留链接。网页不托管凭据，下载和预检不产生 PR。
+4. 在 [PR 列表](https://xiaruizhan.github.io/physics/calculation/#reviews/pulls)追踪状态，在同一分支补交缺失内容。CI 列出适用题目并复算支持的轻量指标。修订已发布版本时请另取标识，声明带摘要的父版。评审者可记录异议，参阅[复核与准入条件](docs/adjudication.md)。
+5. 合入后，在[贡献索引](https://xiaruizhan.github.io/physics/calculation/contributions.json)核对版本、匹配和结果，在[发布记录](https://xiaruizhan.github.io/physics/calculation/publication.json)查验 Git 历史，在[独立复验状态](https://xiaruizhan.github.io/physics/calculation/checks.json)查看尚缺的证据。代码登记、成绩复算与科学准入是不同决定。
+
+## 旧版固定开发集的提案通道
+
+以下目录仅适用于既有 FEFF10 开发基准，通用架构、任务与源码请走上方流程。
+
 1. 点选现有版本，选择「从此版本分支」或从计算图进入具体节点。新架构、方法和评测可从独立提案开始。标记算法、材料体系和物理量。已登记题目锁定物理量和可选体系，算法可以超出题目列出的候选路线。
 2. 填写一个唯一编号、研究假设及可执行的验收办法。组合时列出两个已评测的父版本。网站保存在本机的草稿可随时清空。GitHub 预览会把表单字段放进链接，只对允许公开的说明使用此功能。全新题目可从 [题目讨论](https://github.com/xiaruizhan/physics/issues/new?template=task.yml) 开始。
 3. 导出的 JSON 以提案编号命名，提交到 [proposals](proposals/)。新题先按 [示例](tasks/tio.json) 注册，保持 design 状态。引入独立的版本 ID，保留旧版本。CI 会核验父记录摘要、三维标签、题目和阶段。一个合并的提案仍然只是提案。
@@ -39,7 +49,7 @@ python3 -B tools/build.py
 python3 -B -m unittest discover -s tests -v
 c++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only engine/embedding.cpp
 npm ci --ignore-scripts --no-audit
-node tests/browser.cjs
+for suite in tests/*.cjs; do node "$suite" || exit 1; done
 ```
 
 冻结的预测记录和协议由 [reviewed.json](reference/reviewed.json) 校验。新提案和未复核的运行不会进入前沿。评审如发现评分问题，应保留已有版本、说明变更原因，冻结新题目版本，并在同一规则下重新计算所有适用方法。不能把两版成绩混排。

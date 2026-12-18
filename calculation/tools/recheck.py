@@ -97,7 +97,7 @@ def main():
     from ofp import execute
     from xas_study import runner
     d=registry()
-    for name in ['atlas-residuals','cross-source','facility-repeat','cluster-response']:
+    for name in ['atlas-residuals','cross-source','facility-repeat','cluster-response','atlas-map']:
         plan=d['plans'][name]
         op,files=runner(opts.atlas.resolve(),folder,name)
         actual=execute(plan,raw,d['people'],op,files)['output']

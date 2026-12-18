@@ -1,0 +1,49 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "xas-feo",
+  "version": 1,
+  "kind": "system",
+  "title": "岩盐型氧化亚铁",
+  "summary": "岩盐型氧化亚铁候选结构，用于 K 边透射实验对照。没有同批实物的独立表征。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "maintainer"
+    ]
+  },
+  "tags": {
+    "algorithm": "*",
+    "systems": [
+      "FeO"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [],
+    "outputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "name": "FeO",
+    "structure": {
+      "path": "engine/inputs/FeO/base.inp",
+      "sha256": "a2e3a44b366e0c36e9be49727e500cdef0c4e517abff9daa7f516d1d8a5d6798"
+    }
+  },
+  "source": [],
+  "parents": []
+}

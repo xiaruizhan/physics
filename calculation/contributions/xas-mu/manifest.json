@@ -1,0 +1,53 @@
+{
+  "schema": "ofp-contribution/1",
+  "id": "xas-mu",
+  "version": 1,
+  "kind": "observable",
+  "title": "K 边吸收谱",
+  "summary": "固定标称边的近边窗形状。排除绝对强度、预边与边位声明。",
+  "license": "见 docs/data.md 和 engine/FEFF-LICENSE",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "roles": {
+    "xiaruizhan": [
+      "maintainer"
+    ]
+  },
+  "tags": {
+    "algorithm": "*",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "吸收谱 μ(E)"
+  },
+  "contract": {
+    "inputs": [
+      {
+        "quantity": "结构与吸收位点",
+        "unit": "Å",
+        "shape": "N × 3 + 元素与位点"
+      }
+    ],
+    "outputs": [
+      {
+        "quantity": "吸收谱 μ(E)",
+        "unit": "窗均值归一",
+        "shape": "121"
+      }
+    ],
+    "conditions": {
+      "edge": "K",
+      "axis": "标称边后 10–40 eV，间隔 0.25 eV",
+      "scale": "梯形积分窗均值归一",
+      "alignment": "禁止逐谱移动能量、展宽或删点",
+      "sample": "室温透射开发数据，结构为候选"
+    }
+  },
+  "details": {
+    "name": "吸收谱 μ(E)",
+    "definition": "固定 K 边后取 121 点，除以梯形积分均值。每条扫描分别评价。"
+  },
+  "source": [],
+  "parents": []
+}
