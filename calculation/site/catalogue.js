@@ -16,7 +16,7 @@ const safeNominal=source=>{
  return {name,el,kind:'solid',label:name+' · '+el+' K',id:source,edge:el+' K'}
 }
 const labFor=(name,a,e)=>standard(name,a,e)?'#lab/'+S.active+'/'+name:'#lab/'+S.active+'/custom/catalog?'+new URLSearchParams({formula:name,absorber:a})
-const catalogFilters=[['all','全部证据'],['experiment','有实测'],['simulation','有计算'],['both','同边均有'],['pairs','有配对'],['confirmed','含 A 类'],['unknown','未标注式'],['variants','有附加版本'],['metadata','有元数据'],['review','待复核']]
+const catalogFilters=[['all','全部证据'],['experiment','有实测'],['simulation','有计算'],['both','同边均有'],['pairs','有配对'],['confirmed','高置信配对'],['unknown','未标注式'],['variants','有附加版本'],['metadata','有元数据'],['review','待复核']]
 const edgeOptions=[['','全部吸收边'],...Object.keys(DB.index.facets.edge).filter(Boolean).sort().map(k=>[k,k+' 边']),['?','未标边']]
 const absOptions=[['','吸收元素'],...Object.keys(DB.index.facets.absorber).filter(Boolean).sort().map(k=>[k,k]),['?','未标元素']]
 function handoffMaterial(name,a,e,method,q){
@@ -61,7 +61,7 @@ function browseMaterials(args,tasksMode){
  }
  const reset=()=>{start=0;refresh()}
  $('#elements').onclick=()=>{const box=$('#periodic');box.hidden=!box.hidden;if(!box.hidden)drawElements();$('#elements').setAttribute('aria-expanded',String(!box.hidden))}
- $('#coverage').onclick=()=>pop('材料覆盖',`<p>主目录与 MP 共索引 ${nfmt(summary.indexed)} 条记录，包含重复与重叠视图。按化学式汇总，不能推断晶相或样品数量。</p><p>${nfmt(summary.unknown)} 条没有可用的名义式。${nfmt(summary.derived)} 条由结构等信息补全组成。配对及附加版本是引用，不与实测或计算数相加。</p><a class="cmd" href="#materials/search/kind=unknown">查看未标注项 ${arrow}</a><a class="cmd" href="${docs}data.md">数据与授权 ${out}</a>`)
+ $('#coverage').onclick=()=>pop('材料覆盖',`<p>主目录与 MP 共索引 ${nfmt(summary.indexed)} 条记录，包含重复与重叠视图。按化学式汇总，不能推断晶相或样品数量。</p><p>${nfmt(summary.unknown)} 条没有可用的名义式。${nfmt(summary.derived)} 条由结构等信息补全组成。配对及附加版本是引用，不与实测或计算数相加。“高置信配对”沿用 Atlas 的 A 类标记，仍需独立核实晶相和实验条件。</p><a class="cmd" href="#materials/search/kind=unknown">查看未标注项 ${arrow}</a><a class="cmd" href="${docs}data.md">数据与授权 ${out}</a>`)
  $('#formulaQuery').oninput=()=>{clearTimeout(timer);timer=setTimeout(reset,160)}
  for(const id of ['absFilter','edgeFilter','kindFilter','matSort'])$('#'+id).onchange=reset
  async function refresh(){
@@ -82,10 +82,10 @@ function browseMaterials(args,tasksMode){
    $('#matchesCount').innerHTML=unknown?nfmt(res.totals.unknown)+' 条未标式索引':`<strong>${nfmt(res.total)}</strong> 个化学式`
    const ordered=x=>[...x.groups].sort((a,b)=>channelRank(b)-channelRank(a))
    const route=x=>{const g=ordered(x)[0];return (tasksMode?channelsURL:formulaURL)(x.formula,g.absorber,g.edge)}
-   const group=x=>ordered(x).slice(0,3).map(c=>edgeLabel(c)).join('　')+(x.groups.length>3?'　+'+(x.groups.length-3):'')
+   const group=x=>ordered(x).slice(0,3).map(c=>`<span class="edgeName">${edgeLabel(c)}</span>`).join('　')+(x.groups.length>3?'　+'+(x.groups.length-3):'')
    const val=n=>n?nfmt(n):'—'
    el.innerHTML=unknown?`<div class="scroll"><table class="clean"><thead><tr><th>通道</th><th>总索引</th><th>实测</th><th>计算</th><th>待复核</th></tr></thead><tbody>${(res.rows[0]?.groups||[]).map(x=>`<tr><td>${edgeLabel(x)}</td><td>${val(x.indexed)}</td><td>${val(x.experiment)}</td><td>${val(x.computed)}</td><td>${val(x.review)}</td></tr>`).join('')}</tbody></table></div>`:
-   res.rows.length?`<div class="scroll"><table class="clean"><thead><tr><th>材料</th><th>吸收边</th><th>实验</th><th>计算</th><th>配对</th><th>证据</th><th></th></tr></thead><tbody>${res.rows.map(x=>`<tr><td><a data-formula="${esc(x.formula)}" href="${route(x)}">${esc(x.formula)}</a></td><td>${group(x)}</td><td>${val(x.experiment)}</td><td>${val(x.computed)}</td><td>${val(x.pairs)}</td><td>${x.confirmed?tag('含 A 类','green'):x.pairs?tag('候选配对','light'):x.groups.some(t=>t.absorber&&t.edge&&t.computed&&t.experiment)?tag('同边均有'):x.experiment?tag('实测'):x.computed?tag('计算'):tag('待核')}</td><td><a href="${route(x)}">${tasksMode?'选方法':'详情'} ${out}</a></td></tr>`).join('')}</tbody></table></div>`:
+   res.rows.length?`<div class="scroll"><table class="clean materialResults"><thead><tr><th>材料</th><th>吸收边</th><th>实验</th><th>计算</th><th>配对</th><th>证据</th><th></th></tr></thead><tbody>${res.rows.map(x=>`<tr><td><a data-formula="${esc(x.formula)}" href="${route(x)}">${esc(x.formula)}</a></td><td>${group(x)}</td><td>${val(x.experiment)}</td><td>${val(x.computed)}</td><td>${val(x.pairs)}</td><td>${x.confirmed?tag('高置信配对','green'):x.pairs?tag('候选配对','light'):x.groups.some(t=>t.absorber&&t.edge&&t.computed&&t.experiment)?tag('同边均有'):x.experiment?tag('实测'):x.computed?tag('计算'):tag('待核')}</td><td><a href="${route(x)}">${tasksMode?'选方法':'详情'} ${out}</a></td></tr>`).join('')}</tbody></table></div>`:
    `<div class="empty"><h2>没有匹配的材料</h2><p>可以放宽吸收边或组成限制。</p><a href="#join/benchmark">补充题目 ${arrow}</a></div>`
    $$('a[data-formula]').forEach(a=>a.closest('tr').onclick=e=>{if(!e.target.closest('a'))a.click()})
    pager($('#materialPager'),start,res.total,limit,n=>{start=n;refresh();$('.catalogWrap').scrollIntoView()})
@@ -129,12 +129,12 @@ async function materialPage(name,absorber,edge,picked,quantity,inTasks=false){
  <a class="soft" href="#baselines/${method}">标准基线</a>
  <button id="toAgent" class="plain">${icon('Copy')} 复制给 Agent</button></div>`:''
  area.innerHTML=`<div class="channelStrip">${row.groups.map(t=>`<a class="${g===t?'here':''}" href="${groupURL(t)}">${edgeLabel(t)}</a>`).join('')}</div>
- <div class="sampleCols"><section class="panel"><div class="row"><h2>${edgeLabel(g)}</h2>${g.confirmed?tag('含 A 类配对','green'):g.pairs?tag('候选配对','light'):tag('缺配对证据')}</div>
+ <div class="sampleCols"><section class="panel"><div class="row"><h2>${edgeLabel(g)}</h2>${g.confirmed?tag('高置信配对','green'):g.pairs?tag('候选配对','light'):tag('缺配对证据')}</div>
  <div class="statswell">${[['实验',g.experiment],['计算',g.computed],['配对',g.pairs]].map(([k,v])=>`<div>${k}<b>${v?nfmt(v):'—'}</b></div>`).join('')}</div>
  <h3>可核对的实验</h3>${pairs.map(t=>`<a class="cmd" href="${mapLink(t)}">${pairs.length>1?esc(groupTitle(t))+' · ':''}${t.count} 条训练配对　${stripe(t)} ${arrow}</a>`).join('')}
  ${judged?`<a href="#samples/${name}/${S.active}" class="cmd">固定能轴 · ${systems[name].scans.length} 条参考谱 ${arrow}</a>`:''}
  ${!pairs.length&&!judged?'<p>当前没有可公开的逐组开发结果。</p>':''}
- <details><summary>证据边界</summary><p>按化学式归集。结构、价态、相与实验条件仍需独立确认。目录含 ${g.confirmed} 条 A 类配对，${g.variants} 个附加版本，${g.derived} 条补全组成记录。未开放留出集的谱形。</p></details></section>
+ <details><summary>证据边界</summary><p>按化学式归集。结构、价态、相与实验条件仍需独立确认。目录含 ${g.confirmed} 条高置信配对（Atlas 原标记 A），${g.variants} 个附加版本，${g.derived} 条补全组成记录。未开放留出集的谱形。</p></details></section>
  <section class="panel"><h2>选择计算方法</h2><div class="methodSelect"><label>目标物理量${options('targetProperty','目标物理量',Object.entries(DB.catalog.observables).map(([k,v])=>[k,v[0]]),q)}</label><label>候选方法${options('matchedMethod','候选方法',[[ '', '请选择方法'],...available.map(m=>[m.id,m.name])],method||'')}</label></div>
  ${selected?`<div class="evidenceTitle"><h3>${esc(selected.method)}</h3><p>${esc(selected.summary)}</p><p>${esc(selected.limits)}</p></div>`:'<p>请重新选择与物理量匹配的方法。</p>'}
  <p>仅按目标物理量初筛。${g.edge!=='K'?'该吸收边的支持范围待核实。':''}请确认样品属于${selected?.classes.map(x=>({solid:'固体',shell:'局域壳层',molecule:'分子',mixture:'混合物',foil:'金属箔'})[x]).join('或')||'相应体系'}。</p>
@@ -163,7 +163,7 @@ function pairPage(t){
  ${repeats('同来源',t.same)}${repeats('跨来源',t.cross)}
  <p>排除相同数组。相同材料标识无法证明是同一件实物。来源不同也可能包含制样差异。</p>
  <a class="cmd" href="#research/facility-repeat">查看按线站的检验 ${arrow}</a></section>
- <section class="panel"><h2>材料证据</h2><p>训练组内有 ${t.confirmed} 条 A 类配对，${t.variants} 种不同理论谱。验证和测试组未用于此处评分。</p>
+ <section class="panel"><h2>材料证据</h2><p>训练组内有 ${t.confirmed} 条高置信配对（Atlas 原标记 A），${t.variants} 种不同理论谱。验证和测试组未用于此处评分。</p>
  <a href="${formulaURL(name,t.element,t.edge)}" class="cmd">查看全库同名材料 ${arrow}</a>
  ${t.edge==='K'?`<a href="${labFor(name,t.element,t.edge)}" class="cmd">在工作台分析自己的光谱 ${arrow}</a>`:''}
  <a href="#research/atlas-residuals" class="cmd">检查对齐与留出划分 ${arrow}</a></section></div>`

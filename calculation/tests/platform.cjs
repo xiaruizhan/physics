@@ -149,7 +149,18 @@ const url=(process.env.SITE_URL||pathToFileURL(path.join(root,'dist/calculation/
    await p.setViewportSize({width,height:800})
    for(const route of checks){
     await go(route,'h1')
-    if(route==='materials'||route==='tasks/find')await wait('[data-formula]')
+    if(route==='materials'||route==='tasks/find'){
+     await wait('[data-formula]')
+     if(width<=600){
+      const visible=await p.evaluate(()=>{
+       const box=document.querySelector('#materialTable .scroll')
+       const cells=[...box.querySelector('tbody tr').cells]
+       const filters=[...document.querySelectorAll('.catalogWrap .facetline select')]
+       return box.scrollWidth<=box.clientWidth+1&&cells.every(e=>e.getBoundingClientRect().right<=innerWidth)&&filters.every(e=>e.clientWidth>=110)
+      })
+      assert.ok(visible,route+' needs full evidence and legible filters at '+width)
+     }
+    }
     if(route==='materials/formula/NiO')await wait('.channelStrip')
     const gap=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
     if(gap>1)errors.push([route,width,'overflow',gap])

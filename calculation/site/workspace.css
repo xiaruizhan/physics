@@ -413,3 +413,30 @@ main .notice span{font-size:13px;color:#525f84}
   main #budget #limit{width:100%}
   main #budget #clear{grid-column:4}
 }
+
+/* On a phone a row must expose the evidence before the user chooses a method. */
+@media(max-width:740px){
+ .catalogWrap .facetline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .catalogWrap .facetline .finder{grid-column:1/-1;min-width:0}
+ .catalogWrap .facetline :is(select,button){width:100%;min-width:0;min-height:40px;padding-inline:9px;justify-content:center}
+ .catalogWrap .facetline select{font-size:14px}
+ #materialTable table.materialResults,#materialTable .materialResults tbody{display:block;margin:0}
+ #materialTable .materialResults thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #materialTable .materialResults tr:has(td){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px;padding:14px 2px;border-top:1px solid var(--border)}
+ #materialTable .materialResults td{border:0;min-width:0;max-width:none;position:static;padding:0;box-shadow:none;background:none;align-self:center;white-space:normal;line-height:1.55}
+ #materialTable .materialResults td:first-child{font-size:16px;grid-column:1/3;grid-row:1}
+ #materialTable .materialResults td:nth-child(6){grid-column:3;grid-row:1;justify-self:end;white-space:nowrap}
+ #materialTable .materialResults td:nth-child(2){grid-row:2;grid-column:1/3;font-size:13px;color:var(--muted);text-wrap:pretty}
+ #materialTable .materialResults td:last-child{grid-column:3;grid-row:2;justify-self:end}
+ #materialTable .materialResults td:last-child a{display:inline-flex;align-items:center;gap:4px;min-height:30px}
+ #materialTable .materialResults td:nth-child(n+3):nth-child(-n+5){grid-row:3;color:#242b45;font-variant-numeric:tabular-nums}
+ #materialTable .materialResults td:nth-child(3):before{content:'实验'}
+ #materialTable .materialResults td:nth-child(4):before{content:'计算'}
+ #materialTable .materialResults td:nth-child(5):before{content:'配对'}
+ #materialTable .materialResults td:before{font-size:12px;color:var(--muted);margin-right:5px}
+}
+@media(max-width:380px){
+ #materialTable .materialResults td:nth-child(n+3):nth-child(-n+5):before{display:block}
+ #materialTable .materialResults td:last-child a{font-size:13px}
+}
+#materialTable .edgeName{display:inline-block;white-space:nowrap}
