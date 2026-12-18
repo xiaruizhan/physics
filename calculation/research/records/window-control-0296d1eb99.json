@@ -1,0 +1,191 @@
+{
+  "plan": "window-control",
+  "planHash": "2d7303d908cd8e4a19258b37e3f01d630e0702f67518bf2773e5330381b7e961",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "status": "unreviewed",
+  "parent": null,
+  "steps": [
+    {
+      "id": "reference",
+      "hash": "6c9fce9bba810affc8fb8a3fee2a3095d8d004eb6cf6764f42f650207bd6a605",
+      "seconds": 0.00047
+    },
+    {
+      "id": "predictions",
+      "hash": "4e0bf1a2f45fa3f818ed37c27ec5d206cd5932258cc2a0f23a0af1a1bd5933c7",
+      "seconds": 0.00207
+    },
+    {
+      "id": "validation",
+      "hash": "d232ff5e5e2529fb6516bc3ff4250d1eb86b48e2d37468709183babb8f606ce9",
+      "seconds": 0.00432
+    },
+    {
+      "id": "runtime",
+      "hash": "e3ae05db68a9b8ccade1779415198d718ab4ff05005b4c0ed85b73e81966cfd9",
+      "seconds": 0.00015
+    },
+    {
+      "id": "summary",
+      "hash": "dbe1bd0931134a7dede0a56c6e7d61038313aebc735ddff0289fb94a7bf9e905",
+      "seconds": 5e-05
+    }
+  ],
+  "files": {
+    "tools/ofp.py": "a29659227ffce7444d660bc4c623d73988dae090408100b8e717724b1dd818f4",
+    "frozen": "b7ec283fd2bcec178f90d9bbdb566bd2407ecebd14fa66ea09692c7b1a54286e"
+  },
+  "output": {
+    "finding": "恒定谱 MAE 0.071667，开发集最佳 0.437189。全部方案逐扫描胜过恒定谱共 0 次。",
+    "limits": "只复算已公开的窗口和阶段计时，恒定谱仅作负对照。逐阶段扣时为理想下界。没有独立盲测。",
+    "next": "分离绝对能量参考和结构差分，先检查边区覆盖及自洽势成本。",
+    "tables": [
+      {
+        "title": "负对照 · MAE ↓",
+        "headers": [
+          "方案",
+          "FeO",
+          "Pd",
+          "材料等权",
+          "胜过水平线的扫描数"
+        ],
+        "rows": [
+          [
+            "水平线 μ=1",
+            0.093452,
+            0.049882,
+            0.071667,
+            "—"
+          ],
+          [
+            "stock-none",
+            0.277231,
+            0.63432,
+            0.455775,
+            0
+          ],
+          [
+            "blas-none",
+            0.277231,
+            0.63432,
+            0.455775,
+            0
+          ],
+          [
+            "schur-none",
+            0.277231,
+            0.63432,
+            0.455775,
+            0
+          ],
+          [
+            "stock-fsr",
+            0.268089,
+            0.625108,
+            0.446599,
+            0
+          ],
+          [
+            "blas-fsr",
+            0.268089,
+            0.625108,
+            0.446599,
+            0
+          ],
+          [
+            "schur-fsr",
+            0.268089,
+            0.625108,
+            0.446599,
+            0
+          ],
+          [
+            "blas-fsr-scf",
+            0.251725,
+            0.622653,
+            0.437189,
+            0
+          ],
+          [
+            "schur-fsr-scf",
+            0.251725,
+            0.622653,
+            0.437189,
+            0
+          ]
+        ]
+      },
+      {
+        "title": "假定指定进程耗时归零 · 秒",
+        "headers": [
+          "方案",
+          "实测",
+          "去除 FMS",
+          "去除势",
+          "去除两者"
+        ],
+        "rows": [
+          [
+            "stock-none",
+            9.588,
+            3.348,
+            8.462,
+            2.221
+          ],
+          [
+            "blas-none",
+            9.015,
+            3.388,
+            7.838,
+            2.27
+          ],
+          [
+            "schur-none",
+            8.558,
+            3.353,
+            7.422,
+            2.217
+          ],
+          [
+            "stock-fsr",
+            9.55,
+            3.299,
+            8.416,
+            2.165
+          ],
+          [
+            "blas-fsr",
+            8.809,
+            3.314,
+            7.638,
+            2.178
+          ],
+          [
+            "schur-fsr",
+            8.821,
+            3.416,
+            7.694,
+            2.289
+          ],
+          [
+            "blas-fsr-scf",
+            46.318,
+            40.838,
+            7.687,
+            2.245
+          ],
+          [
+            "schur-fsr-scf",
+            46.871,
+            41.399,
+            7.623,
+            2.36
+          ]
+        ]
+      }
+    ]
+  },
+  "proof": "0296d1eb9960e3a7c2bf4bd3956da88d4a049ceed87f5c157611d17fbd5fa561",
+  "id": "window-control-0296d1eb99"
+}

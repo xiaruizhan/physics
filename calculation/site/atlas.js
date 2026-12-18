@@ -40,12 +40,12 @@ const display=v=>mName(v)+' · '+targetName(v)
 const titleOf=id=>display(byId(id))
 const arrow=icon('ArrowRight',17),out=icon('ArrowUpRight',17)
 const num=(xs)=>[...xs].sort(cmp)[Math.floor(xs.length/2)]
-const pages={front:'排行榜',literature:'文献对照',modules:'模块排行',reality:'实验验证',spectra:'光谱对比',tasks:'任务地图',methods:'方法库',architectures:'计算图',design:'架构设计',history:'版本历史',lab:'工作台',community:'社区',join:'提交贡献'}
+const pages={research:'研究项目',researchers:'研究者榜',controls:'基准检验',samples:'样品对照',front:'排行榜',literature:'文献对照',modules:'模块排行',reality:'实验验证',spectra:'光谱对比',tasks:'任务地图',methods:'方法库',architectures:'计算图',design:'架构设计',history:'版本历史',lab:'工作台',community:'社区',join:'提交贡献'}
 function subnav(keys,selected){
  return '<div class="subnav">'+keys.map(([url,name])=>`<a href="#${url}" class="${url.split('/')[0]===selected?'selected':''}">${name}</a>`).join('')+'</div>'
 }
 const methodsNav=key=>subnav([['methods','方法库'],['architectures','计算图'],['history','版本历史'],['modules','模块排行']],key)
-const rankNav=key=>subnav([['front','实验评测'],['literature','文献对照'],['reality','实验验证'],['spectra','光谱对比']],key)
+const rankNav=key=>subnav([['front','实验评测'],['literature','文献对照'],['reality','实验验证'],['spectra','光谱对比'],['controls','基准检验'],['researchers','研究者']],key)
 function dlText(name,body,type='text/plain'){
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([body],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200)
@@ -148,6 +148,8 @@ function renderFront(){
   }
   draw()
   board()
+  $('#selection .actions').insertAdjacentHTML('afterend',`<a class="prooflink" href="#controls/${S.material}/${v.id}">与恒定谱比较 ${arrow}</a>`)
+  main.insertAdjacentHTML('beforeend',homeActivity())
  }
  bind('tier',t=>{S.tier=t;renderFront()})
  history.replaceState(null,'',frontURL())
@@ -185,6 +187,7 @@ function ranking(){
  (!arch&&S.sort==='front'&&all.length>nonDominated(all).length?`<button class="more" id="more">${S.full?'仅显示前沿':'展开全部 '+all.length+' 个方案'} ${icon('ChevronDown',16)}</button>`:'')+
  (arch?Object.values(architectures).filter(a=>!all.some(v=>v.architecture===a.id)).map(a=>`<a class="subline" href="#architectures/${a.id}">${esc(a.title)} · ${models.some(v=>v.architecture===a.id)?'超出预算':'待评测'}</a>`).join(''):'')
  bind('pick',k=>{selectPoint(k);if(innerWidth>=840)$('.shelf').scrollIntoView({block:'nearest'})})
+ $$('.scoreline:not(.head)').forEach(el=>{el.onclick=e=>{if(!e.target.closest('button,a'))el.querySelector('.rowpick').click()}})
  bind('order',k=>{S.sort=k;board()})
  if($('#more'))$('#more').onclick=()=>{S.full=!S.full;ranking()}
  history.replaceState(null,'',frontURL())
@@ -197,10 +200,13 @@ function route(){
  if(modal.open)modal.close()
  const [path,id,a,b]=location.hash.slice(1).split('/')
  const tab=({chain:'architectures',evidence:'spectra'})[path]||path||'front'
- const parent=({architectures:'methods',design:'methods',modules:'methods',history:'methods',join:'community',reality:'front',spectra:'front',literature:'front'})[tab]||tab
+ const parent=({controls:'front',samples:'tasks',research:'research',researchers:'front',architectures:'methods',design:'methods',modules:'methods',history:'methods',join:'community',reality:'front',spectra:'front',literature:'front'})[tab]||tab
  const previous=main.dataset.tab
  main.dataset.tab=tab
- if(tab==='reality')reality(id,a,b)
+ if(tab==='research')studies(id,a)
+ else if(tab==='researchers')peopleBoard(id)
+ else if(tab==='controls'||tab==='samples')controlsView(id,a,tab)
+ else if(tab==='reality')reality(id,a,b)
  else if(tab==='history')historyView(id,a)
  else if(tab==='spectra')spectra(id,a,b)
  else if(tab==='architectures')architecture(id,a,b)
@@ -213,14 +219,14 @@ function route(){
  else if(tab==='literature')literature(id,a)
  else if(tab==='join')proposalPage(id,a,b)
  else frontStart(id,a,b)
- if(['reality','spectra','literature'].includes(tab))$('.title').insertAdjacentHTML('afterend',rankNav(tab))
+ if(['reality','spectra','literature','controls','researchers'].includes(tab))$('.title').insertAdjacentHTML('afterend',rankNav(tab))
  if(['architectures','history','modules','methods'].includes(tab))$('.title').insertAdjacentHTML('afterend',methodsNav(tab))
  $$('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+parent?'page':'false'))
  document.title=($('h1')?.textContent||pages[tab])+' · Open First Principles'
- if(tab!==previous)window.scrollTo(0,0)
+ if(tab!==previous||tab==='research')window.scrollTo(0,0)
 }
-$('#quick').innerHTML=`<button class="searchbtn" aria-label="全站搜索" id="search">${icon('Search',20)} <kbd>⌘ K</kbd></button><a href="#join" class="join">${icon('GitPullRequest',18)}<span>提交贡献</span></a>`
-$('#links').innerHTML=`<a href="${docs}protocol.md">评分规则</a><a href="${docs}data.md">数据来源</a><a href="${tree}">GitHub ${out}</a>`+(local?'<a href="workbench.html#spectra">跨站实验</a><a href="workbench.html#issues">复核</a>':'')
+$('#quick').innerHTML=`<button class="searchbtn" aria-label="全站搜索" id="search">${icon('Search',20)} <kbd>⌘ K</kbd></button><a href="#join" class="join" aria-label="提交贡献">${icon('GitPullRequest',18)}<span>提交</span></a>`
+$('#links').innerHTML=`<a href="${docs}design.md">研究设计</a><a href="${docs}protocol.md">评分规则</a><a href="${docs}data.md">数据来源</a><a href="${tree}">GitHub ${out}</a>`+(local?'<a href="workbench.html#spectra">跨站实验</a><a href="workbench.html#issues">复核</a>':'')
 $('.skip').onclick=e=>{e.preventDefault();main.focus()}
 $('#search').onclick=()=>searchAll()
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchAll()}})

@@ -1,0 +1,134 @@
+{
+  "plan": "scf-density",
+  "planHash": "12092563a99e5b95620b65be1c91a78bbf1b14dd4ad5954691c70e246b64cbb5",
+  "author": "xiaruizhan",
+  "agent": "Codex",
+  "status": "unreviewed",
+  "parent": "window-control-0296d1eb99",
+  "steps": [
+    {
+      "id": "rebuild",
+      "hash": "55c84c84e3984f0f16d66bf4d2a3119528a2127918f0cfa74df7a8ada3a0ce7b",
+      "seconds": 2.38487
+    },
+    {
+      "id": "reference",
+      "hash": "6c9fce9bba810affc8fb8a3fee2a3095d8d004eb6cf6764f42f650207bd6a605",
+      "seconds": 0.00038
+    },
+    {
+      "id": "scf",
+      "hash": "1c3dad1d371ac60f3cb43715de09a75b03514ae2bef0d88f0eab0594c07c6b81",
+      "seconds": 199.02667
+    }
+  ],
+  "files": {
+    "tools/ofp.py": "4db78a59ec20666025c6e6971d50c4490a1cb372352ccb0cc2d0b300df1bb26b",
+    "frozen": "b7ec283fd2bcec178f90d9bbdb566bd2407ecebd14fa66ea09692c7b1a54286e",
+    "tools/xas_study.py": "269793b0504d792cc971381fb70c13930a6a3ee8d79918d2e707bd136c8ac3ec",
+    "tools/atlas_data.py": "f19f7a566e8913b699b8ba70f912dde081ab15abea16faf7bf055b6aea6f35cc",
+    "tools/scf_branch.py": "b66676939c43ee28af499abefbb91eb5eb119086c970aad84abfbf719dc6adee",
+    "tools/workbench.py": "2b58eedbb67af29899d78e3dd68d8fa1e70813c445934d101144f403e9d2ea61",
+    "engine/mixing.cpp": "61a4a4b46a15243a0a6568f993a986db9005545084d85e3f6571c77868411270",
+    "runtime/rdinp": "0e842a9c6b8ae56fabbc2347760531325f318d8cc3c2c7df6ab0aeb19c416d13",
+    "runtime/atomic": "f75d86ca42fcddc99dd1f0178236d564171eab9ae307c86c701686726709fd23",
+    "runtime/pot": "3dc2eed1e7a31f488fa86fbb7120553386539d9268d80c4e614b8381e06a4f74",
+    "runtime/screen": "578420fcafb6d6cd0d12a9900fa43c8fa64e314e20afe44cfa4125e7405d83ed",
+    "runtime/opconsat": "bf63d327d494e34b73d347538a457d5c9f9b02196c476cc3adcc2afabd8cbcd0",
+    "runtime/xsph": "a189f9f8aba831c0ee8a95b590db904c4a7faed2f3338542aed9eaa519e89e8d",
+    "runtime/fms": "983ffd73cfddfb9551453e690b022cedb6e98e5c1e0b7701d05f56b2a966b4f2",
+    "runtime/mkgtr": "6519d90f0d798cb928c62eb89d69f9b39468b9ddd8cb6e831723591e26a6ca76",
+    "runtime/path": "fa5cc4f8b20bfef7e62b3b8dbba1b25be4b1ad99280ada70190e4f48fe548a93",
+    "runtime/genfmt": "44d6ea379232226eadd3d7227a757274e914fa679689e754ecf85620628cdd1f",
+    "runtime/ff2x": "fbfe7757bbaafebbe5baaeca91282da542e620596507a73734c1bb0ba9673c54",
+    "runtime/sfconv": "b138d3bd84e206dec504815d704caed596168701e4ff65d84115df35e2e0a229",
+    "runtime/candidate": "b6b441123629412e8656bd4de93626c6ef07efbd22ba036f9533cc9e2c677231",
+    "runtime/bridge": "9c1ef8617137561be404152ab9208912e30758ca5c4720cd9dbc5371bd8f2ba1"
+  },
+  "output": {
+    "finding": "新求解器对照原版的整链加速比为 FeO 0.91×、Pd 1.08×。0 次未收敛，8 次出现浮点告警。",
+    "limits": "每个体系按原版、新版、新版、原版各跑一遍。时间为十二段进程耗时之和，含进程启动。两次重复不足以证明稳定提速。任何浮点告警都阻止晋级。",
+    "next": "先定位未收敛和浮点告警，验证固定点与电荷守恒，再独立扩展材料。",
+    "runHash": "57e4845c244ddb833ad2cb1d65c3e763d9798c872914f46c663362d88e797707",
+    "tables": [
+      {
+        "title": "成对实测",
+        "headers": [
+          "材料",
+          "求解器",
+          "迭代",
+          "电子势 / s",
+          "全程 / s",
+          "MAE",
+          "回退"
+        ],
+        "rows": [
+          [
+            "FeO",
+            "Broyden",
+            21,
+            31.801,
+            37.113,
+            0.251725,
+            0
+          ],
+          [
+            "FeO",
+            "Anderson",
+            25,
+            35.534,
+            40.767,
+            0.251721,
+            2
+          ],
+          [
+            "Pd",
+            "Broyden",
+            10,
+            8.426,
+            11.245,
+            0.622653,
+            0
+          ],
+          [
+            "Pd",
+            "Anderson",
+            8,
+            7.755,
+            10.368,
+            0.622653,
+            4
+          ]
+        ]
+      },
+      {
+        "title": "相对原实现",
+        "headers": [
+          "材料",
+          "加速比",
+          "最大谱差",
+          "改善扫描",
+          "扫描数"
+        ],
+        "rows": [
+          [
+            "FeO",
+            0.91,
+            4.08e-05,
+            4,
+            4
+          ],
+          [
+            "Pd",
+            1.085,
+            0.0001726,
+            0,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  "proof": "853a72aa7c8432b9bacbc3dd62757be4626b562487ad9ceadb3f0a56e7e50e69",
+  "id": "scf-density-853a72aa7c"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "scf-density",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "改写密度迭代能节省多少时间？",
+  "hypothesis": "以加权密度的有限记忆多割线迭代替换原递推，检验能否同时缩短全程、保留收敛并改善或持平逐条谱形。",
+  "tags": {
+    "algorithm": "FEFF10 · Anderson",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "K 边吸收与自洽迭代"
+  },
+  "condition": "相同结构与芯空穴 · 固定绝对能量 · 10–40 eV",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "rebuild",
+      "op": "rebuild",
+      "inputs": []
+    },
+    {
+      "id": "reference",
+      "op": "reference",
+      "inputs": []
+    },
+    {
+      "id": "scf",
+      "op": "scf",
+      "inputs": [
+        "rebuild",
+        "reference"
+      ]
+    }
+  ]
+}

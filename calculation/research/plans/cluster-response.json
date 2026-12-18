@@ -1,0 +1,39 @@
+{
+  "id": "cluster-response",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "能分辨芯激发与网格造成的谱差吗？",
+  "hypothesis": "在相同团簇上分开改变势场构造与离散尺度，验证三维非球形势的响应差异能否超过离散误差。",
+  "tags": {
+    "algorithm": "实空间有限差分 · Lanczos",
+    "systems": [
+      "FeO",
+      "Pd"
+    ],
+    "observable": "偶极投影谱密度"
+  },
+  "condition": "模型真空势零点 · 0–40 eV · 三个极化方向",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "atoms",
+      "op": "atoms",
+      "inputs": []
+    },
+    {
+      "id": "potential",
+      "op": "potential",
+      "inputs": [
+        "atoms"
+      ]
+    },
+    {
+      "id": "krylov",
+      "op": "krylov",
+      "inputs": [
+        "potential"
+      ]
+    }
+  ]
+}

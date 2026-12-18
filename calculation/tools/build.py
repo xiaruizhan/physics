@@ -208,6 +208,15 @@ def build():
     for file in (BASE/'site').iterdir():
         if file.is_file() and file.suffix in {'.html','.css','.js','.svg'}:
             shutil.copyfile(file, dest/file.name)
+    from ofp import registry as studies, execute
+    public = studies()
+    for record in public['records'].values():
+        plan=public['plans'][record['plan']]
+        if plan['access']=='public':
+            checked=execute(plan,data,public['people'])
+            require(checked['output']==record['output'] and checked['files']['frozen']==record['files']['frozen'],'replay mismatch')
+    data['research']=public
+    (dest/'research.json').write_text(json.dumps(public,ensure_ascii=False,allow_nan=False)+'\n')
     raw = json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     (dest/'evaluation.json').write_text(raw+'\n', encoding='utf-8')
     (dest/'registry.js').write_text('const DB = '+raw+';\n',encoding='utf-8')

@@ -23,17 +23,18 @@ jobs:
       - name: Set up local workbench tests
         run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install --only-binary=:all: numpy==2.4.6 gemmi==0.7.5
+          .venv/bin/python -m pip install --only-binary=:all: numpy==2.4.6 gemmi==0.7.5 orjson==3.11.7
       - name: Validate registry and calculate the frontier
         run: |
           python3 -B tools/build.py
           .venv/bin/python -B -m unittest discover -s tests -v
       - name: Compile the portable C++ solver interface
-        run: c++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only engine/embedding.cpp
+        run: c++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only engine/embedding.cpp engine/projected.cpp engine/mixing.cpp
       - name: Exercise the dashboard in Chrome
         run: |
           npm ci --ignore-scripts --no-audit
           node tests/browser.cjs
+          node tests/studies.cjs
       - name: Prepare the public site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

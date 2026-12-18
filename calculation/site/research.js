@@ -243,7 +243,7 @@ function community(section='notes'){
  main.innerHTML=subtitle('研究社区',`<a class="soft" href="#community/write">${icon('SquarePen')} 写研究记录</a><a class="primary" href="#join">${icon('Plus')} 提交贡献</a>`,'Open First Principles　/　XAS')+
  subnav([['notes','研究记录'],['open','开放问题'],['proposals','提案'],['github','讨论'],['write','草稿']].map(([key,label])=>['community/'+key,label]),'')+
  `<div class="communitylayout"><div id="feed"></div>
- <aside class="panel contribute"><h2>参与研究</h2>${kinds.map(([kind,t,title])=>`<a class="cmd" href="#join/${kind}">${title} ${arrow}</a>`).join('')}
+ <aside class="panel contribute"><h2>参与研究</h2><a class="cmd" href="#research">研究项目 ${arrow}</a><a class="cmd" href="#researchers">研究者榜 ${arrow}</a>${kinds.map(([kind,t,title])=>`<a class="cmd" href="#join/${kind}">${title} ${arrow}</a>`).join('')}
  <div class="guide"><a href="${tree}CONTRIBUTING.md">贡献指南 ${out}</a><a href="${repo}/pulls">审阅代码 ${out}</a><a href="${repo}/actions">持续集成 ${out}</a></div></aside></div>`
  $$('.subnav a').forEach(a=>a.classList.toggle('selected',a.hash==='#community/'+tab))
  const feed=$('#feed')

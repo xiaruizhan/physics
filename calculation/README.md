@@ -6,6 +6,8 @@ Compare full XAS calculation pipelines on the same measured spectra and hardware
 
 ## 开始使用
 
+[研究项目](https://xiaruizhan.github.io/physics/calculation/#research) · [研究者榜](https://xiaruizhan.github.io/physics/calculation/#researchers) · [项目设计](docs/design.md) · [首次运行与研究结果](docs/research.md) · [复审](docs/review.md)
+
 [查找计算方法](https://xiaruizhan.github.io/physics/calculation/#methods) · [任务地图](https://xiaruizhan.github.io/physics/calculation/#tasks) · [计算图](https://xiaruizhan.github.io/physics/calculation/#architectures) · [实验工作台](https://xiaruizhan.github.io/physics/calculation/#lab) · [研究社区](https://xiaruizhan.github.io/physics/calculation/#community)
 
 查找材料与物理量时，可从[方法目录和文献证据](docs/catalog.md)进入。使用个人数据时，[工作台指南](docs/workbench.md)说明浏览器导入、实验报告、本机 FEFF 与多位点合成。机器可读的[开发评测数据](https://xiaruizhan.github.io/physics/calculation/evaluation.json)与网页由同一次构建生成。
@@ -16,6 +18,7 @@ Compare full XAS calculation pipelines on the same measured spectra and hardware
 
 ```sh
 python3 -B tools/build.py
+python3 -m pip install numpy gemmi orjson
 python3 -B -m unittest discover -s tests -v
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
@@ -25,6 +28,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```sh
 npm ci --ignore-scripts
 node tests/browser.cjs
+node tests/studies.cjs
 ```
 
 ## 贡献对象

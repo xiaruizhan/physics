@@ -107,7 +107,7 @@ function catalog(id,quantity,key){
   <div class="insight"><b>${judged?'最低实验 MAE':paper?'程序间谱形一致性':focus[3]}</b>
   ${judged?`<strong>${fmt(stat(best,site.name).error,6)}</strong><span>${display(best)}</span>`:paper?'<p>Ti–O–10 · '+site.code+'。只比较程序之间的计算谱。</p>':'<p>'+focus[4]+'</p>'}</div>
   <div class="actionstack">
-  ${judged?`<a class="primary" href="#front/${best.id}/${site.name}/variant">查看排名 ${arrow}</a><a class="soft" href="#lab/${best.id}/${site.name}">打开实验</a>`:paper?`<a class="primary" href="#literature/${site.id}">查看文献对照 ${arrow}</a>`:`<a class="primary" href="${request}">补充评测 ${out}</a>`}
+  ${judged?`<a class="primary" href="#front/${best.id}/${site.name}/variant">查看排名 ${arrow}</a><a class="soft" href="#samples/${site.name}/${best.id}">样品与残差</a><a class="soft" href="#lab/${best.id}/${site.name}">打开实验</a>`:paper?`<a class="primary" href="#literature/${site.id}">查看文献对照 ${arrow}</a>`:`<a class="primary" href="${request}">补充评测 ${out}</a>`}
   ${!judged&&method.id==='feff'&&site.kind==='solid'&&obsId==='mu'?`<a href="#lab/M05/custom/${site.id}" class="soft">新建实验 ${arrow}</a>`:''}
   <a href="#methods/${method.id}/${site.id}" class="soft">查看计算方法 ${arrow}</a>
   </div>`

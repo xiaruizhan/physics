@@ -1,0 +1,40 @@
+{
+  "id": "atlas-residuals",
+  "version": 1,
+  "author": "xiaruizhan",
+  "title": "已知对应结构，能改善谱形预测吗？",
+  "hypothesis": "同元素同吸收边内，正确配对的理论谱应比错配谱和无结构对照更加接近实验。另用已知扰动检验逆解是否放大误差。",
+  "tags": {
+    "algorithm": "Atlas · 配对与逆响应",
+    "systems": [
+      "K 边",
+      "L₂ 边",
+      "L₃ 边"
+    ],
+    "observable": "相对能量谱形与噪声"
+  },
+  "condition": "只分析训练组 · 以各自首显著峰为零点 · −3 至 30 eV",
+  "access": "local",
+  "budget": 1200,
+  "nodes": [
+    {
+      "id": "atlas",
+      "op": "atlas",
+      "inputs": []
+    },
+    {
+      "id": "pairs",
+      "op": "pairs",
+      "inputs": [
+        "atlas"
+      ]
+    },
+    {
+      "id": "noise",
+      "op": "noise",
+      "inputs": [
+        "pairs"
+      ]
+    }
+  ]
+}

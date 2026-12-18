@@ -1,0 +1,18 @@
+{
+  "id":"window-control",
+  "version":1,
+  "author":"xiaruizhan",
+  "title":"固定能轴下，模型能否胜过无结构预测？",
+  "hypothesis":"若模型有效，在逐条实验与材料等权汇总上应比恒定谱更准。改变电子势不能掩盖其他物理量退化。",
+  "tags":{"algorithm":"FEFF10 · 负对照","systems":["FeO","Pd"],"observable":"边后归一化吸收谱"},
+  "condition":"XAS-K/0.2.0 · 固定绝对能量 · 10–40 eV",
+  "access":"public",
+  "budget":30,
+  "nodes":[
+    {"id":"reference","op":"reference","inputs":[]},
+    {"id":"predictions","op":"predictions","inputs":["reference"]},
+    {"id":"validation","op":"controls","inputs":["reference","predictions"]},
+    {"id":"runtime","op":"performance","inputs":["predictions"]},
+    {"id":"summary","op":"report","inputs":["validation","runtime"]}
+  ]
+}
