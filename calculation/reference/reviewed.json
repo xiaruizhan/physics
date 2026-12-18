@@ -20,6 +20,23 @@
     "submissions/M08.json": "98cea26519fdf899d7aa51e45d96c60e488ce3fb1d20d5f633fb4f2a3a60f96d",
     "reference/xas-k.json": "0bbfbf502591dfafbed4dcf1d6e7b317026f1716fec0275837e89453d0dd0270",
     "reference/runner.json": "6b20ddd076329960a20b6a174ddab1c3e5d5a8ac52c7765305a5d25f50cef1d9",
-    "reference/sensitivity.json": "880f89dda3b60aebc5a48e78ccb8c192bd403cfda57b839d6f49832e7e4ac134"
+    "reference/sensitivity.json": "880f89dda3b60aebc5a48e78ccb8c192bd403cfda57b839d6f49832e7e4ac134",
+    "benchmark/experiment.json": "02c2b7a32e0bb42293817f288d781e8d6bad6f1980dcc0b1f242ca8ae1047f5b",
+    "benchmark/lineage.json": "2bc997c5440fe1985c96421f35da3e1c65bf1a628df3df91cb6ae1b1a90a63c1",
+    "architectures/A01.json": "34fab996d1586649d3fba39378dbe733ea62a08fcb34b4c73c65094ef8bcd388",
+    "architectures/A02.json": "fd094852a19a7674dea5d6d81d629644f37abf482996a52c387cd99d8b670962",
+    "components/atomic.json": "5ba5b7a7a3421f2dcb672b2d5459b91a32ad3399113677404bd8a46a71da0e79",
+    "components/blas.json": "d2fac60ab45d141ab44ce692157a618ad3e4226d8ed42a934c2fa770ccdede27",
+    "components/cluster.json": "6b3866f765e8be7965277043e4229cda3606a811911357f7c0e25a63bb10ed72",
+    "components/fsr.json": "4f47eab8ffd3c4468487b4e262dd6e1ed62799ab610338dde78287325e1135c2",
+    "components/none.json": "12d703d91b2605dd221625d54d999d3e680c190e95684c9c3ac3115261f5689e",
+    "components/scf.json": "8862845b2505633078cd43b21af431fd03ca320aa5621b5fc046f272782eb696",
+    "components/schur.json": "a257b59775ab314cfbf0e81ab906f98493ae098b50cb54820b2436df90172191",
+    "components/stock.json": "da122fc08042ac936807fb25efa49aa6912f6788de1f7bd60a591bdf43d56762",
+    "components/xmu.json": "c7038f5e23d7d0887c8663ce2f0702307c9e4751a6c7b59698ec64e12526af3b",
+    "tasks/xas-k.json": "d6ebfd6c16957948e0fe1d0be00b9ad23f940debc0770f43a451f4fdb18b7b94",
+    "engine/embedding.cpp": "6ffe157ca5b742a27880491f3dafa7a373eb949b7df99eb6e8e8bfa8607e5252",
+    "engine/run.py": "f1f3a3c656c7b529856bdd008dfaa414419fabfbb7e4a8b447722d0739ce78e2",
+    "engine/compile.py": "bf7edc7fe15ed22c5a95c0fbe406de3f4c989e28bbcc4d0e627064a19b4872ac"
   }
 }

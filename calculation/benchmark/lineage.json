@@ -1,0 +1,14 @@
+{
+  "type": "retrospective-ablation",
+  "revision": "XAS-K/0.2.0",
+  "nodes": {
+    "M01": {"parents": [], "label": "原版 LU"},
+    "M02": {"parents": ["M01"], "label": "加速 LU"},
+    "M03": {"parents": ["M02"], "label": "Schur"},
+    "M04": {"parents": ["M01"], "label": "加入 FSR"},
+    "M05": {"parents": ["M02","M04"], "base": "M01", "label": "FSR × LU"},
+    "M06": {"parents": ["M03","M05"], "base": "M02", "label": "FSR × Schur"},
+    "M07": {"parents": ["M05"], "label": "自洽势"},
+    "M08": {"parents": ["M06","M07"], "base": "M05", "label": "SCF × Schur"}
+  }
+}

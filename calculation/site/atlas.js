@@ -11,7 +11,7 @@ const sortKey=x=>+fmt(x,6)
 const stat=(v,s=S.scope)=>v.stats[s]
 const accurate=(a,b)=>sortKey(stat(a).error)-sortKey(stat(b).error)||stat(a).seconds-stat(b).seconds
 const fast=(a,b)=>stat(a).seconds-stat(b).seconds||accurate(a,b)
-const S={active:'M05',scope:'all',material:'FeO',group:'variant',sort:'front',full:false,cut:true,limit:null,weight:70,gate:true,allow:0}
+const S={tier:'research',active:'M05',scope:'all',material:'FeO',group:'variant',sort:'front',full:false,cut:true,limit:null,weight:70,gate:true,allow:0}
 const mName=v=>components[v.components.response]?.name||v.variant
 const field=v=>v.components.potential==='scf'?'自洽势 · FSR':v.components.hole==='none'?'无芯空穴':'终态芯空穴'
 const tag=(s,kind='')=>'<span class="tag '+kind+'">'+esc(s)+'</span>'
@@ -44,20 +44,31 @@ function selectPoint(id){
 function renderFront(){
  const v=byId(S.active),s=S.scope,p=stat(v),m=S.material
  const ranked=models.filter(r=>stat(r).front).sort(fast)
+ const archMode=S.group==='arch'
+ const tiers=segments('tier',[['research','研究前沿'],['production','应用准入']],S.tier)
+ if(S.tier==='production'){
+   main.innerHTML=subtitle('应用准入',tiers,'XAS　/　K 边近边谱')+
+   '<section class="panel empty"><span class="code">'+models.filter(t=>t.admission.production).length+' / '+models.length+'</span><h2>尚无可部署方案</h2><p>本批数据可用于改进开发方案。应用准入还需独立样品、关键物理量达标、同机跨规模不减速和资源复核。</p><a class="primary" href="#reality/'+v.id+'">查看实验缺口 ↗</a></section>'
+   bind('tier',t=>{S.tier=t;renderFront()})
+   history.replaceState(null,'','#front/'+v.id+'/'+s+'/production')
+   draw=null
+   return
+ }
  const budget=S.limit===null?Infinity:S.limit
  const winner=models.filter(r=>stat(r).seconds<=budget).sort(accurate)[0]
- main.innerHTML=subtitle('帕累托前沿',segments('scope',[['all','综合'],['FeO','FeO'],['Pd','Pd']],s)+'<a class="soft" href="#tasks/xas-k">查看题目 ↗</a>','XAS　/　K 边近边谱　'+tag('开发集','light'))+
- '<div class="feature"><section class="panel graph"><div class="row"><h2>准确性与速度</h2><button class="plain" id="scale">'+(S.cut?'分段时间轴':'连续时间轴')+' ⇄</button></div>'+
+ main.innerHTML=subtitle('帕累托前沿',tiers,'XAS　/　K 边近边谱　'+tag('开发集','light'))+
+ '<div class="feature"><section class="panel graph"><div class="row"><h2>实验误差与耗时</h2>'+segments('scope',[['all','综合'],['FeO','FeO'],['Pd','Pd']],s)+'</div>'+
  '<div class="drawing"><svg id="pareto" aria-label="误差与时间的帕累托前沿，左下角更优" role="group"></svg><div id="hint" hidden></div></div>'+
- '<div class="graphfoot"><span class="legend"><i></i>前沿 <b></b>其他方案</span><span>越靠左下越好</span></div></section>'+
+ '<div class="graphfoot">'+(archMode?'<span class="legend"><i></i>A01 · 单程 <i class="alt"></i>A02 · 自洽</span>':'<span class="legend"><i></i>前沿 <b></b>其他方案</span>')+'<button class="plain" id="scale">'+(S.cut?'分段时间轴':'连续时间轴')+' ⇄</button></div></section>'+
  '<aside id="selection"><div class="row"><span class="code">'+v.id+'</span>'+tag(p.front?'前沿方案':'对照方案','mint')+'</div>'+
  '<h2>'+esc(mName(v))+'</h2><div class="muted">'+esc(field(v))+'　·　'+v.architecture+'</div>'+
- '<div class="numbers"><div>误差 MAE<strong>'+fmt(p.error,4)+'</strong></div><div>总耗时<strong>'+fmt(p.seconds,2)+' <small>s</small></strong></div></div>'+
+ '<div class="numbers"><div>实验 MAE<strong>'+fmt(p.error,4)+'</strong></div><div>总耗时<strong>'+fmt(p.seconds,2)+' <small>s</small></strong></div></div>'+
  '<div class="spark"><div class="row"><strong>'+m+' · '+systems[m].element+' K</strong><span class="legend"><i></i>计算 <b></b>实验</span></div><svg id="spark" role="img" aria-label="计算谱和实验均值"></svg></div>'+
- '<div class="pair"><a href="#architectures/'+v.architecture+'/'+v.id+'">计算架构 ↗</a><a href="#spectra/'+v.id+'/'+m+'">光谱对照 ↗</a></div></aside></div>'+
+ '<div class="pair"><a href="#spectra/'+v.id+'/'+m+'">光谱对照 ↗</a><a href="#reality/'+v.id+'/'+(v.id==='M05'?'M07':'M05')+'/'+m+'">实验验收 ↗</a></div></aside></div>'+
  '<section class="panel rankings"><div class="row"><h2>结果排名</h2>'+segments('group',[['variant','按方案'],['arch','按架构']],S.group)+'</div>'+
  '<div id="board"></div></section>'
  bind('scope',switchScope)
+ bind('tier',t=>{S.tier=t;renderFront()})
  bind('group',x=>{S.group=x;S.sort=x==='arch'?'error':'front';S.full=false;renderFront()})
  $('#scale').onclick=()=>{S.cut=!S.cut;renderFront()}
  draw=()=>{
@@ -76,7 +87,7 @@ function renderFront(){
    const sorters={front:(a,b)=>Number(stat(b).front)-Number(stat(a).front)||fast(a,b),error:accurate,time:fast,score:(a,b)=>score(b)-score(a)||fast(a,b)}
    rows.sort(sorters[S.sort])
    const shown=S.sort==='front'&&!S.full?rows.filter(r=>stat(r).front):rows
-   $('#board').innerHTML='<div class="toolbar"><div class="tools">'+(arch?'<span>各架构在预算内误差最低的实现</span>':options('sort','排序',[['front','前沿优先'],['error','准确性'],['time','速度'],['score','综合试算']],S.sort))+
+   $('#board').innerHTML='<div class="toolbar"><div class="tools">'+(arch?'<span>各架构在预算内的最低误差 · A01 六种实现，A02 两种</span>':options('sort','排序',[['front','前沿优先'],['error','准确性'],['time','速度'],['score','综合试算']],S.sort))+
    '</div><form id="budget" class="tools"><label for="limit">时间预算</label><input id="limit" type="number" step="any" min="0" placeholder="不限" value="'+(S.limit??'')+'"> 秒<button class="soft">应用</button>'+(S.limit!==null?'<button type="button" class="plain" id="clear">重置</button>':'')+'</form></div>'+
    (S.limit===null?'':'<div class="notice">'+(winner?'预算内误差最低　'+winner.id+' · MAE '+fmt(stat(winner).error,6):'没有满足这一预算的实测方案。')+'</div>')+
    (S.sort==='score'?'<div class="weight"><label for="weight">准确性 '+S.weight+'%　速度 '+(100-S.weight)+'%</label><input id="weight" type="range" min="0" max="100" value="'+S.weight+'"><label><input type="checkbox" id="gate" '+(S.gate?'checked':'')+'> 不慢于 M01</label>'+(S.gate?options('allow','允许 MAE 增幅',[[0,'误差不增'],[1,'误差上限 +1%'],[5,'误差上限 +5%']],S.allow):'')+'<a href="'+docs+'protocol.md">公式 ↗</a></div>':'')+
@@ -100,26 +111,21 @@ function renderFront(){
  board()
  history.replaceState(null,'','#front/'+v.id+'/'+s+'/'+S.group)
 }
-function contribute(){
- main.innerHTML=subtitle('参与贡献','<a class="primary" href="'+repo+'">GitHub ↗</a>','Open First Principles　/　XAS')+
- '<div class="contributions">'+[
- ['architecture','提交新架构','设计从物理输入到实测量的完整流程，声明依赖、反馈与误差检查。','architectures'],
- ['component','改进一个环节','选定现有架构，替换一个组件，在相同问题上做消融。','components'],
- ['result','提交评测结果','提交归一化谱、重复计时和实现。复算通过后进入对应榜单。','submissions']
- ].map(([k,title,detail,path],i)=>'<section class="panel"><span class="code">0'+(i+1)+'</span><h2>'+title+'</h2><p>'+detail+'</p><a href="'+tree+path+'">文件示例 ↗</a><a class="primary" href="'+repo+'/issues/new?template='+k+'.yml">发起提案 ↗</a></section>').join('')+'</div>'+
- '<div class="strip"><h2>从提案到排名</h2><span>提案讨论　→　拉取请求　→　CI 复算　→　同机复核</span><a href="'+repo+'/blob/main/calculation/CONTRIBUTING.md">贡献指南 ↗</a></div>'
-}
 let draw=null
 function route(){
+ const previous=$('nav a[aria-current="page"], .join[aria-current="page"]')?.hash
  draw=null
  if(modal.open)modal.close()
  const [path,id,a,b]=location.hash.slice(1).split('/')
  const tab=({chain:'architectures',evidence:'spectra'})[path]||path
- if(tab==='spectra')spectra(id,a,b)
+ if(tab==='reality')reality(id,a,b)
+ else if(tab==='history')historyView(id,a)
+ else if(tab==='spectra')spectra(id,a,b)
  else if(tab==='architectures')architecture(id,a,b)
- else if(tab==='tasks')catalog(id)
- else if(tab==='join')contribute()
+ else if(tab==='tasks')catalog(id,a)
+ else if(tab==='join')proposalPage(id,a,b)
  else{
+  S.tier=b==='production'?'production':'research'
   if(byId(id))S.active=id
   if(['all','FeO','Pd'].includes(a)&&a!==S.scope){S.scope=a;S.limit=null;if(a!=='all')S.material=a}
   if(['arch','variant'].includes(b)&&b!==S.group){S.group=b;S.sort=b==='arch'?'error':'front'}
@@ -127,7 +133,7 @@ function route(){
  }
  $$('nav a,.join').forEach(link=>link.setAttribute('aria-current',link.hash.slice(1)===(tab||'front')?'page':'false'))
  document.title=$('h1').textContent+' · Open First Principles'
- window.scrollTo(0,0)
+ if(previous!=='#'+tab)window.scrollTo(0,0)
 }
 $('#links').innerHTML='<a href="'+docs+'protocol.md">评测规则 ↗</a><a href="'+docs+'data.md">数据与引用 ↗</a><a href="'+tree+'">GitHub ↗</a>'+(local?'<a href="workbench.html#spectra">跨站实验 ↗</a><a href="workbench.html#issues">复核 ↗</a>':'')
 addEventListener('resize',()=>draw?.())

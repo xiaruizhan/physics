@@ -1,0 +1,19 @@
+{
+  "id": "xas-k",
+  "version": "XAS-K/0.2.0",
+  "diagnostics": "XAS-K/validation-1",
+  "release": "development",
+  "baseline": "M05",
+  "independentTruth": {
+    "structureConfirmed": false,
+    "sameBatchReplicates": false,
+    "referenceFoilAndResolution": false,
+    "preEdgeAndEdgeCovered": false,
+    "heldOutSpecimensAndFacilities": false,
+    "independentReproduction": false,
+    "intermediateNumericsCleared": false
+  },
+  "required": ["mae", "centroid_eV", "area_10_20", "area_20_30", "area_30_40", "edge_eV", "preEdgeArea"],
+  "limits": null,
+  "quantile": 0.95
+}

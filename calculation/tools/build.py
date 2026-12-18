@@ -4,6 +4,7 @@ import json
 import math
 import re
 import shutil
+from science import integrate
 from pathlib import Path
 from statistics import mean, median
 
@@ -151,6 +152,11 @@ def compile_data(root=BASE):
         check_arch(a,comps,tasks)
     models = []
     for key, submission in entries.items():
+        if key not in known['ids']:
+            tags = submission.get('tags', {})
+            require(tags.get('algorithm')==submission['variant'] and
+                    tags.get('systems')==sorted(submission['systems']) and
+                    tags.get('observable')==tasks[submission['task']]['observable'], 'invalid contribution tags')
         require(submission['architecture'] in arches, 'unknown architecture')
         official = key in known['ids']
         stats = measure(submission,arches[submission['architecture']],ref,official)
@@ -165,7 +171,8 @@ def compile_data(root=BASE):
         require(delta <= 2e-5, 'non-equivalent kernel')
     for s in ('all', *ref['systems']):
         frontier([v['stats'][s] for v in models])
-    return dict(tasks=tasks,components=comps,architectures=arches,models=models,reference=ref,probes=probes)
+    return integrate(root, dict(tasks=tasks,components=comps,architectures=arches,
+                                models=models,reference=ref,probes=probes), known, load)
 
 
 def build():
@@ -176,6 +183,7 @@ def build():
         if file.is_file() and file.suffix in {'.html','.css','.js','.svg'}:
             shutil.copyfile(file, dest/file.name)
     raw = json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
+    (dest/'evaluation.json').write_text(raw+'\n', encoding='utf-8')
     (dest/'registry.js').write_text('const DB = '+raw+';\n',encoding='utf-8')
     (dest.parent/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Open First Principles</title><meta http-equiv="refresh" content="0; url=./calculation/"><a href="./calculation/">Open First Principles</a></html>')
     print('Scored',len(data['models']),'development entries. Architecture proposals',len(data['architectures']))

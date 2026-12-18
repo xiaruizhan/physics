@@ -33,22 +33,37 @@ function pareto(fronts,current){
  const ticks=split?[left,...(sm?[]:[(left+u)/2]),u,v,right]:Array.from({length:sm?3:5},(_,i)=>left+(right-left)*i/(sm?2:4))
  let last=-99
  for(const t of ticks)if(x(t)-last>(sm?41:47)){html+=grid(x(t),T,x(t),B)+label(x(t),B+26,fmt(t,2));last=x(t)}
+ const inArch=S.group==='arch'
+ const better=(m,b)=>sortKey(stat(m).error)<=sortKey(stat(b).error)&&stat(m).seconds<=stat(b).seconds&&
+   (sortKey(stat(m).error)<sortKey(stat(b).error)||stat(m).seconds<stat(b).seconds)
+ const archFront=models.filter(b=>!models.some(m=>m.architecture===b.architecture&&better(m,b))).sort(fast)
  let d='M'+x(stat(fronts[0]).seconds)+' '+T
  for(const p of fronts)d+='H'+x(stat(p).seconds)+'V'+y(stat(p).error)
  d+='H'+R
  html+='<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#f7f9ff"/><stop offset="1" stop-color="#d7e1ff"/></linearGradient></defs><path fill="url(#shade)" opacity=".78" d="'+d+'V'+T+'Z"/><path fill="none" stroke="#315ce2" stroke-width="3.2" d="'+d+'"/><path stroke="#b2bed1" d="M'+L+' '+B+'H'+R+'"/>'
+ if(inArch){
+   html=html.split('<defs>')[0]
+   for(const key of Object.keys(architectures)){
+    const best=archFront.filter(t=>t.architecture===key)
+    if(!best.length)continue
+    const color=key==='A01'?'#315ce2':'#b5570e'
+    let step='M'+x(stat(best[0]).seconds)+' '+T
+    for(const t of best)step+='H'+x(stat(t).seconds)+'V'+y(stat(t).error)
+    html+='<path class="archline" d="'+step+'H'+R+'" fill="none" stroke="'+color+'" stroke-width="3"/>'
+   }
+ }
  if(split)html+='<rect x="'+(mid-g)+'" y="'+T+'" width="'+2*g+'" height="'+(B-T+2)+'" fill="white"/><path stroke="#a6b3c7" fill="none" d="M'+(mid-g)+' '+T+'V'+(B-4)+' M'+(mid+g)+' '+T+'V'+(B-4)+'"/>'+label(mid,B+5,'//','middle','axis')
- const points=models.map(model=>({model,...stat(model),x:x(stat(model).seconds),y:y(stat(model).error)}))
+ const points=models.map(model=>({model,...stat(model),front:inArch?archFront.includes(model):stat(model).front,x:x(stat(model).seconds),y:y(stat(model).error)}))
  const ordered=[...points].sort((a,b)=>(a.model===current)-(b.model===current)||Number(a.front)-Number(b.front))
  for(const p of ordered){
-  const m=p.model,on=m===current,color=p.front?'#3059df':'#8290aa'
+  const m=p.model,on=m===current,color=p.front?(inArch&&m.architecture==='A02'?'#b5570e':'#3059df'):'#8290aa'
   html+='<g class="point" tabindex="0" role="button" aria-label="'+m.id+'，'+fmt(p.seconds)+' 秒，误差 '+fmt(p.error,6)+'" data-point="'+m.id+'" transform="translate('+p.x+' '+p.y+')"><circle r="16" fill="transparent"/>'+
     (on?'<circle r="13" fill="#b9f2df" stroke="#008264" stroke-width="1.5"/>':'')+
     '<circle class="marker" r="'+(p.front||on?7:5.5)+'" stroke="'+(p.front||on?'white':color)+'" stroke-width="2.6" fill="'+(on?'#007c66':p.front?color:'white')+'"/></g>'
  }
  for(const p of points.filter(p=>p.front)){
   const end=p.x>(split?mid:W*.66),m=p.model
-  html+=label(p.x+(end?3:-2),p.y-20,m.id+(sm?'':' · '+fmt(p.seconds,2)+' s'),end?'end':'start','pointname')
+  html+=label(p.x+(end?3:-2),p.y-20,m.id+(sm?'':inArch?' · '+m.architecture:' · '+fmt(p.seconds,2)+' s'),end?'end':'start','pointname')
  }
  svg.innerHTML=html
  const tip=$('#hint')

@@ -1,0 +1,54 @@
+name: "复算结果 · Result"
+description: "提交同题完整复算和环境记录。"
+title: "[result] "
+body:
+  - type: input
+    id: algorithm
+    attributes:
+      label: "算法或方法及版本"
+    validations:
+      required: true
+  - type: input
+    id: systems
+    attributes:
+      label: "材料体系和实验条件"
+    validations:
+      required: true
+  - type: input
+    id: observable
+    attributes:
+      label: "目标物理量及单位"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: "题目与改动位置"
+    validations:
+      required: true
+  - type: input
+    id: parents
+    attributes:
+      label: "父版本与记录 SHA-256，独立课题请填独立提案"
+    validations:
+      required: true
+  - type: input
+    id: contribution
+    attributes:
+      label: "主要贡献"
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: "研究假设与对照"
+      description: "提供完整材料集、代码版本、逐次运行记录和失败情况。"
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: "如何独立验收"
+      description: "说明数据来源与许可、实验对照、误差容差、计算预算和失败规则。请勿提交未授权资料或隐藏集答案。"
+    validations:
+      required: true

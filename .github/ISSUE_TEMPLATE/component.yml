@@ -1,0 +1,54 @@
+name: "组件改进 · Component"
+description: "在固定条件下替换一个节点并做消融。"
+title: "[component] "
+body:
+  - type: input
+    id: algorithm
+    attributes:
+      label: "算法或方法及版本"
+    validations:
+      required: true
+  - type: input
+    id: systems
+    attributes:
+      label: "材料体系和实验条件"
+    validations:
+      required: true
+  - type: input
+    id: observable
+    attributes:
+      label: "目标物理量及单位"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: "题目与改动位置"
+    validations:
+      required: true
+  - type: input
+    id: parents
+    attributes:
+      label: "父版本与记录 SHA-256，独立课题请填独立提案"
+    validations:
+      required: true
+  - type: input
+    id: contribution
+    attributes:
+      label: "主要贡献"
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: "研究假设与对照"
+      description: "注明数值不变量、等价参照、语言和调用接口。"
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: "如何独立验收"
+      description: "说明数据来源与许可、实验对照、误差容差、计算预算和失败规则。请勿提交未授权资料或隐藏集答案。"
+    validations:
+      required: true
