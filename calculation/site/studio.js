@@ -431,8 +431,13 @@ function studio(id,material,source){
    ...(last.comparisons.length>1?['','## 理论方法与所选实测的 MAE',...last.comparisons.map(c=>'- '+c.name+'　'+fmt(c.values.mae,6))]:[]),
    ...(last.records.length>1?['','## 所选理论的逐条 MAE',...last.records.map(c=>'- '+c.label+' '+(c.date||'')+'　'+fmt(c.mae,6))]:[]),
    '',p.flagged?'计算日志出现浮点标记，需独立复核。':'',p.notes].join('\n')
-  pop('实验报告',`<p class="noteprose">${esc(record)}</p><div class="tools"><button class="primary" id="downloadReport">下载 Markdown</button><a href="#community/write">社区投稿须知与编辑 ${arrow}</a></div>`)
-  $('#downloadReport').onclick=()=>dlText('XAS-report-'+p.id+'.md',record,'text/markdown')
+  pop('实验报告',`<p class="noteprose">${esc(record)}</p><div class="tools"><a class="primary" id="downloadReport">下载 Markdown</a><a href="#community/write">社区投稿须知与编辑 ${arrow}</a></div>`)
+  // A native, user-initiated download also works after restoring a local project.
+  const link=$('#downloadReport')
+  const reportURL=URL.createObjectURL(new Blob([record],{type:'text/markdown;charset=utf-8'}))
+  link.download='XAS-report-'+p.id+'.md'
+  link.href=reportURL
+  modal.addEventListener('close',()=>URL.revokeObjectURL(reportURL),{once:true})
  }
  $('#example').onclick=()=>dlText('FeO-example.csv','energy_eV,mu\n'+fromGrid(systems.FeO.scans[0].mu,7112).map(r=>r.join(',')).join('\n'),'text/csv')
  $('#fresh').onclick=safe(()=>change(newStudy(byId(p.model),'custom')))

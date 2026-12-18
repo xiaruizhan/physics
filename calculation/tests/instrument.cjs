@@ -23,7 +23,9 @@ const xdi=(el,e)=>'# Element.symbol: '+el+'\n# Element.edge: K\n# Element.edge_e
   const wait=sel=>page.locator(sel).first().waitFor()
   const load=async(hash,sel)=>{await page.goto(url+'#'+hash);await wait(sel)}
   const read=async selector=>{
-   const [download]=await Promise.all([page.waitForEvent('download'),click(selector)])
+   await wait(selector)
+   const [download]=await Promise.all([page.waitForEvent('download',{timeout:15000}),click(selector)])
+   assert.equal(await download.failure(),null)
    const data=fs.readFileSync(await download.path(),'utf-8')
    await download.delete()
    return data
@@ -135,7 +137,12 @@ const xdi=(el,e)=>'# Element.symbol: '+el+'\n# Element.edge: K\n# Element.edge_e
   assert.equal(await page.inputValue('#labNotes'),'PRIVATE')
   assert.equal(await score(),'0.00000')
   await click('#reportStudy')
-  assert.match(await read('#downloadReport'),/所选理论的逐条 MAE/)
+  await wait('dialog[open] #downloadReport[download][href^="blob:"]')
+  const displayed=await page.textContent('dialog[open] .noteprose')
+  const report=await read('#downloadReport')
+  assert.equal(report,displayed)
+  assert.match(report,/所选理论的逐条 MAE/)
+  assert.match(report,/PRIVATE/)
   await click('#close')
   await click('#projectList')
   await click('[data-open="0"]')
