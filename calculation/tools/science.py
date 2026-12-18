@@ -203,8 +203,10 @@ def integrate(root, data, known, load):
         v['experiment']={m:experimental(case['mu'],ref['systems'][m]['scans']) for m,case in v['systems'].items()}
         v['validation']=gate(policy,ref['systems'])
         v['admission']=admission(v['validation'],{})
+    data['proposals']=[]
     for path in sorted((root/'proposals').glob('*.json')):
         obj=load(path)
         check(path.stem==obj['id'], 'proposal filename')
         validate_proposal(obj,data['tasks'],pins,policy,models)
+        data['proposals'].append(obj)
     return data

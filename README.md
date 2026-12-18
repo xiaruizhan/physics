@@ -6,6 +6,8 @@
 
 A community benchmark for first-principles calculations. The first task measures the accuracy and runtime of X-ray absorption calculations. Compare complete architectures under a time budget, inspect the predictions, or contribute a replacement for a single stage.
 
+[Task map](https://xiaruizhan.github.io/physics/calculation/#tasks) · [Methods](https://xiaruizhan.github.io/physics/calculation/#methods) · [XAS workbench](calculation/docs/workbench.md) · [Community](https://xiaruizhan.github.io/physics/calculation/#community)
+
 [![Calculation](https://github.com/xiaruizhan/physics/actions/workflows/calculation.yml/badge.svg?branch=main)](https://github.com/xiaruizhan/physics/actions/workflows/calculation.yml)
 
 ## [Preprints](preprints/)

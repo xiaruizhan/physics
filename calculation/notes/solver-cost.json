@@ -1,0 +1,13 @@
+{
+  "id": "solver-cost",
+  "title": "缩短多重散射求解时间，整条计算会更快吗？",
+  "kind": "复算记录",
+  "task": "xas-k",
+  "method": "M08",
+  "reference": "M07",
+  "system": "FeO",
+  "algorithm": "FEFF10 · Schur 分块",
+  "observable": "吸收谱 μ(E)",
+  "summary": "比较相同物理条件下的 Schur 分块与加速 LU，检查模块和整链耗时。",
+  "body": "在同一台 Apple M4 上，固定 FeO 的自洽势与终态芯空穴。三轮计时中，fms 中位耗时从 3.962 s 降到 3.833 s，整链中位数从 35.727 s 变到 35.817 s。\n\n单一模块没有覆盖全部开销。应在更多尺寸与独立计时轮次上复查时间波动，并核对浮点异常标记。"
+}

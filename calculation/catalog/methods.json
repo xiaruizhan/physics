@@ -1,0 +1,379 @@
+[
+  {
+    "id": "feff",
+    "name": "FEFF10",
+    "category": "多重散射",
+    "method": "实空间格林函数",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu",
+      "edge",
+      "exafs",
+      "kernel"
+    ],
+    "inputs": "原子团坐标、吸收位点",
+    "summary": "从位点散射相移求局域格林函数。适合比较近邻壳层和多重散射。",
+    "limits": "检查势模型、芯空穴与原子团收敛。",
+    "url": "https://times-software.github.io/feff10/",
+    "chain": [
+      "原子团 · 位点",
+      "原子势与相移",
+      "局域格林函数",
+      "跃迁截面"
+    ]
+  },
+  {
+    "id": "ocean",
+    "name": "OCEAN",
+    "category": "多体响应",
+    "method": "赝势 DFT + BSE",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu",
+      "pre",
+      "edge"
+    ],
+    "inputs": "周期晶胞、赝势、吸收位点",
+    "summary": "显式处理电子与芯空穴的相互作用，适合研究近边激子。",
+    "limits": "需独立核对屏蔽、空带和 k 点。",
+    "url": "https://ocean-code.com/",
+    "chain": [
+      "基态 DFT",
+      "介电屏蔽",
+      "电子空穴哈密顿量",
+      "BSE 响应"
+    ]
+  },
+  {
+    "id": "exciting",
+    "name": "exciting",
+    "category": "多体响应",
+    "method": "全电子 LAPW + BSE",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu",
+      "pre",
+      "edge"
+    ],
+    "inputs": "周期晶胞、吸收原子",
+    "summary": "用全电子基组研究周期晶体的芯级激发。",
+    "limits": "检查基组、空带及 BSE 截断。",
+    "url": "https://www.exciting-code.org/",
+    "chain": [
+      "全电子基态",
+      "库仑与屏蔽",
+      "电子空穴对",
+      "BSE 响应"
+    ]
+  },
+  {
+    "id": "xspectra",
+    "name": "XSpectra",
+    "category": "芯空穴 DFT",
+    "method": "Quantum ESPRESSO · 赝势",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu",
+      "pre",
+      "edge"
+    ],
+    "inputs": "周期超胞、含芯空穴的吸收原子赝势",
+    "summary": "通过递推求吸收响应，适合周期晶体 K 边。",
+    "limits": "确认芯空穴赝势和超胞尺寸。",
+    "url": "https://ai-multimodal.github.io/Lightshow/quickstart.html",
+    "chain": [
+      "吸收位点超胞",
+      "芯空穴 SCF",
+      "Lanczos 递推",
+      "吸收截面"
+    ]
+  },
+  {
+    "id": "fdmnes",
+    "name": "FDMNES",
+    "category": "全势方法",
+    "method": "有限差分 · 全势",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu",
+      "pre",
+      "dich"
+    ],
+    "inputs": "结构、吸收中心和偏振",
+    "summary": "在实空间网格上处理各向异性势，适合低对称位点。",
+    "limits": "需要考察网格和簇半径。",
+    "url": "https://fdmnes.neel.cnrs.fr/",
+    "chain": [
+      "局域原子团",
+      "全势网格",
+      "有限差分求解",
+      "偏振吸收"
+    ]
+  },
+  {
+    "id": "vasp",
+    "name": "VASP",
+    "category": "芯空穴 DFT",
+    "method": "PAW · 超胞芯空穴",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu",
+      "pre",
+      "edge"
+    ],
+    "inputs": "结构、PAW 数据集和吸收原子",
+    "summary": "在超胞中处理芯激发，比较不同晶体环境的近边谱。",
+    "limits": "自备授权并验证超胞收敛。",
+    "url": "https://vasp.at/wiki/Supercell_core-hole_calculations",
+    "chain": [
+      "超胞",
+      "芯空穴 PAW",
+      "自洽电子结构",
+      "跃迁矩阵元"
+    ]
+  },
+  {
+    "id": "gpaw",
+    "name": "GPAW",
+    "category": "芯空穴 DFT",
+    "method": "PAW · 过渡势",
+    "classes": [
+      "solid",
+      "molecule"
+    ],
+    "targets": [
+      "mu",
+      "edge"
+    ],
+    "inputs": "结构、芯空穴原子数据集",
+    "summary": "按过渡势计算吸收谱，可另用总能差估计能标。",
+    "limits": "需要检验有限尺寸及能量参照。",
+    "url": "https://gpaw.readthedocs.io/tutorialsexercises/opticalresponse/xas/xas.html",
+    "chain": [
+      "吸收位点",
+      "过渡势",
+      "非占据态",
+      "吸收谱与能标"
+    ]
+  },
+  {
+    "id": "cp2k",
+    "name": "CP2K",
+    "category": "时变 DFT",
+    "method": "XAS_TDP · 线性响应",
+    "classes": [
+      "molecule"
+    ],
+    "targets": [
+      "mu",
+      "pre",
+      "edge"
+    ],
+    "inputs": "分子坐标、吸收原子和基组",
+    "summary": "通过受限的芯激发空间计算跃迁能量与强度。",
+    "limits": "核对芯层基组、激发空间和泛函。",
+    "url": "https://manual.cp2k.org/trunk/methods/properties/x-ray/tddft.html",
+    "chain": [
+      "基态轨道",
+      "芯轨道筛选",
+      "线性响应",
+      "振子强度"
+    ]
+  },
+  {
+    "id": "mbxas",
+    "name": "PyMBXAS",
+    "category": "多体响应",
+    "method": "行列式重叠",
+    "classes": [
+      "molecule"
+    ],
+    "targets": [
+      "mu",
+      "edge"
+    ],
+    "inputs": "分子结构、基组和吸收中心",
+    "summary": "基于初末态轨道重叠构造多电子跃迁。",
+    "limits": "核查芯空穴态、基组及构型覆盖。",
+    "url": "https://github.com/roncofaber/pymbxas",
+    "chain": [
+      "基态",
+      "芯空穴态",
+      "多体行列式",
+      "跃迁振幅"
+    ]
+  },
+  {
+    "id": "quanty",
+    "name": "Quanty",
+    "category": "多重态",
+    "method": "配体场与电荷转移",
+    "classes": [
+      "shell"
+    ],
+    "targets": [
+      "multiplet",
+      "dich"
+    ],
+    "inputs": "局域配位、轨道数、晶场与相互作用",
+    "summary": "处理局域多重态和偏振相关的吸收信号。",
+    "limits": "模型参数需独立约束，注意激发空间截断。",
+    "url": "https://www.quanty.org/documentation/tutorials/small_programs_a_quick_start/xas",
+    "chain": [
+      "局域轨道",
+      "多体哈密顿量",
+      "跃迁算符",
+      "偏振分谱"
+    ]
+  },
+  {
+    "id": "crispy",
+    "name": "Crispy",
+    "category": "多重态",
+    "method": "Quanty 图形界面",
+    "classes": [
+      "shell"
+    ],
+    "targets": [
+      "multiplet",
+      "dich"
+    ],
+    "inputs": "离子、配位对称性和多重态参数",
+    "summary": "用图形界面搭建和检查半经验多重态计算。",
+    "limits": "与 Quanty 共享求解后端，避免重复计分。",
+    "url": "https://www.esrf.fr/computing/scientific/crispy/",
+    "chain": [
+      "选择离子",
+      "晶场参数",
+      "Quanty 求解",
+      "多重态谱"
+    ]
+  },
+  {
+    "id": "omnixas",
+    "name": "OmniXAS",
+    "category": "机器学习",
+    "method": "结构到近边谱",
+    "classes": [
+      "solid"
+    ],
+    "targets": [
+      "mu"
+    ],
+    "inputs": "原子结构、训练权重与对应吸收元素",
+    "summary": "用学习模型快速筛选候选结构。",
+    "limits": "需另查模型覆盖元素及训练集重合。",
+    "url": "https://github.com/AI-multimodal/OmniXAS",
+    "chain": [
+      "结构",
+      "图表示",
+      "预训练模型",
+      "预测谱"
+    ]
+  },
+  {
+    "id": "xanesnet",
+    "name": "XANESNET",
+    "category": "机器学习",
+    "method": "结构与谱的双向学习",
+    "classes": [
+      "molecule"
+    ],
+    "targets": [
+      "mu",
+      "coord"
+    ],
+    "inputs": "与训练协议一致的谱或结构特征",
+    "summary": "可做谱预测和结构属性反推。",
+    "limits": "需要独立训练和分布外检查。",
+    "url": "https://github.com/NewcastleRSE/XANESNET",
+    "chain": [
+      "结构或吸收谱",
+      "特征表示",
+      "已训练模型",
+      "预测结果"
+    ]
+  },
+  {
+    "id": "larch",
+    "name": "Larch",
+    "category": "数据分析",
+    "method": "谱分解与路径拟合",
+    "classes": [
+      "solid",
+      "mixture"
+    ],
+    "targets": [
+      "mix",
+      "coord",
+      "edge"
+    ],
+    "inputs": "实测谱与参比谱或散射路径",
+    "summary": "分析近边特征、标准样组分和 EXAFS 配位壳。",
+    "limits": "核实参比纯度和可辨识性。",
+    "url": "https://xraypy.github.io/xraylarch/xafs_xanes.html",
+    "chain": [
+      "实测谱",
+      "预处理",
+      "参比或路径拟合",
+      "物理量估计"
+    ]
+  },
+  {
+    "id": "fitit",
+    "name": "PyFitIt",
+    "category": "数据分析",
+    "method": "XANES 结构反演",
+    "classes": [
+      "solid",
+      "molecule"
+    ],
+    "targets": [
+      "coord"
+    ],
+    "inputs": "结构参数空间、实验谱和正演器",
+    "summary": "在候选几何中寻找谱与实测相符的构型。",
+    "limits": "检验多解和对正演误差的敏感性。",
+    "url": "https://github.com/gudasergey/pyFitIt",
+    "chain": [
+      "定义结构参数",
+      "生成正演谱",
+      "反演拟合",
+      "几何参数"
+    ]
+  },
+  {
+    "id": "foil",
+    "name": "参考箔校准",
+    "category": "数据分析",
+    "method": "同步能标对照",
+    "classes": [
+      "foil"
+    ],
+    "targets": [
+      "edge"
+    ],
+    "inputs": "同步箔、重复测量和样品编号",
+    "summary": "用同一实物的复扫和重装样估计能标稳定性。",
+    "limits": "同名材料间的差异不能等同于仪器漂移。",
+    "url": "https://doi.org/10.1107/S1600577518003752",
+    "chain": [
+      "参考箔",
+      "定位边位",
+      "测量校准",
+      "漂移估计"
+    ]
+  }
+]

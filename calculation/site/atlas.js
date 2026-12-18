@@ -11,8 +11,8 @@ const sortKey=x=>+fmt(x,6)
 const stat=(v,s=S.scope)=>v.stats[s]
 const accurate=(a,b)=>sortKey(stat(a).error)-sortKey(stat(b).error)||stat(a).seconds-stat(b).seconds
 const fast=(a,b)=>stat(a).seconds-stat(b).seconds||accurate(a,b)
-const S={tier:'research',active:'M05',scope:'all',material:'FeO',group:'variant',sort:'front',full:false,cut:true,limit:null,weight:70,gate:true,allow:0}
-const mName=v=>components[v.components.response]?.name||v.variant
+const S={tier:'research',active:'M05',scope:'all',material:'FeO',group:'variant',sort:'front',full:false,cut:true,limit:null,weight:70,gate:false,allow:0,metric:'mae',pick:['M05','M07']}
+const mName=v=>({stock:'原版 LU',blas:'加速 LU',schur:'Schur 分块'})[v.components.response]||v.variant
 const field=v=>v.components.potential==='scf'?'自洽势 · FSR':v.components.hole==='none'?'无芯空穴':'终态芯空穴'
 const tag=(s,kind='')=>'<span class="tag '+kind+'">'+esc(s)+'</span>'
 const panel=(name,html)=>'<div class="panel"><h2>'+name+'</h2>'+html+'</div>'
@@ -31,111 +31,199 @@ function save(data,name){
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-function switchScope(s){
- S.scope=s;S.limit=null
- if(s!=='all')S.material=s
+
+function icon(name,size=19){
+ return `<svg width="${size}" height="${size}" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||ICONS.CircleDot}</svg>`
+}
+const targetName=v=>v.components.potential==='scf'?'自洽势':v.components.hole==='none'?'无芯空穴':'终态芯空穴'
+const display=v=>mName(v)+' · '+targetName(v)
+const titleOf=id=>display(byId(id))
+const arrow=icon('ArrowRight',17),out=icon('ArrowUpRight',17)
+const num=(xs)=>[...xs].sort(cmp)[Math.floor(xs.length/2)]
+const pages={front:'排行榜',literature:'文献对照',modules:'模块排行',reality:'实验验证',spectra:'光谱对比',tasks:'任务地图',methods:'方法库',architectures:'计算图',design:'架构设计',history:'版本历史',lab:'工作台',community:'社区',join:'提交贡献'}
+function subnav(keys,selected){
+ return '<div class="subnav">'+keys.map(([url,name])=>`<a href="#${url}" class="${url.split('/')[0]===selected?'selected':''}">${name}</a>`).join('')+'</div>'
+}
+const methodsNav=key=>subnav([['methods','方法库'],['architectures','计算图'],['history','版本历史'],['modules','模块排行']],key)
+const rankNav=key=>subnav([['front','实验评测'],['literature','文献对照'],['reality','实验验证'],['spectra','光谱对比']],key)
+function dlText(name,body,type='text/plain'){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([body],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200)
+}
+function togglePress(name,key){$$('[data-'+name+']').forEach(e=>e.setAttribute('aria-pressed',e.dataset[name]===key))}
+function msg(message){
+ $('.snack')?.remove()
+ const el=document.createElement('div');el.className='snack';el.role='status';el.textContent=message;document.body.append(el)
+ setTimeout(()=>el.remove(),3200)
+}
+function copyLink(){
+ if(!navigator.clipboard)return msg('可复制浏览器地址分享当前视图')
+ navigator.clipboard.writeText(location.href).then(()=>msg('已复制当前视图的链接'),()=>msg('可复制浏览器地址分享当前视图'))
+}
+const scoreTypes={mae:'谱形 MAE',centroid_eV:'谱重心误差 (eV)',area_10_20:'10–20 eV 面积误差',area_20_30:'20–30 eV 面积误差',area_30_40:'30–40 eV 面积误差'}
+function valueFor(v){
+ if(S.metric==='mae')return stat(v).error
+ const q=(S.scope==='all'?Object.keys(systems):[S.scope]).map(m=>v.experiment[m].errors[S.metric])
+ return mean(q)*(S.metric.startsWith('area')?100:1)
+}
+const err=v=>sortKey(valueFor(v)),secs=v=>stat(v).seconds
+const byErr=(v,w)=>err(v)-err(w)||secs(v)-secs(w)
+const byTime=(v,w)=>secs(v)-secs(w)||err(v)-err(w)
+const nonDominated=list=>list.filter(v=>!list.some(w=>secs(w)<=secs(v)&&err(w)<=err(v)&&byErr(w,v)<0)).sort(byTime)
+function rated(v){
+ const r=byId('M01'),w=S.weight/100
+ return S.gate&&(secs(v)>secs(r)||err(v)>err(r)*(1+S.allow/100))?null:100*(err(r)/Math.max(err(v),1e-10))**w*(secs(r)/secs(v))**(1-w)
+}
+function poolRank(){
+ const eligible=models.filter(v=>S.limit===null||secs(v)<=S.limit)
+ const rankers={front:(a,b)=>Number(S.fronts.includes(b))-Number(S.fronts.includes(a))||byTime(a,b),time:byTime,error:byErr,
+  score:(a,b)=>(rated(b)??-1)-(rated(a)??-1)||byErr(a,b)}
+ const field=S.group==='arch'?Object.keys(architectures).map(id=>eligible.filter(v=>v.architecture===id).sort(byErr)[0]).filter(Boolean):eligible
+ return field.sort(rankers[S.sort])
+}
+function frontURL(){
+ const query=new URLSearchParams({metric:S.metric,sort:S.sort})
+ if(S.limit!==null)query.set('budget',S.limit)
+ if(S.sort==='score'){query.set('w',S.weight);query.set('gate',S.gate?'1':'0');query.set('allow',S.allow)}
+ if(!S.cut)query.set('axis','linear')
+ if(S.full)query.set('all','1')
+ return '#front/'+S.active+'/'+S.scope+'/'+(S.tier==='production'?'production':S.group)+'?'+query
+}
+function frontStart(id,a,b){
+ const [grp,qs]=(b||'').split('?'),q=new URLSearchParams(qs)
+ S.active=byId(id)?.id||S.active
+ S.scope=['all','FeO','Pd'].includes(a)?a:'all'
+ if(S.scope!=='all')S.material=S.scope
+ S.tier=grp==='production'?'production':'research'
+ S.group=grp==='arch'?'arch':'variant'
+ S.limit=q.has('budget')&&Number.isFinite(+q.get('budget'))&&+q.get('budget')>=0?+q.get('budget'):null
+ S.sort=['time','score','error','front'].includes(q.get('sort'))?q.get('sort'):S.group==='arch'?'error':'front'
+ S.metric=has(scoreTypes,q.get('metric'))?q.get('metric'):'mae'
+ S.cut=q.get('axis')!=='linear';S.full=q.get('all')==='1';S.weight=q.has('w')&&+q.get('w')>=0&&+q.get('w')<=100?+q.get('w'):70
+ S.allow=[0,1,5].includes(+q.get('allow'))?+q.get('allow'):0;S.gate=q.get('gate')==='1'
  renderFront()
 }
 function selectPoint(id){
- S.active=id
- renderFront()
- if(innerWidth<920)$('#selection').scrollIntoView({block:'nearest'})
+ S.active=id;renderFront()
+ if(innerWidth<840)$('#selection').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function frontPanel(){
+ const v=byId(S.active),m=S.material
+ const heading=S.group==='arch'?architectures[v.architecture].title:mName(v)
+ const b=v.id==='M05'?'M07':'M05'
+ const best=S.fronts.includes(v)
+ return `<aside id="selection" class="focusbox"><div class="row"><span class="status"><i></i>${best?'帕累托最优':'对照方案'}</span><a class="openarrow" aria-label="查看计算图" href="#architectures/${v.architecture}/${v.id}">${icon('Workflow',21)}</a></div>
+ <a class="selectname" href="#architectures/${v.architecture}/${v.id}">${heading}</a>
+ <div class="byline">FEFF10　/　${S.group==='arch'?display(v):field(v)}</div>
+ <div class="scorepair"><div><span>${scoreTypes[S.metric]}</span><strong>${fmt(valueFor(v),4)}</strong></div><div><span>运行时间</span><strong>${fmt(secs(v),2)} <small>s</small></strong></div></div>
+ <div class="spark"><div class="row"><b>${m} · ${systems[m].element} K</b><div class="key"><span>理论</span><span>实验</span></div></div><svg id="spark" role="img" aria-label="实验均值与理论预测"></svg></div>
+ <div class="actions"><a href="#spectra/${v.id}/${m}/vs=${b}">${icon('Activity')} 对比光谱</a><a href="#lab/${v.id}/${m}">在工作台打开 ${arrow}</a></div></aside>`
 }
 function renderFront(){
- const v=byId(S.active),s=S.scope,p=stat(v),m=S.material
- const ranked=models.filter(r=>stat(r).front).sort(fast)
- const archMode=S.group==='arch'
- const tiers=segments('tier',[['research','研究前沿'],['production','应用准入']],S.tier)
- if(S.tier==='production'){
-   main.innerHTML=subtitle('应用准入',tiers,'XAS　/　K 边近边谱')+
-   '<section class="panel empty"><span class="code">'+models.filter(t=>t.admission.production).length+' / '+models.length+'</span><h2>尚无可部署方案</h2><p>本批数据可用于改进开发方案。应用准入还需独立样品、关键物理量达标、同机跨规模不减速和资源复核。</p><a class="primary" href="#reality/'+v.id+'">查看实验缺口 ↗</a></section>'
-   bind('tier',t=>{S.tier=t;renderFront()})
-   history.replaceState(null,'','#front/'+v.id+'/'+s+'/production')
-   draw=null
-   return
- }
- const budget=S.limit===null?Infinity:S.limit
- const winner=models.filter(r=>stat(r).seconds<=budget).sort(accurate)[0]
- main.innerHTML=subtitle('帕累托前沿',tiers,'XAS　/　K 边近边谱　'+tag('开发集','light'))+
- '<div class="feature"><section class="panel graph"><div class="row"><h2>实验误差与耗时</h2>'+segments('scope',[['all','综合'],['FeO','FeO'],['Pd','Pd']],s)+'</div>'+
- '<div class="drawing"><svg id="pareto" aria-label="误差与时间的帕累托前沿，左下角更优" role="group"></svg><div id="hint" hidden></div></div>'+
- '<div class="graphfoot">'+(archMode?'<span class="legend"><i></i>A01 · 单程 <i class="alt"></i>A02 · 自洽</span>':'<span class="legend"><i></i>前沿 <b></b>其他方案</span>')+'<button class="plain" id="scale">'+(S.cut?'分段时间轴':'连续时间轴')+' ⇄</button></div></section>'+
- '<aside id="selection"><div class="row"><span class="code">'+v.id+'</span>'+tag(p.front?'前沿方案':'对照方案','mint')+'</div>'+
- '<h2>'+esc(mName(v))+'</h2><div class="muted">'+esc(field(v))+'　·　'+v.architecture+'</div>'+
- '<div class="numbers"><div>实验 MAE<strong>'+fmt(p.error,4)+'</strong></div><div>总耗时<strong>'+fmt(p.seconds,2)+' <small>s</small></strong></div></div>'+
- '<div class="spark"><div class="row"><strong>'+m+' · '+systems[m].element+' K</strong><span class="legend"><i></i>计算 <b></b>实验</span></div><svg id="spark" role="img" aria-label="计算谱和实验均值"></svg></div>'+
- '<div class="pair"><a href="#spectra/'+v.id+'/'+m+'">光谱对照 ↗</a><a href="#reality/'+v.id+'/'+(v.id==='M05'?'M07':'M05')+'/'+m+'">实验验收 ↗</a></div></aside></div>'+
- '<section class="panel rankings"><div class="row"><h2>结果排名</h2>'+segments('group',[['variant','按方案'],['arch','按架构']],S.group)+'</div>'+
- '<div id="board"></div></section>'
- bind('scope',switchScope)
- bind('tier',t=>{S.tier=t;renderFront()})
- bind('group',x=>{S.group=x;S.sort=x==='arch'?'error':'front';S.full=false;renderFront()})
- $('#scale').onclick=()=>{S.cut=!S.cut;renderFront()}
- draw=()=>{
-   pareto(ranked,v)
+ const production=S.tier==='production',v=byId(S.active)
+ const toolbar=`<div class="heroactions"><a class="soft" href="#methods">${icon('Library')} 查找方法</a><a class="primary" href="#lab/${v.id}/${S.material}">${icon('Plus')} 新建实验</a></div>`
+ const hero=subtitle('XAS 排行榜',toolbar,'X 射线吸收谱　/　K 边近边谱')
+ const tiers=segments('tier',[['research','开发集'],['production','应用准入']],S.tier)
+ S.fronts=nonDominated(models)
+ if(production){
+  main.innerHTML=hero+`<div class="row ranknav">${rankNav('front')}${tiers}</div><section class="panel empty">${icon('ShieldCheck',42)}<h2>暂无方案通过独立验证</h2><p>8 个开发方案仍需独立样品、关键物理量与多尺度性能复验。</p><a class="primary" href="#reality/${v.id}">查看验收条件 ${arrow}</a></section>`
+  draw=null
+ }else{
+  main.innerHTML=hero+`<div class="row ranknav">${rankNav('front')}${tiers}</div>
+  <div class="shelf"><section class="canvaspanel">
+  <div class="row cap"><h2>帕累托前沿</h2>${segments('scope',[['all','全部材料'],['FeO','FeO'],['Pd','Pd']],S.scope)}</div>
+  <div class="drawing"><svg id="pareto" role="group" aria-label="误差与时间的帕累托前沿，越靠左下越好"></svg><div id="hint" hidden></div></div>
+  <div class="row legendbar"><span>${S.group==='arch'?'<i></i>单程势 <i class="gold"></i>自洽势':'<i></i>最优前沿 <i class="hollow"></i>其他方案'}</span>
+  <button class="plain" id="scale">${icon('ChartSpline',17)} ${S.cut?'分段时间轴':'连续时间轴'}</button></div>
+  </section>${frontPanel()}</div>
+  <section class="panel scores"><div class="row"><h2>评测结果</h2><div class="tools">${segments('group',[['variant','按方法'],['arch','按架构']],S.group)}<a class="soft" href="#modules/response/${v.id}/${S.material}">${icon('Boxes')} 模块排行</a></div></div>
+  <div id="board"></div></section>`
+  bind('group',g=>{S.group=g;S.sort=g==='variant'?'front':'error';S.full=false;renderFront()})
+  bind('scope',k=>{S.scope=k;S.limit=null;if(k!=='all')S.material=k;renderFront()})
+  $('#scale').onclick=()=>{S.cut=!S.cut;renderFront()}
+  draw=()=>{
+   pareto(S.fronts,v)
+   const m=S.material
    mini($('#spark'),[v.systems[m].mu,average(systems[m].scans.map(c=>c.mu))])
+  }
+  draw()
+  board()
  }
- draw()
- function board(){
-   const arch=S.group==='arch',w=S.weight/100,base=stat(models[0]),pool=models.filter(v=>stat(v).seconds<=budget)
-   let rows=arch?Object.values(architectures).map(a=>pool.filter(v=>v.architecture===a.id).sort(accurate)[0]).filter(Boolean):[...pool]
-   const score=v=>{
-    const t=stat(v),e=sortKey(t.error),r=sortKey(base.error)
-    if(S.gate&&(t.seconds>base.seconds||e>r*(1+S.allow/100)))return -1
-    return 100*(r/e)**w*(base.seconds/t.seconds)**(1-w)
-   }
-   const sorters={front:(a,b)=>Number(stat(b).front)-Number(stat(a).front)||fast(a,b),error:accurate,time:fast,score:(a,b)=>score(b)-score(a)||fast(a,b)}
-   rows.sort(sorters[S.sort])
-   const shown=S.sort==='front'&&!S.full?rows.filter(r=>stat(r).front):rows
-   $('#board').innerHTML='<div class="toolbar"><div class="tools">'+(arch?'<span>各架构在预算内的最低误差 · A01 六种实现，A02 两种</span>':options('sort','排序',[['front','前沿优先'],['error','准确性'],['time','速度'],['score','综合试算']],S.sort))+
-   '</div><form id="budget" class="tools"><label for="limit">时间预算</label><input id="limit" type="number" step="any" min="0" placeholder="不限" value="'+(S.limit??'')+'"> 秒<button class="soft">应用</button>'+(S.limit!==null?'<button type="button" class="plain" id="clear">重置</button>':'')+'</form></div>'+
-   (S.limit===null?'':'<div class="notice">'+(winner?'预算内误差最低　'+winner.id+' · MAE '+fmt(stat(winner).error,6):'没有满足这一预算的实测方案。')+'</div>')+
-   (S.sort==='score'?'<div class="weight"><label for="weight">准确性 '+S.weight+'%　速度 '+(100-S.weight)+'%</label><input id="weight" type="range" min="0" max="100" value="'+S.weight+'"><label><input type="checkbox" id="gate" '+(S.gate?'checked':'')+'> 不慢于 M01</label>'+(S.gate?options('allow','允许 MAE 增幅',[[0,'误差不增'],[1,'误差上限 +1%'],[5,'误差上限 +5%']],S.allow):'')+'<a href="'+docs+'protocol.md">公式 ↗</a></div>':'')+
-   (shown.length?'<div class="result head"><span>'+(arch?'架构':'方案')+'</span><span>'+(arch?'代表方案':'物理模型')+'</span><span>MAE ↓</span><span>耗时 ↓</span><span>'+(S.sort==='score'?'综合分':'')+'</span></div>':'')+
-   shown.map(r=>'<div class="result '+(r.id===v.id?'chosen':'')+'"><button class="rowpick" data-pick="'+r.id+'"><span class="code">'+(arch?r.architecture:r.id)+'</span>'+esc(arch?architectures[r.architecture].title:mName(r))+'</button><span>'+esc(arch?r.id+' · '+mName(r):field(r))+'</span><strong>'+fmt(stat(r).error,6)+'</strong><strong>'+fmt(stat(r).seconds)+' s</strong>'+(S.sort==='score'?'<span>'+(score(r)<0?'未达标':fmt(score(r),2))+'</span>':'<a class="action" href="#'+(arch?'architectures/'+r.architecture+'/'+r.id:'spectra/'+r.id+'/'+m)+'">'+(arch?'架构':'对照')+' ↗</a>')+'</div>').join('')+
-   (S.sort==='front'&&rows.some(r=>!stat(r).front)?'<button id="more" class="more">'+(S.full?'只看前沿 ↑':'查看全部 '+rows.length+' 个方案 ↓')+'</button>':'')+
-   (arch?Object.values(architectures).filter(a=>!rows.some(r=>r.architecture===a.id)).map(a=>'<p class="subline"><a href="#architectures/'+a.id+'">'+esc(a.title)+' ↗</a>　'+(models.some(r=>r.architecture===a.id)?'超出预算':'尚无可比结果')+'</p>').join(''):'')
-   if($('#more'))$('#more').onclick=()=>{S.full=!S.full;board()}
-   if($('#sort'))$('#sort').onchange=e=>{S.sort=e.target.value;board()}
-   if($('#weight')){
-    $('#weight').oninput=e=>{S.weight=+e.target.value;$('.weight label').textContent='准确性 '+S.weight+'%　速度 '+(100-S.weight)+'%'}
-    $('#weight').onchange=()=>{board();$('#weight').focus({preventScroll:true})}
-    $('#gate').onchange=e=>{S.gate=e.target.checked;board()}
-    if($('#allow'))$('#allow').onchange=e=>{S.allow=+e.target.value;board()}
-   }
-   $('#budget').onsubmit=e=>{e.preventDefault();S.limit=$('#limit').value===''?null:+$('#limit').value;renderFront()}
-   if($('#clear'))$('#clear').onclick=()=>{S.limit=null;renderFront()}
-   bind('pick',id=>{if(arch)location.hash='#architectures/'+byId(id).architecture+'/'+id
-                   else{selectPoint(id);$('.feature').scrollIntoView({block:'start'})}})
- }
- board()
- history.replaceState(null,'','#front/'+v.id+'/'+s+'/'+S.group)
+ bind('tier',t=>{S.tier=t;renderFront()})
+ history.replaceState(null,'',frontURL())
 }
+function board(){
+ const w=S.weight
+ $('#board').innerHTML=`<div class="row toolbar"><div class="tools">${options('sort','排序方式',[['front','前沿优先'],['error','准确性'],['time','速度'],['score','加权评分']],S.sort)}
+ ${options('metric','准确性指标',Object.entries(scoreTypes),S.metric)}</div>
+ <form class="tools" id="budget"><label for="limit">时间预算</label><input id="limit" type="number" min="0" step="any" placeholder="不限" value="${S.limit??''}">秒<button>应用</button>${S.limit===null?'':'<button type="button" id="clear" class="plain">重置</button>'}</form></div>
+ ${S.sort==='score'?`<div class="weight"><label for="weight" id="weightLabel">准确性 ${w}%　速度 ${100-w}%</label><input id="weight" type="range" min="0" max="100" value="${w}"><label><input type="checkbox" id="gate" ${S.gate?'checked':''}> 限于原版耗时</label>${S.gate?options('allow','允许误差增幅',[[0,'误差不增'],[1,'误差上限 +1%'],[5,'误差上限 +5%']],S.allow):''}<a href="${docs}protocol.md">评分公式 ${out}</a></div>`:''}
+ <div id="tabledata"></div><div class="row boardfoot"><div class="tools"><button class="plain" id="exportRank">${icon('Download')} 导出排名</button><button class="plain" id="share">${icon('Link2')} 复制链接</button></div><a href="${docs}protocol.md">评分规则 ${out}</a></div>`
+ $('#sort').onchange=e=>{S.sort=e.target.value;board()}
+ $('#metric').onchange=e=>{S.metric=e.target.value;renderFront()}
+ $('#budget').onsubmit=e=>{e.preventDefault();const val=$('#limit').value;S.limit=val===''?null:+val;board()}
+ if($('#clear'))$('#clear').onclick=()=>{S.limit=null;board()}
+ if($('#weight')){
+  $('#weight').oninput=e=>{S.weight=+e.target.value;$('#weightLabel').textContent='准确性 '+S.weight+'%　速度 '+(100-S.weight)+'%';ranking()}
+  $('#gate').onchange=e=>{S.gate=e.target.checked;board()}
+  if($('#allow'))$('#allow').onchange=e=>{S.allow=+e.target.value;ranking()}
+ }
+ $('#exportRank').onclick=()=>dlText('XAS-ranking.csv','\ufeff'+[['方法','架构','体系',scoreTypes[S.metric],'耗时 (s)','加权分数','精度权重'],...poolRank().map(v=>[display(v),architectures[v.architecture].title,S.scope,err(v),secs(v),rated(v)??'未达标',S.weight/100])].map(r=>r.join(',')).join('\n'),'text/csv')
+ $('#share').onclick=copyLink
+ ranking()
+}
+function ranking(){
+ const all=poolRank(),arch=S.group==='arch',score=S.sort==='score'
+ const list=!S.full&&!arch&&S.sort==='front'?all.filter(v=>nonDominated(all).includes(v)):all
+ const best=all.slice().sort(byErr)[0]
+ const winner=S.limit===null?'':`<div class="notice">${best?'预算内误差最低　'+display(best)+'　'+fmt(err(best),6):'当前预算内没有完整计算'}</div>`
+ const label=S.metric.startsWith('area')?scoreTypes[S.metric]+' (百分点)':scoreTypes[S.metric]
+ $('#tabledata').innerHTML=winner+`<div class="scoreline head"><span>${arch?'计算架构':'计算方法'}</span><span>${arch?'代表实现':'物理模型'}</span><button data-order="error">${label} ↓</button><button data-order="time">运行时间 ↓</button><span>${score?'综合分':'详情'}</span></div>`+
+ list.map((v,i)=>`<div class="scoreline ${v.id===S.active?'chosen':''}"><button class="rowpick" data-pick="${v.id}"><i>${i+1}</i>${arch?architectures[v.architecture].title:mName(v)}</button>
+ <span>${arch?display(v):field(v)}</span><strong>${fmt(err(v),6)}</strong><strong>${fmt(secs(v),3)} s</strong>
+ ${score?'<b>'+(rated(v)===null?'未达标':fmt(rated(v),2))+'</b>':`<a href="#architectures/${v.architecture}/${v.id}/response">计算图 ${out}</a>`}</div>`).join('')+
+ (!arch&&S.sort==='front'&&all.length>nonDominated(all).length?`<button class="more" id="more">${S.full?'仅显示前沿':'展开全部 '+all.length+' 个方案'} ${icon('ChevronDown',16)}</button>`:'')+
+ (arch?Object.values(architectures).filter(a=>!all.some(v=>v.architecture===a.id)).map(a=>`<a class="subline" href="#architectures/${a.id}">${esc(a.title)} · ${models.some(v=>v.architecture===a.id)?'超出预算':'待评测'}</a>`).join(''):'')
+ bind('pick',k=>{selectPoint(k);if(innerWidth>=840)$('.shelf').scrollIntoView({block:'nearest'})})
+ bind('order',k=>{S.sort=k;board()})
+ if($('#more'))$('#more').onclick=()=>{S.full=!S.full;ranking()}
+ history.replaceState(null,'',frontURL())
+}
+
+
 let draw=null
 function route(){
- const previous=$('nav a[aria-current="page"], .join[aria-current="page"]')?.hash
  draw=null
  if(modal.open)modal.close()
  const [path,id,a,b]=location.hash.slice(1).split('/')
- const tab=({chain:'architectures',evidence:'spectra'})[path]||path
+ const tab=({chain:'architectures',evidence:'spectra'})[path]||path||'front'
+ const parent=({architectures:'methods',design:'methods',modules:'methods',history:'methods',join:'community',reality:'front',spectra:'front',literature:'front'})[tab]||tab
+ const previous=main.dataset.tab
+ main.dataset.tab=tab
  if(tab==='reality')reality(id,a,b)
  else if(tab==='history')historyView(id,a)
  else if(tab==='spectra')spectra(id,a,b)
  else if(tab==='architectures')architecture(id,a,b)
- else if(tab==='tasks')catalog(id,a)
+ else if(tab==='design')designGraph(id)
+ else if(tab==='modules')moduleBoard(id,a,b)
+ else if(tab==='tasks')catalog(id,a,b)
+ else if(tab==='methods')library(id,a)
+ else if(tab==='lab')studio(id,a,b)
+ else if(tab==='community')community(id)
+ else if(tab==='literature')literature(id,a)
  else if(tab==='join')proposalPage(id,a,b)
- else{
-  S.tier=b==='production'?'production':'research'
-  if(byId(id))S.active=id
-  if(['all','FeO','Pd'].includes(a)&&a!==S.scope){S.scope=a;S.limit=null;if(a!=='all')S.material=a}
-  if(['arch','variant'].includes(b)&&b!==S.group){S.group=b;S.sort=b==='arch'?'error':'front'}
-  renderFront()
- }
- $$('nav a,.join').forEach(link=>link.setAttribute('aria-current',link.hash.slice(1)===(tab||'front')?'page':'false'))
- document.title=$('h1').textContent+' · Open First Principles'
- if(previous!=='#'+tab)window.scrollTo(0,0)
+ else frontStart(id,a,b)
+ if(['reality','spectra','literature'].includes(tab))$('.title').insertAdjacentHTML('afterend',rankNav(tab))
+ if(['architectures','history','modules','methods'].includes(tab))$('.title').insertAdjacentHTML('afterend',methodsNav(tab))
+ $$('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+parent?'page':'false'))
+ document.title=($('h1')?.textContent||pages[tab])+' · Open First Principles'
+ if(tab!==previous)window.scrollTo(0,0)
 }
-$('#links').innerHTML='<a href="'+docs+'protocol.md">评测规则 ↗</a><a href="'+docs+'data.md">数据与引用 ↗</a><a href="'+tree+'">GitHub ↗</a>'+(local?'<a href="workbench.html#spectra">跨站实验 ↗</a><a href="workbench.html#issues">复核 ↗</a>':'')
+$('#quick').innerHTML=`<button class="searchbtn" aria-label="全站搜索" id="search">${icon('Search',20)} <kbd>⌘ K</kbd></button><a href="#join" class="join">${icon('GitPullRequest',18)}<span>提交贡献</span></a>`
+$('#links').innerHTML=`<a href="${docs}protocol.md">评分规则</a><a href="${docs}data.md">数据来源</a><a href="${tree}">GitHub ${out}</a>`+(local?'<a href="workbench.html#spectra">跨站实验</a><a href="workbench.html#issues">复核</a>':'')
+$('.skip').onclick=e=>{e.preventDefault();main.focus()}
+$('#search').onclick=()=>searchAll()
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchAll()}})
 addEventListener('resize',()=>draw?.())
 addEventListener('hashchange',route)
 route()

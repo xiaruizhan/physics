@@ -9,82 +9,10 @@ function label(x,y,s,anchor='middle',cls=''){
 function mini(svg,series){
  const w=svg.clientWidth,h=svg.clientHeight,min=Math.min(...series.flat()),max=Math.max(...series.flat())
  const x=i=>1+i*(w-2)/(series[0].length-1),y=n=>8+(max-n)/(max-min||1)*(h-16)
- svg.innerHTML='<defs><linearGradient id="tint" x2="0" y2="1"><stop stop-color="#65e8c1" stop-opacity=".22"/><stop offset="1" stop-color="#65e8c1" stop-opacity="0"/></linearGradient></defs>'+
+ svg.innerHTML='<defs><linearGradient id="tint" x2="0" y2="1"><stop stop-color="#75a5ff" stop-opacity=".22"/><stop offset="1" stop-color="#75a5ff" stop-opacity="0"/></linearGradient></defs>'+
  [0.25,.5,.75].map(k=>'<path stroke="currentColor" opacity=".16" stroke-dasharray="3 5" d="M0 '+h*k+'h'+w+'"/>').join('')+
  '<path fill="url(#tint)" d="'+line(series[0],x,y)+'V'+h+'H0Z"/>'+
- series.map((a,i)=>'<path stroke="'+(i?'#ffc684':'currentColor')+'" stroke-width="2.6" stroke-dasharray="'+(i?'7 4':'none')+'" fill="none" d="'+line(a,x,y)+'"/>').join('')
-}
-function pareto(fronts,current){
- const svg=$('#pareto'),W=svg.clientWidth,H=svg.clientHeight,sm=W<510,L=sm?58:74,R=W-(sm?16:24),T=35,B=H-40
- const times=models.map(m=>stat(m).seconds).sort(cmp),err=models.map(v=>stat(v).error)
- const low=Math.min(...err),high=Math.max(...err),range=high-low||.01
- const gap=times.slice(1).map((x,i)=>x-times[i]),j=gap.indexOf(Math.max(...gap))
- const split=S.cut&&gap[j]>(times.at(-1)-times[0])*.62
- const u=times[j],v=times[j+1],left=times[0],right=times.at(-1),mid=L+(R-L)*.61,g=sm?10:16
- const lerp=(t,a,b,c,d)=>c+(d-c)*(t-a)/(b-a||1)
- const x=t=>split?(t<=u?lerp(t,left,u,L+(mid-L)*.12,mid-g-18):lerp(t,v,right,mid+g+(R-mid)*.19,R-(R-mid)*.18)):lerp(t,left,right,L+20,R-16)
- const y=t=>lerp(t,low-.18*range,high+.32*range,B,T)
- let html=label(0,18,'误差 MAE ↓','start','axis')+label(R,18,'耗时 / s','end','axis')
- const grid=(x1,y1,x2,y2)=>'<path class="gridline" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>'
- for(let i=0;i<=4;i++){
-   const val=low+range*(i/4*1.28-.13)
-   html+=grid(L,y(val),R,y(val))+label(L-9,y(val)+5,fmt(val,4),'end')
- }
- const ticks=split?[left,...(sm?[]:[(left+u)/2]),u,v,right]:Array.from({length:sm?3:5},(_,i)=>left+(right-left)*i/(sm?2:4))
- let last=-99
- for(const t of ticks)if(x(t)-last>(sm?41:47)){html+=grid(x(t),T,x(t),B)+label(x(t),B+26,fmt(t,2));last=x(t)}
- const inArch=S.group==='arch'
- const better=(m,b)=>sortKey(stat(m).error)<=sortKey(stat(b).error)&&stat(m).seconds<=stat(b).seconds&&
-   (sortKey(stat(m).error)<sortKey(stat(b).error)||stat(m).seconds<stat(b).seconds)
- const archFront=models.filter(b=>!models.some(m=>m.architecture===b.architecture&&better(m,b))).sort(fast)
- let d='M'+x(stat(fronts[0]).seconds)+' '+T
- for(const p of fronts)d+='H'+x(stat(p).seconds)+'V'+y(stat(p).error)
- d+='H'+R
- html+='<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#f7f9ff"/><stop offset="1" stop-color="#d7e1ff"/></linearGradient></defs><path fill="url(#shade)" opacity=".78" d="'+d+'V'+T+'Z"/><path fill="none" stroke="#315ce2" stroke-width="3.2" d="'+d+'"/><path stroke="#b2bed1" d="M'+L+' '+B+'H'+R+'"/>'
- if(inArch){
-   html=html.split('<defs>')[0]
-   for(const key of Object.keys(architectures)){
-    const best=archFront.filter(t=>t.architecture===key)
-    if(!best.length)continue
-    const color=key==='A01'?'#315ce2':'#b5570e'
-    let step='M'+x(stat(best[0]).seconds)+' '+T
-    for(const t of best)step+='H'+x(stat(t).seconds)+'V'+y(stat(t).error)
-    html+='<path class="archline" d="'+step+'H'+R+'" fill="none" stroke="'+color+'" stroke-width="3"/>'
-   }
- }
- if(split)html+='<rect x="'+(mid-g)+'" y="'+T+'" width="'+2*g+'" height="'+(B-T+2)+'" fill="white"/><path stroke="#a6b3c7" fill="none" d="M'+(mid-g)+' '+T+'V'+(B-4)+' M'+(mid+g)+' '+T+'V'+(B-4)+'"/>'+label(mid,B+5,'//','middle','axis')
- const points=models.map(model=>({model,...stat(model),front:inArch?archFront.includes(model):stat(model).front,x:x(stat(model).seconds),y:y(stat(model).error)}))
- const ordered=[...points].sort((a,b)=>(a.model===current)-(b.model===current)||Number(a.front)-Number(b.front))
- for(const p of ordered){
-  const m=p.model,on=m===current,color=p.front?(inArch&&m.architecture==='A02'?'#b5570e':'#3059df'):'#8290aa'
-  html+='<g class="point" tabindex="0" role="button" aria-label="'+m.id+'，'+fmt(p.seconds)+' 秒，误差 '+fmt(p.error,6)+'" data-point="'+m.id+'" transform="translate('+p.x+' '+p.y+')"><circle r="16" fill="transparent"/>'+
-    (on?'<circle r="13" fill="#b9f2df" stroke="#008264" stroke-width="1.5"/>':'')+
-    '<circle class="marker" r="'+(p.front||on?7:5.5)+'" stroke="'+(p.front||on?'white':color)+'" stroke-width="2.6" fill="'+(on?'#007c66':p.front?color:'white')+'"/></g>'
- }
- for(const p of points.filter(p=>p.front)){
-  const end=p.x>(split?mid:W*.66),m=p.model
-  html+=label(p.x+(end?3:-2),p.y-20,m.id+(sm?'':inArch?' · '+m.architecture:' · '+fmt(p.seconds,2)+' s'),end?'end':'start','pointname')
- }
- svg.innerHTML=html
- const tip=$('#hint')
- tip.hidden=true
- for(const el of $$('#pareto [data-point]')){
-  const item=points.find(p=>p.model.id===el.dataset.point)
-  const group=points.filter(p=>Math.abs(p.x-item.x)<22&&Math.abs(p.y-item.y)<20).sort((a,b)=>a.seconds-b.seconds)
-  el.onfocus=el.onmouseenter=()=>{
-   tip.innerHTML=group.map(p=>'<b>'+p.model.id+' · '+esc(mName(p.model))+'</b><br>'+fmt(p.seconds)+' s　'+fmt(p.error,6)).join('<br>')
-   tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,item.x+14))+'px'
-   tip.style.top=Math.max(0,Math.min(H-tip.offsetHeight,item.y+16))+'px'
-  }
-  el.onblur=el.onmouseleave=()=>tip.hidden=true
-  el.onclick=()=>{
-   tip.hidden=true
-   if(group.length===1)return selectPoint(item.model.id)
-   pop('选择相邻方案',group.map(p=>'<button class="choice" data-near="'+p.model.id+'"><b>'+p.model.id+' · '+esc(mName(p.model))+'</b><span>'+fmt(p.seconds)+' s　'+fmt(p.error,6)+'</span></button>').join(''))
-   bind('near',id=>{modal.close();selectPoint(id)})
-  }
-  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPoint(item.model.id)}}
- }
+ series.map((a,i)=>'<path stroke="'+(i?'#dc6a17':'currentColor')+'" stroke-width="2.6" stroke-dasharray="'+(i?'7 4':'none')+'" fill="none" d="'+line(a,x,y)+'"/>').join('')
 }
 function plot(series,origin=0){
  const svg=$('#plot'),w=svg.clientWidth,h=svg.clientHeight,L=54,R=w-26,T=12,B=h-40
@@ -111,4 +39,67 @@ function plot(series,origin=0){
  svg.onpointermove=svg.onpointerdown=e=>move(Math.round((e.clientX-svg.getBoundingClientRect().left-L)/(R-L)*120))
  svg.onpointerleave=svg.onblur=()=>{tip.hidden=true;$('#guide').setAttribute('visibility','hidden')}
  svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(ix+(e.key==='ArrowRight'?1:-1))}}
+}
+
+function pareto(fronts,selected){
+ const svg=$('#pareto'),w=svg.clientWidth,h=svg.clientHeight,small=w<530,L=small?53:69,R=w-(small?15:27),T=41,B=h-42
+ const times=models.map(secs).sort(cmp),vals=models.map(err)
+ const gaps=times.slice(1).map((v,i)=>v-times[i]),j=gaps.indexOf(Math.max(...gaps))
+ const lo=times[0],hi=times.at(-1),l=times[j],r=times[j+1],mid=L+(R-L)*.61,g=small?9:15
+ const low=Math.min(...vals),high=Math.max(...vals),span=high-low||.01
+ const split=S.cut&&gaps[j]>(hi-lo)*.62
+ const lerp=(t,a,b,x,y)=>x+(y-x)*(t-a)/(b-a||1)
+ const X=t=>split?(t<=l?lerp(t,lo,l,L+17,mid-g-17):lerp(t,r,hi,mid+g+18,R-13)):lerp(t,lo,hi,L+18,R-13)
+ const Y=n=>lerp(n,low-span*.17,high+span*.33,B,T)
+ let html=label(0,21,scoreTypes[S.metric]+(S.metric.startsWith('area')?' (百分点)':'')+' ↓','start','axis')+label(R,21,'时间 (s) ↓','end','axis')
+ for(let i=0;i<5;i++){
+  const n=low+span*(i*.30-.09)
+  html+=label(L-12,Y(n)+5,fmt(n,small?3:4),'end')+`<path class="gridline" d="M${L} ${Y(n)}H${R}"/>`
+ }
+ let last=-90
+ for(const t of (split?[lo,...(small?[]:[(l+lo)/2]),l,r,hi]:Array.from({length:small?3:6},(_,i)=>lo+(hi-lo)*i/(small?2:5)))){
+  if(X(t)-last<48)continue
+  last=X(t);html+=label(X(t),B+28,fmt(t,2))+`<path class="gridline" d="M${last} ${T}V${B}"/>`
+ }
+ const groups=S.group==='arch'?Object.keys(architectures).map(id=>nonDominated(models.filter(v=>v.architecture===id))).filter(g=>g.length):[fronts]
+ const cs=['#235af5','#c66a13']
+ for(const [i,vs] of groups.entries()){
+  let d='M'+X(secs(vs[0]))+' '+T
+  for(const v of vs)d+='H'+X(secs(v))+'V'+Y(err(v))
+  d+='H'+R
+  if(groups.length===1)html+=`<defs><linearGradient id="sweep" x2="0" y2="1"><stop stop-color="#deeaff" stop-opacity=".12"/><stop offset="1" stop-color="#91b7ff" stop-opacity=".36"/></linearGradient></defs><path d="${d}V${T}Z" fill="url(#sweep)"/>`
+  html+=`<path class="archline" d="${d}" fill="none" stroke="${cs[i]}" stroke-width="3" stroke-linejoin="round"/>`
+ }
+ if(split)html+=`<rect x="${mid-g}" y="${T}" width="${2*g}" height="${B-T+2}" fill="#fff"/><path stroke="#dae0e7" d="M${mid-g} ${T}V${B}M${mid+g} ${T}V${B}"/>`+label(mid,B,'//')
+ const nodes=models.map(v=>({x:X(secs(v)),y:Y(err(v)),v,group:groups.findIndex(g=>g.includes(v))})).sort((a,b)=>a.group-b.group)
+ let used=[]
+ for(const p of nodes.slice().sort((a,b)=>(a.v===selected)-(b.v===selected))){
+  const active=selected===p.v,c=cs[p.group]||'#94a3bc'
+  html+=`<g class="point" role="button" tabindex="0" transform="translate(${p.x} ${p.y})" data-point="${p.v.id}" aria-label="${display(p.v)}，${fmt(secs(p.v))} 秒，误差 ${fmt(err(p.v),6)}"><circle fill="transparent" r="18"/>
+  ${active?'<circle r="15" fill="#2b63f921" stroke="#2865f9"/>':''}<circle class="marker" r="${active?8:6}" fill="${p.group<0?'white':c}" stroke="${p.group<0?c:'white'}" stroke-width="2.5"/></g>`
+ }
+ for(const p of nodes.filter(p=>p.group>=0).sort((a,b)=>(b.v===selected)-(a.v===selected))){
+  const txt=small?(targetName(p.v)==='自洽势'?'自洽':p.v.components.hole==='none'?'无空穴':'终态')+' '+(p.v.components.response==='schur'?'Schur':'LU'):display(p.v)
+  let right=p.x>w*.62,x=p.x+(right?6:-5),y=p.y-22
+  const width=small?81:166,start=x-(right?width:0)
+  if(used.some(u=>Math.abs(u.start-start)<width&&Math.abs(u.y-y)<18))continue
+  used.push({start,y});html+=label(x,y,txt,right?'end':'start','pointname')
+ }
+ svg.innerHTML=html
+ const tip=$('#hint')
+ for(const el of $$('.point')){
+  const p=nodes.find(t=>t.v.id===el.dataset.point)
+  const near=nodes.filter(t=>Math.abs(t.x-p.x)<19&&Math.abs(t.y-p.y)<19).map(t=>t.v)
+  el.onfocus=el.onmouseenter=()=>{
+   tip.innerHTML=near.map(v=>`<b>${display(v)}</b><br>${fmt(secs(v))} s　${fmt(err(v),6)}`).join('<br>')
+   tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,p.x+14))+'px';tip.style.top=Math.max(0,Math.min(h-tip.offsetHeight,p.y+12))+'px'
+  }
+  el.onmouseleave=el.onblur=()=>tip.hidden=true
+  el.onclick=()=>{
+   if(near.length===1)return selectPoint(p.v.id)
+   pop('选择方案',near.map(v=>`<button class="choice" data-near="${v.id}">${display(v)} <b>${fmt(secs(v))} s</b></button>`).join(''))
+   bind('near',id=>{modal.close();selectPoint(id)})
+  }
+  el.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();selectPoint(p.v.id)}}
+ }
 }

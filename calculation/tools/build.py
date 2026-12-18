@@ -171,7 +171,33 @@ def compile_data(root=BASE):
         require(delta <= 2e-5, 'non-equivalent kernel')
     for s in ('all', *ref['systems']):
         frontier([v['stats'][s] for v in models])
-    return integrate(root, dict(tasks=tasks,components=comps,architectures=arches,
+    catalog = {key:load(root/'catalog'/(key+'.json')) for key in ('methods','systems','ti','observables')}
+    catalog['notes'] = list(registry('notes', root).values())
+    for note in catalog['notes']:
+        fields(note,'title kind summary algorithm observable system')
+        require(note['reference']!=note['method'], 'same note comparison')
+        require(isinstance(note['body'],str) and 0<len(note['body'])<=30000,'invalid note body')
+        require(note['method'] in known['ids'] and note['reference'] in known['ids']
+                and note['task']==ref['id'] and note['system'] in ref['systems'] and
+                note['observable']==tasks[note['task']]['observable'], 'note references')
+    methods = catalog['methods']
+    require(len({m['id'] for m in methods})==len(methods), 'duplicate method')
+    for entry in methods:
+        fields(entry,'name category method inputs summary limits')
+        require(word(entry['id']) and entry['url'].startswith('https://') and
+                entry['classes'] and set(entry['classes']) <= {'solid','molecule','shell','mixture','foil'}
+                and entry['targets'] and set(entry['targets'])<=catalog['observables'].keys()
+                and len(entry['chain'])==4,'method metadata')
+    for key, labels in catalog['observables'].items():
+        require(word(key) and len(labels)==5 and all(isinstance(t,str) and t.strip() and
+                not any(c in t for c in '<>') for t in labels),'observable metadata')
+    require(all(len(s)==2 and all(re.fullmatch(r'[A-Za-z0-9().+-]+',k) for k in s)
+                for s in catalog['systems']), 'invalid nominal system')
+    ti=catalog['ti']
+    require(ti['url'].startswith('https://') and all(len(pair)==2 and set(pair)<={m['id'] for m in methods}
+                for pair in ti['pairs']), 'invalid literature reference')
+    require(all(len(s)==8 and all(finite(x) and x<=math.log10(2) for x in s[2:]) for s in catalog['ti']['samples']),'invalid Ti pair')
+    return integrate(root, dict(catalog=catalog,tasks=tasks,components=comps,architectures=arches,
                                 models=models,reference=ref,probes=probes), known, load)
 
 

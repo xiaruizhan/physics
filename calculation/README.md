@@ -4,6 +4,12 @@
 
 Compare full XAS calculation pipelines on the same measured spectra and hardware. The public development set covers six transmission scans, two nominal materials, two graph topologies, eight implementations and three interleaved timing rounds. The build recomputes the accuracy–runtime frontier from machine-readable submissions. All existing scores are exploratory and visible to participants.
 
+## 开始使用
+
+[查找计算方法](https://xiaruizhan.github.io/physics/calculation/#methods) · [任务地图](https://xiaruizhan.github.io/physics/calculation/#tasks) · [计算图](https://xiaruizhan.github.io/physics/calculation/#architectures) · [实验工作台](https://xiaruizhan.github.io/physics/calculation/#lab) · [研究社区](https://xiaruizhan.github.io/physics/calculation/#community)
+
+查找材料与物理量时，可从[方法目录和文献证据](docs/catalog.md)进入。使用个人数据时，[工作台指南](docs/workbench.md)说明浏览器导入、实验报告、本机 FEFF 与多位点合成。机器可读的[开发评测数据](https://xiaruizhan.github.io/physics/calculation/evaluation.json)与网页由同一次构建生成。
+
 ## 本地运行
 
 在仓库的 calculation 目录中执行以下命令。站点生成只依赖 Python 3.10+ 标准库。
@@ -25,6 +31,7 @@ node tests/browser.cjs
 
 |目录|用途|
 |---|---|
+|[catalog](catalog/) · [notes](notes/)|方法、体系、物理量、文献对照及研究记录|
 |[benchmark](benchmark/) · [proposals](proposals/)|实验要求、组合关系和待复核的贡献提案|
 |[tasks](tasks/)|期望的物理量、可用输入、实验条件及验收标准|
 |[architectures](architectures/)|完整计算架构、数据依赖、反馈环与终止条件|
