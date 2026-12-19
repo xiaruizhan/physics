@@ -1,0 +1,604 @@
+{
+  "assignment": null,
+  "candidates": {
+    "mp-aaaaaapa": {
+      "fingerprint": "ee8851b60c5758f21f2fb9a4bc53f8f1efc55d6a4ca2ce68ac9286ed91ad6b89",
+      "phase": "Anatase",
+      "sha256": "f0062652631d02a67f354f2faafab7cb8529b9f1290b53694ba3d127238e516b",
+      "symbol": "I4_1/amd"
+    },
+    "mp-aaaaaaqo": {
+      "fingerprint": "ad5d330aefb4127c41ee39a73acf239d20be21c4c763b71cb429d0ea2b8753ee",
+      "phase": null,
+      "sha256": "8db2e70b4bb1b4a31f6261dea138c47e36bc3a5b52738ccd204579b08e8ff756",
+      "symbol": "P2_1/c"
+    },
+    "mp-aaaaacdj": {
+      "fingerprint": "1e4afcee1d696a5cc2e669e1c4a519694a03e19e84a25dd3d6e14871e15556d1",
+      "phase": null,
+      "sha256": "b17e703fe856212905508e8496f8e5895937096aa7063e51539788ba6688dfb6",
+      "symbol": "Pbcn"
+    },
+    "mp-aaaaacsu": {
+      "fingerprint": "e78ad2a66e3faf07e5c1b5527278efc722f10c1cbf13b49b7b33688e2448803d",
+      "phase": "Brookite",
+      "sha256": "fe63c49216a685a8dc9be7c7759bae200377d5fc2f14bb35b2f4c075447c2bb8",
+      "symbol": "Pbca"
+    },
+    "mp-aaaaadyf": {
+      "fingerprint": "10dd8b8128f2a058e67d17d3c5a6db2bad4d458f4954369492503b7b49812fa3",
+      "phase": "Rutile",
+      "sha256": "715fe49727dc64f306de11f995492be202e0b0e6f88f0b0e7fdfa55df3af95b7",
+      "symbol": "P4_2/mnm"
+    },
+    "mp-aaaaanov": {
+      "fingerprint": "9a3a5e9f9fded0190630defb76ea7151a6b78a73b0b5f1651f36f4674bef3c97",
+      "phase": null,
+      "sha256": "d2abf857ad71a4c77a24366858ddeb458795ab13e9f195e6929d888532bd2616",
+      "symbol": "Pnma"
+    },
+    "mp-aaabfnyk": {
+      "fingerprint": "767ff97b64fde70e5acec4792ec98a258488229853f90168c1d2fe5af148ff2a",
+      "phase": null,
+      "sha256": "64c0fec9bfb9de4a89d3986049aa05888e3c5659755d6aab931661c558f6d2c0",
+      "symbol": "C2/m"
+    },
+    "mp-aaablhxo": {
+      "fingerprint": "2fdd00d8e25eb21961c928421d3106c77e2e99504d0df67deac3302d919a33af",
+      "phase": null,
+      "sha256": "c6622075fdecfab9217492d6bb700994918293c7a57fa6c95c8da8c438c8b3c3",
+      "symbol": "Cmm2"
+    },
+    "mp-aaacqjsh": {
+      "fingerprint": null,
+      "phase": null,
+      "sha256": "e761739a9bdce57dcf443fa5d9616a69828c3f3c82b5d98f17aa8fc675568298",
+      "symbol": "Pnma"
+    }
+  },
+  "coverage": {
+    "collisions": {
+      "bsrf:363": [
+        [
+          "mp-aaaabcgk",
+          "mp-aaabfdhi"
+        ]
+      ],
+      "bsrf:655": [
+        [
+          "mp-aaaabbyu",
+          "mp-aaacqcqw",
+          "mp-aaacqjdi"
+        ]
+      ],
+      "bsrf:657": [
+        [
+          "mp-aaaabcgk",
+          "mp-aaabfdhi"
+        ]
+      ],
+      "bsrf:661": [
+        [
+          "mp-aaaabcgk",
+          "mp-aaabfdhi"
+        ]
+      ]
+    },
+    "counts": {
+      "duplicate_xanes_records": 0,
+      "full": 1367,
+      "link_ids": 373,
+      "linked_records": 743,
+      "links": 763,
+      "multiple_distinct": 1154,
+      "none": 907,
+      "partial": 1100,
+      "records": 3374,
+      "unpaired_channels_complete": 272,
+      "unpaired_channels_multiple": 543
+    },
+    "invalid": {},
+    "missing": 1503,
+    "requested": 3181,
+    "usable": 1678
+  },
+  "rows": {
+    "canada:Ti_id4vfnoy": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaabfnyk"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.9390041837597289,
+        "mp-aaaaaaqo": 0.9271240583636001,
+        "mp-aaaaacdj": 0.9663696007976129,
+        "mp-aaaaacsu": 0.9605290096214626,
+        "mp-aaaaadyf": 0.9322111803936382,
+        "mp-aaaaanov": 0.9417793345331349,
+        "mp-aaabfnyk": 0.9723423973462337,
+        "mp-aaablhxo": 0.9473590830223798
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.907496243003594,
+        "mp-aaaaaaqo": 0.9572188989576098,
+        "mp-aaaaacdj": 0.9523827141198646,
+        "mp-aaaaacsu": 0.9570583175061553,
+        "mp-aaaaadyf": 0.9100028347450579,
+        "mp-aaaaanov": 0.9285551577446489,
+        "mp-aaabfnyk": 0.9717716489107757,
+        "mp-aaablhxo": 0.9345647234739287
+      },
+      "date": "2019-05-30",
+      "doi": "https://doi.org/10.18434/mds2-4032",
+      "facility": "NSLS-II",
+      "first": [
+        "mp-aaabfnyk"
+      ],
+      "label": "Brookite",
+      "margin": 0.014552749953165911,
+      "mode": "transmission",
+      "omissions": [
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaaaacsu"
+        ],
+        [
+          "mp-aaabfnyk"
+        ],
+        [
+          "mp-aaabfnyk"
+        ],
+        [
+          "mp-aaabfnyk"
+        ]
+      ],
+      "original_sha256": "edfbafe9d6a93bd1b250b44b3d2d419208d9b804f4279577f3723d061bf06579",
+      "points": 88,
+      "range_eV": [
+        4976.501,
+        5006.398
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": false,
+      "upstream": {
+        "identical_rows": 411,
+        "sha256": "a59111b906dac1141697422056b9c4fd7c86bbdcec87b8be9eb286b6f34eeaec",
+        "uid": "a3135005-adc6-44da-9579-25aac24b68b7"
+      }
+    },
+    "canada:Ti_id51p87x": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaablhxo"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.8348459528722261,
+        "mp-aaaaaaqo": 0.7969481672725309,
+        "mp-aaaaacdj": 0.8997852781622476,
+        "mp-aaaaacsu": 0.88581870862784,
+        "mp-aaaaadyf": 0.8563218088513698,
+        "mp-aaaaanov": 0.8610712049229547,
+        "mp-aaabfnyk": 0.8749936818449974,
+        "mp-aaablhxo": 0.9837962813033829
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.8348597182114654,
+        "mp-aaaaaaqo": 0.9255497229462871,
+        "mp-aaaaacdj": 0.9255006234797822,
+        "mp-aaaaacsu": 0.8960575142067688,
+        "mp-aaaaadyf": 0.8359959959231842,
+        "mp-aaaaanov": 0.867623244078708,
+        "mp-aaabfnyk": 0.8621785635172907,
+        "mp-aaablhxo": 0.9716464884752037
+      },
+      "date": "2020-09-03",
+      "doi": "https://doi.org/10.20383/103.01329",
+      "facility": "CLS",
+      "first": [
+        "mp-aaablhxo"
+      ],
+      "label": "Rutile",
+      "margin": 0.04609676552891662,
+      "mode": "fluorescence",
+      "omissions": [
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ]
+      ],
+      "original_sha256": "96a9dbf23af798dd6114b584acb485263ca1b2818e2414dfe28d26bae3b4b5dc",
+      "points": 43,
+      "range_eV": [
+        4976.6,
+        5006.0
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": true,
+      "upstream": null
+    },
+    "canada:Ti_id6dulk2": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaablhxo"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.8359283632261272,
+        "mp-aaaaaaqo": 0.7938667025445469,
+        "mp-aaaaacdj": 0.8973021694850567,
+        "mp-aaaaacsu": 0.8850368752951094,
+        "mp-aaaaadyf": 0.8543089443113002,
+        "mp-aaaaanov": 0.8597770802896334,
+        "mp-aaabfnyk": 0.8750416831458923,
+        "mp-aaablhxo": 0.9846543442784306
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.8399066617320154,
+        "mp-aaaaaaqo": 0.9254898169017085,
+        "mp-aaaaacdj": 0.9242952398285438,
+        "mp-aaaaacsu": 0.8977607535420311,
+        "mp-aaaaadyf": 0.8348407815742869,
+        "mp-aaaaanov": 0.868382927594773,
+        "mp-aaabfnyk": 0.8650059144338276,
+        "mp-aaablhxo": 0.9718966941469505
+      },
+      "date": "2020-09-03",
+      "doi": "https://doi.org/10.20383/103.01329",
+      "facility": "CLS",
+      "first": [
+        "mp-aaablhxo"
+      ],
+      "label": "Rutile",
+      "margin": 0.04640687724524195,
+      "mode": "fluorescence",
+      "omissions": [
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaablhxo"
+        ]
+      ],
+      "original_sha256": "1db89aaa2c0d62ca512577ba86e0e5183e25845f13efe54cd199b4130a4a9c76",
+      "points": 43,
+      "range_eV": [
+        4976.6,
+        5006.0
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": true,
+      "upstream": null
+    },
+    "canada:Ti_id7c35fj": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaabfnyk"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.8771832057574314,
+        "mp-aaaaaaqo": 0.8901817099314426,
+        "mp-aaaaacdj": 0.9046952773217534,
+        "mp-aaaaacsu": 0.916916599792893,
+        "mp-aaaaadyf": 0.844554053025751,
+        "mp-aaaaanov": 0.9041663399713726,
+        "mp-aaabfnyk": 0.9463255266082305,
+        "mp-aaablhxo": 0.9142130907775625
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.7973236518458283,
+        "mp-aaaaaaqo": 0.9015470476747613,
+        "mp-aaaaacdj": 0.8413292523578084,
+        "mp-aaaaacsu": 0.8828409138976858,
+        "mp-aaaaadyf": 0.7586130164058211,
+        "mp-aaaaanov": 0.865308896911855,
+        "mp-aaabfnyk": 0.9276901181247615,
+        "mp-aaablhxo": 0.8353980385452163
+      },
+      "date": "2019-05-29",
+      "doi": "https://doi.org/10.18434/mds2-4032",
+      "facility": "NSLS-II",
+      "first": [
+        "mp-aaabfnyk"
+      ],
+      "label": "Anatase",
+      "margin": 0.026143070450000194,
+      "mode": "transmission",
+      "omissions": [
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaablhxo"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaabfnyk"
+        ],
+        [
+          "mp-aaabfnyk"
+        ],
+        [
+          "mp-aaabfnyk"
+        ]
+      ],
+      "original_sha256": "c0f4174917ae281f6288242fc6e0948db27ba95de38a84fc16890f4ab56ca20b",
+      "points": 88,
+      "range_eV": [
+        4976.5,
+        5006.396
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": false,
+      "upstream": {
+        "identical_rows": 411,
+        "sha256": "2e9c0ee1c4da4d6e432cbf2168fde577ddc1e7be05d6c64b727bab6bb2acfaa6",
+        "uid": "f32ba38a-0473-4f12-8442-7691134ab519"
+      }
+    },
+    "canada:Ti_idl816ae": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaablhxo"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.8073495289671895,
+        "mp-aaaaaaqo": 0.8017829070436147,
+        "mp-aaaaacdj": 0.8518168330945295,
+        "mp-aaaaacsu": 0.9033678016285216,
+        "mp-aaaaadyf": 0.8582682932660386,
+        "mp-aaaaanov": 0.8967951788142439,
+        "mp-aaabfnyk": 0.8879506327175967,
+        "mp-aaablhxo": 0.9798702683260263
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.8041229724732759,
+        "mp-aaaaaaqo": 0.9699671656557838,
+        "mp-aaaaacdj": 0.856163023426244,
+        "mp-aaaaacsu": 0.9532405732486606,
+        "mp-aaaaadyf": 0.858926044201689,
+        "mp-aaaaanov": 0.9593373722318596,
+        "mp-aaabfnyk": 0.907701529906381,
+        "mp-aaablhxo": 0.9457088820471684
+      },
+      "date": "2020-09-03",
+      "doi": "https://doi.org/10.20383/103.01329",
+      "facility": "CLS",
+      "first": [
+        "mp-aaaaaaqo"
+      ],
+      "label": "Anatase",
+      "margin": 0.010629793423924228,
+      "mode": "fluorescence",
+      "omissions": [
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaanov"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ]
+      ],
+      "original_sha256": "f5b54cb9a9f434c3a6a9a7733b3d83a875611af0ffb03e03e98a34e9c839b79c",
+      "points": 43,
+      "range_eV": [
+        4976.6,
+        5006.0
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": false,
+      "upstream": null
+    },
+    "canada:Ti_idlfuo17": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaablhxo"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.8044507325510715,
+        "mp-aaaaaaqo": 0.7980914417439007,
+        "mp-aaaaacdj": 0.8489159357818163,
+        "mp-aaaaacsu": 0.9009814282162376,
+        "mp-aaaaadyf": 0.8582080352964933,
+        "mp-aaaaanov": 0.8950468277110057,
+        "mp-aaabfnyk": 0.8843831935777353,
+        "mp-aaablhxo": 0.9810959141512604
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.8017944061013578,
+        "mp-aaaaaaqo": 0.9693511887981534,
+        "mp-aaaaacdj": 0.853812361070015,
+        "mp-aaaaacsu": 0.9526471656537414,
+        "mp-aaaaadyf": 0.8621042113590531,
+        "mp-aaaaanov": 0.9603063868737944,
+        "mp-aaabfnyk": 0.9041420277624678,
+        "mp-aaablhxo": 0.9477617345347641
+      },
+      "date": "2020-09-03",
+      "doi": "https://doi.org/10.20383/103.01329",
+      "facility": "CLS",
+      "first": [
+        "mp-aaaaaaqo"
+      ],
+      "label": "Anatase",
+      "margin": 0.00904480192435897,
+      "mode": "fluorescence",
+      "omissions": [
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaanov"
+        ],
+        [
+          "mp-aaaaanov"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ],
+        [
+          "mp-aaaaaaqo"
+        ]
+      ],
+      "original_sha256": "2a9f4ecef0d4f709fab841aa66693a87aee8c595c4499036ca2253e422062e0f",
+      "points": 43,
+      "range_eV": [
+        4976.6,
+        5006.0
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": false,
+      "upstream": null
+    },
+    "canada:Ti_idwq2dfp": {
+      "assignment": null,
+      "center_first": [
+        "mp-aaaaacdj"
+      ],
+      "center_only": {
+        "mp-aaaaaapa": 0.9086845792922121,
+        "mp-aaaaaaqo": 0.9015040098670933,
+        "mp-aaaaacdj": 0.9701125502525643,
+        "mp-aaaaacsu": 0.9307607388099792,
+        "mp-aaaaadyf": 0.9190701231082659,
+        "mp-aaaaanov": 0.9124712978160916,
+        "mp-aaabfnyk": 0.9397092816130409,
+        "mp-aaablhxo": 0.9542277532328844
+      },
+      "cosine": {
+        "mp-aaaaaapa": 0.8551588435570503,
+        "mp-aaaaaaqo": 0.9232270570602117,
+        "mp-aaaaacdj": 0.962491544255319,
+        "mp-aaaaacsu": 0.9089853985716492,
+        "mp-aaaaadyf": 0.8908139507491434,
+        "mp-aaaaanov": 0.8815046808807426,
+        "mp-aaabfnyk": 0.9175412600275186,
+        "mp-aaablhxo": 0.9416547152290471
+      },
+      "date": "2019-05-29",
+      "doi": "https://doi.org/10.18434/mds2-4032",
+      "facility": "NSLS-II",
+      "first": [
+        "mp-aaaaacdj"
+      ],
+      "label": "Rutile",
+      "margin": 0.02083682902627193,
+      "mode": "transmission",
+      "omissions": [
+        [
+          "mp-aaaaacdj"
+        ],
+        [
+          "mp-aaaaacdj"
+        ],
+        [
+          "mp-aaaaacdj"
+        ],
+        [
+          "mp-aaaaacdj"
+        ],
+        [
+          "mp-aaaaacdj"
+        ],
+        [
+          "mp-aaaaacdj"
+        ]
+      ],
+      "original_sha256": "01f7634d5784b8f6af27ab7d99a1f8cda2e126a06687a45f24ae186795ecd06f",
+      "points": 88,
+      "range_eV": [
+        4976.499,
+        5006.396
+      ],
+      "restricted_first": [
+        "mp-aaaaacsu"
+      ],
+      "score_order_stable": true,
+      "upstream": {
+        "identical_rows": 411,
+        "sha256": "035376b55386f353142c0c43964d0fbcc15d1b99d6f5b2ae29e0d73e8176e792",
+        "uid": "a441e553-4511-4c6f-a87d-f75b7327d180"
+      }
+    }
+  },
+  "scope": "retrospective-screen",
+  "summary": {
+    "CLS": {
+      "center_matches": 0,
+      "first_matches": 0,
+      "labels": 2,
+      "restricted_matches": 0,
+      "scans": 4,
+      "stable": 2
+    },
+    "NSLS-II": {
+      "center_matches": 0,
+      "first_matches": 0,
+      "labels": 3,
+      "restricted_matches": 1,
+      "scans": 3,
+      "stable": 1
+    }
+  },
+  "window_eV": [
+    4976.4,
+    5006.4
+  ]
+}
