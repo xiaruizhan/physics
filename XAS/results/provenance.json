@@ -1,0 +1,62 @@
+{
+  "scope": "Record linkage for XASDB 6cn8xf and one pinned BMM XDI file",
+  "xasdb": {
+    "record": "canada:Fe_id6cn8xf",
+    "sha256": "b5f8891fb903091801d4b00cb61accbd0355361ddbf2655e64366569a73f85a3",
+    "source_doi": "https://doi.org/10.18434/mds2-4032",
+    "date": "2023-05-05",
+    "uid": null,
+    "sample_reference": null
+  },
+  "bmm": {
+    "source": "https://github.com/NSLS2/bmm-standards/blob/7f5728eb2b59d98305e41a908d0791b0baeab869/Data/Fe/Fe-Wustite.xdi",
+    "sha256": "0cbbe430c28e3a8aa629718a0a80566426ca6c89f89bc97bec8d784ba9f6dee7",
+    "uid": "ba5b3a2f-e3db-4bac-b267-aafd91d0e1f6",
+    "start_time_as_recorded": "2023-05-05T16:37:45",
+    "reference_material": "Fe foil",
+    "author": "Bruce Ravel",
+    "monochromator": "Si(111)",
+    "reference_column": "Ir nA",
+    "sample_preparation": "powder on tape"
+  },
+  "rows": 393,
+  "pointwise": {
+    "energy vs energy": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different_rows": 0
+    },
+    "I0 vs I0": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different_rows": 0
+    },
+    "Itrans vs It": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different_rows": 0
+    },
+    "Irefer vs Ir": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different_rows": 0
+    }
+  },
+  "energy_vs_requested_eV": {
+    "max_abs": 0.11999999999989086,
+    "mae": 0.010038167938969899,
+    "different_rows": 380
+  },
+  "xasdb_mu_vs_bmm_minmax_xmu": {
+    "max_abs": 4.988232049640828e-13,
+    "mae": 2.109176283504344e-13,
+    "different_rows": 391
+  },
+  "bmm_xmu_vs_log_i0_over_it": {
+    "max_abs": 1.3091511936735856e-06,
+    "mae": 2.9885483292942486e-07,
+    "different_rows": 393
+  },
+  "inference": "Same scan in two catalogs. Deduplicate. Irefer matches Ir from the Fe foil record.",
+  "limits": "No independent evidence of absolute calibration, foil quality or sample stoichiometry."
+}

@@ -1,0 +1,136 @@
+{
+  "version": "xas-dirac-probe/1",
+  "scope": "1s, point nucleus, frozen nonrelativistic LDA potential",
+  "eligible_for_material_ranking": false,
+  "cases": {
+    "Ti": {
+      "tabulated_edge_eV": 4966.4,
+      "states": [
+        {
+          "hole": 0.0,
+          "mesh_change_eV": 0.0036957802835045277,
+          "dense_dirac_1s_eV": 4864.274156580572,
+          "schrodinger_1s_eV": 4823.959116958996,
+          "dirac_1s_eV": 4864.270460800288,
+          "domain_diff_eV": 7.012364423312355e-09
+        },
+        {
+          "hole": 0.5,
+          "mesh_change_eV": 0.0034658823892006058,
+          "dense_dirac_1s_eV": 4992.189834486369,
+          "schrodinger_1s_eV": 4951.202928580479,
+          "dirac_1s_eV": 4992.18636860398,
+          "domain_diff_eV": 1.2242828810084325e-08
+        },
+        {
+          "hole": 1.0,
+          "mesh_change_eV": 0.0032172252978694654,
+          "dense_dirac_1s_eV": 5119.605522238263,
+          "schrodinger_1s_eV": 5077.97328731817,
+          "dirac_1s_eV": 5119.602305012965,
+          "domain_diff_eV": 1.0610967231481804e-09
+        }
+      ],
+      "point_abs_Eh": 0.0,
+      "nr_limit_abs_Eh": 0.000762477941123052
+    },
+    "Fe": {
+      "tabulated_edge_eV": 7112.0,
+      "states": [
+        {
+          "hole": 0.0,
+          "mesh_change_eV": 0.004636960287318516,
+          "dense_dirac_1s_eV": 6997.6221928162495,
+          "schrodinger_1s_eV": 6917.852000857288,
+          "dirac_1s_eV": 6997.617555855962,
+          "domain_diff_eV": 1.0335638927224696e-08
+        },
+        {
+          "hole": 0.5,
+          "mesh_change_eV": 0.004309948481394881,
+          "dense_dirac_1s_eV": 7150.753505959728,
+          "schrodinger_1s_eV": 7069.853987849688,
+          "dirac_1s_eV": 7150.749196011246,
+          "domain_diff_eV": 1.83340808447163e-08
+        },
+        {
+          "hole": 1.0,
+          "mesh_change_eV": 0.003969871929801424,
+          "dense_dirac_1s_eV": 7302.795593996741,
+          "schrodinger_1s_eV": 7220.812601984293,
+          "dirac_1s_eV": 7302.791624124812,
+          "domain_diff_eV": 4.952815900175617e-09
+        }
+      ],
+      "point_abs_Eh": 5.684341886080802e-14,
+      "nr_limit_abs_Eh": 0.001088046179745561
+    },
+    "Cu": {
+      "tabulated_edge_eV": 8978.9,
+      "states": [
+        {
+          "hole": 0.0,
+          "mesh_change_eV": 0.005180574246842739,
+          "dense_dirac_1s_eV": 8853.818151381713,
+          "schrodinger_1s_eV": 8729.130944625103,
+          "dirac_1s_eV": 8853.812970807467,
+          "domain_diff_eV": 1.5330218109506728e-08
+        },
+        {
+          "hole": 0.5,
+          "mesh_change_eV": 0.004772491149342039,
+          "dense_dirac_1s_eV": 9024.599001417822,
+          "schrodinger_1s_eV": 8898.325848066026,
+          "dirac_1s_eV": 9024.594228926673,
+          "domain_diff_eV": 8.31878175913007e-08
+        },
+        {
+          "hole": 1.0,
+          "mesh_change_eV": 0.004354069900930034,
+          "dense_dirac_1s_eV": 9193.988565490206,
+          "schrodinger_1s_eV": 9066.19510119548,
+          "dirac_1s_eV": 9193.984211420304,
+          "domain_diff_eV": 3.57308080243775e-10
+        }
+      ],
+      "point_abs_Eh": 0.0,
+      "nr_limit_abs_Eh": 0.0013693838598101138
+    },
+    "Nb": {
+      "tabulated_edge_eV": 18985.6,
+      "states": [
+        {
+          "hole": 0.0,
+          "mesh_change_eV": 0.010776525327215349,
+          "dense_dirac_1s_eV": 18851.11251775393,
+          "schrodinger_1s_eV": 18334.07454379793,
+          "dirac_1s_eV": 18851.101741228602,
+          "domain_diff_eV": 9.126050534364816e-09
+        },
+        {
+          "hole": 0.5,
+          "mesh_change_eV": 0.01007171066255761,
+          "dense_dirac_1s_eV": 19109.921024274005,
+          "schrodinger_1s_eV": 18588.246395001497,
+          "dirac_1s_eV": 19109.91095256334,
+          "domain_diff_eV": 1.3423028226647097e-08
+        },
+        {
+          "hole": 1.0,
+          "mesh_change_eV": 0.009348079718199957,
+          "dense_dirac_1s_eV": 19365.611032747795,
+          "schrodinger_1s_eV": 18839.4991509348,
+          "dirac_1s_eV": 19365.601684668076,
+          "domain_diff_eV": 6.249024433700654e-10
+        }
+      ],
+      "point_abs_Eh": 0.0,
+      "nr_limit_abs_Eh": 0.0027698339705466424
+    }
+  },
+  "domain_max_eV": 8.31878175913007e-08,
+  "mesh_change_max_eV": 0.010776525327215349,
+  "point_max_abs_Eh": 5.684341886080802e-14,
+  "nr_limit_max_abs_Eh": 0.0027698339705466424,
+  "passed": true
+}

@@ -1,0 +1,543 @@
+{
+  "checked_on": "2026-12-19",
+  "purpose": "XAS research reading log. Entries can point to different versions of one work.",
+  "scope": {
+    "abstract": "原文摘要或期刊内容提要初读",
+    "record": "书目或数据登记",
+    "docs": "项目文档或方法说明",
+    "text": "原文相关段落或公式抽查，非全文复现",
+    "lines": "固定版本源码或记录行核对，未运行上游程序",
+    "recomputed": "与本地指定 XDI 逐点实算"
+  },
+  "entries": [
+    {
+      "id": "rehr",
+      "topic": "propagation",
+      "checked": "abstract",
+      "focus": "实空间多重散射的范围与近似",
+      "title": "Theoretical approaches to x-ray absorption fine structure",
+      "year": 2000,
+      "url": "https://doi.org/10.1103/RevModPhys.72.621"
+    },
+    {
+      "id": "feff",
+      "topic": "response",
+      "checked": "text",
+      "focus": "FEFF10 与 Corvus，动态损失与热效应能力",
+      "url": "https://doi.org/10.1107/S1600577521008614",
+      "year": 2021,
+      "title": "Advanced calculations of X-ray spectroscopies with FEFF10 and Corvus"
+    },
+    {
+      "id": "feffguide",
+      "topic": "response",
+      "checked": "docs",
+      "focus": "FEFF10 用户指南，和既有输入分开核对",
+      "url": "https://times-software.github.io/feff10/assets/doc/feff10_users_guide.pdf"
+    },
+    {
+      "id": "joly",
+      "topic": "propagation",
+      "checked": "abstract",
+      "focus": "全势有限差分求解",
+      "title": "X-ray absorption near-edge structure calculations beyond the muffin-tin approximation",
+      "year": 2001,
+      "url": "https://doi.org/10.1103/PhysRevB.63.125120"
+    },
+    {
+      "id": "fdmnes",
+      "topic": "propagation",
+      "checked": "docs",
+      "focus": "FDMNES 官方方法页，两种空间求解途径",
+      "url": "https://fdmnes.neel.cnrs.fr/theory/"
+    },
+    {
+      "id": "guda",
+      "topic": "performance",
+      "checked": "text",
+      "focus": "FDMNES 稀疏求解器和旧实现对比",
+      "title": "Optimized Finite Difference Method for the Full-Potential XANES Simulations: Application to Molecular Adsorption Geometries in MOFs and Metal–Ligand Intersystem Crossing Transients",
+      "year": 2015,
+      "url": "https://doi.org/10.1021/acs.jctc.5b00327"
+    },
+    {
+      "id": "autotune",
+      "topic": "performance",
+      "checked": "text",
+      "focus": "贝叶斯优化针对参数搜索成本",
+      "title": "Fine-tuning ab initio XANES spectra calculations using the Bayesian optimization algorithm",
+      "year": 2026,
+      "url": "https://doi.org/10.1107/S1600577526006430"
+    },
+    {
+      "id": "fpms",
+      "topic": "propagation",
+      "checked": "abstract",
+      "focus": "全势多重散射",
+      "title": "Full-potential multiple scattering for x-ray spectroscopies",
+      "year": 2007,
+      "url": "https://doi.org/10.1103/PhysRevB.76.060102"
+    },
+    {
+      "id": "err",
+      "topic": "propagation",
+      "checked": "record",
+      "focus": "上文勘误",
+      "title": "Erratum: Full-potential multiple scattering for x-ray spectroscopies [Phys. Rev. B76, 060102(R) (2007)]",
+      "year": 2008,
+      "url": "https://doi.org/10.1103/PhysRevB.77.139903"
+    },
+    {
+      "id": "cas",
+      "topic": "benchmark",
+      "checked": "text",
+      "focus": "CaS 对势近似敏感度的反例",
+      "title": "Ca and S K-edge XANES of CaS calculated by different methods: influence of full potential, core hole and Eu doping",
+      "year": 2019,
+      "url": "https://doi.org/10.1107/S1600577518016144"
+    },
+    {
+      "id": "rmatrix",
+      "topic": "embedding",
+      "checked": "abstract",
+      "focus": "多通道 R 矩阵",
+      "url": "https://doi.org/10.1103/PhysRevB.70.245120",
+      "year": 2004,
+      "title": "X-ray absorption spectra at the Ca L₂,₃ edge calculated within multichannel multiple scattering theory"
+    },
+    {
+      "id": "core",
+      "topic": "embedding",
+      "checked": "abstract",
+      "focus": "静态屏蔽芯空穴及宿主格林函数",
+      "title": "Calculations of electron energy loss and x-ray absorption spectra in periodic systems without a supercell",
+      "year": 2010,
+      "url": "https://doi.org/10.1103/PhysRevB.81.245124"
+    },
+    {
+      "id": "lopez",
+      "topic": "embedding",
+      "checked": "abstract",
+      "focus": "周期层格林函数倍增递推",
+      "title": "Highly convergent schemes for the calculation of bulk and surface Green functions",
+      "year": 1985,
+      "url": "https://doi.org/10.1088/0305-4608/15/4/009"
+    },
+    {
+      "id": "H",
+      "topic": "atomic",
+      "checked": "text",
+      "focus": "氢光电离解析式",
+      "url": "https://www.mdpi.com/2218-2004/9/4/73",
+      "year": 2021,
+      "title": "Photoionization and Electron-Ion Recombination of n = 1 to Very High n-Values of Hydrogenic Ions"
+    },
+    {
+      "id": "ocean",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "OCEAN 核激发 BSE",
+      "title": "Advances in the OCEAN-3 spectroscopy package",
+      "year": 2022,
+      "url": "https://doi.org/10.1039/D2CP01030E"
+    },
+    {
+      "id": "xs",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "超软赝势与吸收谱",
+      "title": "First-principles calculations of x-ray absorption in a scheme based on ultrasoft pseudopotentials: From α-quartz to high-Tc compounds",
+      "year": 2009,
+      "url": "https://doi.org/10.1103/PhysRevB.80.075102"
+    },
+    {
+      "id": "liang",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "O K 边多电子跃迁振幅",
+      "title": "Accurate X-Ray Spectral Predictions: An Advanced Self-Consistent-Field Approach Inspired by Many-Body Perturbation Theory",
+      "year": 2017,
+      "url": "https://doi.org/10.1103/PhysRevLett.118.096402"
+    },
+    {
+      "id": "graph",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "多电子组态的图搜索",
+      "title": "Quantum many-body effects in x-ray spectra efficiently computed using a basic graph algorithm",
+      "year": 2018,
+      "url": "https://doi.org/10.1103/PhysRevB.97.205127"
+    },
+    {
+      "id": "siam",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "过渡金属 L 边局域相关",
+      "title": "Theory of L-edge spectroscopy of strongly correlated systems",
+      "year": 2017,
+      "url": "https://doi.org/10.1103/PhysRevB.96.245131"
+    },
+    {
+      "id": "inter",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "粒子和空穴累积量、干涉损失",
+      "title": "Particle-hole cumulant approach for inelastic losses in x-ray spectra",
+      "year": 2016,
+      "url": "https://doi.org/10.1103/PhysRevB.94.035156"
+    },
+    {
+      "id": "loss",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "内禀和外禀损失的干涉",
+      "title": "Interference between extrinsic and intrinsic losses in x-ray absorption fine structure",
+      "year": 2002,
+      "url": "https://doi.org/10.1103/PhysRevB.65.064107"
+    },
+    {
+      "id": "xps",
+      "topic": "response",
+      "checked": "abstract",
+      "focus": "Ti 化合物联合 XPS 与 XAS 卫星峰约束",
+      "url": "https://doi.org/10.1103/PhysRevB.101.245119",
+      "year": 2020,
+      "title": "Charge-transfer satellites and chemical bonding in photoemission and x-ray absorption of SrTiO₃ and rutile TiO₂: Experiment and first-principles theory with general application to spectroscopic analysis"
+    },
+    {
+      "id": "brouder",
+      "topic": "nuclear",
+      "checked": "abstract",
+      "focus": "振动打开电偶极跃迁的条件",
+      "title": "Effect of atomic vibrations on the x-ray absorption spectra at the K edge of Al in α-Al₂O₃ and of Ti in TiO₂ rutile",
+      "year": 2010,
+      "url": "https://doi.org/10.1103/PhysRevB.81.115125"
+    },
+    {
+      "id": "cockayne",
+      "topic": "nuclear",
+      "checked": "abstract",
+      "focus": "Ti 周围局域振动对前峰的作用",
+      "title": "Local atomic geometry and Ti 1s near-edge spectra in PbTiO3 and SrTiO3",
+      "year": 2018,
+      "url": "https://doi.org/10.1103/PhysRevB.98.014111"
+    },
+    {
+      "id": "ticode",
+      "topic": "benchmark",
+      "checked": "text",
+      "focus": "Ti-O 十体系跨代码可复现性",
+      "title": "Multicode benchmark on simulated Ti K-edge x-ray absorption spectra of Ti-O compounds",
+      "year": 2024,
+      "url": "https://doi.org/10.1103/PhysRevMaterials.8.013801"
+    },
+    {
+      "id": "timulti",
+      "topic": "benchmark",
+      "checked": "abstract",
+      "focus": "多吸收边 XAS 与 XES",
+      "title": "Titanium and titanium oxides at the K- and L-edges: comparing theoretical calculations to X-ray absorption and X-ray emission measurements",
+      "year": 2023,
+      "url": "https://doi.org/10.1039/d3ja00215b"
+    },
+    {
+      "id": "ti",
+      "topic": "benchmark",
+      "checked": "record",
+      "focus": "九种 Ti 氧化物期刊版书目，实验对比",
+      "title": "Benchmark of first-principles titanium K-edge x-ray absorption spectral simulations on titanium-containing oxides",
+      "year": 2026,
+      "url": "https://doi.org/10.1103/6hcv-p8wg"
+    },
+    {
+      "id": "tipdf",
+      "topic": "benchmark",
+      "checked": "text",
+      "focus": "NIST 作者稿，IV.2 的谱形拟合协议",
+      "url": "https://nps-ext.nist.gov/nps/nps_public_api/api/Publication/file/962631"
+    },
+    {
+      "id": "tiv1",
+      "topic": "benchmark",
+      "checked": "text",
+      "focus": "Ti 九体系预印本 v1，和期刊版同一项工作",
+      "url": "https://arxiv.org/html/2609.33776v1"
+    },
+    {
+      "id": "bmm",
+      "topic": "data",
+      "checked": "record",
+      "focus": "BMM 标准谱数据标识",
+      "url": "https://doi.org/10.18434/mds2-4032",
+      "year": 2025,
+      "title": "A collection of X-ray Absorption Spectroscopy data of metals, stable oxides, and other common compounds measured at NIST’s Beamline for Materials Measurement"
+    },
+    {
+      "id": "cal",
+      "topic": "measurement",
+      "checked": "abstract",
+      "focus": "实验采集与能量校准",
+      "url": "https://doi.org/10.1107/S090904951203854X",
+      "year": 2012,
+      "title": "XAFS data collection: an integrated approach to delivering good data"
+    },
+    {
+      "id": "fer",
+      "topic": "measurement",
+      "checked": "abstract",
+      "focus": "Fe 自校准和先验依赖",
+      "title": "Iterative energy self-calibration of Fe XANES spectra",
+      "year": 2020,
+      "url": "https://doi.org/10.1107/S1600577519014267"
+    },
+    {
+      "id": "flu",
+      "topic": "measurement",
+      "checked": "abstract",
+      "focus": "荧光自吸收",
+      "title": "Solving self-absorption in fluorescence",
+      "year": 2019,
+      "url": "https://doi.org/10.1107/S2052252519005128"
+    },
+    {
+      "id": "zn",
+      "topic": "measurement",
+      "checked": "abstract",
+      "focus": "Zn 透射和荧光实验对照",
+      "title": "High-accuracy transmission and fluorescence XAFS of zinc at 10 K, 50 K, 100 K and 150 K using the hybrid technique",
+      "year": 2023,
+      "url": "https://doi.org/10.1107/S1600577522010293"
+    },
+    {
+      "id": "komega",
+      "topic": "performance",
+      "checked": "abstract",
+      "focus": "多移位 Krylov",
+      "title": "Kω — Open-source library for the shifted Krylov subspace method of the form (zI−H)x=b",
+      "year": 2021,
+      "url": "https://doi.org/10.1016/j.cpc.2020.107536"
+    },
+    {
+      "id": "rixs",
+      "topic": "performance",
+      "checked": "abstract",
+      "focus": "多移位 BiCG 在 RIXS 上的应用",
+      "title": "Accelerating resonant spectroscopy simulations using multishifted biconjugate gradient",
+      "year": 2025,
+      "url": "https://doi.org/10.1103/gfdn-pyr2"
+    },
+    {
+      "id": "sel",
+      "topic": "performance",
+      "checked": "abstract",
+      "focus": "选择性求逆",
+      "title": "A Fast Parallel Algorithm for Selected Inversion of Structured Sparse Matrices with Application to 2D Electronic Structure Calculations",
+      "year": 2011,
+      "url": "https://doi.org/10.1137/09077432X"
+    },
+    {
+      "id": "pexsi",
+      "topic": "performance",
+      "checked": "abstract",
+      "focus": "电子结构中极点展开和选择性求逆",
+      "title": "Pole Expansion for Solving a Type of Parametrized Linear Systems in Electronic Structure Calculations",
+      "year": 2014,
+      "url": "https://doi.org/10.1137/130944825"
+    },
+    {
+      "id": "src0",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "带重叠算符的 Lanczos 递推",
+      "repo": "QEF/q-e",
+      "commit": "61569eb480231b649c47f631df9c5c83537df461",
+      "commit_date": "2026-07-09",
+      "path": "XSpectra/src/lanczos.f90",
+      "lines": [
+        202,
+        361
+      ],
+      "url": "https://github.com/QEF/q-e/blob/61569eb480231b649c47f631df9c5c83537df461/XSpectra/src/lanczos.f90#L202-L361"
+    },
+    {
+      "id": "src1",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "偶极源与递推选择",
+      "repo": "QEF/q-e",
+      "commit": "61569eb480231b649c47f631df9c5c83537df461",
+      "commit_date": "2026-07-09",
+      "path": "XSpectra/src/xanes_dipole.f90",
+      "lines": [
+        286,
+        360
+      ],
+      "url": "https://github.com/QEF/q-e/blob/61569eb480231b649c47f631df9c5c83537df461/XSpectra/src/xanes_dipole.f90#L286-L360"
+    },
+    {
+      "id": "src2",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "Haydock 递推与非厄米分支",
+      "repo": "times-software/OCEAN",
+      "commit": "60892d4b7ae0018c6c20f501fbe61e6973e8f26e",
+      "commit_date": "2026-12-09",
+      "path": "OCEAN2/OCEAN_haydock.f90",
+      "lines": [
+        53,
+        167
+      ],
+      "url": "https://github.com/times-software/OCEAN/blob/60892d4b7ae0018c6c20f501fbe61e6973e8f26e/OCEAN2/OCEAN_haydock.f90#L53-L167"
+    },
+    {
+      "id": "src3",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "电子空穴算符作用",
+      "repo": "times-software/OCEAN",
+      "commit": "60892d4b7ae0018c6c20f501fbe61e6973e8f26e",
+      "commit_date": "2026-12-09",
+      "path": "OCEAN2/OCEAN_action.f90",
+      "lines": [
+        23,
+        282
+      ],
+      "url": "https://github.com/times-software/OCEAN/blob/60892d4b7ae0018c6c20f501fbe61e6973e8f26e/OCEAN2/OCEAN_action.f90#L23-L282"
+    },
+    {
+      "id": "src4",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "屏蔽计算单独组织",
+      "repo": "times-software/OCEAN",
+      "commit": "60892d4b7ae0018c6c20f501fbe61e6973e8f26e",
+      "commit_date": "2026-12-09",
+      "path": "SCREEN/src/screen_driver.f90",
+      "lines": [
+        122,
+        145
+      ],
+      "url": "https://github.com/times-software/OCEAN/blob/60892d4b7ae0018c6c20f501fbe61e6973e8f26e/SCREEN/src/screen_driver.f90#L122-L145"
+    },
+    {
+      "id": "src5",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "多频移与种子切换",
+      "repo": "issp-center-dev/Komega",
+      "commit": "556d86ffa790144faa66c31a44aaceb583957f95",
+      "commit_date": "2026-06-28",
+      "path": "src/komega_bicg.F90",
+      "lines": [
+        86,
+        192
+      ],
+      "url": "https://github.com/issp-center-dev/Komega/blob/556d86ffa790144faa66c31a44aaceb583957f95/src/komega_bicg.F90#L86-L192"
+    },
+    {
+      "id": "src6",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "Dyson 方程线性求解",
+      "repo": "JuDFTteam/JuKKR",
+      "commit": "2a47b06b4bf98fd8046fb7b2bfa0fe677e61359c",
+      "commit_date": "2024-05-03",
+      "path": "source/KKRimp/gdyson.f90",
+      "lines": [
+        39,
+        143
+      ],
+      "url": "https://github.com/JuDFTteam/JuKKR/blob/2a47b06b4bf98fd8046fb7b2bfa0fe677e61359c/source/KKRimp/gdyson.f90#L39-L143"
+    },
+    {
+      "id": "src7",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "分层半可分前沿块",
+      "repo": "pghysels/STRUMPACK",
+      "commit": "e6f6835e623170a5fab713c26b3305eb74b95938",
+      "commit_date": "2026-12-17",
+      "path": "src/sparse/fronts/FrontHSS.cpp",
+      "lines": [
+        228,
+        260
+      ],
+      "url": "https://github.com/pghysels/STRUMPACK/blob/e6f6835e623170a5fab713c26b3305eb74b95938/src/sparse/fronts/FrontHSS.cpp#L228-L260"
+    },
+    {
+      "id": "src8",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "复用稀疏结构与重新数值分解",
+      "repo": "xiaoyeli/superlu_dist",
+      "commit": "9645233a403f60e23ab33356cab5a20e8a1b7d38",
+      "commit_date": "2026-12-18",
+      "path": "SRC/complex16/pzgssvx.c",
+      "lines": [
+        150,
+        230
+      ],
+      "url": "https://github.com/xiaoyeli/superlu_dist/blob/9645233a403f60e23ab33356cab5a20e8a1b7d38/SRC/complex16/pzgssvx.c#L150-L230"
+    },
+    {
+      "id": "src9",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "奇异通道耦合与出射模",
+      "repo": "kwant-project/kwant",
+      "commit": "e1603f8817e1459f2544ae84831e78a3e4b79430",
+      "commit_date": "2026-10-22",
+      "path": "src/kwant/physics/leads.py",
+      "lines": [
+        179,
+        260
+      ],
+      "url": "https://github.com/kwant-project/kwant/blob/e1603f8817e1459f2544ae84831e78a3e4b79430/src/kwant/physics/leads.py#L179-L260"
+    },
+    {
+      "id": "src10",
+      "topic": "implementation",
+      "checked": "lines",
+      "focus": "重叠行列式与能标",
+      "repo": "roncofaber/pymbxas",
+      "commit": "43ddfb1061983a8bb3ffc04e540119ad145768d0",
+      "commit_date": "2026-12-18",
+      "path": "pymbxas/mbxas/mbxas.py",
+      "lines": [
+        95,
+        137
+      ],
+      "url": "https://github.com/roncofaber/pymbxas/blob/43ddfb1061983a8bb3ffc04e540119ad145768d0/pymbxas/mbxas/mbxas.py#L95-L137"
+    },
+    {
+      "id": "src11",
+      "topic": "data",
+      "checked": "lines",
+      "focus": "锐钛矿标准谱头",
+      "repo": "NSLS2/bmm-standards",
+      "commit": "7f5728eb2b59d98305e41a908d0791b0baeab869",
+      "commit_date": "2026-07-05",
+      "path": "Data/Ti/Ti-K-Anatase.xdi",
+      "lines": [
+        25,
+        48
+      ],
+      "url": "https://github.com/NSLS2/bmm-standards/blob/7f5728eb2b59d98305e41a908d0791b0baeab869/Data/Ti/Ti-K-Anatase.xdi#L25-L48"
+    },
+    {
+      "id": "src12",
+      "topic": "data",
+      "checked": "recomputed",
+      "focus": "维氏体 Fe K 边原始列和参照",
+      "repo": "NSLS2/bmm-standards",
+      "commit": "7f5728eb2b59d98305e41a908d0791b0baeab869",
+      "commit_date": "2026-07-05",
+      "path": "Data/Fe/Fe-Wustite.xdi",
+      "lines": [
+        11,
+        51
+      ],
+      "url": "https://github.com/NSLS2/bmm-standards/blob/7f5728eb2b59d98305e41a908d0791b0baeab869/Data/Fe/Fe-Wustite.xdi#L11-L51"
+    }
+  ]
+}

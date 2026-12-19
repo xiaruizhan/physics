@@ -1,0 +1,155 @@
+{
+  "version": "xas-nb-foil/1",
+  "scope": "Aichi BL5S1 reference foil development only",
+  "prediction": "isolated-atom K shell only",
+  "model": "x",
+  "Z": 41,
+  "threshold_eV": 18331.713973570826,
+  "areal_mass_g_cm2": 0.0108839,
+  "blank": "https://doi.org/10.48505/nims.3920",
+  "blank_sha256": "a22725726c2e5676730d2d061eb66d96e78f4892601d1a86dd16f150c40a77e7",
+  "verified_blank": false,
+  "raw_adc": false,
+  "fit_parameters": 0,
+  "incoming": "I1",
+  "target": "I2",
+  "eligible_for_material_ranking": false,
+  "rows": {
+    "3921": {
+      "sample": "NbO",
+      "doi": "https://doi.org/10.48505/nims.3921",
+      "input_sha256": "35c0daaa77d0ea0746f0a6e9d34f0ef1e652a1cbf8ab77b8b5ce7b32beb1b378",
+      "near_edge": {
+        "rows": 427,
+        "observed_I2_mean": 8341944.962529274,
+        "predicted_I2_mean": 6353468.243021217,
+        "signed_mean_relative_error": 0.07614034224794042,
+        "mean_absolute_relative_error": 0.3456025086659416,
+        "mean_absolute_error_counts": 3316864.895178925,
+        "open_points": 427,
+        "mean_sigma_Mb": 0.011385472356377088,
+        "nist_mare": 0.1455699211244713,
+        "no_foil_mare": 1.399588960093437,
+        "posthoc": {
+          "below_signed": -0.45141701902985076,
+          "above_signed": 0.32967614297656345,
+          "summed_signed": -0.23837087495062448
+        }
+      },
+      "anchor_window": {
+        "rows": 6,
+        "observed_I2_mean": 4031062.0,
+        "predicted_I2_mean": 4914521.5745361885,
+        "signed_mean_relative_error": 0.21916360076097596,
+        "mean_absolute_relative_error": 0.21916360076097596,
+        "mean_absolute_error_counts": 883459.574536188,
+        "open_points": 6,
+        "mean_sigma_Mb": 0.009980353972581504,
+        "nist_mare": 0.06492163330070992,
+        "no_foil_mare": 1.4651867880248188
+      }
+    },
+    "3918": {
+      "sample": "Nb2O3",
+      "doi": "https://doi.org/10.48505/nims.3918",
+      "input_sha256": "32bad7ab5f65000abdb3521249a3eb320b380e8fba23ab4561541c5cf81a2eb2",
+      "near_edge": {
+        "rows": 426,
+        "observed_I2_mean": 7645748.572769953,
+        "predicted_I2_mean": 5629216.769181048,
+        "signed_mean_relative_error": 0.07895936358789041,
+        "mean_absolute_relative_error": 0.3461381989677706,
+        "mean_absolute_error_counts": 3060849.288149599,
+        "open_points": 426,
+        "mean_sigma_Mb": 0.011385520522823047,
+        "nist_mare": 0.14762444165442418,
+        "no_foil_mare": 1.4059012616589364,
+        "posthoc": {
+          "below_signed": -0.4497839566767554,
+          "above_signed": 0.33183616242250746,
+          "summed_signed": -0.263745503059139
+        }
+      },
+      "anchor_window": {
+        "rows": 5,
+        "observed_I2_mean": 3350317.0,
+        "predicted_I2_mean": 4086069.096262005,
+        "signed_mean_relative_error": 0.21960670988017456,
+        "mean_absolute_relative_error": 0.21960670988017456,
+        "mean_absolute_error_counts": 735752.0962620054,
+        "open_points": 5,
+        "mean_sigma_Mb": 0.00998046720978293,
+        "nist_mare": 0.06531717443453418,
+        "no_foil_mare": 1.466102426083745
+      }
+    },
+    "3922": {
+      "sample": "NbO2",
+      "doi": "https://doi.org/10.48505/nims.3922",
+      "input_sha256": "c4c18b3799f349a3fe1f19554c811b0cc3c52a4adcbe7c1230cad84ec309a959",
+      "near_edge": {
+        "rows": 426,
+        "observed_I2_mean": 7593819.089201878,
+        "predicted_I2_mean": 5595135.662209998,
+        "signed_mean_relative_error": 0.0785047865894691,
+        "mean_absolute_relative_error": 0.34570841832645427,
+        "mean_absolute_error_counts": 3025961.7862293506,
+        "open_points": 426,
+        "mean_sigma_Mb": 0.01138527983309571,
+        "nist_mare": 0.1473367426442369,
+        "no_foil_mare": 1.404846417359884,
+        "posthoc": {
+          "below_signed": -0.4509810601581744,
+          "above_signed": 0.3314558383586417,
+          "summed_signed": -0.26319871510159254
+        }
+      },
+      "anchor_window": {
+        "rows": 5,
+        "observed_I2_mean": 3323917.0,
+        "predicted_I2_mean": 4053683.7936317497,
+        "signed_mean_relative_error": 0.2195506678044064,
+        "mean_absolute_relative_error": 0.2195506678044064,
+        "mean_absolute_error_counts": 729766.7936317495,
+        "open_points": 5,
+        "mean_sigma_Mb": 0.00998020448461352,
+        "nist_mare": 0.06524848743777359,
+        "no_foil_mare": 1.4659434225743524
+      }
+    },
+    "3919": {
+      "sample": "Nb2O5",
+      "doi": "https://doi.org/10.48505/nims.3919",
+      "input_sha256": "4c26f2fc785cb0c21c50f14932a3f2c211f7dd91da7aef47b85800c8e476b17a",
+      "near_edge": {
+        "rows": 427,
+        "observed_I2_mean": 7963722.175644028,
+        "predicted_I2_mean": 5929680.791966624,
+        "signed_mean_relative_error": 0.0787419307152755,
+        "mean_absolute_relative_error": 0.3457316291692524,
+        "mean_absolute_error_counts": 3155988.1880709454,
+        "open_points": 427,
+        "mean_sigma_Mb": 0.011385545723120106,
+        "nist_mare": 0.14845177060766584,
+        "no_foil_mare": 1.4054193924263285,
+        "posthoc": {
+          "below_signed": -0.45020601400099797,
+          "above_signed": 0.33107634249946766,
+          "summed_signed": -0.25541340328248097
+        }
+      },
+      "anchor_window": {
+        "rows": 5,
+        "observed_I2_mean": 3607373.0,
+        "predicted_I2_mean": 4397789.905499773,
+        "signed_mean_relative_error": 0.21911122613078385,
+        "mean_absolute_relative_error": 0.21911122613078385,
+        "mean_absolute_error_counts": 790416.9054997728,
+        "open_points": 5,
+        "mean_sigma_Mb": 0.009980195425734483,
+        "nist_mare": 0.06486395382123492,
+        "no_foil_mare": 1.46505326581408
+      }
+    }
+  }
+}

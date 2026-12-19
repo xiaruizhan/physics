@@ -1,0 +1,702 @@
+{
+  "scope": "Public development data. Nominal NIST transmission and conditional Nb reference counts.",
+  "sample_counts_validated": false,
+  "independent_blind_test": false,
+  "new_first_principles_prediction": false,
+  "nist_density": "https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html",
+  "records": {
+    "3903": {
+      "doi": "https://doi.org/10.48505/nims.3903",
+      "mdr": "e743a0e4-46eb-4373-a3e1-822f3df9d477",
+      "pid": "work-230228-BL5S1-0016",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 4600,
+      "dwell_s": 0.0235,
+      "offset_header": [
+        4409.5,
+        9250.0,
+        8122.5
+      ],
+      "sha256_data": "71fd453d9b9d6ea59de5ea93eab091f4f32f817fd5757e3cbf4a5e8ebdd7d2d8",
+      "sha256_metadata": "e41804d6018233694781bb87ca4263e8ecb9fc30846cd92cd6000b9c11e2ed86",
+      "sha256_record": "116a756de541c53797cb301969d11d155208cb652c3901378e7340566230e211",
+      "time": "2022-09-16 11:14:02.504",
+      "sample": "Fe",
+      "sample_um": 5.0,
+      "reference": null,
+      "reference_um": null,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.50 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3932": {
+      "doi": "https://doi.org/10.48505/nims.3932",
+      "mdr": "b22ed6f1-2cc3-4a23-ae74-76b3d20b08f1",
+      "pid": "work-230228-BL5S1-0045",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 4632,
+      "dwell_s": 0.0234,
+      "offset_header": [
+        4464.3,
+        9812.2,
+        11910.8
+      ],
+      "sha256_data": "0342d2b8fa33c339dfafe1311c9846b304f485bd4d4f739ae69f2bdbc0921186",
+      "sha256_metadata": "63fd2d7257eca56889cdd43ef14a01b965dd83a1272ddc4b296d566d02775639",
+      "sha256_record": "a2bbec8721cdc33dfd8b1232c23b5db51be4129950aa93bc02c101464840a2a8",
+      "time": "2022-09-16 10:00:34.649",
+      "sample": "Ti",
+      "sample_um": 3.0,
+      "reference": null,
+      "reference_um": null,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.104 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3899": {
+      "doi": "https://doi.org/10.48505/nims.3899",
+      "mdr": "badc8b57-7fdf-4023-9007-d6a29f7c8667",
+      "pid": "work-230228-BL5S1-0012",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 4446,
+      "dwell_s": 0.0244,
+      "offset_header": [
+        4389.0,
+        9482.9,
+        7842.7
+      ],
+      "sha256_data": "575a9dab17ab10f776438cb7bbf8120e1ff0538e8dc228a6ec224c5133e89342",
+      "sha256_metadata": "d52a47d3ad059ecdb265e1a61532f5df1ce5c3c9db7c64b1272660ce3deb23c8",
+      "sha256_record": "3e8eacb089e6a59ba7dda7ca0ceb4b8e9574a401cd2edaf4f8fa15ec8aeb6496",
+      "time": "2022-09-27 10:00:46.172",
+      "sample": "Cu",
+      "sample_um": 6.0,
+      "reference": null,
+      "reference_um": null,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.44 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3920": {
+      "doi": "https://doi.org/10.48505/nims.3920",
+      "mdr": "0a414f6b-35f1-48b8-ae59-5087d394ed4c",
+      "pid": "work-230228-BL5S1-0033",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 3820,
+      "dwell_s": 0.0283,
+      "offset_header": [
+        4457.6,
+        8633.0,
+        8062.8
+      ],
+      "sha256_data": "a22725726c2e5676730d2d061eb66d96e78f4892601d1a86dd16f150c40a77e7",
+      "sha256_metadata": "e586edefc83b7681bffc90418b8bd57e702a261e05290679a4f4caedfe4bca95",
+      "sha256_record": "3a99f192434aca5031cde7427cab305d8ce2599676afc6d817896da81beca65d",
+      "time": "2022-08-19 09:58:13.583",
+      "sample": "Nb",
+      "sample_um": 12.7,
+      "reference": null,
+      "reference_um": null,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.82 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3921": {
+      "doi": "https://doi.org/10.48505/nims.3921",
+      "mdr": "345c917f-a5ba-4672-9ccf-d60dd1d0ca19",
+      "pid": "work-230228-BL5S1-0034",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 3820,
+      "dwell_s": 0.0283,
+      "offset_header": [
+        4457.6,
+        8633.0,
+        8062.8
+      ],
+      "sha256_data": "35c0daaa77d0ea0746f0a6e9d34f0ef1e652a1cbf8ab77b8b5ce7b32beb1b378",
+      "sha256_metadata": "7bf45f28bf9549080d07d983b86c49008ece25e67b64d89085a829c981e59abc",
+      "sha256_record": "03708cee52376dbf88519be36268ad46a7377731be2fc25ecd7df1f4ef32d189",
+      "time": "2022-08-19 10:03:05.173",
+      "sample": "NbO",
+      "sample_um": null,
+      "reference": "Nb",
+      "reference_um": 12.7,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.83 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3918": {
+      "doi": "https://doi.org/10.48505/nims.3918",
+      "mdr": "a478a4be-0881-41fa-9ac7-fc2284d6625b",
+      "pid": "work-230228-BL5S1-0031",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 3820,
+      "dwell_s": 0.0283,
+      "offset_header": [
+        4457.6,
+        8633.0,
+        8062.8
+      ],
+      "sha256_data": "32bad7ab5f65000abdb3521249a3eb320b380e8fba23ab4561541c5cf81a2eb2",
+      "sha256_metadata": "0d6c1b9a4e7c24f388ef730fa563f085f94a5d16b4826aba01a00d4343d8ad03",
+      "sha256_record": "0726c162bf0b1f7328d5d803e16c5044d8dff9b27c1a91a887fdc6877310011a",
+      "time": "2022-08-19 10:07:06.314",
+      "sample": "Nb2O3",
+      "sample_um": null,
+      "reference": "Nb",
+      "reference_um": 12.7,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.80 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3922": {
+      "doi": "https://doi.org/10.48505/nims.3922",
+      "mdr": "312754cb-c267-4494-9166-9d4b4aab4713",
+      "pid": "work-230228-BL5S1-0035",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 3820,
+      "dwell_s": 0.0283,
+      "offset_header": [
+        4457.6,
+        8633.0,
+        8062.8
+      ],
+      "sha256_data": "c4c18b3799f349a3fe1f19554c811b0cc3c52a4adcbe7c1230cad84ec309a959",
+      "sha256_metadata": "0f3c837c130f63669bf1b9be8507eaff33f69c27646f507894bf75a36a8a60c7",
+      "sha256_record": "f3710e492bca00dbf02d0955c92845d086cfc869d4916a28be59b892973fefc2",
+      "time": "2022-08-19 10:11:14.416",
+      "sample": "NbO2",
+      "sample_um": null,
+      "reference": "Nb",
+      "reference_um": 12.7,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.84 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3919": {
+      "doi": "https://doi.org/10.48505/nims.3919",
+      "mdr": "bee99601-cce1-4c67-80fd-8d485cf61234",
+      "pid": "work-230228-BL5S1-0032",
+      "license": "CC-BY-NC-SA",
+      "beamline": "BL5S1",
+      "spacing_A": 3.13553,
+      "rows": 3820,
+      "dwell_s": 0.0283,
+      "offset_header": [
+        4457.6,
+        8633.0,
+        8062.8
+      ],
+      "sha256_data": "4c26f2fc785cb0c21c50f14932a3f2c211f7dd91da7aef47b85800c8e476b17a",
+      "sha256_metadata": "b650075d20f9c4122d080b133e5d1e403387a897d385f461ceee7ae9d508bc31",
+      "sha256_record": "0a9a1769858bd86a3507fb58a80dd5dcd52f7f865a0474b016dbc3add583ddbb",
+      "time": "2022-08-19 10:15:05.105",
+      "sample": "Nb2O5",
+      "sample_um": null,
+      "reference": "Nb",
+      "reference_um": 12.7,
+      "channel_unit": "count",
+      "offset_subtracted": true,
+      "temperature": {
+        "value": 25,
+        "unit": "℃"
+      },
+      "energy_calibration": {
+        "standard_sample": "Cu",
+        "calibration_position": "Cu pre-edge peak apex calibrated to 12.7183 deg (8980.81 eV)"
+      },
+      "angle_state": "Uncalibrated",
+      "electronics": "73c4d0a693f5b96684014e61888505a5d07cdd7b868abe6ff89c4eed1bf99fdf"
+    },
+    "3609": {
+      "doi": "https://doi.org/10.48505/nims.3609",
+      "mdr": "9f6042b2-05e3-4274-9132-360764e401b1",
+      "pid": "KEKPF-BL9A_29781",
+      "license": {
+        "name": "CC BY-NC-SA"
+      },
+      "beamline": "BL9A",
+      "spacing_A": 3.13551,
+      "rows": 726,
+      "dwell_s": 1.0,
+      "offset_header": [
+        7603.3,
+        9349.9
+      ],
+      "sha256_data": "99e7473857ae4d1a26dbd8dfa37d6d4087e86673567a62241dcffeff5af0c8e7",
+      "sha256_metadata": "85d669dd4720c97b2e1f6eeaa898c5532e2c144defae41f4850c94f0084b4bf7",
+      "sha256_record": "b783ddc590daa12e18784f85a6c33844d69d80e3c3c669f2af80d6ac2d33b9cf",
+      "time": "2022-03-18 19:03:29",
+      "sample": "Cu",
+      "sample_um": null,
+      "label": "Cu foil from Dr. Edmund Welter",
+      "channel_unit": null,
+      "offset_subtracted": null,
+      "energy_calibration": null,
+      "original": "https://pfxafs.kek.jp/xafsdata/view.php?id=149"
+    },
+    "3610": {
+      "doi": "https://doi.org/10.48505/nims.3610",
+      "mdr": "40f58f6d-0dd0-461c-b07b-bb900c3b9e2f",
+      "pid": "KEKPF-BL9A_29783",
+      "license": {
+        "name": "CC BY-NC-SA"
+      },
+      "beamline": "BL9A",
+      "spacing_A": 3.13551,
+      "rows": 726,
+      "dwell_s": 1.0,
+      "offset_header": [
+        7603.3,
+        9349.9
+      ],
+      "sha256_data": "b1125e77d73e637cb38af1397bcc7daae168dca1ef24427f841247ea43c93d0e",
+      "sha256_metadata": "968362350fd97b98224e098a720271f3f8b4ce7a26e8fb56e2f434377ffae0e5",
+      "sha256_record": "795ad4441f30bc58554187d3f431819b5288245aed2add152714bf5b39b4c6ff",
+      "time": "2022-03-18 19:48:36",
+      "sample": "Cu",
+      "sample_um": 6.0,
+      "label": "Cu foil at PF, 6 um",
+      "channel_unit": null,
+      "offset_subtracted": null,
+      "energy_calibration": null,
+      "original": "https://pfxafs.kek.jp/xafsdata/view.php?id=150"
+    },
+    "3616": {
+      "doi": "https://doi.org/10.48505/nims.3616",
+      "mdr": "4890c804-8d02-43a4-ba13-3bdbeebc104a",
+      "pid": "KEKPF-BL9C_103039",
+      "license": {
+        "name": "CC BY-NC-SA"
+      },
+      "beamline": "BL9C",
+      "spacing_A": 3.13551,
+      "rows": 726,
+      "dwell_s": 1.0,
+      "offset_header": [
+        494.6,
+        548.6
+      ],
+      "sha256_data": "6f245b4c0f78f795b66e92f8500cc7abc15eb9f8d33247edc6bb4167a5bcad60",
+      "sha256_metadata": "90004ea04023b8a82bbaaf31f4582524083ff5fc2b7b884e8ad795fa16833f69",
+      "sha256_record": "5b7044400b5025637a508bb60fcd3d92b5756774858da679e0faf4b21759a436",
+      "time": "2022-03-16 20:45:34",
+      "sample": "Cu",
+      "sample_um": null,
+      "label": "Cu foil from Dr. Edmund Welter",
+      "channel_unit": null,
+      "offset_subtracted": null,
+      "energy_calibration": null,
+      "original": "https://pfxafs.kek.jp/xafsdata/view.php?id=146"
+    },
+    "3617": {
+      "doi": "https://doi.org/10.48505/nims.3617",
+      "mdr": "af3d80a9-4673-4639-9174-090ad8bd1b19",
+      "pid": "KEKPF-BL9C_103040",
+      "license": {
+        "name": "CC BY-NC-SA"
+      },
+      "beamline": "BL9C",
+      "spacing_A": 3.13551,
+      "rows": 726,
+      "dwell_s": 1.0,
+      "offset_header": [
+        494.6,
+        548.6
+      ],
+      "sha256_data": "e491d69a7a56d05d21bf4ecfc3cbec5f86b736e2f54de838669934413aaf3eac",
+      "sha256_metadata": "d8aa09de03278d4fc8e44092b315ae411b1caa1f1309edf2fde1afd0dde3a47d",
+      "sha256_record": "0550c93581bcbe5650d3a9c1df77d9de143d9e9b6092912be374a525a0e895a0",
+      "time": "2022-03-16 21:19:54",
+      "sample": "Cu",
+      "sample_um": 6.0,
+      "label": "Cu foil at PF, 6 um",
+      "channel_unit": null,
+      "offset_subtracted": null,
+      "energy_calibration": null,
+      "original": "https://pfxafs.kek.jp/xafsdata/view.php?id=147"
+    }
+  },
+  "windows_eV": {
+    "anchor_half_width": 1.0,
+    "jump": [
+      [
+        -90,
+        -40
+      ],
+      [
+        40,
+        90
+      ]
+    ],
+    "Nb_K": 18985.6,
+    "Nb_bands": [
+      [
+        -200,
+        -50
+      ],
+      [
+        -50,
+        100
+      ],
+      [
+        100,
+        900
+      ]
+    ],
+    "PF_Cu_K": 8979.0
+  },
+  "main_arm": {
+    "3903": {
+      "atomic_number": 26,
+      "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z26.html",
+      "density_g_cm3": 7.874,
+      "anchor_eV": 8000.0,
+      "mass_attenuation_cm2_g": 305.6,
+      "rows": 5,
+      "nominal_T": 0.3002477835692995,
+      "observed_mean_I1_over_I0": 0.12318219089436958,
+      "observed_I0_mean": 37367591.0,
+      "observed_I1_mean": 4603022.0,
+      "maximum_I1_over_I0": 0.20412240297663262,
+      "log_jump": 1.4141340870860506,
+      "predicted_I1": null,
+      "reason": "No measured blank I1/I0 response on the main arm."
+    },
+    "3932": {
+      "atomic_number": 22,
+      "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z22.html",
+      "density_g_cm3": 4.54,
+      "anchor_eV": 6000.0,
+      "mass_attenuation_cm2_g": 432.3,
+      "rows": 5,
+      "nominal_T": 0.5549969837140113,
+      "observed_mean_I1_over_I0": 0.9725403681298801,
+      "observed_I0_mean": 10091036.0,
+      "observed_I1_mean": 9813944.0,
+      "maximum_I1_over_I0": 1.0278706958684438,
+      "log_jump": 0.762782976706998,
+      "predicted_I1": null,
+      "reason": "No measured blank I1/I0 response on the main arm."
+    },
+    "3899": {
+      "atomic_number": 29,
+      "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z29.html",
+      "density_g_cm3": 8.96,
+      "anchor_eV": 10000.0,
+      "mass_attenuation_cm2_g": 215.9,
+      "rows": 6,
+      "nominal_T": 0.313273583978518,
+      "observed_mean_I1_over_I0": 0.23008822568133638,
+      "observed_I0_mean": 22065144.333333332,
+      "observed_I1_mean": 5076932.0,
+      "maximum_I1_over_I0": 0.4757653974762513,
+      "log_jump": 1.3966761240124086,
+      "predicted_I1": null,
+      "reason": "No measured blank I1/I0 response on the main arm."
+    },
+    "3920": {
+      "atomic_number": 41,
+      "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z41.html",
+      "density_g_cm3": 8.57,
+      "anchor_eV": 20000.0,
+      "mass_attenuation_cm2_g": 77.12,
+      "rows": 5,
+      "nominal_T": 0.43198415571339194,
+      "observed_mean_I1_over_I0": 1.4281643444349132,
+      "observed_I0_mean": 13585962.0,
+      "observed_I1_mean": 19402987.0,
+      "maximum_I1_over_I0": 2.802827766286282,
+      "log_jump": 0.8924000750098453,
+      "predicted_I1": null,
+      "reason": "No measured blank I1/I0 response on the main arm."
+    }
+  },
+  "nb_control": {
+    "candidate": "3920",
+    "verified_empty": false,
+    "detector_response_verified": false,
+    "geometry_verified": false,
+    "log_jump": -0.005916659905152,
+    "assumption": "No reference foil in 3920, stable I2/I1 response, normal incidence.",
+    "interpolation": "Log-log interpolation of NIST total mass attenuation on each side of K."
+  },
+  "nb_reference": {
+    "3921": {
+      "anchor_window": {
+        "rows": 6,
+        "observed_I2_mean": 4031062.0,
+        "predicted_I2_mean": 4292762.245305547,
+        "signed_mean_relative_error": 0.06492163330070992,
+        "mean_absolute_relative_error": 0.06492163330070992,
+        "mean_absolute_error_counts": 261700.24530554703,
+        "observed_mean_double_ratio": 0.40564882496641935,
+        "nominal_T_mean": 0.43198415571339194,
+        "no_foil_mean_absolute_relative_error": 1.4651867880248188
+      },
+      "pre_edge": {
+        "rows": 432,
+        "observed_I2_mean": 23695911.074074075,
+        "predicted_I2_mean": 24066539.925112274,
+        "signed_mean_relative_error": 0.015685478596033413,
+        "mean_absolute_relative_error": 0.015685478596033413,
+        "mean_absolute_error_counts": 370628.85103819973,
+        "observed_mean_double_ratio": 0.8422312697939618,
+        "nominal_T_mean": 0.855440192845132,
+        "no_foil_mean_absolute_relative_error": 0.1873240433909854
+      },
+      "near_edge": {
+        "rows": 427,
+        "observed_I2_mean": 8341944.962529274,
+        "predicted_I2_mean": 9253483.831001919,
+        "signed_mean_relative_error": 0.14215950247315592,
+        "mean_absolute_relative_error": 0.1455699211244713,
+        "mean_absolute_error_counts": 930177.110844897,
+        "observed_mean_double_ratio": 0.4835539515768132,
+        "nominal_T_mean": 0.5455041340945109,
+        "no_foil_mean_absolute_relative_error": 1.399588960093437
+      },
+      "post_edge": {
+        "rows": 2165,
+        "observed_I2_mean": 3773942.9815242495,
+        "predicted_I2_mean": 4108847.0251050214,
+        "signed_mean_relative_error": 0.0893584332268768,
+        "mean_absolute_relative_error": 0.0893584332268768,
+        "mean_absolute_error_counts": 334904.043580772,
+        "observed_mean_double_ratio": 0.3746810835711464,
+        "nominal_T_mean": 0.40791915777352605,
+        "no_foil_mean_absolute_relative_error": 1.6733395477578314
+      },
+      "log_jump": 0.8970300516379411
+    },
+    "3918": {
+      "anchor_window": {
+        "rows": 5,
+        "observed_I2_mean": 3350317.0,
+        "predicted_I2_mean": 3569150.2485883413,
+        "signed_mean_relative_error": 0.06531717443453418,
+        "mean_absolute_relative_error": 0.06531717443453418,
+        "mean_absolute_error_counts": 218833.24858834175,
+        "observed_mean_double_ratio": 0.4054981958900905,
+        "nominal_T_mean": 0.431984155713392,
+        "no_foil_mean_absolute_relative_error": 1.466102426083745
+      },
+      "pre_edge": {
+        "rows": 433,
+        "observed_I2_mean": 23101237.0,
+        "predicted_I2_mean": 23456782.36453768,
+        "signed_mean_relative_error": 0.015438982799350234,
+        "mean_absolute_relative_error": 0.015438982799350234,
+        "mean_absolute_error_counts": 355545.36453767476,
+        "observed_mean_double_ratio": 0.8424361029669047,
+        "nominal_T_mean": 0.8554403471482951,
+        "no_foil_mean_absolute_relative_error": 0.18703558202178394
+      },
+      "near_edge": {
+        "rows": 426,
+        "observed_I2_mean": 7645748.572769953,
+        "predicted_I2_mean": 8481573.621934012,
+        "signed_mean_relative_error": 0.1441423492370768,
+        "mean_absolute_relative_error": 0.14762444165442418,
+        "mean_absolute_error_counts": 854354.8707758477,
+        "observed_mean_double_ratio": 0.4821256946658945,
+        "nominal_T_mean": 0.5447651478005937,
+        "no_foil_mean_absolute_relative_error": 1.4059012616589364
+      },
+      "post_edge": {
+        "rows": 2166,
+        "observed_I2_mean": 3051861.1966759004,
+        "predicted_I2_mean": 3325620.1240631063,
+        "signed_mean_relative_error": 0.09050155831036887,
+        "mean_absolute_relative_error": 0.09050155831036887,
+        "mean_absolute_error_counts": 273758.9273872057,
+        "observed_mean_double_ratio": 0.37429238957184685,
+        "nominal_T_mean": 0.40791608304257176,
+        "no_foil_mean_absolute_relative_error": 1.6761916632057974
+      },
+      "log_jump": 0.8985578008750793
+    },
+    "3922": {
+      "anchor_window": {
+        "rows": 5,
+        "observed_I2_mean": 3323917.0,
+        "predicted_I2_mean": 3540796.3864057744,
+        "signed_mean_relative_error": 0.06524848743777359,
+        "mean_absolute_relative_error": 0.06524848743777359,
+        "mean_absolute_error_counts": 216879.3864057741,
+        "observed_mean_double_ratio": 0.40552437165968014,
+        "nominal_T_mean": 0.431984155713392,
+        "no_foil_mean_absolute_relative_error": 1.4659434225743524
+      },
+      "pre_edge": {
+        "rows": 433,
+        "observed_I2_mean": 23045324.990762126,
+        "predicted_I2_mean": 23395793.104143392,
+        "signed_mean_relative_error": 0.015260335724458235,
+        "mean_absolute_relative_error": 0.015260335724458235,
+        "mean_absolute_error_counts": 350468.11338126863,
+        "observed_mean_double_ratio": 0.8425876101235612,
+        "nominal_T_mean": 0.85544365008522,
+        "no_foil_mean_absolute_relative_error": 0.18682216479978106
+      },
+      "near_edge": {
+        "rows": 426,
+        "observed_I2_mean": 7593819.089201878,
+        "predicted_I2_mean": 8436454.153916772,
+        "signed_mean_relative_error": 0.1437431066211066,
+        "mean_absolute_relative_error": 0.1473367426442369,
+        "mean_absolute_error_counts": 863537.3017997546,
+        "observed_mean_double_ratio": 0.48226349952228686,
+        "nominal_T_mean": 0.5447709076182664,
+        "no_foil_mean_absolute_relative_error": 1.404846417359884
+      },
+      "post_edge": {
+        "rows": 2165,
+        "observed_I2_mean": 3044879.6697459584,
+        "predicted_I2_mean": 3317515.8683466827,
+        "signed_mean_relative_error": 0.09034946951636358,
+        "mean_absolute_relative_error": 0.09034946951636358,
+        "mean_absolute_error_counts": 272636.1986007244,
+        "observed_mean_double_ratio": 0.3743432400220047,
+        "nominal_T_mean": 0.40791505096380654,
+        "no_foil_mean_absolute_relative_error": 1.6758215473951317
+      },
+      "log_jump": 0.8983370576423965
+    },
+    "3919": {
+      "anchor_window": {
+        "rows": 5,
+        "observed_I2_mean": 3607373.0,
+        "predicted_I2_mean": 3841362.083672818,
+        "signed_mean_relative_error": 0.06486395382123492,
+        "mean_absolute_relative_error": 0.06486395382123492,
+        "mean_absolute_error_counts": 233989.08367281817,
+        "observed_mean_double_ratio": 0.40567075881211434,
+        "nominal_T_mean": 0.431984155713392,
+        "no_foil_mean_absolute_relative_error": 1.46505326581408
+      },
+      "pre_edge": {
+        "rows": 432,
+        "observed_I2_mean": 23643761.305555556,
+        "predicted_I2_mean": 24000632.866712287,
+        "signed_mean_relative_error": 0.015143328182180537,
+        "mean_absolute_relative_error": 0.015143328182180537,
+        "mean_absolute_error_counts": 356871.56115673453,
+        "observed_mean_double_ratio": 0.8426820506536601,
+        "nominal_T_mean": 0.8554410167597539,
+        "no_foil_mean_absolute_relative_error": 0.1866890748384451
+      },
+      "near_edge": {
+        "rows": 427,
+        "observed_I2_mean": 7963722.175644028,
+        "predicted_I2_mean": 8867896.948846415,
+        "signed_mean_relative_error": 0.14569143908622356,
+        "mean_absolute_relative_error": 0.14845177060766584,
+        "mean_absolute_error_counts": 922383.8763323659,
+        "observed_mean_double_ratio": 0.4821694006533693,
+        "nominal_T_mean": 0.5455019966247049,
+        "no_foil_mean_absolute_relative_error": 1.4054193924263285
+      },
+      "post_edge": {
+        "rows": 2165,
+        "observed_I2_mean": 3316334.556581986,
+        "predicted_I2_mean": 3610764.7923479956,
+        "signed_mean_relative_error": 0.08958616189503252,
+        "mean_absolute_relative_error": 0.08958616189503252,
+        "mean_absolute_error_counts": 294430.2357660099,
+        "observed_mean_double_ratio": 0.3746021556825959,
+        "nominal_T_mean": 0.4079152473673402,
+        "no_foil_mean_absolute_relative_error": 1.6739323907333417
+      },
+      "log_jump": 0.8981416361628152
+    }
+  },
+  "pf_copper": {
+    "log_jump": {
+      "3609": 1.7062186717679642,
+      "3610": 0.4337868584998509,
+      "3616": 1.707471529679534,
+      "3617": 1.3419093687597077
+    },
+    "PF6_jump_BL9C_over_BL9A": 3.093476306314081,
+    "proof_of_identity": false,
+    "offset_treatment": "Values as stored. State unknown."
+  }
+}

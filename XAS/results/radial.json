@@ -1,0 +1,113 @@
+{
+  "schema": "xas-projected-radial/1",
+  "abi": "xas_radial_v1",
+  "problem": {
+    "charge": 1.0,
+    "radius_a0": 60.0,
+    "interior_points": [
+      199,
+      399,
+      799
+    ],
+    "omega_Eh": {
+      "start": 0.3,
+      "end": 0.9,
+      "count": 241,
+      "eta": 0.003
+    }
+  },
+  "response_units": "a0^2/Eh",
+  "scope": "finite Dirichlet box, unsoftened Coulomb potential, positive-energy pseudostates",
+  "reference": "two dense NumPy eigh calls and all p poles",
+  "candidate": "lowest s and p by bisection and inverse iteration, projected Schur recursion",
+  "pole_eta_Eh": 1e-06,
+  "eligible_for_material_ranking": false,
+  "rows": [
+    {
+      "n": 199,
+      "ground_energy_Eh": -0.48922945434505527,
+      "p2_energy_Eh": -0.12523761572778916,
+      "strength": 0.428759916523865,
+      "trk": 0.985942095073716,
+      "min_minus_imag_G": 0.12503104048092437,
+      "pole_energy_max_abs_Eh": 4.718447854656915e-15,
+      "strength_abs": 1.6042722705833512e-14,
+      "trk_abs": 1.1213252548714081e-14,
+      "response_peak_normalized_max": 6.692674214931349e-13,
+      "response_relative_l2": 5.036786495919614e-13,
+      "eigen_residual_Eh": 1.3218803494328998e-15,
+      "eigenvector_norm_error": 1.5543122344752192e-15,
+      "trk_identity_error": 1.3322676295501878e-15,
+      "narrow_pole_strength_error": 2.292332990094792e-11
+    },
+    {
+      "n": 399,
+      "ground_energy_Eh": -0.4972187025704106,
+      "p2_energy_Eh": -0.12505879550770316,
+      "strength": 0.41935864757692404,
+      "trk": 0.9963121176227685,
+      "min_minus_imag_G": 0.13001195034768226,
+      "pole_energy_max_abs_Eh": 1.4988010832439613e-14,
+      "strength_abs": 1.2045919817182948e-14,
+      "trk_abs": 4.3076653355456074e-14,
+      "response_peak_normalized_max": 6.625894228991874e-12,
+      "response_relative_l2": 4.310776972496898e-12,
+      "eigen_residual_Eh": 6.2951281210101196e-15,
+      "eigenvector_norm_error": 1.3322676295501878e-15,
+      "trk_identity_error": 2.6645352591003757e-15,
+      "narrow_pole_strength_error": 2.3096136114730825e-11
+    },
+    {
+      "n": 799,
+      "ground_energy_Eh": -0.4992988456140366,
+      "p2_energy_Eh": -0.12501466103181158,
+      "strength": 0.4169885299268779,
+      "trk": 0.9990664366294869,
+      "min_minus_imag_G": 0.13044534744664996,
+      "pole_energy_max_abs_Eh": 1.1046719095020308e-14,
+      "strength_abs": 2.8993474288085963e-13,
+      "trk_abs": 2.942091015256665e-14,
+      "response_peak_normalized_max": 3.933390444609796e-12,
+      "response_relative_l2": 3.165012313641832e-12,
+      "eigen_residual_Eh": 1.7945991488634958e-13,
+      "eigenvector_norm_error": 1.7763568394002505e-15,
+      "trk_identity_error": 6.661338147750939e-16,
+      "narrow_pole_strength_error": 2.350586392196874e-11
+    }
+  ],
+  "metrics": {
+    "pole_energy_max_abs_Eh": 1.4988010832439613e-14,
+    "strength_abs": 2.8993474288085963e-13,
+    "trk_abs": 4.3076653355456074e-14,
+    "response_peak_normalized_max": 6.625894228991874e-12,
+    "response_relative_l2": 4.310776972496898e-12,
+    "eigen_residual_Eh": 1.7945991488634958e-13,
+    "eigenvector_norm_error": 1.7763568394002505e-15,
+    "trk_identity_error": 2.6645352591003757e-15,
+    "narrow_pole_strength_error": 2.350586392196874e-11
+  },
+  "limits": {
+    "pole_energy_max_abs_Eh": 1e-10,
+    "strength_abs": 1e-10,
+    "trk_abs": 1e-10,
+    "response_peak_normalized_max": 1e-09,
+    "response_relative_l2": 1e-09,
+    "eigen_residual_Eh": 1e-10,
+    "eigenvector_norm_error": 1e-12,
+    "trk_identity_error": 1e-10,
+    "narrow_pole_strength_error": 1e-09
+  },
+  "checks": {
+    "pole_energy_max_abs_Eh": true,
+    "strength_abs": true,
+    "trk_abs": true,
+    "response_peak_normalized_max": true,
+    "response_relative_l2": true,
+    "eigen_residual_Eh": true,
+    "eigenvector_norm_error": true,
+    "trk_identity_error": true,
+    "narrow_pole_strength_error": true,
+    "positive_loss": true
+  },
+  "passed": true
+}

@@ -1,0 +1,950 @@
+{
+  "schema": "xas-reference-arm/1",
+  "kind": "retrospective-transfer",
+  "source": "https://github.com/NSLS2/bmm-standards/tree/7f5728eb2b59d98305e41a908d0791b0baeab869/Data/Fe",
+  "target": "Ir",
+  "input": "It",
+  "sample_prediction": false,
+  "calibration": {
+    "file": "Fe-Wustite.xdi",
+    "uid": "ba5b3a2f-e3db-4bac-b267-aafd91d0e1f6",
+    "at": "2023-05-05T16:37:45",
+    "sha256": "0cbbe430c28e3a8aa629718a0a80566426ca6c89f89bc97bec8d784ba9f6dee7",
+    "fingerprint": "eb8e894043c3851f7294d8f96f801bd770957044ed89884fd026a7f2361d5c73",
+    "mode": "ln(I0/It)"
+  },
+  "settings": [
+    "NSLS-II",
+    "BMM (06BM) -- Beamline for Materials Measurement (NIST)",
+    "Si(111)",
+    "25 cm N2",
+    "25 cm N2"
+  ],
+  "records": 38,
+  "skipped": [
+    {
+      "file": "Fe-K-Bustamite.xdi",
+      "reason": "missing Fe K foil identity"
+    },
+    {
+      "file": "Fe-K-Carpholite.xdi",
+      "reason": "missing Fe K foil identity"
+    },
+    {
+      "file": "Fe-K-Jacobsite.xdi",
+      "reason": "missing Fe K foil identity"
+    },
+    {
+      "file": "Fe-K-Wolframite.xdi",
+      "reason": "missing Fe K foil identity"
+    }
+  ],
+  "rows": [
+    {
+      "file": "Fe-Hematite.xdi",
+      "uid": "130682c6-150e-4d2a-af8b-67bdc718fbff",
+      "at": "2023-05-05T16:46:36",
+      "sha256": "8ab8bb3aece514e50fd880db6c77a05bf835fe3833c3a82997155680452943a5",
+      "fingerprint": "481a075165ac0e2cabb654c6d6f367a71a776925fc200789b2f3a08eac3db9bd",
+      "mode": "ln(I0/It)",
+      "n": 162,
+      "observed_axis": {
+        "mae_nA": 0.0060816999228283574,
+        "relative_l1": 0.0029098852757154427,
+        "log_mae": 0.031188627527816582
+      },
+      "pre_ratio": 1.0003577765275464,
+      "post_ratio": 1.040604525449158,
+      "requested_axis": {
+        "mae_nA": 0.006097116652143639,
+        "relative_l1": 0.0029172616530776076,
+        "log_mae": 0.03118570820547064
+      },
+      "flat": {
+        "mae_nA": 1.8076098268542502,
+        "relative_l1": 0.8648794393254996,
+        "log_mae": 1.5182143265733588
+      }
+    },
+    {
+      "file": "Fe-Goethite.xdi",
+      "uid": "d1d36b6e-e2c4-453a-b150-3f4e26ce3441",
+      "at": "2023-05-05T16:55:27",
+      "sha256": "c94cfc4c1b082be949bc7bf69f6e0665221be2d0d00d0796d9850e5db0370d86",
+      "fingerprint": "2cc81ba7e3c8e27405ed740532dd66189a09b37181f8ab40069a6f62fd1f7c16",
+      "mode": "ln(I0/It)",
+      "n": 162,
+      "observed_axis": {
+        "mae_nA": 0.010364057807763121,
+        "relative_l1": 0.004093567718993735,
+        "log_mae": 0.03305694394843693
+      },
+      "pre_ratio": 1.0004605698864237,
+      "post_ratio": 1.045184064632073,
+      "requested_axis": {
+        "mae_nA": 0.010447420341571112,
+        "relative_l1": 0.004126494028717163,
+        "log_mae": 0.0330664155066998
+      },
+      "flat": {
+        "mae_nA": 2.489110507137179,
+        "relative_l1": 0.9831421833051365,
+        "log_mae": 1.5201080167685515
+      }
+    },
+    {
+      "file": "Fe-Lepidocrocite.xdi",
+      "uid": "a42ce525-1b10-4fb5-9dc1-11dc8e8f5189",
+      "at": "2023-05-05T17:04:08",
+      "sha256": "cf8494953545581e03789f0d2ccebff51558d90e5a7b3387e9879a46a7100e9b",
+      "fingerprint": "c2c6f11c6dfc7a4b97a935b05d27255de15082d441aebc7cef94ce94bdab5603",
+      "mode": "ln(I0/It)",
+      "n": 162,
+      "observed_axis": {
+        "mae_nA": 0.009315746553818357,
+        "relative_l1": 0.003997088307043775,
+        "log_mae": 0.03232113906943619
+      },
+      "pre_ratio": 1.0006929416578256,
+      "post_ratio": 1.044604102100672,
+      "requested_axis": {
+        "mae_nA": 0.009465436231111008,
+        "relative_l1": 0.0040613153505056196,
+        "log_mae": 0.032368447128067794
+      },
+      "flat": {
+        "mae_nA": 2.183471582493091,
+        "relative_l1": 0.9368576829270056,
+        "log_mae": 1.5193137214356336
+      }
+    },
+    {
+      "file": "Fe-IronPhosphate.xdi",
+      "uid": "43bba369-1f24-4edf-9205-895accda971d",
+      "at": "2023-05-05T17:12:59",
+      "sha256": "1cea20f3e78fb2cd0998a3bb21001712479d6de29031cf4f227f7dda7a4ff493",
+      "fingerprint": "81582152330fee0ec3d3e6ce75ff698dd56ac6f6eb66aa851a06da603fcb83d5",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.013500890879263846,
+        "relative_l1": 0.003664719526409071,
+        "log_mae": 0.030628929651318443
+      },
+      "pre_ratio": 1.0000600342400041,
+      "post_ratio": 1.041270087187577,
+      "requested_axis": {
+        "mae_nA": 0.01367748527428957,
+        "relative_l1": 0.0037126548021988457,
+        "log_mae": 0.030698379019254297
+      },
+      "flat": {
+        "mae_nA": 3.302224337700204,
+        "relative_l1": 0.8963649968862694,
+        "log_mae": 1.520069601282902
+      }
+    },
+    {
+      "file": "Fe-Ferrihydrite.xdi",
+      "uid": "4a6fd2b6-d1e0-421e-a7af-70e405e3d10c",
+      "at": "2023-05-05T17:21:47",
+      "sha256": "f47834ac25a4f79c0a6e7153d6b653f840c22d52dc5984eca8803f50b5b8ad58",
+      "fingerprint": "1eaf96062887a9ded09c5afd8e2d9927e8ded61faf0caa377e487e8a50e7a7f0",
+      "mode": "ln(I0/It)",
+      "n": 162,
+      "observed_axis": {
+        "mae_nA": 0.008366246631223252,
+        "relative_l1": 0.003966187999059757,
+        "log_mae": 0.031200154471007182
+      },
+      "pre_ratio": 1.0005106229435403,
+      "post_ratio": 1.043986231697719,
+      "requested_axis": {
+        "mae_nA": 0.008485682158157776,
+        "relative_l1": 0.004022808820136344,
+        "log_mae": 0.03122769340080153
+      },
+      "flat": {
+        "mae_nA": 1.9527308510772006,
+        "relative_l1": 0.9257314550149398,
+        "log_mae": 1.5181761488373702
+      }
+    },
+    {
+      "file": "Fe-Magnetite.xdi",
+      "uid": "27664e0f-6faa-46b6-91c9-850807772a93",
+      "at": "2023-05-05T17:30:42",
+      "sha256": "a0c13b8b17d6f0f4aa2d156202c4d19c8ddd99c63e41469a99a31fae1b166ce4",
+      "fingerprint": "93ee40a2f9f77d945567b278ef606058a41e252bb0219fe07d10262b07a3beb0",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.003809662056936352,
+        "relative_l1": 0.0030023170822098127,
+        "log_mae": 0.03257222728702691
+      },
+      "pre_ratio": 1.000477651890538,
+      "post_ratio": 1.0462403335572188,
+      "requested_axis": {
+        "mae_nA": 0.0038986649897971406,
+        "relative_l1": 0.003072458481027116,
+        "log_mae": 0.03263571544085325
+      },
+      "flat": {
+        "mae_nA": 0.9620748212420368,
+        "relative_l1": 0.7581915736908568,
+        "log_mae": 1.5218379407439486
+      }
+    },
+    {
+      "file": "Fe-Ilmenite.xdi",
+      "uid": "2a0cec3e-a24d-4c20-99a1-97dcad027227",
+      "at": "2023-05-05T17:39:21",
+      "sha256": "6aed06c24b4aa977789cfaa85b70e8b77f4920e21212cf9867f706dd0aeba26c",
+      "fingerprint": "b30876d45cb13769165222dacd37b86c701ea82de7d8cf297b38733a0399edd5",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.0038418793503164727,
+        "relative_l1": 0.0042244769219731216,
+        "log_mae": 0.03187516045752771
+      },
+      "pre_ratio": 1.001144280887643,
+      "post_ratio": 1.0446539029902775,
+      "requested_axis": {
+        "mae_nA": 0.003939577760070966,
+        "relative_l1": 0.004331904730003411,
+        "log_mae": 0.03197498690041372
+      },
+      "flat": {
+        "mae_nA": 0.7517878093460271,
+        "relative_l1": 0.8266553843085693,
+        "log_mae": 1.520287195030757
+      }
+    },
+    {
+      "file": "Fe-NiFerrite.xdi",
+      "uid": "2f81a31a-4a77-4168-9e74-123fd3d817ea",
+      "at": "2023-05-05T17:48:11",
+      "sha256": "98efbe19c6bb44bd774b1027e01ff606ef5b5e01b940b910c04bd24ac843dd25",
+      "fingerprint": "0964676467894e0dee39f4edb498b48d2d05ef1103a3dc4e9f36622309fea9e7",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.005875012806795922,
+        "relative_l1": 0.0071161921718373555,
+        "log_mae": 0.024865896934572675
+      },
+      "pre_ratio": 1.0075989615734895,
+      "post_ratio": 1.0296240019678258,
+      "requested_axis": {
+        "mae_nA": 0.005900372458500268,
+        "relative_l1": 0.0071469094078458004,
+        "log_mae": 0.024894146748695754
+      },
+      "flat": {
+        "mae_nA": 0.5612240371458654,
+        "relative_l1": 0.6797905351226744,
+        "log_mae": 1.5109349443522875
+      }
+    },
+    {
+      "file": "Fe-ZnFerrite.xdi",
+      "uid": "80fc001b-9195-4483-97c3-cb5da880062f",
+      "at": "2023-05-05T17:57:09",
+      "sha256": "4116d901ab3d7f738c5903e6d4c42728d63723fa28a8432c029d7959003327bb",
+      "fingerprint": "b4d71eda0e1484e34988c9b53bc3ac046056069430df7da73f456264003e4b43",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.0029981931956370167,
+        "relative_l1": 0.002596819150195851,
+        "log_mae": 0.021708331194521646
+      },
+      "pre_ratio": 1.000428280357434,
+      "post_ratio": 1.0258326318399922,
+      "requested_axis": {
+        "mae_nA": 0.0030856633440556796,
+        "relative_l1": 0.002672579497065625,
+        "log_mae": 0.021766222633397024
+      },
+      "flat": {
+        "mae_nA": 0.8040812884348447,
+        "relative_l1": 0.6964373380475624,
+        "log_mae": 1.510203861817135
+      }
+    },
+    {
+      "file": "Fe-Fayalite.xdi",
+      "uid": "8827c70c-3070-4774-8ee3-07582819dfd9",
+      "at": "2023-05-05T18:05:59",
+      "sha256": "e3c9bc0ea69fd6dc1dd2712f1df96d83abcaa751e2ea0f4ae2e9949769af42d6",
+      "fingerprint": "99c47bf9b09d45dededea794c9ae4f4b669d8d9b2bee9bb6f3b015023d0f6204",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.00426064135228235,
+        "relative_l1": 0.003212569805387591,
+        "log_mae": 0.028333682288296642
+      },
+      "pre_ratio": 1.0004221003753013,
+      "post_ratio": 1.039951541207981,
+      "requested_axis": {
+        "mae_nA": 0.004348880714805159,
+        "relative_l1": 0.0032791032420814753,
+        "log_mae": 0.028414243499699173
+      },
+      "flat": {
+        "mae_nA": 0.8876631238325859,
+        "relative_l1": 0.6693076260579871,
+        "log_mae": 1.5154418622914865
+      }
+    },
+    {
+      "file": "Fe-Aegerine.xdi",
+      "uid": "ef611f40-a351-4c09-8037-43cde6b3e65a",
+      "at": "2023-05-05T18:14:53",
+      "sha256": "3a7b7e99d018e9ae0edde0453d2314c136c2ed11ba7dd4bf3a277a054e8b597e",
+      "fingerprint": "883421d7119e3bba93e5448f2491efe4dd5b5eeaa526261f3cfee7b9b65eb852",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.0015586822401507544,
+        "relative_l1": 0.003440339963409266,
+        "log_mae": 0.02194682529872854
+      },
+      "pre_ratio": 1.000614100801235,
+      "post_ratio": 1.0258914838505093,
+      "requested_axis": {
+        "mae_nA": 0.0016070425482945109,
+        "relative_l1": 0.003547081348191876,
+        "log_mae": 0.02206196798000855
+      },
+      "flat": {
+        "mae_nA": 0.3393570778773252,
+        "relative_l1": 0.7490325396754586,
+        "log_mae": 1.5100252116430586
+      }
+    },
+    {
+      "file": "Fe-Staurolite.xdi",
+      "uid": "a1a016e6-d5ef-4944-9a33-8460f1c36667",
+      "at": "2023-05-05T18:23:37",
+      "sha256": "a7d26cf32dd2329896da242b34d09fdfec1e9c4ff3b7c3e2fe52094d202e159a",
+      "fingerprint": "d3ab4a8da367156b88fdeeec4996ccdb55d7dc481e4d6aa0057edfe6cfbddc9d",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.003124386853106014,
+        "relative_l1": 0.004624101417425087,
+        "log_mae": 0.028605610536580423
+      },
+      "pre_ratio": 1.0001697775192553,
+      "post_ratio": 1.0365551166595148,
+      "requested_axis": {
+        "mae_nA": 0.003179880757172876,
+        "relative_l1": 0.004706232553074608,
+        "log_mae": 0.028674741973631936
+      },
+      "flat": {
+        "mae_nA": 0.5997056167540005,
+        "relative_l1": 0.8875660162611321,
+        "log_mae": 1.5164344486640289
+      }
+    },
+    {
+      "file": "Fe-Vivianite.xdi",
+      "uid": "c56555d7-415b-4074-89aa-fb0bbff20d1d",
+      "at": "2023-05-05T18:32:27",
+      "sha256": "70875e68dd61451908670e440ade63a80fa998ed6c12f0f8fb9a4b6cb0bfa754",
+      "fingerprint": "6c733644c70f5361c894f839a16008c672d3d5096cd1eb25d1ce2e848246c1b6",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.0016120791760830218,
+        "relative_l1": 0.0032280789643442296,
+        "log_mae": 0.04557442848882786
+      },
+      "pre_ratio": 1.000229638797766,
+      "post_ratio": 0.9462947076195458,
+      "requested_axis": {
+        "mae_nA": 0.0016564540741380567,
+        "relative_l1": 0.003316936681186917,
+        "log_mae": 0.045620000354531516
+      },
+      "flat": {
+        "mae_nA": 0.3071182759746886,
+        "relative_l1": 0.6149834703829095,
+        "log_mae": 1.44628427592306
+      }
+    },
+    {
+      "file": "Fe-Siderite.xdi",
+      "uid": "837c2c31-b5ca-400b-811b-e4341530b407",
+      "at": "2023-05-05T18:41:20",
+      "sha256": "485e284eaf4eedcb29149e994f12f0b39050a6f8ec21a6a1af33b60838643541",
+      "fingerprint": "d697a40be27aefcbf8846f72438459754a2ff00166524ad935b4b7e74bc91dbe",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.004486663171508372,
+        "relative_l1": 0.003752598616458005,
+        "log_mae": 0.030800655042057163
+      },
+      "pre_ratio": 1.000610773250039,
+      "post_ratio": 1.042904967123182,
+      "requested_axis": {
+        "mae_nA": 0.004601524855287492,
+        "relative_l1": 0.0038486677393577873,
+        "log_mae": 0.03088538874376919
+      },
+      "flat": {
+        "mae_nA": 0.8692888122516707,
+        "relative_l1": 0.7270641609277211,
+        "log_mae": 1.51822598696222
+      }
+    },
+    {
+      "file": "Fe-Fe2Oxalate.xdi",
+      "uid": "8826fc18-d0a2-4e26-83ae-67cfdac7097e",
+      "at": "2023-05-05T18:50:13",
+      "sha256": "eb991bfeaf1775062d9eeb864aa4aac2cc00081a01fb9dc3fa1ef6b6210299b1",
+      "fingerprint": "b8cb4ec83a3394bab7d7abbfa3b1bd2b5041743868b1afe9cb8412e94ae1d9dc",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.007863527653618847,
+        "relative_l1": 0.0039936601515944605,
+        "log_mae": 0.030973332738668875
+      },
+      "pre_ratio": 1.0003665420360464,
+      "post_ratio": 1.0425152328432739,
+      "requested_axis": {
+        "mae_nA": 0.00800420901217717,
+        "relative_l1": 0.0040651081785481125,
+        "log_mae": 0.031057733298595448
+      },
+      "flat": {
+        "mae_nA": 1.4827394376272303,
+        "relative_l1": 0.7530408320652766,
+        "log_mae": 1.5183953169168183
+      }
+    },
+    {
+      "file": "Fe-Fe3Oxalate.xdi",
+      "uid": "59b9a2a3-52cd-4206-91a3-442220bb8a6e",
+      "at": "2023-05-05T18:59:07",
+      "sha256": "ff3db8ae579ebcbab4c74929a4de72be7bc5b4ca9be1919ef0fdf8271c9ebacf",
+      "fingerprint": "48de6a3e5c7efa3ec097e830963dcc9f9f92adc338d4f96024b1e7e0afac17bd",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.008817963241882384,
+        "relative_l1": 0.004443585727394294,
+        "log_mae": 0.0324504826955337
+      },
+      "pre_ratio": 1.0014338315372004,
+      "post_ratio": 1.0443792555155098,
+      "requested_axis": {
+        "mae_nA": 0.008954694926645797,
+        "relative_l1": 0.004512488142411345,
+        "log_mae": 0.03255488099028957
+      },
+      "flat": {
+        "mae_nA": 1.5397246894272372,
+        "relative_l1": 0.7759046467282543,
+        "log_mae": 1.5198835545273457
+      }
+    },
+    {
+      "file": "Fe-Hedenbergite.xdi",
+      "uid": "bfc24902-2e86-461c-92aa-a3c7fc4224bc",
+      "at": "2023-05-05T19:08:19",
+      "sha256": "999dc04ca5f888791b2d5e1a30103187f9beb0b66c4be4d247193698c906d535",
+      "fingerprint": "abfe78efea9850a9d4707f3ea6a7df0489469a5ee3c3bce6465a8b56f3ed87da",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.01360733585808059,
+        "relative_l1": 0.006038281406340829,
+        "log_mae": 0.03336387950631691
+      },
+      "pre_ratio": 1.000343299833027,
+      "post_ratio": 1.0466765997431342,
+      "requested_axis": {
+        "mae_nA": 0.01373637305672,
+        "relative_l1": 0.0060955419109243155,
+        "log_mae": 0.03341851404365941
+      },
+      "flat": {
+        "mae_nA": 2.3315786475288487,
+        "relative_l1": 1.0346425003123754,
+        "log_mae": 1.5220408429682564
+      }
+    },
+    {
+      "file": "Fe-Andradite.xdi",
+      "uid": "a7717a87-a9c9-43f2-93ae-b62938e1b53a",
+      "at": "2023-05-05T19:17:03",
+      "sha256": "e2e0fae3d5aabf5d1afb1a7cdca1f08310df7e6f34bc0ab959fb51ecdc7d15a4",
+      "fingerprint": "ec57776aa863cbf0811471f92674bd65bf5c371ff0bd6a17eb490e4119c82fec",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.0067061310631927554,
+        "relative_l1": 0.0051963810615335325,
+        "log_mae": 0.03222183340357507
+      },
+      "pre_ratio": 1.0007402531662721,
+      "post_ratio": 1.0441968540760975,
+      "requested_axis": {
+        "mae_nA": 0.006776390865917137,
+        "relative_l1": 0.005250823288329236,
+        "log_mae": 0.03226346586654505
+      },
+      "flat": {
+        "mae_nA": 1.1287071797214259,
+        "relative_l1": 0.87460154856099,
+        "log_mae": 1.520164483069443
+      }
+    },
+    {
+      "file": "Fe-Ilvaite.xdi",
+      "uid": "17d95919-5ff0-4b7b-b6e3-35f2cf83b0e4",
+      "at": "2023-05-05T19:26:02",
+      "sha256": "811ad5b010d964f69fcc72d606ca78779c6e15c414a87dffcba7bcece01fadfa",
+      "fingerprint": "10c8167823e257f7a17b9043fd96b4cdc499693c8218d60e65094fa4d5291cbc",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.009726886493661062,
+        "relative_l1": 0.004795067725443815,
+        "log_mae": 0.030242611041941467
+      },
+      "pre_ratio": 0.9997731424999923,
+      "post_ratio": 1.0390679560882314,
+      "requested_axis": {
+        "mae_nA": 0.009864220976164509,
+        "relative_l1": 0.0048627695686874845,
+        "log_mae": 0.030296859963980193
+      },
+      "flat": {
+        "mae_nA": 1.5811314714012634,
+        "relative_l1": 0.7794511114261056,
+        "log_mae": 1.5172629255871548
+      }
+    },
+    {
+      "file": "Fe-Epidote.xdi",
+      "uid": "3e991538-8f09-40fc-ab4e-0427df98460a",
+      "at": "2023-05-05T19:35:02",
+      "sha256": "999e744641460da3ba2eee70d0e9e4dfc7f65c39588ae6bc0b4bfa409cf615c7",
+      "fingerprint": "bd0ce7becb1cb3ebcd9d463e8ebbb48a348efc387d93608e18a096080f9eb805",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.019882529802514388,
+        "relative_l1": 0.006297349719047139,
+        "log_mae": 0.03325124101303466
+      },
+      "pre_ratio": 1.000054930603266,
+      "post_ratio": 1.0455905076825975,
+      "requested_axis": {
+        "mae_nA": 0.02016307355955861,
+        "relative_l1": 0.006386205723144738,
+        "log_mae": 0.03334372351514044
+      },
+      "flat": {
+        "mae_nA": 3.0908979868801953,
+        "relative_l1": 0.9789732877363446,
+        "log_mae": 1.521062776446503
+      }
+    },
+    {
+      "file": "Fe-Hornblende.xdi",
+      "uid": "d0565109-e969-418c-aca0-5e111c3b5b9f",
+      "at": "2023-05-05T19:44:00",
+      "sha256": "77177e0861977a704803e2f31df8866e9304ac57fd70d733fc6d08b64d4c7081",
+      "fingerprint": "3c9f968d797c849bb5338de3792c85a9981f0956fb2c37d3e801b1f16a4dc8b0",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.00429566229300571,
+        "relative_l1": 0.004580094496437506,
+        "log_mae": 0.028108247224624995
+      },
+      "pre_ratio": 1.0000414259140593,
+      "post_ratio": 1.0369831986988822,
+      "requested_axis": {
+        "mae_nA": 0.004362299054320943,
+        "relative_l1": 0.004651143532172289,
+        "log_mae": 0.028223901627414144
+      },
+      "flat": {
+        "mae_nA": 0.7668721652887699,
+        "relative_l1": 0.817649699658441,
+        "log_mae": 1.5153648185293742
+      }
+    },
+    {
+      "file": "Fe-Almandine.xdi",
+      "uid": "445b1a8d-1bfa-493a-a9ec-00d9cb938fdc",
+      "at": "2023-05-05T19:53:02",
+      "sha256": "f789f220011d75d83042fb1cf94d220bfd55383c5cc0c6c7f99d5b87906e12d0",
+      "fingerprint": "33efa20c82c7cef78793f4fc449dd893488f9913f7b999431d8508b23d61506b",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.003907171750777138,
+        "relative_l1": 0.004387594274601269,
+        "log_mae": 0.026196694967471724
+      },
+      "pre_ratio": 1.0000051336844813,
+      "post_ratio": 1.0349297064879703,
+      "requested_axis": {
+        "mae_nA": 0.003963272299286754,
+        "relative_l1": 0.004450592898962695,
+        "log_mae": 0.02625268547856329
+      },
+      "flat": {
+        "mae_nA": 0.6346404700357743,
+        "relative_l1": 0.7126753238337615,
+        "log_mae": 1.511836957520949
+      }
+    },
+    {
+      "file": "Fe-ferro-Axinite.xdi",
+      "uid": "7e2abe51-0ab5-4919-80b5-979d99742378",
+      "at": "2023-05-05T20:01:53",
+      "sha256": "95512a4b2ef39a1833b826449e2b915d274e5c852647e5eb261b82d2996f5de8",
+      "fingerprint": "63b713fdcf66116aacdb94cf54fa7e3620cad81b03bd5ecb5dbd470582f1a15d",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.015583128336352232,
+        "relative_l1": 0.006513807868835282,
+        "log_mae": 0.034319768119296365
+      },
+      "pre_ratio": 1.0003696278735397,
+      "post_ratio": 1.048309310531196,
+      "requested_axis": {
+        "mae_nA": 0.015739607723226485,
+        "relative_l1": 0.006579216857295851,
+        "log_mae": 0.03438472391561763
+      },
+      "flat": {
+        "mae_nA": 2.396928470496918,
+        "relative_l1": 1.0019253640962398,
+        "log_mae": 1.5222474497502545
+      }
+    },
+    {
+      "file": "Fe-Augite.xdi",
+      "uid": "7f35bf42-07aa-467f-a489-86cedb7ed7b8",
+      "at": "2023-05-05T20:10:48",
+      "sha256": "6665f83cc781b507494fcb56c99b12cd08a843c9ac6b1cc8a3d929ab67195084",
+      "fingerprint": "e2828389b60c7dc9beedb57d870f7250568176efb2aad31e787df09376e59230",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.011267547302090099,
+        "relative_l1": 0.006012786192832417,
+        "log_mae": 0.0329675087298125
+      },
+      "pre_ratio": 1.0005478207166831,
+      "post_ratio": 1.0455758745196575,
+      "requested_axis": {
+        "mae_nA": 0.0114571946109234,
+        "relative_l1": 0.006113989115659213,
+        "log_mae": 0.03305990651929132
+      },
+      "flat": {
+        "mae_nA": 1.765941450938957,
+        "relative_l1": 0.9423726467592956,
+        "log_mae": 1.5206069852832966
+      }
+    },
+    {
+      "file": "Fe-Chondrodite.xdi",
+      "uid": "ca4c7060-7cb4-4ca4-b453-f85e409dfc8f",
+      "at": "2023-05-05T20:19:46",
+      "sha256": "9f033b4be386cef5560e8ee6f100484a53e56429917c38be498c721f6abfc5cb",
+      "fingerprint": "96c07caf4c28d2bab1eab167f0bf4ec13dbe776b291e435ef1d8b6b333300d11",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.012140151498265627,
+        "relative_l1": 0.005932352141019205,
+        "log_mae": 0.031147330980946564
+      },
+      "pre_ratio": 1.0007046067576915,
+      "post_ratio": 1.0410313135561209,
+      "requested_axis": {
+        "mae_nA": 0.012415007345735316,
+        "relative_l1": 0.006066661970302753,
+        "log_mae": 0.031248474990574714
+      },
+      "flat": {
+        "mae_nA": 1.9223846594537994,
+        "relative_l1": 0.9393838908849255,
+        "log_mae": 1.5181366305574886
+      }
+    },
+    {
+      "file": "Fe-Cordierite.xdi",
+      "uid": "04007833-a65d-45b8-aab0-d5fc016a674d",
+      "at": "2023-05-05T20:28:51",
+      "sha256": "232540fa99a7273d1d5793b44625c9d2ad2e791b077b80281bd7c5456463f505",
+      "fingerprint": "bb19279e56cead458cc02fca860e492260f1b60879105e8534a7459f18e7d783",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.0152634306941708,
+        "relative_l1": 0.006362605724644058,
+        "log_mae": 0.033153407503759336
+      },
+      "pre_ratio": 1.0003803341006223,
+      "post_ratio": 1.0453558279490829,
+      "requested_axis": {
+        "mae_nA": 0.015445403241278102,
+        "relative_l1": 0.006438461513106815,
+        "log_mae": 0.033224280644207474
+      },
+      "flat": {
+        "mae_nA": 2.428540183476871,
+        "relative_l1": 1.012344078046571,
+        "log_mae": 1.5210103131464705
+      }
+    },
+    {
+      "file": "Fe-Diadochite.xdi",
+      "uid": "ee75aa70-2503-472a-94e1-c324288f7181",
+      "at": "2023-05-05T20:37:42",
+      "sha256": "883445eaf0a1bc813fb2d22aeda144c6a4b13588db6eb01ee01985b05f486107",
+      "fingerprint": "f04701d1c3bc3e1096aa69f09ffeb9257119b5f6c22fab1e4b0f69def3bf0d23",
+      "mode": "ln(I0/It)",
+      "n": 162,
+      "observed_axis": {
+        "mae_nA": 0.012882650009822612,
+        "relative_l1": 0.004451837997222673,
+        "log_mae": 0.032030193829307746
+      },
+      "pre_ratio": 1.0006138308518135,
+      "post_ratio": 1.0454021391270993,
+      "requested_axis": {
+        "mae_nA": 0.01308709225461433,
+        "relative_l1": 0.0045224867964144,
+        "log_mae": 0.03208939179932481
+      },
+      "flat": {
+        "mae_nA": 2.2636641807443385,
+        "relative_l1": 0.7822510279411324,
+        "log_mae": 1.5176878614660498
+      }
+    },
+    {
+      "file": "Fe-Ludwigite.xdi",
+      "uid": "d33c9957-3997-43d3-a6a7-6366e3fd1f26",
+      "at": "2023-05-05T20:47:37",
+      "sha256": "1726529bac6248f944d804f6b74d8ee65ca8351268f4f3f857a1a2d2623c4dbf",
+      "fingerprint": "66e6f44e2d4eb90cd58c8974b39d25e423be9aa6a08b05c9798521af6a97c78d",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.013089666870665814,
+        "relative_l1": 0.004638084593860535,
+        "log_mae": 0.033522058935661174
+      },
+      "pre_ratio": 1.0012361237927387,
+      "post_ratio": 1.0464826930270377,
+      "requested_axis": {
+        "mae_nA": 0.013249291789398824,
+        "relative_l1": 0.004694644770959539,
+        "log_mae": 0.03357195994415222
+      },
+      "flat": {
+        "mae_nA": 2.2443814674673206,
+        "relative_l1": 0.7952556172636033,
+        "log_mae": 1.5213358413139788
+      }
+    },
+    {
+      "file": "Fe-Neotocite.xdi",
+      "uid": "92be5678-a391-4e04-9d22-f8db80202ee6",
+      "at": "2023-05-05T20:56:36",
+      "sha256": "9e529eefa050f09f0941684cfba0a7f20f5ceb882fa81c64e142c02c892bec15",
+      "fingerprint": "82072dee5a51958c0aa5bd2ddfabc613b8c3098d4e7c41cc9b2bb44176fef7b4",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.010154719034371807,
+        "relative_l1": 0.006912564210521686,
+        "log_mae": 0.03226524852000503
+      },
+      "pre_ratio": 1.00255348463635,
+      "post_ratio": 1.044254514677991,
+      "requested_axis": {
+        "mae_nA": 0.010225169443884491,
+        "relative_l1": 0.006960521517638268,
+        "log_mae": 0.032320262731807776
+      },
+      "flat": {
+        "mae_nA": 1.5036393048133547,
+        "relative_l1": 1.0235638434509873,
+        "log_mae": 1.5198784879896172
+      }
+    },
+    {
+      "file": "Fe-Scorzalite.xdi",
+      "uid": "e7aacf35-d461-4eba-bad8-bccb82b463f0",
+      "at": "2023-05-05T21:05:32",
+      "sha256": "3bcef68867c0271517e5f586397fa291f5f2f2ddf07e72f1f5733a8069362376",
+      "fingerprint": "d7f402e1f76f0bbe139379710610b4c104e7d03bf703b6694e16d5e45002388a",
+      "mode": "ln(I0/It)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.016738978216697415,
+        "relative_l1": 0.006039379471732318,
+        "log_mae": 0.03317251398498698
+      },
+      "pre_ratio": 1.000557572683777,
+      "post_ratio": 1.0460920619086365,
+      "requested_axis": {
+        "mae_nA": 0.01695355822372946,
+        "relative_l1": 0.006116799375906683,
+        "log_mae": 0.03323683872598278
+      },
+      "flat": {
+        "mae_nA": 2.7413274269452033,
+        "relative_l1": 0.9890637512793241,
+        "log_mae": 1.5211331155291274
+      }
+    },
+    {
+      "file": "Fe-Vesuvianite.xdi",
+      "uid": "0f1055d8-354b-4513-905f-9a6c776ac77b",
+      "at": "2023-05-05T21:14:38",
+      "sha256": "885e4aa14dc29853e16c4a0937b8fb231f55fb48db09b99031e77fed495de23a",
+      "fingerprint": "c768fb8059cd4c4599568db3733ef578fa02cb85810aee4048930737c0e0614a",
+      "mode": "ln(I0/It)",
+      "n": 162,
+      "observed_axis": {
+        "mae_nA": 0.009161512982088569,
+        "relative_l1": 0.006406253254047423,
+        "log_mae": 0.03554428832754182
+      },
+      "pre_ratio": 1.0012656575383172,
+      "post_ratio": 1.0526457813771302,
+      "requested_axis": {
+        "mae_nA": 0.009119293829381077,
+        "relative_l1": 0.0063767312105875405,
+        "log_mae": 0.03550476796075749
+      },
+      "flat": {
+        "mae_nA": 1.4327711849590083,
+        "relative_l1": 1.001875463571798,
+        "log_mae": 1.5217088686362752
+      }
+    },
+    {
+      "file": "Fe-K-IronFoil.xdi",
+      "uid": "b69c6f83-b7d6-4772-a0ba-608a9260d9af",
+      "at": "2023-05-28T13:17:39",
+      "sha256": "ae00e0e5bccd45902aec7f21cf62de3c094eccaec8c23960443d3006efec3396",
+      "fingerprint": "09c6cdef6f92b710db207946f48a916b617e92edb8bf27ca8671acd7cf603564",
+      "mode": "ln(It/Ir)",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 2.3178861449619164,
+        "relative_l1": 0.29732966471231753,
+        "log_mae": 0.2710255639692817
+      },
+      "pre_ratio": 1.3310657898590148,
+      "post_ratio": 1.348653652058485,
+      "requested_axis": {
+        "mae_nA": 2.317508981359275,
+        "relative_l1": 0.29728128359240846,
+        "log_mae": 0.2710238694629815
+      },
+      "flat": {
+        "mae_nA": 8.986345615899658,
+        "relative_l1": 1.1527344148339738,
+        "log_mae": 1.6073232880897954
+      }
+    },
+    {
+      "file": "Fe-K-Petedunnite.xdi",
+      "uid": "02ad399c-7d5d-432b-9c44-3b78d3ef97ef",
+      "at": "2023-06-27T10:25:12",
+      "sha256": "318a3390e2e9bdf87e6c39f00b38ccf835ed829509643def64e2d565af254a0a",
+      "fingerprint": "6596781cbeb33908a2e1b59160b40bc92358381ab6f0d610da783a23fc5f6f96",
+      "mode": "(Fe1+Fe2+Fe3+Fe4)/I0",
+      "n": 161,
+      "observed_axis": {
+        "mae_nA": 0.7877240599638754,
+        "relative_l1": 0.04452208084599683,
+        "log_mae": 0.06783511193978713
+      },
+      "pre_ratio": 1.0268045396703265,
+      "post_ratio": 1.0806961195711569,
+      "requested_axis": {
+        "mae_nA": 0.772487076095316,
+        "relative_l1": 0.04366088812366681,
+        "log_mae": 0.06676450547493394
+      },
+      "flat": {
+        "mae_nA": 18.317668346136244,
+        "relative_l1": 1.0353126843100808,
+        "log_mae": 1.5158054345448528
+      }
+    }
+  ],
+  "summary": {
+    "all": {
+      "scans": 33,
+      "points": 5319,
+      "median": 0.004580094496437506,
+      "worst": 0.29732966471231753,
+      "median_log_mae": 0.03222183340357507,
+      "median_mae_nA": 0.009161512982088569,
+      "below_1pct": 31,
+      "median_requested": 0.004651143532172289,
+      "median_flat": 0.87460154856099
+    },
+    "dates": {
+      "2023-05-05": {
+        "scans": 31,
+        "points": 4997,
+        "median": 0.004451837997222673,
+        "worst": 0.0071161921718373555,
+        "median_log_mae": 0.032030193829307746,
+        "median_mae_nA": 0.008817963241882384,
+        "below_1pct": 31,
+        "median_requested": 0.0045224867964144,
+        "median_flat": 0.8648794393254996
+      },
+      "2023-05-28": {
+        "scans": 1,
+        "points": 161,
+        "median": 0.29732966471231753,
+        "worst": 0.29732966471231753,
+        "median_log_mae": 0.2710255639692817,
+        "median_mae_nA": 2.3178861449619164,
+        "below_1pct": 0,
+        "median_requested": 0.29728128359240846,
+        "median_flat": 1.1527344148339738
+      },
+      "2023-06-27": {
+        "scans": 1,
+        "points": 161,
+        "median": 0.04452208084599683,
+        "worst": 0.04452208084599683,
+        "median_log_mae": 0.06783511193978713,
+        "median_mae_nA": 0.7877240599638754,
+        "below_1pct": 0,
+        "median_requested": 0.04366088812366681,
+        "median_flat": 1.0353126843100808
+      }
+    }
+  }
+}

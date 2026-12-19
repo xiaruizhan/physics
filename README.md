@@ -1,6 +1,10 @@
 # Physics
 
-[Calculation](calculation/) · [Preprints](preprints/) · [Contribution guide](calculation/CONTRIBUTING.md)
+[XAS](XAS/) · [Calculation](calculation/) · [Preprints](preprints/) · [Contribution guide](calculation/CONTRIBUTING.md)
+
+## [XAS](XAS/)
+
+Independent X-ray absorption research, from core excitations to detector readings. [Numerical checks](XAS/results/) and [measurement protocols](XAS/docs/superpowers/plans/2026-12-19-raw.md) are separate from the established development rankings. Material-level validation and a 100× end-to-end speedup remain research targets.
 
 ## [Calculation](calculation/)
 
