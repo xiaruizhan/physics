@@ -7,7 +7,7 @@ from . import energy_check as energy, continuum_check, measurement_check, curren
 from . import aichi_ti, ti_controls, powder_check, zr_evidence, paths_check
 from . import pf_evidence, pf_diagnostics, pf_crosscheck
 from . import crystal_check, metal_check, fast_pf, beam_check, classic_check, classic_units
-from . import projected_check, eligibility_check
+from . import projected_check, eligibility_check, core_lines_check
 from . import promotion_check, angular_check, resolved_check, adaptive_check
 from . import cluster_check, foils_check, rel_atom_check, spinor_check, candidates_check, transfer
 from src import atlas
@@ -117,6 +117,8 @@ def main():
         compare('pf-reveal',pf_evidence.replay(args.atlas_root,args.pf_packet))
         compare('pf-comparison',pf_diagnostics.run(args.atlas_root,args.pf_packet,saved('pf-reveal'),saved('paths')))
         compare('pf-crosscheck',pf_crosscheck.run(args.atlas_root,args.pf_packet))
+    core_lines_check.verify(saved('core_lines'),recompute=True)
+    print('Recomputed the 108 atomic reference states for the emission lines.')
     eligibility_check.verify(saved('eligibility'))
     projected_check.verify(saved('projected'))
     angular_check.verify(saved('angular_check'))
