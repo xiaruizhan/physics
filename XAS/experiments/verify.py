@@ -4,7 +4,7 @@ import math
 import json
 from pathlib import Path
 from . import energy_check as energy, continuum_check, measurement_check, currents_check, provenance, radial_check
-from . import aichi_ti, ti_controls, powder_check
+from . import aichi_ti, ti_controls, powder_check, zr_evidence
 from . import cluster_check, foils_check, rel_atom_check, spinor_check, candidates_check, transfer
 from src import atlas
 from . import atom_check, atomic_photo_check, dirac_check, relaxation_check, niobium, repeats_check
@@ -57,7 +57,10 @@ def main():
     parser.add_argument('--run-dir',type=Path)
     parser.add_argument('--index',type=Path,help='private local Atlas JSONL for raw repeat checks')
     parser.add_argument('--pxrd',type=Path,help='local CLS Rutile.csv for optional diffraction checks')
+    parser.add_argument('--zr-packet',type=Path,help='original pre-reveal Zr prediction packet')
     args=parser.parse_args()
+    if args.zr_packet and not args.atlas_root:
+        parser.error('--zr-packet requires --atlas-root')
     if args.pxrd and not args.atlas_root:
         parser.error('--pxrd requires --atlas-root')
     if args.index and not args.atlas_root:
@@ -94,6 +97,9 @@ def main():
     screen=saved('candidates')
     candidates_check.verify(screen)
     transfer.verify(saved('transfer'),screen)
+    zr_evidence.verify(saved('zr-prediction'),saved('zr-reveal'))
+    if args.zr_packet:
+        compare('zr-reveal',zr_evidence.replay(args.atlas_root,args.zr_packet))
     powder_check.verify(saved('powder'))
     if args.pxrd:
         compare('powder',powder_check.run(args.atlas_root,args.pxrd))
