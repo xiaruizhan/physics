@@ -538,6 +538,70 @@
         51
       ],
       "url": "https://github.com/NSLS2/bmm-standards/blob/7f5728eb2b59d98305e41a908d0791b0baeab869/Data/Fe/Fe-Wustite.xdi#L11-L51"
+    },
+    {
+      "id": "dlmf60",
+      "topic": "propagation",
+      "checked": "text",
+      "title": "NIST DLMF §10.60",
+      "url": "https://dlmf.nist.gov/10.60",
+      "focus": "球贝塞尔函数加法定理与平移极限"
+    },
+    {
+      "id": "hatadaFP",
+      "topic": "propagation",
+      "checked": "abstract",
+      "title": "Full-Potential Multiple Scattering Theory with Space-Filling Cells",
+      "url": "https://arxiv.org/abs/0809.0069",
+      "focus": "空间填充势与当前非重叠球模型的边界"
+    },
+    {
+      "id": "mattheiss",
+      "topic": "potential",
+      "checked": "docs",
+      "title": "FEFF8 theory",
+      "url": "https://feff.phys.washington.edu/feff/Docs/feff8/feff8web/node6.html",
+      "focus": "原子密度叠加和间隙自由电子气近似"
+    },
+    {
+      "id": "msc1986",
+      "topic": "potential",
+      "checked": "abstract",
+      "title": "Multiple-scattering approach to the x-ray-absorption spectra of 3d transition metals",
+      "url": "https://doi.org/10.1103/PhysRevB.33.5294",
+      "focus": "早期球形势的晶格多重散射"
+    },
+    {
+      "id": "xraydbNb",
+      "topic": "response",
+      "checked": "record",
+      "title": "XrayDB Nb K",
+      "url": "https://xraydb.xrayabsorption.org/element/Nb",
+      "focus": "仅使用 4.14 eV 芯空穴全宽"
+    },
+    {
+      "id": "xraydbZr",
+      "topic": "response",
+      "checked": "record",
+      "title": "XrayDB Zr K",
+      "url": "https://www.xraydb.xrayabsorption.org/element/Zr",
+      "focus": "仅使用 3.84 eV 芯空穴全宽"
+    },
+    {
+      "id": "bnb",
+      "topic": "structure",
+      "checked": "record",
+      "title": "WebElements Nb",
+      "url": "https://webelements.com/niobium/crystal_structure_pdb.html",
+      "focus": "室温铌晶格常数和晶型"
+    },
+    {
+      "id": "hzr",
+      "topic": "structure",
+      "checked": "record",
+      "title": "WebElements Zr",
+      "url": "https://webelements.com/zirconium/crystal_structure_pdb.html",
+      "focus": "室温锆晶格常数量级和晶型，计算所用 c 见晶格方案"
     }
   ]
 }

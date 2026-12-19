@@ -51,7 +51,7 @@ def cross_section(photon,mu):
     return SCALE*x*y
 
 
-def match(lib,a,kinetic,radius,lmax,scale=1.):
+def match(lib,a,kinetic,radius,lmax,scale=1.,*,field=None):
     """Match both components to free-space spinors at a finite potential step."""
     e = np.asarray(kinetic,float)/HARTREE_EV
     _require(a.converged and a.core_hole==0. and a.occupations[K]==2.
@@ -61,7 +61,7 @@ def match(lib,a,kinetic,radius,lmax,scale=1.):
     k = np.sqrt(e*(2.+e/c**2))
     grid = spinor.radius_mesh(1.e-7,radius,k.max(),scale)
     r = spinor.gaussian_nodes(grid)
-    v = CubicSpline(a.r,a.r*a.v,extrapolate=False)(r)/r
+    v = CubicSpline(a.r,a.r*a.v,extrapolate=False)(r)/r if field is None else field(r)
     p0 = CubicSpline(a.r,a.large_1s,extrapolate=False)(r)
     q0 = CubicSpline(a.midpoints,a.small_1s,extrapolate=False)(r)
     _require(max(abs(p0[-1]).max(),abs(q0[-1]).max())<1.e-7,'K source outside sphere')
