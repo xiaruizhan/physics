@@ -18,6 +18,11 @@ def _require(ok, message):
         raise ValueError(message)
 
 
+def sector_residual(error, norm):
+    """A symmetry-forbidden sector can have zero drive and zero solution."""
+    return error/norm if norm else (0. if error==0. else np.inf)
+
+
 def atom_radius(z):
     r,_ = sc.geometry(z,2)
     sep = np.linalg.norm(r[:,None]-r,axis=2)
@@ -217,7 +222,7 @@ class _Sector:
             X = S[:n]+q[:n,:n]@y
             Y = H[:n,:n]@X
             outgoing = T[:n,:n]@Y
-            residual = np.linalg.norm(X-S[:n]-outgoing)/np.linalg.norm(X)
+            residual = sector_residual(np.linalg.norm(X-S[:n]-outgoing),np.linalg.norm(X))
             local = np.vdot(S[:n],S[:n]+Y+2*outgoing).real
             full = np.vdot(X,X+Y).real
             checks.append((local,abs(local-full),residual))

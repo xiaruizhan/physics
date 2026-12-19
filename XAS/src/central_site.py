@@ -90,7 +90,7 @@ def _at_energy(H,hidx,cidx,h,c,ha,hb,candidates,i):
         norm = np.linalg.norm(X[:,sl])
         err = np.hypot(np.linalg.norm(central_residual),np.linalg.norm(host_residual[:,sl]))
         # With vanishing p3/2 drive the sector |M|=3/2 is exactly dark.
-        residual = err/norm if norm else (0. if err==0. else np.inf)
+        residual = ang.sector_residual(err,norm)
         local = np.vdot(S,S+y+2*z).real
         full = np.vdot(X[:,sl],X[:,sl]+Y[:,sl]).real
         checks.append((local,abs(local-full),residual))

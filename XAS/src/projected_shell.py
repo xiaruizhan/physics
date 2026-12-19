@@ -134,7 +134,7 @@ class _Sector:
             _require(info==0,'failed elastic solve')
             Y = H@X
             Z = a*Y+b*Y[f]
-            residual = np.linalg.norm(X-S-Z)/np.linalg.norm(X)
+            residual = ang.sector_residual(np.linalg.norm(X-S-Z),np.linalg.norm(X))
             local = np.vdot(S,S+Y+2*Z).real
             total = np.vdot(X,X+Y).real
             checks.append((local,abs(local-total),residual))

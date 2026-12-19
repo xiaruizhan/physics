@@ -27,6 +27,26 @@ class ProjectedShell(unittest.TestCase):
             H = np.einsum('aij,aij,a->ij',Y,coef,sc._h(p[:,0,0],x))
             np.testing.assert_allclose(H,D@tr.axis(x)@D.conj().T,rtol=1.e-10,atol=1.e-8)
 
+    def test_one_dark_dipole_sector(self):
+        # A single-channel zero is compatible with a finite total cross section.
+        k = np.array([1.,2.])
+        for z in (40,41):
+            solver = ps.Solver(z,3)
+            t = {j:np.zeros(2,complex) for j in (-4,-3,-2,-1,1,2,3)}
+            d = {1:np.array([3j,0.]),-2:np.array([0.,2.])}
+            with np.errstate(invalid='raise',divide='raise'):
+                data = solver.solve(k,t,d,[3,3])
+            np.testing.assert_allclose(data['values'],[3.,8./3.],rtol=1.e-13)
+            other = ang.Shells(z,3)
+            for i,w in enumerate(k):
+                nested = other.solve(w,{j:v[i] for j,v in t.items()},{j:v[i] for j,v in d.items()})
+                self.assertAlmostEqual(nested['values'][0],data['values'][i])
+                self.assertLess(nested['residual'][0],1.e-13)
+            self.assertTrue(np.isfinite(data['residual']).all())
+            self.assertLess(max(data['residual']),1.e-13)
+            with self.assertRaises(ValueError):
+                solver.solve(k,t,{1:d[1],-2:np.zeros(2)},[3,3])
+
     def test_scrambled_cutoffs_both_lattices(self):
         for z in (40,41):
             L = 5
