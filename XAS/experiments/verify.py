@@ -6,6 +6,9 @@ from pathlib import Path
 from . import energy_check as energy, continuum_check, measurement_check, currents_check, provenance, radial_check
 from . import aichi_ti, ti_controls, powder_check, zr_evidence, paths_check
 from . import pf_evidence, pf_diagnostics, pf_crosscheck
+from . import crystal_check, metal_check, fast_pf, beam_check, classic_check, classic_units
+from . import projected_check, eligibility_check, core_lines_check, absorber_check
+from . import promotion_check, angular_check, resolved_check, adaptive_check
 from . import cluster_check, foils_check, rel_atom_check, spinor_check, candidates_check, transfer
 from src import atlas
 from . import atom_check, atomic_photo_check, dirac_check, relaxation_check, niobium, repeats_check
@@ -26,7 +29,7 @@ def same(ref, val, key='$'):
         if isinstance(ref,float):
             # SCF diagnostics and BVP domain tests depend on LAPACK rounding.
             # Their recorded limits and Boolean results must still pass.
-            atol = 1.e-7 if key.startswith(('atom.', 'atomic_photo.', 'relaxation.', 'dirac.', 'rel_atom.')) else 2e-10
+            atol = 1.e-7 if key.startswith(('atom.', 'atomic_photo.', 'relaxation.', 'dirac.', 'rel_atom.', 'promotion.')) else 2e-10
             # A difference of two nearly equal SCF cross sections amplifies
             # platform rounding. Keep the cross sections and 0.5% guard strict.
             if key.startswith('spinor.checks.sensitivities.double_atom_grid.'):
@@ -114,6 +117,27 @@ def main():
         compare('pf-reveal',pf_evidence.replay(args.atlas_root,args.pf_packet))
         compare('pf-comparison',pf_diagnostics.run(args.atlas_root,args.pf_packet,saved('pf-reveal'),saved('paths')))
         compare('pf-crosscheck',pf_crosscheck.run(args.atlas_root,args.pf_packet))
+    core_lines_check.verify(saved('core_lines'),recompute=True)
+    print('Recomputed the 108 atomic reference states for the emission lines.')
+    eligibility_check.verify(saved('eligibility'))
+    projected_check.verify(saved('projected'))
+    angular_check.verify(saved('angular_check'))
+    resolved_check.verify(saved('resolved'))
+    adaptive_check.verify(saved('adaptive'))
+    print('Verified recorded angular diagnostics. Dense solves require a separate run.')
+    promotion_check.verify(saved('promotion'))
+    compare('promotion',promotion_check.run())
+    for code,module in [('beam_check',beam_check),('crystal',crystal_check),('metal',metal_check),('absorber',absorber_check)]:
+        module.verify(saved(code))
+        if args.atlas_root:
+            compare(code,module.run(args.atlas_root))
+    from hashlib import sha256
+    for name,digest in saved('fast_pf')['source_sha256'].items():
+        if digest!=sha256((energy.ROOT/name).read_bytes()).hexdigest():
+            raise ValueError('timing source changed: '+name)
+    for code,module in [('classic_pf',classic_check),('classic_units',classic_units),('fast_pf',fast_pf)]:
+        module.verify(saved(code))
+    print('Checked stored classic program and cold-process evidence. External programs not rerun.')
     powder_check.verify(saved('powder'))
     if args.pxrd:
         compare('powder',powder_check.run(args.atlas_root,args.pxrd))
@@ -137,6 +161,7 @@ def main():
         compare('aichi_ti',aichi_ti.report(args.atlas_root))
         compare('niobium',niobium.compute(args.atlas_root))
         if args.index:
+            compare('eligibility',eligibility_check.run(args.atlas_root,args.index))
             compare('repeats',repeats_check.compute(args.atlas_root,args.index))
             compare('candidates',candidates_check.compute(args.atlas_root,args.index))
             compare('transfer',transfer.compute(args.atlas_root,args.index,screen))

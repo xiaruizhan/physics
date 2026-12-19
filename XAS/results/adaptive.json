@@ -1,0 +1,293 @@
+{
+  "version": "angular-policy/1",
+  "replay_only": true,
+  "measurement_fit": false,
+  "speedup": null,
+  "admission": null,
+  "reference_lmax": 12,
+  "raw_limit": 0.005,
+  "readout_limit": 0.001,
+  "physics": {
+    "Nb": {
+      "minus": {
+        "order_counts": [
+          73,
+          67,
+          82,
+          97,
+          112,
+          127,
+          82,
+          0,
+          0,
+          0
+        ],
+        "sparse": {
+          "points": 10,
+          "maximum": 0.004528028940015916,
+          "violations": 0
+        },
+        "new": {
+          "points": 630,
+          "maximum": 0.011857172125676607,
+          "violations": 37
+        }
+      },
+      "nominal": {
+        "order_counts": [
+          20,
+          53,
+          67,
+          82,
+          97,
+          112,
+          127,
+          82,
+          0,
+          0
+        ],
+        "sparse": {
+          "points": 10,
+          "maximum": 0.0008623230107779323,
+          "violations": 0
+        },
+        "new": {
+          "points": 630,
+          "maximum": 0.008230727792150505,
+          "violations": 1
+        }
+      },
+      "plus": {
+        "order_counts": [
+          0,
+          20,
+          53,
+          67,
+          82,
+          97,
+          112,
+          127,
+          82,
+          0
+        ],
+        "sparse": {
+          "points": 10,
+          "maximum": 0.0001260687225808077,
+          "violations": 0
+        },
+        "new": {
+          "points": 630,
+          "maximum": 0.001221830010048608,
+          "violations": 0
+        }
+      }
+    },
+    "Zr": {
+      "minus": {
+        "order_counts": [
+          57,
+          55,
+          66,
+          78,
+          91,
+          102,
+          115,
+          76,
+          0,
+          0
+        ],
+        "sparse": {
+          "points": 10,
+          "maximum": 0.006195348971565706,
+          "violations": 1
+        },
+        "new": {
+          "points": 630,
+          "maximum": 0.011301656490992573,
+          "violations": 43
+        }
+      },
+      "nominal": {
+        "order_counts": [
+          15,
+          42,
+          55,
+          66,
+          78,
+          91,
+          102,
+          115,
+          76,
+          0
+        ],
+        "sparse": {
+          "points": 10,
+          "maximum": 0.0014975914284881542,
+          "violations": 0
+        },
+        "new": {
+          "points": 630,
+          "maximum": 0.001938655431727665,
+          "violations": 0
+        }
+      },
+      "plus": {
+        "order_counts": [
+          0,
+          15,
+          42,
+          55,
+          66,
+          78,
+          91,
+          102,
+          115,
+          76
+        ],
+        "sparse": {
+          "points": 10,
+          "maximum": 0.0002215941663930021,
+          "violations": 0
+        },
+        "new": {
+          "points": 630,
+          "maximum": 0.0005185391345128298,
+          "violations": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "3639": {
+      "minus": {
+        "rows": 428,
+        "maximum": 0.008667682533335164,
+        "violations": 80,
+        "mare": 0.06267881367105756
+      },
+      "nominal": {
+        "rows": 428,
+        "maximum": 0.0006492983781261064,
+        "violations": 0,
+        "mare": 0.062430688185495735
+      },
+      "plus": {
+        "rows": 428,
+        "maximum": 6.14088339625507e-05,
+        "violations": 0,
+        "mare": 0.062419325527657575
+      }
+    },
+    "3921": {
+      "minus": {
+        "rows": 427,
+        "maximum": 0.006110746064710293,
+        "violations": 71,
+        "mare": 0.10015629754171552
+      },
+      "nominal": {
+        "rows": 427,
+        "maximum": 0.0004570079240000524,
+        "violations": 0,
+        "mare": 0.09988419172305354
+      },
+      "plus": {
+        "rows": 427,
+        "maximum": 4.334741671963016e-05,
+        "violations": 0,
+        "mare": 0.09983671719383211
+      }
+    },
+    "3918": {
+      "minus": {
+        "rows": 426,
+        "maximum": 0.006114064524991525,
+        "violations": 72,
+        "mare": 0.10201583747710122
+      },
+      "nominal": {
+        "rows": 426,
+        "maximum": 0.00045858785907060273,
+        "violations": 0,
+        "mare": 0.10173198595089908
+      },
+      "plus": {
+        "rows": 426,
+        "maximum": 4.3220732116044935e-05,
+        "violations": 0,
+        "mare": 0.10168104125767938
+      }
+    },
+    "3922": {
+      "minus": {
+        "rows": 426,
+        "maximum": 0.0061064856375994125,
+        "violations": 71,
+        "mare": 0.10140559869674293
+      },
+      "nominal": {
+        "rows": 426,
+        "maximum": 0.00045658448236030047,
+        "violations": 0,
+        "mare": 0.10115466818495007
+      },
+      "plus": {
+        "rows": 426,
+        "maximum": 4.335789170750726e-05,
+        "violations": 0,
+        "mare": 0.10110574551393559
+      }
+    },
+    "3919": {
+      "minus": {
+        "rows": 427,
+        "maximum": 0.006105068288742244,
+        "violations": 71,
+        "mare": 0.1015388140200771
+      },
+      "nominal": {
+        "rows": 427,
+        "maximum": 0.000456188002319724,
+        "violations": 0,
+        "mare": 0.10123510328365143
+      },
+      "plus": {
+        "rows": 427,
+        "maximum": 4.33651049756012e-05,
+        "violations": 0,
+        "mare": 0.10118210838923818
+      }
+    },
+    "3951": {
+      "minus": {
+        "rows": 474,
+        "maximum": 0.007154511178206091,
+        "violations": 106,
+        "mare": 0.10049345570509667
+      },
+      "nominal": {
+        "rows": 474,
+        "maximum": 0.0010319387920312284,
+        "violations": 3,
+        "mare": 0.10016780393204854
+      },
+      "plus": {
+        "rows": 474,
+        "maximum": 9.81988099746367e-05,
+        "violations": 0,
+        "mare": 0.10010874662972481
+      }
+    }
+  },
+  "input_sha256": {
+    "3920": "a22725726c2e5676730d2d061eb66d96e78f4892601d1a86dd16f150c40a77e7",
+    "3921": "35c0daaa77d0ea0746f0a6e9d34f0ef1e652a1cbf8ab77b8b5ce7b32beb1b378",
+    "3918": "32bad7ab5f65000abdb3521249a3eb320b380e8fba23ab4561541c5cf81a2eb2",
+    "3922": "c4c18b3799f349a3fe1f19554c811b0cc3c52a4adcbe7c1230cad84ec309a959",
+    "3919": "4c26f2fc785cb0c21c50f14932a3f2c211f7dd91da7aef47b85800c8e476b17a",
+    "3950": "749a83b7763923ac30f7e25c5527711e574bb2ad4d42e0f64b3b6acc8c50c845",
+    "3951": "cf1f7b301fe25d15996d0d7525149d249654b604d52d519c28751458fb339353",
+    "3639": "2550b21d4f0a60199c84f5c5e7536a53ae2dfbf7729d8f08f90b14df10a4f176",
+    "3640": "57cd135d49df4f8fb7bb9baf59e318f68698cbafb4390c8566ac87c8fc575371"
+  }
+}
