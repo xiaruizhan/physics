@@ -4,7 +4,8 @@ import math
 import json
 from pathlib import Path
 from . import energy_check as energy, continuum_check, measurement_check, currents_check, provenance, radial_check
-from . import aichi_ti, ti_controls, powder_check, zr_evidence
+from . import aichi_ti, ti_controls, powder_check, zr_evidence, paths_check
+from . import pf_evidence, pf_diagnostics, pf_crosscheck
 from . import cluster_check, foils_check, rel_atom_check, spinor_check, candidates_check, transfer
 from src import atlas
 from . import atom_check, atomic_photo_check, dirac_check, relaxation_check, niobium, repeats_check
@@ -58,7 +59,10 @@ def main():
     parser.add_argument('--index',type=Path,help='private local Atlas JSONL for raw repeat checks')
     parser.add_argument('--pxrd',type=Path,help='local CLS Rutile.csv for optional diffraction checks')
     parser.add_argument('--zr-packet',type=Path,help='original pre-reveal Zr prediction packet')
+    parser.add_argument('--pf-packet',type=Path,help='original pre-reveal PF main-arm packet')
     args=parser.parse_args()
+    if args.pf_packet and not args.atlas_root:
+        parser.error('--pf-packet requires --atlas-root')
     if args.zr_packet and not args.atlas_root:
         parser.error('--zr-packet requires --atlas-root')
     if args.pxrd and not args.atlas_root:
@@ -100,6 +104,16 @@ def main():
     zr_evidence.verify(saved('zr-prediction'),saved('zr-reveal'))
     if args.zr_packet:
         compare('zr-reveal',zr_evidence.replay(args.atlas_root,args.zr_packet))
+    paths_check.verify(saved('paths'))
+    pf_evidence.verify(saved('pf-prediction'),saved('pf-reveal'))
+    pf_crosscheck.verify(saved('pf-crosscheck'))
+    pf_diagnostics.verify(saved('pf-comparison'),saved('pf-reveal'),saved('paths'))
+    if args.atlas_root:
+        compare('paths',paths_check.run(args.atlas_root))
+    if args.pf_packet:
+        compare('pf-reveal',pf_evidence.replay(args.atlas_root,args.pf_packet))
+        compare('pf-comparison',pf_diagnostics.run(args.atlas_root,args.pf_packet,saved('pf-reveal'),saved('paths')))
+        compare('pf-crosscheck',pf_crosscheck.run(args.atlas_root,args.pf_packet))
     powder_check.verify(saved('powder'))
     if args.pxrd:
         compare('powder',powder_check.run(args.atlas_root,args.pxrd))
