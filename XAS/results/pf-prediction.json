@@ -1,0 +1,130 @@
+{
+  "admission": null,
+  "angle_source": "Angle(o)",
+  "d_A": 3.13551,
+  "edge_for_windows_eV": 18985.6,
+  "eligible_for_material_ranking": false,
+  "facility": "KEK-PF BL9C",
+  "fit_to_experiment": false,
+  "foils": {
+    "Nb": {
+      "Z": 41,
+      "g_cm3": 8.57,
+      "g_mol": 92.90637,
+      "um": 18.0
+    },
+    "Zr": {
+      "Z": 40,
+      "g_cm3": 6.506,
+      "g_mol": 91.222,
+      "um": 10.0
+    }
+  },
+  "geometry": "main-arm transmission",
+  "independent_blind_test": false,
+  "license": "CC BY-NC-SA 4.0",
+  "model": "RLDA-E1-neutral-DeltaSCF/all",
+  "offset_subtraction": "unknown",
+  "packet_sha256": "c4cee0823701b84d882ec8589a4f74be16d29c3fd6e39de94e44a3b4f1783084",
+  "physics": {
+    "Nb": {
+      "delta_scf_eV": 18974.938272301766,
+      "delta_scf_grid_eV": {
+        "2400": 18975.095242384305,
+        "4800": 18974.9775148224
+      },
+      "non_K_interpolation_max_relative_error": {
+        "near_edge": 4.9182879990894435e-12
+      },
+      "occupied_subshells": [
+        "1s1/2",
+        "2p1/2",
+        "2p3/2",
+        "2s1/2",
+        "3d3/2",
+        "3d5/2",
+        "3p1/2",
+        "3p3/2",
+        "3s1/2",
+        "4d3/2",
+        "4d5/2",
+        "4p1/2",
+        "4p3/2",
+        "4s1/2",
+        "5s1/2"
+      ]
+    },
+    "Zr": {
+      "delta_scf_eV": 17990.58243498707,
+      "delta_scf_grid_eV": {
+        "2400": 17990.730799696506,
+        "4800": 17990.61952616443
+      },
+      "non_K_interpolation_max_relative_error": {
+        "near_edge": 1.984412634215005e-12
+      },
+      "occupied_subshells": [
+        "1s1/2",
+        "2p1/2",
+        "2p3/2",
+        "2s1/2",
+        "3d3/2",
+        "3d5/2",
+        "3p1/2",
+        "3p3/2",
+        "3s1/2",
+        "4d3/2",
+        "4d5/2",
+        "4p1/2",
+        "4p3/2",
+        "4s1/2",
+        "5s1/2"
+      ]
+    }
+  },
+  "predictor_sha256": {
+    "nb_energy": "67ad2606e5bf50f882d5b5f0ab5ac36c5d5433b43efff2a67757f6b083985a49",
+    "nb_i0": "4a6f484e84f32f708b7c3d8cf043f3147ae602eb85aeca1fa633661a0a397653",
+    "zr_energy": "619a106fd283bf7c1d13360c92f377d870431b06f86454fef7118bdab580124b",
+    "zr_i0": "c5e2a85023848e3a98192f86a5b4dfb91782e89b014b5f2d93d47a4628f48bea",
+    "zr_i1": "e4f75ec8040eaea4f3004cdda8109889353d41ef6d7c547718bb62b3d767b736"
+  },
+  "reading_unit": "unknown",
+  "rows": 428,
+  "section_angle_conflict": true,
+  "source_records": {
+    "3639": {
+      "api_sha256": "679d8201429e6b3f5b61b10b28e55530e7529d979079339d530cc2b2bd4b7647",
+      "archived_file_sha256": "2550b21d4f0a60199c84f5c5e7536a53ae2dfbf7729d8f08f90b14df10a4f176",
+      "doi": "https://doi.org/10.48505/nims.3639",
+      "element": "Nb",
+      "header_sha256": "acbe996964517fd1631c300121a650cf2622322854878f704c6fc10d905aa213",
+      "primary_sha256": "17710f3009f133d41db4c712c81b259a3d368354dd166b1e53362aa55cb13b07",
+      "rows": 4812,
+      "start_time": "2018-05-30 20:11:03",
+      "thickness_um": 18,
+      "uid": "8b783a48-5401-4572-a087-f183b1d5b57c"
+    },
+    "3640": {
+      "api_sha256": "c6ff55ac58d36980bbcabf95338587f2fc0aa230311323a934dcc0c96a8fada1",
+      "archived_file_sha256": "57cd135d49df4f8fb7bb9baf59e318f68698cbafb4390c8566ac87c8fc575371",
+      "doi": "https://doi.org/10.48505/nims.3640",
+      "element": "Zr",
+      "header_sha256": "0ad00225eb148281b5dcf9e8750809893a661d60d79d7cb6160e1238977d07ac",
+      "primary_sha256": "1f1cd8cd1b79a3e80e20e5b2f652cc82790c74ae3b8eede3086410708089b649",
+      "rows": 5348,
+      "start_time": "2018-05-30 20:16:11",
+      "thickness_um": 10,
+      "uid": "e6781f7c-dd7c-4f26-ad2b-bd80ba682f63"
+    }
+  },
+  "stage": "prediction",
+  "target": 3639,
+  "transfer_sample": 3640,
+  "verified_response": false,
+  "version": "PF-Main/1",
+  "window_eV_left_closed": [
+    18935.6,
+    19085.6
+  ]
+}
