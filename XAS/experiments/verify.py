@@ -7,6 +7,7 @@ from . import energy_check as energy, continuum_check, measurement_check, curren
 from . import aichi_ti, ti_controls, powder_check, zr_evidence, paths_check
 from . import pf_evidence, pf_diagnostics, pf_crosscheck
 from . import crystal_check, metal_check, fast_pf, beam_check, classic_check, classic_units
+from . import projected_check, eligibility_check
 from . import promotion_check, angular_check, resolved_check, adaptive_check
 from . import cluster_check, foils_check, rel_atom_check, spinor_check, candidates_check, transfer
 from src import atlas
@@ -116,6 +117,8 @@ def main():
         compare('pf-reveal',pf_evidence.replay(args.atlas_root,args.pf_packet))
         compare('pf-comparison',pf_diagnostics.run(args.atlas_root,args.pf_packet,saved('pf-reveal'),saved('paths')))
         compare('pf-crosscheck',pf_crosscheck.run(args.atlas_root,args.pf_packet))
+    eligibility_check.verify(saved('eligibility'))
+    projected_check.verify(saved('projected'))
     angular_check.verify(saved('angular_check'))
     resolved_check.verify(saved('resolved'))
     adaptive_check.verify(saved('adaptive'))
@@ -156,6 +159,7 @@ def main():
         compare('aichi_ti',aichi_ti.report(args.atlas_root))
         compare('niobium',niobium.compute(args.atlas_root))
         if args.index:
+            compare('eligibility',eligibility_check.run(args.atlas_root,args.index))
             compare('repeats',repeats_check.compute(args.atlas_root,args.index))
             compare('candidates',candidates_check.compute(args.atlas_root,args.index))
             compare('transfer',transfer.compute(args.atlas_root,args.index,screen))

@@ -1,0 +1,1427 @@
+{
+  "version": "Fe-K-eligibility/1",
+  "scope": "retrospective_metadata_counterexamples",
+  "bmm_commit": "7f5728eb2b59d98305e41a908d0791b0baeab869",
+  "atlas_sha256": "d07e9eb23e12996b8a3f7dbc62d183738d1d715719d776be2e82f67301a84f9c",
+  "independent_structure_verified": false,
+  "eligible_for_ranking": false,
+  "used_spectral_fit": false,
+  "accepted_assignments": 0,
+  "counts": {
+    "atlas_records": 76,
+    "unique_scans": 38,
+    "with_foil_reference": 34,
+    "candidate_ids": 42,
+    "spectra_found": 15,
+    "without_candidates": 14,
+    "reason_counts": {
+      "absorber_absent": 2,
+      "candidate_mismatch": 5,
+      "element_conflict": 20,
+      "insufficient_alternatives": 31,
+      "missing_hydrogen": 16,
+      "missing_spectrum": 13,
+      "no_candidates": 14,
+      "variable_sites": 9,
+      "wrong_ratio": 1
+    },
+    "decisions": {
+      "abstain": 37,
+      "screen_only": 1
+    }
+  },
+  "library": {
+    "mp-aaaaaaan": {
+      "formula": "Fe",
+      "digest": "d85b462ccbead62a400d04d68b9500caf2459d3ccabef96a174c47082aa7f373"
+    },
+    "mp-aaaaaafg": {
+      "formula": "Fe",
+      "digest": "62403bdf4ddef3527bb5ee801dde0810e86decb7d8ba321beac659a9adeb0cc8"
+    },
+    "mp-aaaaaafu": {
+      "formula": "Fe",
+      "digest": "61db7fc38027c43b94effa8c4303266fa94368346d12d3b84a113cbf2ba40f42"
+    },
+    "mp-aaaabbsl": {
+      "formula": "Fe3O4",
+      "digest": "d7c2990e245f161c775b74581efe1391ea29fe46f26b3bc3eba3d3991cf0a3c3"
+    },
+    "mp-aaaabbte": {
+      "formula": "Mn(FeO2)2",
+      "digest": "65a4aee81bd3913b08fea9bd4ae45d9ad6cf6ea35651d21eefb5cb76a56f6c7b"
+    },
+    "mp-aaaabbvs": {
+      "formula": "Fe2SiO4",
+      "digest": "a97e8490e11c131b78593c7a1246a28d677da6129e0e666bb9da16a3c38bf4d7"
+    },
+    "mp-aaaabbyo": {
+      "formula": "CaFe(SiO3)2",
+      "digest": "3999539a7ff478c9715df9900f971f1c37c4d26ff9e776be6892f4dee914fb4e"
+    },
+    "mp-aaaabbzd": {
+      "formula": "FeO",
+      "digest": "0c24bb748becdbea74511db2b2f8770f8fc01a2653c0c9798d174ca319bea133"
+    },
+    "mp-aaaabcbp": {
+      "formula": "FeCO3",
+      "digest": "693ba858d7fb741f50ecac926de865da3f5ace9227d7b7456d45322f203ad5cc"
+    },
+    "mp-aaaabcgz": {
+      "formula": "FePO4",
+      "digest": "7f860b3370efef6d1140004e5f7f033d9d04d3a0ffaa85e351148782c5023876"
+    },
+    "mp-aaaabcne": {
+      "formula": "TiFeO3",
+      "digest": "de59093fc42c85759b2e8fa66792d54862b7f0d2fff82cf0894a831e1161019f"
+    },
+    "mp-aaaabcoo": {
+      "formula": "Fe3O4",
+      "digest": "f87ffc2508eb9915a85bcc8a2cfee7f87a98368ad952b30f65cdf347c4058b43"
+    },
+    "mp-aaaabcov": {
+      "formula": "Zn(FeO2)2",
+      "digest": "525f4447e67b4f66bed96c753cd9dfa71a38835ef113358a1a188d5432cae93f"
+    },
+    "mp-aaaabcqc": {
+      "formula": "Fe3(PO4)2",
+      "digest": "1c352d818ea1e42311f335006dd780bf1a04444577154a375a5f9ce2b789f7a8"
+    },
+    "mp-aaaabuzy": {
+      "formula": "Fe3O4",
+      "digest": "a00609ac691daa90607f07a053e4b1482241ce9e886d2a1cd562083d154c8c9a"
+    }
+  },
+  "scans": [
+    {
+      "uid": "ef611f40-a351-4c09-8037-43cde6b3e65a",
+      "catalog_id": "canada:Fe_id9pyqfv",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Aegerine.xdi",
+      "sample": "Fe-Aegerine",
+      "source_formula": "NaFeSi2O6",
+      "catalog_formula": "NaFe(SiO3)2",
+      "source_sha256": "3a7b7e99d018e9ae0edde0453d2314c136c2ed11ba7dd4bf3a277a054e8b597e",
+      "catalog_sha256": "18f6b6b09072bb54f9a5bdbd1cf7dfff51ba5299e4d9531c1a1a844f7b9d9e32",
+      "signal_sha256": "8e2137a8319f12c591da754a30d0abfb571b40aa75154439740db0db1fb5053a",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabgjb"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaaabgjb"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "445b1a8d-1bfa-493a-a9ec-00d9cb938fdc",
+      "catalog_id": "canada:Fe_id1ydcbu",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Almandine.xdi",
+      "sample": "Fe-Almandine",
+      "source_formula": "Fe3Al2Si3O12",
+      "catalog_formula": "Al2Fe3(SiO4)3",
+      "source_sha256": "f789f220011d75d83042fb1cf94d220bfd55383c5cc0c6c7f99d5b87906e12d0",
+      "catalog_sha256": "670d4b2be4240bebe2adba364c36b3b4d9dfec93e25adb4b4b6e5bd6fdec5262",
+      "signal_sha256": "3c109b0f5ad8d36b8b77b7c80c7531752b2ce9752f4b3d538b65dbadc9eb585e",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaajdk"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaaaajdk"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "a7717a87-a9c9-43f2-93ae-b62938e1b53a",
+      "catalog_id": "canada:Fe_idemsvvd",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Andradite.xdi",
+      "sample": "Fe-Andradite",
+      "source_formula": "Ca3Fe2Si3O12",
+      "catalog_formula": "Ca3Fe2(SiO4)3",
+      "source_sha256": "e2e0fae3d5aabf5d1afb1a7cdca1f08310df7e6f34bc0ab959fb51ecdc7d15a4",
+      "catalog_sha256": "b1f7e28c360dde8c1346d7e0be12d9f6ebfbc275f66336d746cea0027b6db875",
+      "signal_sha256": "0e804ae55d5d38427f5e7ecf250ca513b99d1401beada606a07072e009c65823",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaajwq"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaaaajwq"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "7f35bf42-07aa-467f-a489-86cedb7ed7b8",
+      "catalog_id": "canada:Fe_idnb1m9c",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Augite.xdi",
+      "sample": "Fe-Augite",
+      "source_formula": "(Ca,Na)(Mg,Fe,Ti,Al)(Si,Al)2O6",
+      "catalog_formula": "CaMgAlFeSiO",
+      "source_sha256": "6665f83cc781b507494fcb56c99b12cd08a843c9ac6b1cc8a3d929ab67195084",
+      "catalog_sha256": "972d65dd1b66d90a59a8c3a44d4bcfbd2c574ba7fa0f9bb7756da57a6cef458a",
+      "signal_sha256": "a089c5c6e0ac33e1ca7594e2b77b43631bc1fe5c2169f3a8aef862c81f4568e0",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "Na",
+          "Ti"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "ca4c7060-7cb4-4ca4-b453-f85e409dfc8f",
+      "catalog_id": "canada:Fe_idl20zy0",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Chondrodite.xdi",
+      "sample": "Fe-Chondrodite",
+      "source_formula": "(Mg,Fe)5(SiO)2(F,OH,O)2",
+      "catalog_formula": "MgFeSiOF",
+      "source_sha256": "9f033b4be386cef5560e8ee6f100484a53e56429917c38be498c721f6abfc5cb",
+      "catalog_sha256": "06aff6b78838eb94c647fcb1339653c2ab87afb1e660b77625a62ddbede18162",
+      "signal_sha256": "857e0845a43280e311f2ce65564822dc1cbcaf62f4499eaf3dc1ad25b37ba92b",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "04007833-a65d-45b8-aab0-d5fc016a674d",
+      "catalog_id": "canada:Fe_idkzt2nx",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Cordierite.xdi",
+      "sample": "Fe-Cordierite",
+      "source_formula": "(Mg,Fe)2Al3(Si5AlO18)",
+      "catalog_formula": "Fe",
+      "source_sha256": "232540fa99a7273d1d5793b44625c9d2ad2e791b077b80281bd7c5456463f505",
+      "catalog_sha256": "3b5a63df1f3dda42d84ad0cab4c5f3e13595e54822c758e4383741c131dacc6f",
+      "signal_sha256": "8162b7dd1ed84a414a83bc134a0e573dddab22b5f246a74f57a0e87230c5f4bb",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaaaan",
+        "mp-aaaaaafg",
+        "mp-aaaaaafu"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "Al",
+          "Mg",
+          "O",
+          "Si"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "candidate_mismatch"
+        ],
+        "available": 3,
+        "distinct": 3,
+        "missing": [],
+        "incompatible": [
+          "mp-aaaaaaan",
+          "mp-aaaaaafg",
+          "mp-aaaaaafu"
+        ],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "ee75aa70-2503-472a-94e1-c324288f7181",
+      "catalog_id": "canada:Fe_idemil1z",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Diadochite.xdi",
+      "sample": "Fe-Diadochite",
+      "source_formula": "Fe2(PO4)(SO4)OH.5H2O",
+      "catalog_formula": "FePSO",
+      "source_sha256": "883445eaf0a1bc813fb2d22aeda144c6a4b13588db6eb01ee01985b05f486107",
+      "catalog_sha256": "b937a7c8e00e6fec4727d113d81745dcef4400d9b048b49906ae04235fed2cfd",
+      "signal_sha256": "d7299457fbc9b4b380253593825092c0492f88fe096399acf69f98644cd01998",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "3e991538-8f09-40fc-ab4e-0427df98460a",
+      "catalog_id": "canada:Fe_idf4lca4",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Epidote.xdi",
+      "sample": "Fe-Epidote",
+      "source_formula": "Ca2Al2Fe(SiO4)(Si2O7)OOH",
+      "catalog_formula": "CaAlFeSiO2",
+      "source_sha256": "999e744641460da3ba2eee70d0e9e4dfc7f65c39588ae6bc0b4bfa409cf615c7",
+      "catalog_sha256": "b9a719c4bbc54d040456b11caaf6a4c420b3ce1741d97d9bf2d9fd073e85b697",
+      "signal_sha256": "39364885a61856a45ed0b03bec5e06c65ac1292fd999c14764578471c0b31e02",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "8827c70c-3070-4774-8ee3-07582819dfd9",
+      "catalog_id": "canada:Fe_idu35u2p",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Fayalite.xdi",
+      "sample": "Fe-Fayalite",
+      "source_formula": "Fe2SiO4",
+      "catalog_formula": "Fe2SiO4",
+      "source_sha256": "e3c9bc0ea69fd6dc1dd2712f1df96d83abcaa751e2ea0f4ae2e9949769af42d6",
+      "catalog_sha256": "795c9145e585b4062f2c52132f849fb230405f11dec2975861b61fc89c96bf9a",
+      "signal_sha256": "28053be527012adb33336a6d86097ce53942d52b1dd6cb7484939758e0707f22",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabbvs",
+        "mp-aaaabebh",
+        "mp-aaackurk"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [
+          "mp-aaaabebh",
+          "mp-aaackurk"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "8826fc18-d0a2-4e26-83ae-67cfdac7097e",
+      "catalog_id": "canada:Fe_idok4zzk",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Fe2Oxalate.xdi",
+      "sample": "Fe-Fe2Oxalate",
+      "source_formula": "FeC2O4(H2O)2",
+      "catalog_formula": "Fe(CO2)2",
+      "source_sha256": "eb991bfeaf1775062d9eeb864aa4aac2cc00081a01fb9dc3fa1ef6b6210299b1",
+      "catalog_sha256": "eddfd444864805491377ed76cb4ed0bbafe1a8c43fa440d80186aa20f7e55226",
+      "signal_sha256": "25b4925a87ed57eb3e6300badb7a301916c899b939864445efe7d7487b3390e5",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "59b9a2a3-52cd-4206-91a3-442220bb8a6e",
+      "catalog_id": "canada:Fe_idl8ompy",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Fe3Oxalate.xdi",
+      "sample": "Fe-Fe3Oxalate",
+      "source_formula": "Fe2(C2O4)3(H2O)6",
+      "catalog_formula": "Fe(CO2)3",
+      "source_sha256": "ff3db8ae579ebcbab4c74929a4de72be7bc5b4ca9be1919ef0fdf8271c9ebacf",
+      "catalog_sha256": "91c44fde2b36dfcb0cdd7f465ba253c72c23d2ae1950286e7e748d9107bd9188",
+      "signal_sha256": "375c5fee8ade38fc4c288888fedb855f8ddc98dc9eeda275e97575dc949bf9bc",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "4a6fd2b6-d1e0-421e-a7af-70e405e3d10c",
+      "catalog_id": "canada:Fe_idqz1fvm",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Ferrihydrite.xdi",
+      "sample": "Fe-Ferrihydrite",
+      "source_formula": "FeOOH",
+      "catalog_formula": "FeO2",
+      "source_sha256": "f47834ac25a4f79c0a6e7153d6b653f840c22d52dc5984eca8803f50b5b8ad58",
+      "catalog_sha256": "0f528ece5b60053586bcacdfe9848c4106152a11355c680cdca309f6f634fafb",
+      "signal_sha256": "39c3737b398b20bfa35c1f45d242af9b3127ac801ec91167fe906e25df6a90a0",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaabthxj",
+        "mp-aaabthzw",
+        "mp-aaabusyz",
+        "mp-aaackkul"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaabthxj",
+          "mp-aaabthzw",
+          "mp-aaabusyz",
+          "mp-aaackkul"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "d1d36b6e-e2c4-453a-b150-3f4e26ce3441",
+      "catalog_id": "canada:Fe_idiwwqca",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Goethite.xdi",
+      "sample": "Fe-Goethite",
+      "source_formula": "alpha-FeOOH",
+      "catalog_formula": "FeO2",
+      "source_sha256": "c94cfc4c1b082be949bc7bf69f6e0665221be2d0d00d0796d9850e5db0370d86",
+      "catalog_sha256": "8c8935b9ae63cc2041b6b97ed1ae85321cbe4984f6bef3de8cbccdd96c3bd27b",
+      "signal_sha256": "1ef7898794374340ca58de13b6f6af484cf683b0e12692d62ac9989957c49307",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaabthxj",
+        "mp-aaabthzw",
+        "mp-aaabusyz",
+        "mp-aaackkul"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaabthxj",
+          "mp-aaabthzw",
+          "mp-aaabusyz",
+          "mp-aaackkul"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "bfc24902-2e86-461c-92aa-a3c7fc4224bc",
+      "catalog_id": "canada:Fe_idom107e",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Hedenbergite.xdi",
+      "sample": "Fe-Hedenbergite",
+      "source_formula": "CaFeSi2O6",
+      "catalog_formula": "CaFe(SiO3)2",
+      "source_sha256": "999dc04ca5f888791b2d5e1a30103187f9beb0b66c4be4d247193698c906d535",
+      "catalog_sha256": "588afca12e12d2ff1ad8968ca6496bce0c46884d37e7c97f2440c73735ec55a1",
+      "signal_sha256": "b69ad899d59a96b27dc7288a8c9c6386c4028b1e6012d1bfeba9239f7e8b9cb3",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabbyo"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "130682c6-150e-4d2a-af8b-67bdc718fbff",
+      "catalog_id": "canada:Fe_idm57nnr",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Hematite.xdi",
+      "sample": "Fe-Hematite",
+      "source_formula": "alpha-Fe2O3",
+      "catalog_formula": "Fe2O3",
+      "source_sha256": "8ab8bb3aece514e50fd880db6c77a05bf835fe3833c3a82997155680452943a5",
+      "catalog_sha256": "f77d899e2ac749299957f11222e23ae192c0407814404ff386bd08d7bad2e8ee",
+      "signal_sha256": "fad36340684785480906d84b65726a78156b3334dc4d174dc8e7697a5a8ed52a",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaacea",
+        "mp-aaaabdgk",
+        "mp-aaabdaom",
+        "mp-aaabexcq",
+        "mp-aaabfsuc",
+        "mp-aaabgfac",
+        "mp-aaacjjfl"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaaaacea",
+          "mp-aaaabdgk",
+          "mp-aaabdaom",
+          "mp-aaabexcq",
+          "mp-aaabfsuc",
+          "mp-aaabgfac",
+          "mp-aaacjjfl"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "d0565109-e969-418c-aca0-5e111c3b5b9f",
+      "catalog_id": "canada:Fe_id7l4hfi",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Hornblende.xdi",
+      "sample": "Fe-Hornblende",
+      "source_formula": "Ca2Fe4Al0.75(Si7AlO22)OH",
+      "catalog_formula": "CaMgAlFeSiO",
+      "source_sha256": "77177e0861977a704803e2f31df8866e9304ac57fd70d733fc6d08b64d4c7081",
+      "catalog_sha256": "532e8eb92ddc272f34a50bcd181dcbd5c41ef579b42acb7b8ea313fff55eb853",
+      "signal_sha256": "c894292a4c057dda5bc137c5b1fbd9c3a23ab70eac6a47300bc4192db2569ecd",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [
+          "Mg"
+        ],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "2a0cec3e-a24d-4c20-99a1-97dcad027227",
+      "catalog_id": "canada:Fe_idextn4w",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Ilmenite.xdi",
+      "sample": "Fe-Ilmenite",
+      "source_formula": "FeTiO3",
+      "catalog_formula": "TiFeO3",
+      "source_sha256": "6aed06c24b4aa977789cfaa85b70e8b77f4920e21212cf9867f706dd0aeba26c",
+      "catalog_sha256": "d6d506dc7707ca1a90bf5bd680b625043ab2d38da1040f09f1b44b11ec286b4b",
+      "signal_sha256": "4374befa7fa3a37a162831c4f4396cfa598314c4f28bf4a716216fc95874ea8b",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabcne",
+        "mp-aaaabcsv"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [
+          "mp-aaaabcsv"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "17d95919-5ff0-4b7b-b6e3-35f2cf83b0e4",
+      "catalog_id": "canada:Fe_id68fh1u",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Ilvaite.xdi",
+      "sample": "Fe-Ilvaite",
+      "source_formula": "CaFe(2+)2Fe(3+)(Si2O7)OOH",
+      "catalog_formula": "CaFe2SiO2",
+      "source_sha256": "811ad5b010d964f69fcc72d606ca78779c6e15c414a87dffcba7bcece01fadfa",
+      "catalog_sha256": "395f7a3e30c20797f58dbe6ce6f4c315030f96bb16e4f945abc15081f3395efb",
+      "signal_sha256": "0d08163fd42d1e5127ecd1598cdfd25a3e071b5490b0fba76c3a1111c38d9f92",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "43bba369-1f24-4edf-9205-895accda971d",
+      "catalog_id": "canada:Fe_idux4tlj",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-IronPhosphate.xdi",
+      "sample": "Fe-IronPhosphate",
+      "source_formula": "FePO4",
+      "catalog_formula": "FePO4",
+      "source_sha256": "1cea20f3e78fb2cd0998a3bb21001712479d6de29031cf4f227f7dda7a4ff493",
+      "catalog_sha256": "74c4f4aec32ee01ea301a4a63114ec196d76a0f3e81254db9990387b59f52aee",
+      "signal_sha256": "fc7804eba01321b3c5891b5be025b5352b8fe70f12d43d693492740b2a454f38",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabcgz",
+        "mp-aaaabdfs",
+        "mp-aaaabedd",
+        "mp-aaaabllf",
+        "mp-aaabfvjj",
+        "mp-aaabfyob"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [
+          "mp-aaaabdfs",
+          "mp-aaaabedd",
+          "mp-aaaabllf",
+          "mp-aaabfvjj",
+          "mp-aaabfyob"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "09327789-7958-44d7-90ed-12e4cb02125b",
+      "catalog_id": "canada:Fe_idfx2qly",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-K-Bustamite.xdi",
+      "sample": "Fe-K-Bustamite",
+      "source_formula": "CaMnSi2O6",
+      "catalog_formula": "Fe",
+      "source_sha256": "56cd54de6b39557e27df067d4dc473b99262463ac7b57afec35af84d0db5c51c",
+      "catalog_sha256": "c37be4c89463cca8c792a86aa2ee6924038b1c7c10216bfe4f1e653142d0f815",
+      "signal_sha256": "3bd517226bfa9d114c80baf850ae9ad6c9ed2de9391ba054cd80b34ff5bc9494",
+      "reference": null,
+      "candidates": [
+        "mp-aaaaaaan",
+        "mp-aaaaaafg",
+        "mp-aaaaaafu"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "Ca",
+          "Mn",
+          "O",
+          "Si"
+        ],
+        "additional_elements": [
+          "Fe"
+        ],
+        "reasons": [
+          "absorber_absent",
+          "element_conflict",
+          "candidate_mismatch"
+        ],
+        "available": 3,
+        "distinct": 3,
+        "missing": [],
+        "incompatible": [
+          "mp-aaaaaaan",
+          "mp-aaaaaafg",
+          "mp-aaaaaafu"
+        ],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "a91eaf3c-ea57-4025-bd6f-3b2d05122a4d",
+      "catalog_id": "canada:Fe_idn2wd2b",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-K-Carpholite.xdi",
+      "sample": "Fe-K-Carpholite",
+      "source_formula": "MnAl2Si2O6(OH)4",
+      "catalog_formula": "Fe",
+      "source_sha256": "003b7d09c78928dbe99d3965e805ecd5ffa95392dd7f1bd7934113525298c551",
+      "catalog_sha256": "215e605cb5862c2d6c47833f80cf8999cbca7467bd05b1d57f3f701807d103bc",
+      "signal_sha256": "7271f247321c305a5217dba16e7d6030ed7184c6bc161d455c1ed94d7b28779c",
+      "reference": null,
+      "candidates": [
+        "mp-aaaaaaan",
+        "mp-aaaaaafg",
+        "mp-aaaaaafu"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "Al",
+          "H",
+          "Mn",
+          "O",
+          "Si"
+        ],
+        "additional_elements": [
+          "Fe"
+        ],
+        "reasons": [
+          "absorber_absent",
+          "element_conflict",
+          "missing_hydrogen",
+          "candidate_mismatch"
+        ],
+        "available": 3,
+        "distinct": 3,
+        "missing": [],
+        "incompatible": [
+          "mp-aaaaaaan",
+          "mp-aaaaaafg",
+          "mp-aaaaaafu"
+        ],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "b69c6f83-b7d6-4772-a0ba-608a9260d9af",
+      "catalog_id": "canada:Fe_idat4q0j",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-K-IronFoil.xdi",
+      "sample": "Fe-K-IronFoil",
+      "source_formula": "Fe foil",
+      "catalog_formula": "Fe",
+      "source_sha256": "ae00e0e5bccd45902aec7f21cf62de3c094eccaec8c23960443d3006efec3396",
+      "catalog_sha256": "086fe905c0b1b8b27776361855afce1c6ccd789b7061dfa7eed9d5e7a2dc47e3",
+      "signal_sha256": "ddbfc0097ca6ad71d75f401e42ea34a2d298b17200d90373bc9c0ef03c044b1d",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaaaan",
+        "mp-aaaaaafg",
+        "mp-aaaaaafu"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [],
+        "available": 3,
+        "distinct": 3,
+        "missing": [],
+        "incompatible": [],
+        "decision": "screen_only",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "0759c084-5616-4f31-a998-a91a6b387149",
+      "catalog_id": "canada:Fe_idrvxryw",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-K-Jacobsite.xdi",
+      "sample": "Fe-K-Jacobsite",
+      "source_formula": "MnFe2O4",
+      "catalog_formula": "Mn(FeO2)2",
+      "source_sha256": "f1b8eb4e4e857f0bc3be71070abf3acdc96944c59334a10a96b47dbc24da500e",
+      "catalog_sha256": "beaca3f3ed158d8b88413b18c1ade97886e60b9a9f797f35a1b9606bb36cf158",
+      "signal_sha256": "97ca8b08feac348b36d762965f328e4b4de543945fb822583e251de714178ba9",
+      "reference": null,
+      "candidates": [
+        "mp-aaaabbte"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "02ad399c-7d5d-432b-9c44-3b78d3ef97ef",
+      "catalog_id": "canada:Fe_idkx1v7o",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-K-Petedunnite.xdi",
+      "sample": "Fe-K-Petedunnite",
+      "source_formula": "Ca(Zn,Mn,Fe,Mg)Si2O6",
+      "catalog_formula": "Fe",
+      "source_sha256": "318a3390e2e9bdf87e6c39f00b38ccf835ed829509643def64e2d565af254a0a",
+      "catalog_sha256": "af02c7c608f3ae3b4c913d2b209dcbc4345aaa935b8512da1c6b0562a70f66ba",
+      "signal_sha256": "613e37db881b96bb6bd26ebccff450821b1d6c26f78d5441fcb9a18927e92b26",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaaaan",
+        "mp-aaaaaafg",
+        "mp-aaaaaafu"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "Ca",
+          "Mg",
+          "Mn",
+          "O",
+          "Si",
+          "Zn"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "candidate_mismatch"
+        ],
+        "available": 3,
+        "distinct": 3,
+        "missing": [],
+        "incompatible": [
+          "mp-aaaaaaan",
+          "mp-aaaaaafg",
+          "mp-aaaaaafu"
+        ],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "f04b10b0-adb0-4a2a-bd11-126c308991a8",
+      "catalog_id": "canada:Fe_idlxnsgy",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-K-Wolframite.xdi",
+      "sample": "Fe-K-Wolframite",
+      "source_formula": "(Fe,Mn)WO4",
+      "catalog_formula": "MnFeWO",
+      "source_sha256": "648f5ded589d61cc966b904834384b71bca984e93d34cefa51072e2d2916c6db",
+      "catalog_sha256": "aca4b099010c60cb892cb93977b81eb3a74a50d370df87d15f4bd47d37c28712",
+      "signal_sha256": "32cb0ef894e37804781503169f8ad3086bdcb5920f7f7dd7cfca0a8a39034510",
+      "reference": null,
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "a42ce525-1b10-4fb5-9dc1-11dc8e8f5189",
+      "catalog_id": "canada:Fe_idj58orc",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Lepidocrocite.xdi",
+      "sample": "Fe-Lepidocrocite",
+      "source_formula": "gamma-FeOOH",
+      "catalog_formula": "FeO2",
+      "source_sha256": "cf8494953545581e03789f0d2ccebff51558d90e5a7b3387e9879a46a7100e9b",
+      "catalog_sha256": "51efeba19d99ef4d4fbd5b974b744706e05bc3f911d4524f1ea6393af7b8905a",
+      "signal_sha256": "b59568456e3592d8fbc5f64bc1116358964bae2c46a4d86e91190f4356fa3ec7",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaabthxj",
+        "mp-aaabthzw",
+        "mp-aaabusyz",
+        "mp-aaackkul"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaabthxj",
+          "mp-aaabthzw",
+          "mp-aaabusyz",
+          "mp-aaackkul"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "d33c9957-3997-43d3-a6a7-6366e3fd1f26",
+      "catalog_id": "canada:Fe_ide6dm0d",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Ludwigite.xdi",
+      "sample": "Fe-Ludwigite",
+      "source_formula": "Mg2FeBO5",
+      "catalog_formula": "MgFeBO",
+      "source_sha256": "1726529bac6248f944d804f6b74d8ee65ca8351268f4f3f857a1a2d2623c4dbf",
+      "catalog_sha256": "d671112c354a37e09dbe6d520a60c11b9286cb4c3c6607f01330a57cf52b1960",
+      "signal_sha256": "cc68f4698fd5635bf5cc77480b0ca00f6dc813f5d0b3ddf1dca24c88ca9a4521",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "wrong_ratio",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "27664e0f-6faa-46b6-91c9-850807772a93",
+      "catalog_id": "canada:Fe_idim49d6",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Magnetite.xdi",
+      "sample": "Fe-Magnetite",
+      "source_formula": "Fe3O4",
+      "catalog_formula": "Fe3O4",
+      "source_sha256": "a0c13b8b17d6f0f4aa2d156202c4d19c8ddd99c63e41469a99a31fae1b166ce4",
+      "catalog_sha256": "c9a6e4c1319f9f97e6ae2c8614bab439f9ee979f3b9958abb48c6521e8b49029",
+      "signal_sha256": "ce37757b8221baa2e335ee85d49c7ad5ba3108734a55c4002bda046c80907b3d",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabbsl",
+        "mp-aaaabcoo",
+        "mp-aaaabuzy",
+        "mp-aaabctxz",
+        "mp-aaabdavc",
+        "mp-aaabivbl"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum"
+        ],
+        "available": 3,
+        "distinct": 3,
+        "missing": [
+          "mp-aaabctxz",
+          "mp-aaabdavc",
+          "mp-aaabivbl"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "92be5678-a391-4e04-9d22-f8db80202ee6",
+      "catalog_id": "canada:Fe_idti8y52",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Neotocite.xdi",
+      "sample": "Fe-Neotocite",
+      "source_formula": "(Mn,Fe,Mg)SiO3.H2O",
+      "catalog_formula": "MnFeSiO",
+      "source_sha256": "9e529eefa050f09f0941684cfba0a7f20f5ceb882fa81c64e142c02c892bec15",
+      "catalog_sha256": "92d57aede7cd133b3a93892ffde38a852299dd210624720e29f1328305c4023d",
+      "signal_sha256": "6af07b6e633ed8ac4ec9e9a919a9b5da7e1f875bfb20a69366d984215e0a7c17",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H",
+          "Mg"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "2f81a31a-4a77-4168-9e74-123fd3d817ea",
+      "catalog_id": "canada:Fe_idwgokys",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-NiFerrite.xdi",
+      "sample": "Fe-NiFerrite",
+      "source_formula": "NiFe2O4",
+      "catalog_formula": "Fe2NiO4",
+      "source_sha256": "98efbe19c6bb44bd774b1027e01ff606ef5b5e01b940b910c04bd24ac843dd25",
+      "catalog_sha256": "9b74e3e1a54d1dd94626055ef0ca4cfd77d708be8c0bab5fb82d8b155f3f82ef",
+      "signal_sha256": "d06c4cd767f966ed92369396d5180355259f13054ad89a53f7d9b6391c95faf6",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabhom"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [
+          "mp-aaaabhom"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "e7aacf35-d461-4eba-bad8-bccb82b463f0",
+      "catalog_id": "canada:Fe_idcgeh2i",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Scorzalite.xdi",
+      "sample": "Fe-Scorzalite",
+      "source_formula": "(Fe,Mg)Al2(OH,PO4)2",
+      "catalog_formula": "AlFePO2",
+      "source_sha256": "3bcef68867c0271517e5f586397fa291f5f2f2ddf07e72f1f5733a8069362376",
+      "catalog_sha256": "7e93036fe5df060511258a51193a1fb672d0200a54098b06f7911a16fd44a547",
+      "signal_sha256": "c11f7e9dd5321534487d1ef6f5b175181ea4f5affc4c573d779e4285a5bd7da4",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H",
+          "Mg"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "837c2c31-b5ca-400b-811b-e4341530b407",
+      "catalog_id": "canada:Fe_idb4kphp",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Siderite.xdi",
+      "sample": "Fe-Siderite",
+      "source_formula": "FeCO3",
+      "catalog_formula": "FeCO3",
+      "source_sha256": "485e284eaf4eedcb29149e994f12f0b39050a6f8ec21a6a1af33b60838643541",
+      "catalog_sha256": "fb1b920491cfb6837594037ea7ea154be64f69bda8d29cf80518f429d49d70ab",
+      "signal_sha256": "9b944b92829e65f9e5d5e2cb344601c616ecdea1f1efaa2c917a863187d0ea9f",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabcbp"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "a1a016e6-d5ef-4944-9a33-8460f1c36667",
+      "catalog_id": "canada:Fe_id4wvzka",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Staurolite.xdi",
+      "sample": "Fe-Staurolite",
+      "source_formula": "Fe2Al9O6(SiO4)4(O,OH)2",
+      "catalog_formula": "AlFeSiO2",
+      "source_sha256": "a7d26cf32dd2329896da242b34d09fdfec1e9c4ff3b7c3e2fe52094d202e159a",
+      "catalog_sha256": "5b6442598d15f372ec3cb689e14d956a501f075267864a634bf80088af45bf77",
+      "signal_sha256": "bea78e98cfef7ff80d90ebeb73e33510cbfe66ba41098ec88dca9898fec4179d",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "0f1055d8-354b-4513-905f-9a6c776ac77b",
+      "catalog_id": "canada:Fe_idxvscpw",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Vesuvianite.xdi",
+      "sample": "Fe-Vesuvianite",
+      "source_formula": "Ca10(Mg,Fe)Al4(Si2O7)2(SiO4)4(OH)4",
+      "catalog_formula": "Fe",
+      "source_sha256": "885e4aa14dc29853e16c4a0937b8fb231f55fb48db09b99031e77fed495de23a",
+      "catalog_sha256": "8052e5143b96ea1447a95a5697cd67b577ec8eb7c1683df3be1359943a74725a",
+      "signal_sha256": "5851aaff7781d8d3312ed31892635b6219765e25053d4ed4c4cc030f72de2cb2",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaaaaan",
+        "mp-aaaaaafg",
+        "mp-aaaaaafu"
+      ],
+      "assessment": {
+        "missing_elements": [
+          "Al",
+          "Ca",
+          "H",
+          "Mg",
+          "O",
+          "Si"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "variable_sites",
+          "element_conflict",
+          "missing_hydrogen",
+          "candidate_mismatch"
+        ],
+        "available": 3,
+        "distinct": 3,
+        "missing": [],
+        "incompatible": [
+          "mp-aaaaaaan",
+          "mp-aaaaaafg",
+          "mp-aaaaaafu"
+        ],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "c56555d7-415b-4074-89aa-fb0bbff20d1d",
+      "catalog_id": "canada:Fe_ido42vxd",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Vivianite.xdi",
+      "sample": "Fe-Vivianite",
+      "source_formula": "Fe3(PO4)2",
+      "catalog_formula": "Fe3(PO4)2",
+      "source_sha256": "70875e68dd61451908670e440ade63a80fa998ed6c12f0f8fb9a4b6cb0bfa754",
+      "catalog_sha256": "cea4cecf176abbc0cec11ea351c66e950b363bdfa218ddba2c45781b674c898f",
+      "signal_sha256": "18fd335b8a73d97f8e34de81d7db929a37c84c6b573e3939a4a4b44c34292ee4",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabcqc",
+        "mp-aaabgaay"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "missing_spectrum",
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [
+          "mp-aaabgaay"
+        ],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "ba5b3a2f-e3db-4bac-b267-aafd91d0e1f6",
+      "catalog_id": "canada:Fe_id6cn8xf",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-Wustite.xdi",
+      "sample": "Fe-Wustite",
+      "source_formula": "FeO",
+      "catalog_formula": "FeO",
+      "source_sha256": "0cbbe430c28e3a8aa629718a0a80566426ca6c89f89bc97bec8d784ba9f6dee7",
+      "catalog_sha256": "b5f8891fb903091801d4b00cb61accbd0355361ddbf2655e64366569a73f85a3",
+      "signal_sha256": "a775c8982cbfef099145e7f14895a769a22aef2874161c5c4a73298d0720e2a6",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabbzd"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "80fc001b-9195-4483-97c3-cb5da880062f",
+      "catalog_id": "canada:Fe_id0q3s6y",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-ZnFerrite.xdi",
+      "sample": "Fe-ZnFerrite",
+      "source_formula": "ZnFe2O4",
+      "catalog_formula": "Zn(FeO2)2",
+      "source_sha256": "4116d901ab3d7f738c5903e6d4c42728d63723fa28a8432c029d7959003327bb",
+      "catalog_sha256": "c062f9ed816693d99a3e32fb5ff4113cd5d6341010270d885fd5c91916ce9835",
+      "signal_sha256": "13c2cb65b55986409f593ac68e4830f2c38d42aa1be87491c50289c315f7185d",
+      "reference": "Fe foil",
+      "candidates": [
+        "mp-aaaabcov"
+      ],
+      "assessment": {
+        "missing_elements": [],
+        "additional_elements": [],
+        "reasons": [
+          "insufficient_alternatives"
+        ],
+        "available": 1,
+        "distinct": 1,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    },
+    {
+      "uid": "7e2abe51-0ab5-4919-80b5-979d99742378",
+      "catalog_id": "canada:Fe_idnslp4y",
+      "bmm_id": "external_nist_bmm_pool_v01:nist_bmm:Fe/Fe-ferro-Axinite.xdi",
+      "sample": "Fe-ferro-Axinite",
+      "source_formula": "Ca2FeAl2BSi4O15OH",
+      "catalog_formula": "CaAlFeSiBO",
+      "source_sha256": "95512a4b2ef39a1833b826449e2b915d274e5c852647e5eb261b82d2996f5de8",
+      "catalog_sha256": "77eef3d59827905fb7a6f508c1dad7bfde63d938728e732a8abf278c0d63fff0",
+      "signal_sha256": "a681c84cf3a904e73877528e8e7d652a0ce2e79561b016bd96ab683866079dcb",
+      "reference": "Fe foil",
+      "candidates": [],
+      "assessment": {
+        "missing_elements": [
+          "H"
+        ],
+        "additional_elements": [],
+        "reasons": [
+          "element_conflict",
+          "missing_hydrogen",
+          "no_candidates",
+          "insufficient_alternatives"
+        ],
+        "available": 0,
+        "distinct": 0,
+        "missing": [],
+        "incompatible": [],
+        "decision": "abstain",
+        "structure_evidence": "not_independently_verified",
+        "assignment": null
+      }
+    }
+  ],
+  "alternative_formula_index_only": {
+    "Fe": 4,
+    "Fe2O3": 5,
+    "Fe3O4": 7,
+    "FeHO2": 12
+  }
+}
