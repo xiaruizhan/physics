@@ -26,13 +26,18 @@ def same(ref, val, key='$'):
             # SCF diagnostics and BVP domain tests depend on LAPACK rounding.
             # Their recorded limits and Boolean results must still pass.
             atol = 1.e-7 if key.startswith(('atom.', 'atomic_photo.', 'relaxation.', 'dirac.', 'rel_atom.')) else 2e-10
+            # A difference of two nearly equal SCF cross sections amplifies
+            # platform rounding. Keep the cross sections and 0.5% guard strict.
+            if key.startswith('spinor.checks.sensitivities.double_atom_grid.'):
+                atol = 1.e-8
             if '.limits.' in key or '.reference.' in key:
                 atol = 0.
             if math.isfinite(val) and math.isclose(ref,val,abs_tol=atol,rel_tol=1e-7):
                 return
         elif ref==val:
             return
-    raise ValueError(f'changed or invalid evidence at {key}')
+    detail=f' ({ref!r} vs {val!r})' if type(ref) is float and type(val) is float else ''
+    raise ValueError(f'changed or invalid evidence at {key}'+detail)
 
 
 def saved(key):
