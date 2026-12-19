@@ -1,44 +1,22 @@
-# Open First Principles · XAS
+# Open First Principles
 
-[评测网站](https://xiaruizhan.github.io/physics/calculation/) · [架构榜](https://xiaruizhan.github.io/physics/calculation/#front/M05/all/arch) · [问题设计](docs/tasks.md) · [验收协议](docs/protocol.md) · [实验准入](docs/reality.md) · [演化与合并](https://xiaruizhan.github.io/physics/calculation/#history) · [数据出处](docs/data.md) · [参与贡献](CONTRIBUTING.md)
+比较第一性原理算法在相同实验和计算条件下的表现。第一个课题是 X 射线吸收谱（XAS）。
 
-在同一套版本记录里查找 XAS 方法，比较实验误差与资源消耗，提交新架构、组件和复验。GitHub 保存代码和公开证据，Pages 展示交互结果，CI 重放轻量评测。贡献者和复验者在外部完成重计算。
+旧站已撤下。[新版设计稿](docs/site-design.md)供讨论。算法源码、任务、实验依据和历史结果仍在仓库内。下方命令生成本地评测文件。旧文档内的网页链接只作为历史记录。
 
-|要解决的问题|从这里开始|可核实的范围|
-|---|---|---|
-|我手中的材料有哪种方法可用|[材料库](https://xiaruizhan.github.io/physics/calculation/#materials) · [基准任务](https://xiaruizhan.github.io/physics/calculation/#tasks/find)|47,992 种可识别名义式。筛到候选后还须检查相、吸收边、样品与条件|
-|理论谱和实验差在哪|[分段误差](https://xiaruizhan.github.io/physics/calculation/#overview) · [材料识别](https://xiaruizhan.github.io/physics/calculation/#overview/identify)|752 条训练配对，323 组。已作相对能量对齐，不能据此评价绝对边位|
-|速度与误差如何取舍|[精度与速度](https://xiaruizhan.github.io/physics/calculation/#front) · [投稿对照](https://xiaruizhan.github.io/physics/calculation/#overview/compare)|只有同机同题的结果可比较。八个 FEFF10 方案的开发基准限 FeO 和 Pd 六条扫描，均未胜过恒定谱|
-|从哪个模块改起|[程序与源码](https://xiaruizhan.github.io/physics/calculation/#software) · [响应接口](https://xiaruizhan.github.io/physics/calculation/#reviews/item/feff-fsr/response) · [派生架构](https://xiaruizhan.github.io/physics/calculation/#reviews/design/feff-fsr)|区分物理假设、通用计算图、已实现的代码与实际执行记录|
-|如何贡献或复验|[投稿与评审](https://xiaruizhan.github.io/physics/calculation/#reviews) · [真实运行](https://xiaruizhan.github.io/physics/calculation/#runs/branch-513c06266070bd148d6f) · [研究者](https://xiaruizhan.github.io/physics/calculation/#researchers/xiaruizhan/all)|提交 GitHub PR 后可跟踪修订。独立验收需另外核实身份、实测和评审|
+[评测协议](docs/protocol.md) · [研究记录](research/records/) · [源码](engine/) · [贡献指南](CONTRIBUTING.md) · [独立复验](docs/adjudication.md)
 
-[逐项验收与未完成项](docs/product-review.md) · [发布架构](docs/redesign.md) · [投稿契约](docs/contributions.md) · [独立复验](docs/adjudication.md)
+## 本地复算
 
-## 开始使用
-
-[工具基线](https://xiaruizhan.github.io/physics/calculation/#baselines) · [研究项目](https://xiaruizhan.github.io/physics/calculation/#research) · [研究者榜](https://xiaruizhan.github.io/physics/calculation/#researchers) · [项目设计](docs/design.md) · [首次运行与研究结果](docs/research.md) · [复审](docs/review.md)
-
-[查找计算方法](https://xiaruizhan.github.io/physics/calculation/#methods) · [任务地图](https://xiaruizhan.github.io/physics/calculation/#tasks) · [计算图](https://xiaruizhan.github.io/physics/calculation/#architectures) · [实验工作台](https://xiaruizhan.github.io/physics/calculation/#lab) · [研究社区](https://xiaruizhan.github.io/physics/calculation/#community)
-
-查找材料与物理量时，可从[方法目录和文献证据](docs/catalog.md)进入。使用个人数据时，[工作台指南](docs/workbench.md)说明浏览器导入、实验报告、本机 FEFF 与多位点合成。机器可读的[开发评测数据](https://xiaruizhan.github.io/physics/calculation/evaluation.json)与网页由同一次构建生成。
-
-## 本地运行
-
-在仓库的 calculation 目录中执行以下命令。站点生成只依赖 Python 3.10+ 标准库。
+在 calculation 目录下使用 Python 3.10 或更高版本。
 
 ```sh
+python3 -B tools/contributions.py check
 python3 -B tools/build.py
-python3 -m pip install numpy gemmi orjson
-python3 -B -m unittest discover -s tests -v
-python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+python3 -B tools/report_ci.py
 ```
 
-打开 [本机网站](http://127.0.0.1:8080/calculation/)。站点也能从 dist/calculation/index.html 离线读取。界面测试使用 Node.js、Chrome 和固定版本的 playwright-core。
-
-```sh
-npm ci --ignore-scripts
-for suite in tests/*.cjs; do node "$suite" || exit 1; done
-```
+评测明细写入 `dist/calculation/evaluation.json`。按任务取得输入模板的流程见[源码与测量投稿](docs/contributions.md)。复算已有指标无需运行投稿代码。
 
 ## 贡献对象
 
@@ -52,7 +30,7 @@ for suite in tests/*.cjs; do node "$suite" || exit 1; done
 |[submissions](submissions/)|组装后的实现、谱和配对计时记录|
 |[engine](engine/)|FEFF10 原始、加速 LU 与 C++ Schur 求解的复算工具|
 |[reference](reference/)|公开开发样本、独立条件对照与纳入榜单的版本记录|
-|[site](site/) · [tools](tools/)|原生网页与评分、构建程序|
+|[tools](tools/)|评分、校验和复算工具|
 
 ## 复现 FEFF 计算
 

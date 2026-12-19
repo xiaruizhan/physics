@@ -1,12 +1,10 @@
 # Physics
 
-[Open First Principles](https://xiaruizhan.github.io/physics/calculation/) · [Preprints](preprints/) · [Contribution guide](calculation/CONTRIBUTING.md)
+[Calculation](calculation/) · [Preprints](preprints/) · [Contribution guide](calculation/CONTRIBUTING.md)
 
 ## [Calculation](calculation/)
 
-A community benchmark for first-principles calculations. The first task measures the accuracy and runtime of X-ray absorption calculations. Compare complete architectures under a time budget, inspect the predictions, or contribute a replacement for a single stage.
-
-[Task map](https://xiaruizhan.github.io/physics/calculation/#tasks) · [Methods](https://xiaruizhan.github.io/physics/calculation/#methods) · [XAS workbench](calculation/docs/workbench.md) · [Community](https://xiaruizhan.github.io/physics/calculation/#community)
+Open First Principles evaluates changes to first-principles algorithms, starting with X-ray absorption spectra. The former website has been withdrawn. The [XAS protocol](calculation/docs/protocol.md), [source code](calculation/engine/) and [research records](calculation/research/records/) remain available. See the [new design brief](calculation/docs/site-design.md).
 
 [![Calculation](https://github.com/xiaruizhan/physics/actions/workflows/calculation.yml/badge.svg?branch=main)](https://github.com/xiaruizhan/physics/actions/workflows/calculation.yml)
 
