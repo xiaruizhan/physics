@@ -1,0 +1,359 @@
+{
+  "assignment": null,
+  "candidates": {
+    "mp-aaaaaapa": {
+      "atoms": 6,
+      "extinct": 36,
+      "friedel_pairs": 122,
+      "matches": [
+        7,
+        12,
+        17,
+        3,
+        7,
+        12,
+        2,
+        5,
+        10
+      ],
+      "nearest_to_probe_deg": 11.236394336364544,
+      "primary": {
+        "f1": 0.4,
+        "matched": 7,
+        "mean_abs_relative_q": 0.006801685764878306
+      },
+      "rings": 19,
+      "source_sha256": "5bd0ed5be4f7ba55e704d638184294eac0fdeaa496e24c358068effddd246967",
+      "structure_sha256": "30da1fa9865957652c73a84c766a9c6476e46ce519b6d362d944fcd88d150543",
+      "symbol": "I4_1/amd"
+    },
+    "mp-aaaaaaqo": {
+      "atoms": 12,
+      "extinct": 17,
+      "friedel_pairs": 210,
+      "matches": [
+        15,
+        19,
+        21,
+        9,
+        13,
+        14,
+        6,
+        10,
+        11
+      ],
+      "nearest_to_probe_deg": 11.372566196677463,
+      "primary": {
+        "f1": 0.23423423423423423,
+        "matched": 13,
+        "mean_abs_relative_q": 0.0032732568185425822
+      },
+      "rings": 95,
+      "source_sha256": "5bd0ed5be4f7ba55e704d638184294eac0fdeaa496e24c358068effddd246967",
+      "structure_sha256": "af61155f11ab744ea6a01447ec7c2713e07953f08941bbe358dac7c5493010fb",
+      "symbol": "P2_1/c"
+    },
+    "mp-aaaaacdj": {
+      "atoms": 12,
+      "extinct": 49,
+      "friedel_pairs": 219,
+      "matches": [
+        9,
+        20,
+        22,
+        7,
+        14,
+        15,
+        4,
+        11,
+        12
+      ],
+      "nearest_to_probe_deg": 11.27235700040493,
+      "primary": {
+        "f1": 0.39436619718309857,
+        "matched": 14,
+        "mean_abs_relative_q": 0.005895182819304655
+      },
+      "rings": 55,
+      "source_sha256": "6f4dd28ff3051ac9a4ab7f45a534a34766a692b543e1aad4d41231e0ee686334",
+      "structure_sha256": "07fa0e1d9451d53847946455db6443f4cb63774c68f655dea167d46bba8e2fec",
+      "symbol": "Pbcn"
+    },
+    "mp-aaaaacsu": {
+      "atoms": 24,
+      "extinct": 85,
+      "friedel_pairs": 453,
+      "matches": [
+        18,
+        21,
+        22,
+        11,
+        14,
+        15,
+        8,
+        11,
+        12
+      ],
+      "nearest_to_probe_deg": 11.247817452944654,
+      "primary": {
+        "f1": 0.22764227642276422,
+        "matched": 14,
+        "mean_abs_relative_q": 0.0032084880345904987
+      },
+      "rings": 107,
+      "source_sha256": "f6e5ea6a3b1f8c175eea5c165d0c80365ec65c5b4566af74591ccfde7caf9509",
+      "structure_sha256": "ee3dab4b7d58fbd63ad7bf5a8749c38685b1ab50a3683b4357f3a8be3b64cf6f",
+      "symbol": "Pbca"
+    },
+    "mp-aaaaadyf": {
+      "atoms": 12,
+      "extinct": 3,
+      "friedel_pairs": 216,
+      "matches": [
+        20,
+        20,
+        21,
+        15,
+        15,
+        15,
+        12,
+        12,
+        12
+      ],
+      "nearest_to_probe_deg": 12.163435710571889,
+      "primary": {
+        "f1": 0.5084745762711864,
+        "matched": 15,
+        "mean_abs_relative_q": 0.0006663855647972783
+      },
+      "rings": 43,
+      "source_sha256": "ed6db61c78b6fd2348bf2f19c8aa8ec03526ae9ba578c6aed46577a60abf8901",
+      "structure_sha256": "de72c857530531ef7f679f9f6c8d1f57c8049a44b5ee3d6a14bb4dccb5aee76c",
+      "symbol": "P4_2/mnm"
+    },
+    "mp-aaaaanov": {
+      "atoms": 12,
+      "extinct": 29,
+      "friedel_pairs": 244,
+      "matches": [
+        10,
+        17,
+        20,
+        8,
+        12,
+        13,
+        5,
+        9,
+        10
+      ],
+      "nearest_to_probe_deg": 11.646060519298732,
+      "primary": {
+        "f1": 0.2727272727272727,
+        "matched": 12,
+        "mean_abs_relative_q": 0.0042812998931486546
+      },
+      "rings": 72,
+      "source_sha256": "23bc2996b07040375fbb1e014c86a9feb92e57528652f6e65d04f6175d576efd",
+      "structure_sha256": "2c29ac542aa22be844677ba1671cbb3660c82540f7254e0cac4aa8563ccf21c1",
+      "symbol": "Pnma"
+    },
+    "mp-aaabfnyk": {
+      "atoms": 12,
+      "extinct": 0,
+      "friedel_pairs": 257,
+      "matches": [
+        20,
+        22,
+        23,
+        14,
+        15,
+        16,
+        11,
+        12,
+        13
+      ],
+      "nearest_to_probe_deg": 11.023390953436714,
+      "primary": {
+        "f1": 0.1875,
+        "matched": 15,
+        "mean_abs_relative_q": 0.0015346362290845775
+      },
+      "rings": 144,
+      "source_sha256": "d857b44511a3623decd7d2aa73f0afa704d47b348448e6f7dcea991f9694049b",
+      "structure_sha256": "a63d9b402103f1e45e072afb7263a2ebc6733598ec02adeb0d04c79418f9cd07",
+      "symbol": "C2/m"
+    },
+    "mp-aaablhxo": {
+      "atoms": 12,
+      "extinct": 0,
+      "friedel_pairs": 670,
+      "matches": [
+        17,
+        22,
+        23,
+        11,
+        15,
+        16,
+        8,
+        12,
+        13
+      ],
+      "nearest_to_probe_deg": 11.340176852482665,
+      "primary": {
+        "f1": 0.14705882352941177,
+        "matched": 15,
+        "mean_abs_relative_q": 0.00357164928276655
+      },
+      "rings": 188,
+      "source_sha256": "a5089ac8ca6d091847ca06810fac69dfce1772d9591ab5a65d54b0acbad56ecc",
+      "structure_sha256": "5d79d22f19a1526452216a9121130e74ce2171ff410947359249a3015dcf457d",
+      "symbol": "Cmm2"
+    },
+    "mp-aaacqjsh": {
+      "atoms": 48,
+      "extinct": 58,
+      "friedel_pairs": 986,
+      "matches": [
+        20,
+        23,
+        23,
+        13,
+        16,
+        16,
+        10,
+        13,
+        13
+      ],
+      "nearest_to_probe_deg": 11.342395942185998,
+      "primary": {
+        "f1": 0.11851851851851852,
+        "matched": 16,
+        "mean_abs_relative_q": 0.002903253752769286
+      },
+      "rings": 254,
+      "source_sha256": "e761739a9bdce57dcf443fa5d9616a69828c3f3c82b5d98f17aa8fc675568298",
+      "structure_sha256": "3df0e1ecdef23ee1bd0f780dc22fba5cbee393ec699a906edf532caf03f1c6a7",
+      "symbol": "Pnma"
+    }
+  },
+  "eligible_for_material_ranking": false,
+  "grid": [
+    {
+      "first": [
+        "mp-aaaaadyf"
+      ],
+      "observed": 23,
+      "probe_detected": true,
+      "prominence": 0.01,
+      "tolerance": 0.005
+    },
+    {
+      "first": [
+        "mp-aaaaadyf"
+      ],
+      "observed": 23,
+      "probe_detected": true,
+      "prominence": 0.01,
+      "tolerance": 0.015
+    },
+    {
+      "first": [
+        "mp-aaaaaapa"
+      ],
+      "observed": 23,
+      "probe_detected": true,
+      "prominence": 0.01,
+      "tolerance": 0.03
+    },
+    {
+      "first": [
+        "mp-aaaaadyf"
+      ],
+      "observed": 16,
+      "probe_detected": true,
+      "prominence": 0.03,
+      "tolerance": 0.005
+    },
+    {
+      "first": [
+        "mp-aaaaadyf"
+      ],
+      "observed": 16,
+      "probe_detected": true,
+      "prominence": 0.03,
+      "tolerance": 0.015
+    },
+    {
+      "first": [
+        "mp-aaaaaapa"
+      ],
+      "observed": 16,
+      "probe_detected": true,
+      "prominence": 0.03,
+      "tolerance": 0.03
+    },
+    {
+      "first": [
+        "mp-aaaaadyf"
+      ],
+      "observed": 13,
+      "probe_detected": true,
+      "prominence": 0.05,
+      "tolerance": 0.005
+    },
+    {
+      "first": [
+        "mp-aaaaadyf"
+      ],
+      "observed": 13,
+      "probe_detected": true,
+      "prominence": 0.05,
+      "tolerance": 0.015
+    },
+    {
+      "first": [
+        "mp-aaaaaapa"
+      ],
+      "observed": 13,
+      "probe_detected": true,
+      "prominence": 0.05,
+      "tolerance": 0.03
+    }
+  ],
+  "measurement": {
+    "gaps": 4,
+    "points": 3595,
+    "range_deg": [
+      2.0,
+      37.98
+    ],
+    "trailing_zeros": 3
+  },
+  "refinement": false,
+  "sample_identity_verified": false,
+  "scope": "retrospective-pxrd-geometry",
+  "settings": {
+    "extinction_per_species": 1e-05,
+    "peak_distance_samples": 7,
+    "primary_index": 4,
+    "probe_two_theta_deg": 11.25,
+    "ring_width_deg": 0.02,
+    "wavelength_assumed_angstrom": 0.6892
+  },
+  "source": {
+    "beamline": "CMCF-BM",
+    "creator": "Reid J.",
+    "facility": "CLS",
+    "license": "CC BY 4.0",
+    "linked_xas_doi": "10.20383/103.01329",
+    "links": [
+      "51p87x",
+      "6dulk2"
+    ],
+    "patterns": 1,
+    "sha256": "376b9975ab3a375607f87c47aa644a9edd6cb5269f753cd30f183fc0655e0444",
+    "url": "https://xasdb.lightsource.ca/get_pxrd_data?file=%2FTi%2FIDEAS%2FRutile%2FRutile_PXRD%2FRutile.csv"
+  },
+  "uses_xas": false,
+  "wavelengths_fitted": false
+}

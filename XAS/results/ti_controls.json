@@ -1,0 +1,493 @@
+{
+  "BMM": {
+    "eligible": 3,
+    "matches": 2,
+    "queries": {
+      "TIO14PB": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id4vfnoy"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9816687786080148,
+          "canada:Ti_id7c35fj": 0.9406574527214775,
+          "canada:Ti_idwq2dfp": 0.9700231546903719
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.9767841414985866,
+          "canada:Ti_id7c35fj": 0.9120029383114203,
+          "canada:Ti_idwq2dfp": 0.9600017964125824
+        },
+        "first": [
+          "canada:Ti_id4vfnoy"
+        ],
+        "label": "Rutile",
+        "margin": 0.01678234508600418,
+        "matched": false,
+        "omissions": [
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.510980473469,
+          5006.320283884725
+        ]
+      },
+      "TIO17PB": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id7c35fj"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9211502192003138,
+          "canada:Ti_id7c35fj": 0.9613194287743663,
+          "canada:Ti_idwq2dfp": 0.88783115926823
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.8776051086718619,
+          "canada:Ti_id7c35fj": 0.9501436308939366,
+          "canada:Ti_idwq2dfp": 0.8225309315912227
+        },
+        "first": [
+          "canada:Ti_id7c35fj"
+        ],
+        "label": "Anatase",
+        "margin": 0.07253852222207469,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.4066540951735,
+          5006.208488768949
+        ]
+      },
+      "TIO19PB": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id4vfnoy"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9760219527995129,
+          "canada:Ti_id7c35fj": 0.9506560734355503,
+          "canada:Ti_idwq2dfp": 0.9447734944140127
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.9769612827601807,
+          "canada:Ti_id7c35fj": 0.9426068281725339,
+          "canada:Ti_idwq2dfp": 0.9300128269875331
+        },
+        "first": [
+          "canada:Ti_id4vfnoy"
+        ],
+        "label": "Brookite",
+        "margin": 0.03435445458764674,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.510980473469,
+          5006.318251197573
+        ]
+      }
+    },
+    "references": {
+      "canada:Ti_id4vfnoy": "Brookite",
+      "canada:Ti_id7c35fj": "Anatase",
+      "canada:Ti_idwq2dfp": "Rutile"
+    }
+  },
+  "MP": {
+    "eligible": 3,
+    "matches": 0,
+    "queries": {
+      "TIO14PB": {
+        "assignment": null,
+        "center_first": [
+          "mp-aaabfnyk"
+        ],
+        "center_only": {
+          "mp-aaaaaapa": 0.9062586029074959,
+          "mp-aaaaaaqo": 0.8914321171287216,
+          "mp-aaaaacdj": 0.9624999464029134,
+          "mp-aaaaacsu": 0.9547817438060545,
+          "mp-aaaaadyf": 0.9501290176511147,
+          "mp-aaaaanov": 0.9229859574418477,
+          "mp-aaabfnyk": 0.9699062534400948,
+          "mp-aaablhxo": 0.8876287333108565
+        },
+        "cosine": {
+          "mp-aaaaaapa": 0.8830106099307589,
+          "mp-aaaaaaqo": 0.927718475913726,
+          "mp-aaaaacdj": 0.9541152488796452,
+          "mp-aaaaacsu": 0.9418633996079245,
+          "mp-aaaaadyf": 0.9339423829619958,
+          "mp-aaaaanov": 0.9011182021216148,
+          "mp-aaabfnyk": 0.9607736985041443,
+          "mp-aaablhxo": 0.8953841679610657
+        },
+        "first": [
+          "mp-aaabfnyk"
+        ],
+        "label": "Rutile",
+        "margin": 0.00665844962449913,
+        "matched": false,
+        "omissions": [
+          [
+            "mp-aaaaadyf"
+          ],
+          [
+            "mp-aaaaadyf"
+          ],
+          [
+            "mp-aaaaadyf"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.510980473469,
+          5006.320283884725
+        ]
+      },
+      "TIO17PB": {
+        "assignment": null,
+        "center_first": [
+          "mp-aaabfnyk"
+        ],
+        "center_only": {
+          "mp-aaaaaapa": 0.8915191473061317,
+          "mp-aaaaaaqo": 0.8001296013201105,
+          "mp-aaaaacdj": 0.8723523116482546,
+          "mp-aaaaacsu": 0.8709545490375384,
+          "mp-aaaaadyf": 0.7937691619171332,
+          "mp-aaaaanov": 0.8350616831441224,
+          "mp-aaabfnyk": 0.9454409772238808,
+          "mp-aaablhxo": 0.8204030351963476
+        },
+        "cosine": {
+          "mp-aaaaaapa": 0.8578132054477592,
+          "mp-aaaaaaqo": 0.8015095087392133,
+          "mp-aaaaacdj": 0.8216465515156324,
+          "mp-aaaaacsu": 0.8177315151140787,
+          "mp-aaaaadyf": 0.7041569115941826,
+          "mp-aaaaanov": 0.7722243013010348,
+          "mp-aaabfnyk": 0.9228404198546278,
+          "mp-aaablhxo": 0.746145856870689
+        },
+        "first": [
+          "mp-aaabfnyk"
+        ],
+        "label": "Anatase",
+        "margin": 0.06502721440686865,
+        "matched": false,
+        "omissions": [
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.4066540951735,
+          5006.208488768949
+        ]
+      },
+      "TIO19PB": {
+        "assignment": null,
+        "center_first": [
+          "mp-aaabfnyk"
+        ],
+        "center_only": {
+          "mp-aaaaaapa": 0.9089093984648575,
+          "mp-aaaaaaqo": 0.9309325777694141,
+          "mp-aaaaacdj": 0.9283640529466772,
+          "mp-aaaaacsu": 0.981967986535631,
+          "mp-aaaaadyf": 0.9310986471905387,
+          "mp-aaaaanov": 0.9549204883995948,
+          "mp-aaabfnyk": 0.9853986585369928,
+          "mp-aaablhxo": 0.8658911469304911
+        },
+        "cosine": {
+          "mp-aaaaaapa": 0.8826699390906256,
+          "mp-aaaaaaqo": 0.9624841683677563,
+          "mp-aaaaacdj": 0.9027751123371461,
+          "mp-aaaaacsu": 0.9767895590079421,
+          "mp-aaaaadyf": 0.9048574052951186,
+          "mp-aaaaanov": 0.9419385918929747,
+          "mp-aaabfnyk": 0.9801941154542966,
+          "mp-aaablhxo": 0.8889791739046664
+        },
+        "first": [
+          "mp-aaabfnyk"
+        ],
+        "label": "Brookite",
+        "margin": 0.003404556446354512,
+        "matched": false,
+        "omissions": [
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ],
+          [
+            "mp-aaabfnyk"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.510980473469,
+          5006.318251197573
+        ]
+      }
+    },
+    "references": {
+      "mp-aaaaaapa": "Anatase",
+      "mp-aaaaaaqo": "P2_1/c",
+      "mp-aaaaacdj": "Pbcn",
+      "mp-aaaaacsu": "Brookite",
+      "mp-aaaaadyf": "Rutile",
+      "mp-aaaaanov": "Pnma",
+      "mp-aaabfnyk": "C2/m",
+      "mp-aaablhxo": "Cmm2"
+    }
+  },
+  "subset": {
+    "eligible": 3,
+    "matches": 2,
+    "queries": {
+      "TIO14PB": {
+        "assignment": null,
+        "center_first": [
+          "mp-aaaaacsu"
+        ],
+        "center_only": {
+          "mp-aaaaaapa": 0.9062586029074959,
+          "mp-aaaaacsu": 0.9547817438060545,
+          "mp-aaaaadyf": 0.9501290176511147
+        },
+        "cosine": {
+          "mp-aaaaaapa": 0.8830106099307589,
+          "mp-aaaaacsu": 0.9418633996079245,
+          "mp-aaaaadyf": 0.9339423829619958
+        },
+        "first": [
+          "mp-aaaaacsu"
+        ],
+        "label": "Rutile",
+        "margin": 0.007921016645928702,
+        "matched": false,
+        "omissions": [
+          [
+            "mp-aaaaadyf"
+          ],
+          [
+            "mp-aaaaadyf"
+          ],
+          [
+            "mp-aaaaadyf"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.510980473469,
+          5006.320283884725
+        ]
+      },
+      "TIO17PB": {
+        "assignment": null,
+        "center_first": [
+          "mp-aaaaaapa"
+        ],
+        "center_only": {
+          "mp-aaaaaapa": 0.8915191473061317,
+          "mp-aaaaacsu": 0.8709545490375384,
+          "mp-aaaaadyf": 0.7937691619171332
+        },
+        "cosine": {
+          "mp-aaaaaapa": 0.8578132054477592,
+          "mp-aaaaacsu": 0.8177315151140787,
+          "mp-aaaaadyf": 0.7041569115941826
+        },
+        "first": [
+          "mp-aaaaaapa"
+        ],
+        "label": "Anatase",
+        "margin": 0.040081690333680475,
+        "matched": true,
+        "omissions": [
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaaapa"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaaapa"
+          ],
+          [
+            "mp-aaaaaapa"
+          ],
+          [
+            "mp-aaaaaapa"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.4066540951735,
+          5006.208488768949
+        ]
+      },
+      "TIO19PB": {
+        "assignment": null,
+        "center_first": [
+          "mp-aaaaacsu"
+        ],
+        "center_only": {
+          "mp-aaaaaapa": 0.9089093984648575,
+          "mp-aaaaacsu": 0.981967986535631,
+          "mp-aaaaadyf": 0.9310986471905387
+        },
+        "cosine": {
+          "mp-aaaaaapa": 0.8826699390906256,
+          "mp-aaaaacsu": 0.9767895590079421,
+          "mp-aaaaadyf": 0.9048574052951186
+        },
+        "first": [
+          "mp-aaaaacsu"
+        ],
+        "label": "Brookite",
+        "margin": 0.07193215371282347,
+        "matched": true,
+        "omissions": [
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ],
+          [
+            "mp-aaaaacsu"
+          ]
+        ],
+        "points": 114,
+        "range_eV": [
+          4976.510980473469,
+          5006.318251197573
+        ]
+      }
+    },
+    "references": {
+      "mp-aaaaaapa": "Anatase",
+      "mp-aaaaacsu": "Brookite",
+      "mp-aaaaadyf": "Rutile"
+    }
+  }
+}
