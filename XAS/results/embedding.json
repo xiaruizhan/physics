@@ -1,0 +1,202 @@
+{
+  "schema": "xas-embedding/1",
+  "problem": "two-channel semi-infinite block Jacobi chain",
+  "units": "dimensionless",
+  "eligible_for_material_ranking": false,
+  "model": {
+    "onsite": [
+      [
+        [
+          -0.64,
+          0.31
+        ],
+        [
+          0.31,
+          0.18
+        ]
+      ],
+      [
+        [
+          0.22,
+          -0.37
+        ],
+        [
+          -0.37,
+          -0.14
+        ]
+      ],
+      [
+        [
+          -0.15,
+          0.22
+        ],
+        [
+          0.22,
+          0.46
+        ]
+      ]
+    ],
+    "links": [
+      [
+        [
+          -0.92,
+          0.21
+        ],
+        [
+          -0.14,
+          -0.69
+        ]
+      ],
+      [
+        [
+          -0.73,
+          0.16
+        ],
+        [
+          0.35,
+          -0.77
+        ]
+      ],
+      [
+        [
+          -0.89,
+          0.24
+        ],
+        [
+          -0.16,
+          -0.63
+        ]
+      ]
+    ],
+    "centers": [
+      -0.375,
+      0.5
+    ],
+    "hoppings": [
+      -1.0,
+      -0.625
+    ],
+    "modes": [
+      [
+        0.8,
+        -0.6
+      ],
+      [
+        0.6,
+        0.8
+      ]
+    ]
+  },
+  "grid": {
+    "energy_min": -3.0,
+    "energy_max": 3.0,
+    "count": 241,
+    "etas": [
+      0.003,
+      0.07
+    ],
+    "boundaries": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      10
+    ],
+    "open_solves_checked": 2892,
+    "reflection_min_energy": -0.7,
+    "reflection_max_energy": 1.575,
+    "reflection_count": 92,
+    "dense_energies": [
+      -2.4,
+      -1.8,
+      -0.62,
+      0.0,
+      0.28,
+      1.1,
+      1.6,
+      2.1
+    ],
+    "dense_eta": 0.32,
+    "dense_lead_length": 120
+  },
+  "controls": {
+    "boundary": 2,
+    "eta": 0.07,
+    "source_real": [
+      0.8192319205190405,
+      0.0
+    ],
+    "source_imag": [
+      0.0,
+      0.5734623443633283
+    ]
+  },
+  "metrics": {
+    "boundary_max_abs": 5.472217097501671e-14,
+    "outgoing_max_abs": 6.609026276395595e-14,
+    "dense_reference_max_abs": 5.551115123125783e-16,
+    "min_loss_eigenvalue": 0.0003175255088766055,
+    "min_interface_loss_eigenvalue": 8.645742574609726e-05,
+    "flux_balance_max_abs": 1.970606775961879e-14,
+    "reflection_max_amplitude": 6.042468425600083e-16,
+    "wall_reflection_min_singular_value": 0.9999999999999998,
+    "diagonal_interface_relative_l2": 0.22204161577735781,
+    "hard_wall_relative_l2": 0.8708662876299182
+  },
+  "limits": {
+    "boundary_max_abs": [
+      "le",
+      1e-09
+    ],
+    "outgoing_max_abs": [
+      "le",
+      1e-09
+    ],
+    "dense_reference_max_abs": [
+      "le",
+      1e-11
+    ],
+    "min_loss_eigenvalue": [
+      "ge",
+      -1e-11
+    ],
+    "min_interface_loss_eigenvalue": [
+      "ge",
+      -1e-11
+    ],
+    "flux_balance_max_abs": [
+      "le",
+      1e-09
+    ],
+    "reflection_max_amplitude": [
+      "le",
+      1e-11
+    ],
+    "wall_reflection_min_singular_value": [
+      "ge",
+      0.99999999999
+    ],
+    "diagonal_interface_relative_l2": [
+      "ge",
+      0.01
+    ],
+    "hard_wall_relative_l2": [
+      "ge",
+      0.1
+    ]
+  },
+  "checks": {
+    "boundary_max_abs": true,
+    "outgoing_max_abs": true,
+    "dense_reference_max_abs": true,
+    "min_loss_eigenvalue": true,
+    "min_interface_loss_eigenvalue": true,
+    "flux_balance_max_abs": true,
+    "reflection_max_amplitude": true,
+    "wall_reflection_min_singular_value": true,
+    "diagonal_interface_relative_l2": true,
+    "hard_wall_relative_l2": true
+  },
+  "passed": true
+}

@@ -1,0 +1,370 @@
+{
+  "schema": "xas-hydrogen/1",
+  "problem": "one electron, infinite nuclear mass, unsoftened Coulomb potential, 1s electric dipole",
+  "eligible_for_material_ranking": false,
+  "constants": {
+    "hartree_ev": 27.211386245981,
+    "source": "CODATA 2022"
+  },
+  "units": {
+    "rmax": "a0",
+    "dr": "a0",
+    "energy": "Eh unless suffixed _ev",
+    "oscillator_strength": "dimensionless",
+    "dipole_z_abs": "a0",
+    "static_polarizability": "atomic units",
+    "response": "a0^2/Eh"
+  },
+  "reference": {
+    "z": 1.0,
+    "energy_1s": -0.5,
+    "energy_2p": -0.125,
+    "transition_energy": 0.375,
+    "transition_energy_ev": 10.204269842242875,
+    "radial_dipole": 1.2902662019598634,
+    "dipole_z": 0.7449355390278032,
+    "oscillator_strength_z": 0.41619671797998276,
+    "oscillator_strength_single_m": 0.13873223932666093,
+    "oscillator_strength_total": 0.4161967179799828,
+    "trk_sum": 1.0,
+    "static_polarizability": 4.5
+  },
+  "fixed_radius": [
+    {
+      "rmax": 60.0,
+      "n_points": 199,
+      "dr": 0.3,
+      "transition_energy": 0.3639918386172637,
+      "transition_energy_ev": 9.904722510999145,
+      "transition_energy_error": 0.011008161382736303,
+      "transition_energy_error_ev": 0.29954733124372984,
+      "dipole_z_abs": 0.767443245323391,
+      "ground_energy": -0.4892294543450576,
+      "ground_energy_error": 0.010770545654942398,
+      "p2_energy": -0.12523761572779388,
+      "p2_energy_error": 0.0002376157277938773,
+      "line_strength": 0.42875991652388107,
+      "line_strength_error": 0.012563198543898257,
+      "trk_sum": 0.9859420950737048,
+      "trk_error": 0.014057904926295217,
+      "trk_discrete_residual": 1.2212453270876722e-14,
+      "positive_pseudostate_strength": 0.41429692944952634,
+      "static_polarizability": 4.811081504584778,
+      "static_polarizability_error": 0.3110815045847781
+    },
+    {
+      "rmax": 60.0,
+      "n_points": 399,
+      "dr": 0.15,
+      "transition_energy": 0.3721599070626874,
+      "transition_energy_ev": 10.12698697635118,
+      "transition_energy_error": 0.002840092937312577,
+      "transition_energy_error_ev": 0.07728286589169524,
+      "dipole_z_abs": 0.7506076933129937,
+      "ground_energy": -0.49721870257040557,
+      "ground_energy_error": 0.0027812974295944315,
+      "p2_energy": -0.12505879550771815,
+      "p2_energy_error": 5.879550771814568e-05,
+      "line_strength": 0.419358647576912,
+      "line_strength_error": 0.0031619295969291805,
+      "trk_sum": 0.9963121176227254,
+      "trk_error": 0.003687882377274576,
+      "trk_discrete_residual": 3.9968028886505635e-14,
+      "positive_pseudostate_strength": 0.4343393317379383,
+      "static_polarizability": 4.577097076995351,
+      "static_polarizability_error": 0.07709707699535073
+    },
+    {
+      "rmax": 60.0,
+      "n_points": 799,
+      "dr": 0.075,
+      "transition_energy": 0.3742841845822273,
+      "transition_energy_ev": 10.184791512429033,
+      "transition_energy_error": 0.0007158154177727138,
+      "transition_energy_error_ev": 0.01947832981384157,
+      "dipole_z_abs": 0.7463564984227479,
+      "ground_energy": -0.49929884561404764,
+      "ground_energy_error": 0.0007011543859523628,
+      "p2_energy": -0.12501466103182035,
+      "p2_energy_error": 1.4661031820351056e-05,
+      "line_strength": 0.41698852992716784,
+      "line_strength_error": 0.0007918119471850282,
+      "trk_sum": 0.9990664366295163,
+      "trk_error": 0.0009335633704836699,
+      "trk_discrete_residual": 3.086420008457935e-14,
+      "positive_pseudostate_strength": 0.43954701051526285,
+      "static_polarizability": 4.519232602040582,
+      "static_polarizability_error": 0.019232602040582414
+    }
+  ],
+  "fixed_grid_spacing": [
+    {
+      "rmax": 8.0,
+      "n_points": 79,
+      "dr": 0.1,
+      "transition_energy": 0.39423285942066605,
+      "transition_energy_ev": 10.727622608553274,
+      "transition_energy_error": 0.01923285942066605,
+      "transition_energy_error_ev": 0.5233527663103982,
+      "dipole_z_abs": 0.8662373932030282,
+      "ground_energy": -0.49873078745137805,
+      "ground_energy_error": 0.0012692125486219452,
+      "p2_energy": -0.10449792803071199,
+      "p2_energy_error": 0.020502071969288008,
+      "line_strength": 0.5916388306028602,
+      "line_strength_error": 0.17544211262287734,
+      "trk_sum": 0.9983446487626773,
+      "trk_error": 0.0016553512373227441,
+      "trk_discrete_residual": 2.3647750424515834e-14,
+      "positive_pseudostate_strength": 0.4067058181598168,
+      "static_polarizability": 4.487102503237962,
+      "static_polarizability_error": 0.01289749676203833
+    },
+    {
+      "rmax": 12.0,
+      "n_points": 119,
+      "dr": 0.1,
+      "transition_energy": 0.3754727000754378,
+      "transition_energy_ev": 10.217132666574118,
+      "transition_energy_error": 0.0004727000754378152,
+      "transition_energy_error_ev": 0.012862824331242747,
+      "dipole_z_abs": 0.7711263547600683,
+      "ground_energy": -0.49875619067434,
+      "ground_energy_error": 0.0012438093256599836,
+      "p2_energy": -0.12328349059890219,
+      "p2_energy_error": 0.0017165094010978127,
+      "line_strength": 0.4465390600812013,
+      "line_strength_error": 0.0303423421012185,
+      "trk_sum": 0.9983457286470058,
+      "trk_error": 0.00165427135299423,
+      "trk_discrete_residual": 1.7319479184152442e-14,
+      "positive_pseudostate_strength": 0.32644967167281896,
+      "static_polarizability": 4.534032395756093,
+      "static_polarizability_error": 0.034032395756092626
+    },
+    {
+      "rmax": 16.0,
+      "n_points": 159,
+      "dr": 0.1,
+      "transition_energy": 0.37384158684720453,
+      "transition_energy_ev": 10.172747814509734,
+      "transition_energy_error": 0.0011584131527954677,
+      "transition_energy_error_ev": 0.031522027733142076,
+      "dipole_z_abs": 0.7499008603082367,
+      "ground_energy": -0.49875621119616226,
+      "ground_energy_error": 0.001243788803837742,
+      "p2_energy": -0.12491462434895773,
+      "p2_energy_error": 8.537565104227429e-05,
+      "line_strength": 0.42046060493277754,
+      "line_strength_error": 0.0042638869527947265,
+      "trk_sum": 0.9983457300688022,
+      "trk_error": 0.0016542699311977715,
+      "trk_discrete_residual": 2.5979218776228663e-14,
+      "positive_pseudostate_strength": 0.42772491871402263,
+      "static_polarizability": 4.534210137122482,
+      "static_polarizability_error": 0.03421013712248211
+    },
+    {
+      "rmax": 24.0,
+      "n_points": 239,
+      "dr": 0.1,
+      "transition_energy": 0.37373034414418493,
+      "transition_energy_ev": 10.16972074635082,
+      "transition_energy_error": 0.0012696558558150661,
+      "transition_energy_error_ev": 0.03454909589205533,
+      "dipole_z_abs": 0.7474683307516935,
+      "ground_energy": -0.4987562112089086,
+      "ground_energy_error": 0.0012437887910913825,
+      "p2_energy": -0.12502586706472366,
+      "p2_energy_error": 2.5867064723655853e-05,
+      "line_strength": 0.41761294304047325,
+      "line_strength_error": 0.0014162250604904392,
+      "trk_sum": 0.9983457300699788,
+      "trk_error": 0.0016542699300211572,
+      "trk_discrete_residual": 1.7541523789077473e-14,
+      "positive_pseudostate_strength": 0.41190739432452955,
+      "static_polarizability": 4.534210468725957,
+      "static_polarizability_error": 0.034210468725956567
+    },
+    {
+      "rmax": 40.0,
+      "n_points": 399,
+      "dr": 0.1,
+      "transition_energy": 0.3737301297248754,
+      "transition_energy_ev": 10.169714911704169,
+      "transition_energy_error": 0.001269870275124596,
+      "transition_energy_error_ev": 0.03455493053870554,
+      "dipole_z_abs": 0.7474603361854258,
+      "ground_energy": -0.4987562112089601,
+      "ground_energy_error": 0.0012437887910399237,
+      "p2_energy": -0.1250260814840847,
+      "p2_energy_error": 2.6081484084700124e-05,
+      "line_strength": 0.41760377031801504,
+      "line_strength_error": 0.001407052338032233,
+      "trk_sum": 0.998345730070077,
+      "trk_error": 0.0016542699299230135,
+      "trk_discrete_residual": 8.060219158778636e-14,
+      "positive_pseudostate_strength": 0.43305299531542285,
+      "static_polarizability": 4.534210468725207,
+      "static_polarizability_error": 0.034210468725206944
+    }
+  ],
+  "observed_grid_orders": {
+    "ground_energy_error": [
+      1.9532614025882762,
+      1.9879539847088072
+    ],
+    "p2_energy_error": [
+      2.0148524963391843,
+      2.0037192882340458
+    ],
+    "transition_energy_error": [
+      1.9545634802138592,
+      1.9882786172392912
+    ],
+    "line_strength_error": [
+      1.990326665492195,
+      1.9975755045907788
+    ],
+    "trk_error": [
+      1.9305170553632087,
+      1.981972781296104
+    ],
+    "static_polarizability_error": [
+      2.012544552730776,
+      2.003122201111978
+    ]
+  },
+  "richardson": [
+    {
+      "steps": [
+        0.3,
+        0.15
+      ],
+      "transition_energy_ev": 10.201075131468526,
+      "line_strength": 0.4162248912612556,
+      "trk_sum": 0.9997687918057322,
+      "static_polarizability": 4.499102267798875,
+      "transition_energy_error_ev": 0.0031947107743484082,
+      "line_strength_error": 2.8173281272803052e-05
+    },
+    {
+      "steps": [
+        0.15,
+        0.075
+      ],
+      "transition_energy_ev": 10.204059691121651,
+      "line_strength": 0.41619849071058646,
+      "trk_sum": 0.9999845429651133,
+      "static_polarizability": 4.499944443722327,
+      "transition_energy_error_ev": 0.0002101511212231344,
+      "line_strength_error": 1.7727306036441348e-06
+    }
+  ],
+  "positive_energy_interpretation": "box pseudostates only, no continuum cross section",
+  "response_check": {
+    "rmax": 16.0,
+    "n_points": 79,
+    "eta": 0.03,
+    "frequencies": [
+      0.3,
+      0.375,
+      0.45,
+      0.58,
+      1.7
+    ],
+    "poles": [
+      3.238318217064998,
+      19.46281710840467,
+      8.142751823428593,
+      3.0356917288165843,
+      0.06325485589404908
+    ],
+    "direct": [
+      3.238318217065219,
+      19.46281710840527,
+      8.142751823428148,
+      3.035691728816355,
+      0.0632548558940448
+    ]
+  },
+  "metrics": {
+    "richardson_transition_error_ev": 0.0002101511212231344,
+    "richardson_line_error": 1.7727306036441348e-06,
+    "transition_energy_abs_error_ev": 0.01947832981384157,
+    "oscillator_strength_abs_error": 0.0007918119471850282,
+    "static_polarizability_abs_error": 0.019232602040582414,
+    "trk_abs_error": 0.0009335633704836699,
+    "trk_discrete_max_abs": 8.060219158778636e-14,
+    "min_grid_order": 1.9305170553632087,
+    "small_box_strength_shift": 0.1740350602848451,
+    "box_24_to_40_strength_shift": 9.172722458206106e-06,
+    "direct_vs_poles_max_abs": 6.004086117172847e-13,
+    "min_retarded_response": 0.06325485589404908
+  },
+  "limits": {
+    "richardson_transition_error_ev": [
+      "le",
+      0.0003
+    ],
+    "richardson_line_error": [
+      "le",
+      5e-06
+    ],
+    "transition_energy_abs_error_ev": [
+      "le",
+      0.02
+    ],
+    "oscillator_strength_abs_error": [
+      "le",
+      0.001
+    ],
+    "static_polarizability_abs_error": [
+      "le",
+      0.021
+    ],
+    "trk_abs_error": [
+      "le",
+      0.001
+    ],
+    "trk_discrete_max_abs": [
+      "le",
+      1e-10
+    ],
+    "min_grid_order": [
+      "ge",
+      1.85
+    ],
+    "small_box_strength_shift": [
+      "ge",
+      0.1
+    ],
+    "box_24_to_40_strength_shift": [
+      "le",
+      1e-05
+    ],
+    "direct_vs_poles_max_abs": [
+      "le",
+      1e-10
+    ],
+    "min_retarded_response": [
+      "ge",
+      0.0
+    ]
+  },
+  "checks": {
+    "richardson_transition_error_ev": true,
+    "richardson_line_error": true,
+    "transition_energy_abs_error_ev": true,
+    "oscillator_strength_abs_error": true,
+    "static_polarizability_abs_error": true,
+    "trk_abs_error": true,
+    "trk_discrete_max_abs": true,
+    "min_grid_order": true,
+    "small_box_strength_shift": true,
+    "box_24_to_40_strength_shift": true,
+    "direct_vs_poles_max_abs": true,
+    "min_retarded_response": true
+  },
+  "passed": true
+}

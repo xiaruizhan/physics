@@ -1,0 +1,591 @@
+{
+  "schema": "xas-atomic-hole/1",
+  "eligible_for_material_ranking": false,
+  "scope": "isolated spherical atom, charged final state, fixed spectator occupations",
+  "limitations": "No promoted electron, solid-state screening, spin splitting or relativity. Not an absolute XAS threshold.",
+  "grid": {
+    "n": 2400,
+    "rmax_bohr": 40.0,
+    "beta": 8.0
+  },
+  "hartree_eV": 27.211386245981,
+  "source": "CODATA 2022",
+  "cases": {
+    "He": {
+      "x": {
+        "ground": {
+          "total_Eh": -2.7236455105398742,
+          "eps_1s_Eh": -0.5169682300045184,
+          "converged": true,
+          "electrons": 2.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 8.250042871082996e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 1.0560112761207569e-09
+        },
+        "half_hole": {
+          "total_Eh": -2.3699489440167785,
+          "eps_1s_Eh": -0.9079766962654396,
+          "converged": true,
+          "electrons": 1.5000000000000004,
+          "charge_error": 4.440892098500626e-16,
+          "scf_residual_Eh": 1.2705392293810291e-11,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 2.948197241892103e-12
+        },
+        "full_hole": {
+          "total_Eh": -1.806707861811097,
+          "eps_1s_Eh": -1.3524436254253345,
+          "converged": true,
+          "electrons": 1.0000000000000002,
+          "charge_error": 2.220446049250313e-16,
+          "scf_residual_Eh": 2.3809176852296332e-11,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 8.881784197001252e-16
+        },
+        "initial_eV": 14.067422183554095,
+        "transition_state_eV": 24.707304584428652,
+        "delta_scf_eV": 24.95114452304041,
+        "frozen_removal_eV": 26.02210263125985,
+        "relaxation_lowering_eV": 1.0709581082194406,
+        "transition_minus_delta_eV": -0.24383993861175468,
+        "simpson_minus_delta_eV": -0.0013934582683500143
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -2.834841429704317,
+          "eps_1s_Eh": -0.5704247770529343,
+          "converged": true,
+          "electrons": 1.9999999999999998,
+          "charge_error": 2.220446049250313e-16,
+          "scf_residual_Eh": 2.961102474330346e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 6.294654712132018e-11
+        },
+        "half_hole": {
+          "total_Eh": -2.4534479807697385,
+          "eps_1s_Eh": -0.9649739920078699,
+          "converged": true,
+          "electrons": 1.5,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 1.0745182521532115e-11,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 1.6064927166326015e-12
+        },
+        "full_hole": {
+          "total_Eh": -1.8612417989010066,
+          "eps_1s_Eh": -1.4109354872420639,
+          "converged": true,
+          "electrons": 0.9999999999999998,
+          "charge_error": 2.220446049250313e-16,
+          "scf_residual_Eh": 4.9166115623222595e-11,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 6.661338147750939e-16
+        },
+        "initial_eV": 15.522048932664994,
+        "transition_state_eV": 26.258280013852332,
+        "delta_scf_eV": 26.49299560273338,
+        "frozen_removal_eV": 27.5468001935849,
+        "relaxation_lowering_eV": 1.053804590851521,
+        "transition_minus_delta_eV": -0.23471558888104774,
+        "simpson_minus_delta_eV": -0.0015490194701283596
+      }
+    },
+    "O": {
+      "x": {
+        "ground": {
+          "total_Eh": -73.92560952735879,
+          "eps_1s_Eh": -18.690871405547625,
+          "converged": true,
+          "electrons": 7.999999999999999,
+          "charge_error": 8.881784197001252e-16,
+          "scf_residual_Eh": 1.3979928326079971e-11,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 1.8655775779802512e-09
+        },
+        "half_hole": {
+          "total_Eh": -64.22025750773082,
+          "eps_1s_Eh": -20.141075718732417,
+          "converged": true,
+          "electrons": 7.5,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 1.0359935131987186e-11,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 6.909584016057124e-12
+        },
+        "full_hole": {
+          "total_Eh": -53.776442065988505,
+          "eps_1s_Eh": -21.639352248134163,
+          "converged": true,
+          "electrons": 7.000000000000003,
+          "charge_error": 2.6645352591003757e-15,
+          "scf_residual_Eh": 7.30437932361383e-12,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 6.994405055138486e-15
+        },
+        "initial_eV": 508.6045210903182,
+        "transition_state_eV": 548.0665907919772,
+        "delta_scf_eV": 548.2867783262992,
+        "frozen_removal_eV": 565.961318886445,
+        "relaxation_lowering_eV": 17.674540560145797,
+        "transition_minus_delta_eV": -0.2201875343220493,
+        "simpson_minus_delta_eV": -0.002168927125387953
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -74.47326191772082,
+          "eps_1s_Eh": -18.75830084013633,
+          "converged": true,
+          "electrons": 8.000000000000005,
+          "charge_error": 5.329070518200751e-15,
+          "scf_residual_Eh": 2.334488158339809e-11,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 8.369805513726601e-10
+        },
+        "half_hole": {
+          "total_Eh": -64.73284261043015,
+          "eps_1s_Eh": -20.213448555200983,
+          "converged": true,
+          "electrons": 7.500000000000002,
+          "charge_error": 1.7763568394002505e-15,
+          "scf_residual_Eh": 1.7569945498507877e-11,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 5.587308393728563e-12
+        },
+        "full_hole": {
+          "total_Eh": -54.252095629626716,
+          "eps_1s_Eh": -21.714376512235763,
+          "converged": true,
+          "electrons": 7.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 3.2299496410814754e-11,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 1.4432899320127035e-15
+        },
+        "initial_eV": 510.43936947925954,
+        "transition_state_eV": 550.0359559988406,
+        "delta_scf_eV": 550.2459662095386,
+        "frozen_removal_eV": 567.75507199214,
+        "relaxation_lowering_eV": 17.509105782601456,
+        "transition_minus_delta_eV": -0.2100102106979992,
+        "simpson_minus_delta_eV": -0.002386236250728266
+      }
+    },
+    "Ti": {
+      "x": {
+        "ground": {
+          "total_Eh": -845.5001796600136,
+          "eps_1s_Eh": -177.19505215318645,
+          "converged": true,
+          "electrons": 22.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 8.431015885435045e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 1.687704751802526e-06
+        },
+        "half_hole": {
+          "total_Eh": -755.7354622964284,
+          "eps_1s_Eh": -181.86622904748165,
+          "converged": true,
+          "electrons": 21.499999999999996,
+          "charge_error": 3.552713678800501e-15,
+          "scf_residual_Eh": 3.0449598398263333e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 3.225949252172455e-08
+        },
+        "full_hole": {
+          "total_Eh": -663.6362566466302,
+          "eps_1s_Eh": -186.5225428470881,
+          "converged": true,
+          "electrons": 21.000000000000007,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 2.6420821086503565e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 7.130633861152091e-10
+        },
+        "initial_eV": 4821.723005017104,
+        "transition_state_eV": 4948.832203711073,
+        "delta_scf_eV": 4948.769453326529,
+        "frozen_removal_eV": 4986.775316156093,
+        "relaxation_lowering_eV": 38.005862829563746,
+        "transition_minus_delta_eV": 0.06275038454282976,
+        "simpson_minus_delta_eV": -0.004657183854281449
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -847.2794667627941,
+          "eps_1s_Eh": -177.27722774839222,
+          "converged": true,
+          "electrons": 22.000000000000007,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 5.12358155901893e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 9.103966529431734e-07
+        },
+        "half_hole": {
+          "total_Eh": -757.4722861799448,
+          "eps_1s_Eh": -181.9533515635561,
+          "converged": true,
+          "electrons": 21.5,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 5.503864031197736e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 2.024747680628991e-08
+        },
+        "full_hole": {
+          "total_Eh": -665.3288326408608,
+          "eps_1s_Eh": -186.6120763392018,
+          "converged": true,
+          "electrons": 21.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 4.889102456218097e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 5.042304351832172e-10
+        },
+        "initial_eV": 4823.959116878242,
+        "transition_state_eV": 4951.202928146697,
+        "delta_scf_eV": 4951.128982793096,
+        "frozen_removal_eV": 4988.962750770574,
+        "relaxation_lowering_eV": 37.83376797747789,
+        "transition_minus_delta_eV": 0.07394535360025058,
+        "simpson_minus_delta_eV": -0.004963310506395815
+      }
+    },
+    "Fe": {
+      "x": {
+        "ground": {
+          "total_Eh": -1258.8896154326494,
+          "eps_1s_Eh": -254.14361810362317,
+          "converged": true,
+          "electrons": 26.000000000000007,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 3.071818355238065e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 4.2245346327972404e-07
+        },
+        "half_hole": {
+          "total_Eh": -1130.4221556628365,
+          "eps_1s_Eh": -259.7253493185382,
+          "converged": true,
+          "electrons": 25.500000000000004,
+          "charge_error": 3.552713678800501e-15,
+          "scf_residual_Eh": 8.904521564545576e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 5.5234389284564145e-09
+        },
+        "full_hole": {
+          "total_Eh": -999.1701032330699,
+          "eps_1s_Eh": -265.27067155459645,
+          "converged": true,
+          "electrons": 24.999999999999996,
+          "charge_error": 3.552713678800501e-15,
+          "scf_residual_Eh": 2.4449775537505047e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 9.3827834390936e-11
+        },
+        "initial_eV": 6915.600154168779,
+        "transition_state_eV": 7067.48679817908,
+        "delta_scf_eV": 7067.327962080533,
+        "frozen_removal_eV": 7111.61176446459,
+        "relaxation_lowering_eV": 44.283802384057246,
+        "transition_minus_delta_eV": 0.15883609854762762,
+        "simpson_minus_delta_eV": -0.0062870325347203415
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -1261.0964035315046,
+          "eps_1s_Eh": -254.22637197457993,
+          "converged": true,
+          "electrons": 26.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 5.063469643573626e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 2.2112186931608738e-07
+        },
+        "half_hole": {
+          "total_Eh": -1132.586413897827,
+          "eps_1s_Eh": -259.8123419434361,
+          "converged": true,
+          "electrons": 25.499999999999996,
+          "charge_error": 3.552713678800501e-15,
+          "scf_residual_Eh": 4.5909587242931593e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 3.4236987689340026e-09
+        },
+        "full_hole": {
+          "total_Eh": -1001.290216571289,
+          "eps_1s_Eh": -265.35996868283746,
+          "converged": true,
+          "electrons": 24.999999999999996,
+          "charge_error": 3.552713678800501e-15,
+          "scf_residual_Eh": 4.439257850208378e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 6.73949784868455e-11
+        },
+        "initial_eV": 6917.852001714734,
+        "transition_state_eV": 7069.853988095729,
+        "delta_scf_eV": 7069.686502469981,
+        "frozen_removal_eV": 7113.814309773484,
+        "relaxation_lowering_eV": 44.127807303503346,
+        "transition_minus_delta_eV": 0.16748562574855483,
+        "simpson_minus_delta_eV": -0.006409778686254873
+      }
+    },
+    "Cu": {
+      "x": {
+        "ground": {
+          "total_Eh": -1635.2306715180555,
+          "eps_1s_Eh": -320.71230920152334,
+          "converged": true,
+          "electrons": 29.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 1.1219203344126072e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 8.865297929321377e-07
+        },
+        "half_hole": {
+          "total_Eh": -1473.3210196542261,
+          "eps_1s_Eh": -326.9245097068133,
+          "converged": true,
+          "electrons": 28.499999999999996,
+          "charge_error": 3.552713678800501e-15,
+          "scf_residual_Eh": 5.082867460259877e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 8.93994811512755e-09
+        },
+        "full_hole": {
+          "total_Eh": -1308.3136258247414,
+          "eps_1s_Eh": -333.09044968138465,
+          "converged": true,
+          "electrons": 28.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 4.400741993038082e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 1.1650280740127528e-10
+        },
+        "initial_eV": 8727.026519523139,
+        "transition_state_eV": 8896.069106910061,
+        "delta_scf_eV": 8895.86600075579,
+        "frozen_removal_eV": 8946.268586329506,
+        "relaxation_lowering_eV": 50.40258557371745,
+        "transition_minus_delta_eV": 0.203106154272011,
+        "simpson_minus_delta_eV": -0.006696040616220653
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -1637.7901554832129,
+          "eps_1s_Eh": -320.7896454013313,
+          "converged": true,
+          "electrons": 29.000000000000014,
+          "charge_error": 1.4210854715202004e-14,
+          "scf_residual_Eh": 5.806555236631539e-11,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 4.4419195066986816e-07
+        },
+        "half_hole": {
+          "total_Eh": -1475.8403090073243,
+          "eps_1s_Eh": -327.0074434206803,
+          "converged": true,
+          "electrons": 28.500000000000007,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 2.1955770534987096e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 5.428361538051263e-09
+        },
+        "full_hole": {
+          "total_Eh": -1310.790576823673,
+          "eps_1s_Eh": -333.1765246797969,
+          "converged": true,
+          "electrons": 28.000000000000007,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 6.672742358659889e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 7.793810041789584e-11
+        },
+        "initial_eV": 8729.130944726909,
+        "transition_state_eV": 8898.32584823091,
+        "delta_scf_eV": 8898.111837177783,
+        "frozen_removal_eV": 8948.323138947326,
+        "relaxation_lowering_eV": 50.21130176954211,
+        "transition_minus_delta_eV": 0.21401105312719365,
+        "simpson_minus_delta_eV": -0.006930710096208837
+      }
+    },
+    "Nb": {
+      "x": {
+        "ground": {
+          "total_Eh": -3747.429726148062,
+          "eps_1s_Eh": -673.6780628498368,
+          "converged": true,
+          "electrons": 41.000000000000014,
+          "charge_error": 1.4210854715202004e-14,
+          "scf_residual_Eh": 5.459952490127762e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 6.521209593296327e-06
+        },
+        "half_hole": {
+          "total_Eh": -3408.2544227678463,
+          "eps_1s_Eh": -683.0133656189568,
+          "converged": true,
+          "electrons": 40.5,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 9.173959369945806e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 1.0574040565369813e-07
+        },
+        "full_hole": {
+          "total_Eh": -3064.4334728647113,
+          "eps_1s_Eh": -692.2440081889812,
+          "converged": true,
+          "electrons": 40.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 9.848122317634989e-11,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 3.3789080422508277e-09
+        },
+        "initial_eV": 18331.713973651174,
+        "transition_state_eV": 18585.74050302487,
+        "delta_scf_eV": 18585.27485265112,
+        "frozen_removal_eV": 18644.090985604438,
+        "relaxation_lowering_eV": 58.81613295331694,
+        "transition_minus_delta_eV": 0.46565037374999435,
+        "simpson_minus_delta_eV": -0.009007809946461654
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -3751.206362329036,
+          "eps_1s_Eh": -673.7648122016788,
+          "converged": true,
+          "electrons": 41.0,
+          "charge_error": 0.0,
+          "scf_residual_Eh": 3.212790034012869e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 2.6649117377707155e-06
+        },
+        "half_hole": {
+          "total_Eh": -3411.986209413321,
+          "eps_1s_Eh": -683.1054555087181,
+          "converged": true,
+          "electrons": 40.50000000000001,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 1.894022716442123e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 6.652344264335142e-08
+        },
+        "full_hole": {
+          "total_Eh": -3068.1184447481346,
+          "eps_1s_Eh": -692.3388239324565,
+          "converged": true,
+          "electrons": 40.00000000000001,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 1.7183765521622263e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 2.3565551732218637e-09
+        },
+        "initial_eV": 18334.074543770734,
+        "transition_state_eV": 18588.24639658452,
+        "delta_scf_eV": 18587.76916525674,
+        "frozen_removal_eV": 18646.40153532139,
+        "relaxation_lowering_eV": 58.63237006464896,
+        "transition_minus_delta_eV": 0.4772313277760209,
+        "simpson_minus_delta_eV": -0.009285052889933719
+      }
+    },
+    "Pd": {
+      "x": {
+        "ground": {
+          "total_Eh": -4931.02355293607,
+          "eps_1s_Eh": -860.0514206815135,
+          "converged": true,
+          "electrons": 46.00000000000001,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 6.736513569194358e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 1.1293679172629416e-06
+        },
+        "half_hole": {
+          "total_Eh": -4498.347123722497,
+          "eps_1s_Eh": -870.6413431724995,
+          "converged": true,
+          "electrons": 45.50000000000001,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 1.7433876564609818e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 2.5348331211816344e-09
+        },
+        "full_hole": {
+          "total_Eh": -4060.40313651184,
+          "eps_1s_Eh": -881.1034944188182,
+          "converged": true,
+          "electrons": 45.000000000000014,
+          "charge_error": 1.4210854715202004e-14,
+          "scf_residual_Eh": 2.440572188788792e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 1.0847100995192704e-11
+        },
+        "initial_eV": 23403.191399569354,
+        "transition_state_eV": 23691.357870786578,
+        "delta_scf_eV": 23690.78842495654,
+        "frozen_removal_eV": 23754.41813724868,
+        "relaxation_lowering_eV": 63.62971229213766,
+        "transition_minus_delta_eV": 0.5694458300373295,
+        "simpson_minus_delta_eV": -0.010026284929318627
+      },
+      "lda": {
+        "ground": {
+          "total_Eh": -4935.3819267576055,
+          "eps_1s_Eh": -860.1377825855704,
+          "converged": true,
+          "electrons": 46.000000000000014,
+          "charge_error": 1.4210854715202004e-14,
+          "scf_residual_Eh": 2.965805379062658e-10,
+          "net_charge": 0.0,
+          "tail_error_abs_rV": 3.843712941233499e-07
+        },
+        "half_hole": {
+          "total_Eh": -4502.66090547468,
+          "eps_1s_Eh": -870.7328238711434,
+          "converged": true,
+          "electrons": 45.50000000000001,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 2.793285602820106e-10,
+          "net_charge": 0.5,
+          "tail_error_abs_rV": 1.1762282259297763e-09
+        },
+        "full_hole": {
+          "total_Eh": -4064.6704252590125,
+          "eps_1s_Eh": -881.1976558883705,
+          "converged": true,
+          "electrons": 45.00000000000001,
+          "charge_error": 7.105427357601002e-15,
+          "scf_residual_Eh": 4.1112002691079397e-10,
+          "net_charge": 1.0,
+          "tail_error_abs_rV": 6.456390977405135e-12
+        },
+        "initial_eV": 23405.541426697586,
+        "transition_state_eV": 23693.84718741143,
+        "delta_scf_eV": 23693.266976096278,
+        "frozen_removal_eV": 23756.71791755956,
+        "relaxation_lowering_eV": 63.45094146328042,
+        "transition_minus_delta_eV": 0.5802113151512063,
+        "simpson_minus_delta_eV": -0.010317800474450559
+      }
+    }
+  },
+  "metrics": {
+    "max_scf_residual_Eh": 9.173959369945806e-10,
+    "max_charge_error": 1.4210854715202004e-14,
+    "max_tail_error_abs_rV": 6.521209593296327e-06,
+    "min_relaxation_lowering_eV": 1.053804590851521,
+    "max_transition_minus_delta_abs_eV": 0.5802113151512063,
+    "max_simpson_minus_delta_abs_eV": 0.010317800474450559
+  },
+  "checks": {
+    "converged": true,
+    "occupations": true,
+    "charge_tail": true,
+    "relaxation_variational_control": true,
+    "occupation_integral_consistency": true
+  },
+  "passed": true
+}

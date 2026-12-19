@@ -1,0 +1,201 @@
+{
+  "scope": "Isolated neutral spherical atoms. LDA, no hole. K channel only.",
+  "total_attenuation": false,
+  "independent_experiment": false,
+  "target_fit": false,
+  "grid": {
+    "atom_n": 2400,
+    "radius_bohr": 40.0,
+    "larger_n": 3600,
+    "larger_radius_bohr": 50.0
+  },
+  "analytic": {
+    "hydrogen": {
+      "momentum_au": [
+        0.6,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "sigma_Mb": [
+        2.7415615417527297,
+        0.9313898226451289,
+        0.06287297664223555,
+        0.007423633728732491
+      ],
+      "maximum_relative_error": 4.535309905406848e-09,
+      "maximum_fit_residual": 2.62674637475836e-09
+    },
+    "free": {
+      "momentum_au": [
+        0.03,
+        0.3,
+        0.75,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "sigma_Mb": [
+        0.0058898805495879525,
+        3.8452753476594217,
+        9.92612704171645,
+        6.847723105554605,
+        0.5609654767514178,
+        0.009877147387363326
+      ],
+      "maximum_relative_error": 4.415300458582294e-09,
+      "maximum_fit_residual": 3.656969654877331e-09
+    }
+  },
+  "atoms": {
+    "Fe": {
+      "Z": 26,
+      "molar_mass_g_mol": 55.845,
+      "threshold_eV": 6917.852000857288,
+      "nist_K_table_eV": 7112.0,
+      "threshold_minus_table_eV": -194.14799914271225,
+      "photon_eV": [
+        7062.0,
+        7112.0,
+        7162.0,
+        8000.0
+      ],
+      "K_sigma_Mb": [
+        0.033405321680560505,
+        0.03281586153583116,
+        0.032241638477985085,
+        0.02434285885482286
+      ],
+      "anchor": {
+        "photon_eV": 8000.0,
+        "K_mass_cm2_g": 262.50536757911306,
+        "nist_total_cm2_g": 305.6,
+        "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z26.html",
+        "kissel_K_barns_per_electron": 12357.5,
+        "kissel_K_Mb_per_atom": 0.024714999999999997,
+        "kissel": "https://github.com/tschoonj/xraylib/blob/17c3e7287a750bdda3e78ba088ad54e56000e69e/data/kissel/026_pe0sl#L690-L756",
+        "K_relative_difference_to_kissel": -0.015057299015866388
+      },
+      "numerical": {
+        "continuum_step_bohr": 0.0019229644674676433,
+        "maximum_tail_rV": 3.817803440013537e-06,
+        "maximum_fit_residual": 1.581745818800046e-08,
+        "half_step_max_relative_change": 1.4802396419710817e-08,
+        "larger_atom_max_relative_change": 7.353423827627381e-07,
+        "larger_atom_threshold_change_eV": -0.013085388121908181
+      }
+    },
+    "Ti": {
+      "Z": 22,
+      "molar_mass_g_mol": 47.867,
+      "threshold_eV": 4823.959116958996,
+      "nist_K_table_eV": 4966.4,
+      "threshold_minus_table_eV": -142.44088304100387,
+      "photon_eV": [
+        4916.4,
+        4966.4,
+        5016.4,
+        6000.0
+      ],
+      "K_sigma_Mb": [
+        0.049219750429116124,
+        0.04798333206179151,
+        0.04681641522748811,
+        0.029679616454930297
+      ],
+      "anchor": {
+        "photon_eV": 6000.0,
+        "K_mass_cm2_g": 373.39885097123795,
+        "nist_total_cm2_g": 432.3,
+        "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z22.html",
+        "kissel_K_barns_per_electron": 15170.1,
+        "kissel_K_Mb_per_atom": 0.030340199999999998,
+        "kissel": "https://github.com/tschoonj/xraylib/blob/17c3e7287a750bdda3e78ba088ad54e56000e69e/data/kissel/022_pe0sl#L606-L670",
+        "K_relative_difference_to_kissel": -0.02177255077651763
+      },
+      "numerical": {
+        "continuum_step_bohr": 0.002272654163695085,
+        "maximum_tail_rV": 1.45044570581865e-05,
+        "maximum_fit_residual": 8.24914507670485e-08,
+        "half_step_max_relative_change": 1.7578694055941924e-08,
+        "larger_atom_max_relative_change": 1.1755182490746918e-06,
+        "larger_atom_threshold_change_eV": -0.008767497541157354
+      }
+    },
+    "Cu": {
+      "Z": 29,
+      "molar_mass_g_mol": 63.546,
+      "threshold_eV": 8729.130944625103,
+      "nist_K_table_eV": 8978.9,
+      "threshold_minus_table_eV": -249.7690553748962,
+      "photon_eV": [
+        8928.9,
+        8978.9,
+        9028.9,
+        10000.0
+      ],
+      "K_sigma_Mb": [
+        0.026039199160240212,
+        0.02567587091189193,
+        0.02531637146140877,
+        0.019510572888333768
+      ],
+      "anchor": {
+        "photon_eV": 10000.0,
+        "K_mass_cm2_g": 184.89820955179823,
+        "nist_total_cm2_g": 215.9,
+        "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z29.html",
+        "kissel_K_barns_per_electron": 9876.89,
+        "kissel_K_Mb_per_atom": 0.01975378,
+        "kissel": "https://github.com/tschoonj/xraylib/blob/17c3e7287a750bdda3e78ba088ad54e56000e69e/data/kissel/029_pe0sl#L554-L619",
+        "K_relative_difference_to_kissel": -0.012311927725540683
+      },
+      "numerical": {
+        "continuum_step_bohr": 0.0017240485789456487,
+        "maximum_tail_rV": 7.155611682595327e-06,
+        "maximum_fit_residual": 2.778300143844445e-08,
+        "half_step_max_relative_change": 1.5224168370409075e-08,
+        "larger_atom_max_relative_change": 7.06431018571152e-07,
+        "larger_atom_threshold_change_eV": -0.01707738312870788
+      }
+    },
+    "Nb": {
+      "Z": 41,
+      "molar_mass_g_mol": 92.90637,
+      "threshold_eV": 18334.07454379793,
+      "nist_K_table_eV": 18985.6,
+      "threshold_minus_table_eV": -651.5254562020673,
+      "photon_eV": [
+        18935.6,
+        18985.6,
+        19035.6,
+        20000.0
+      ],
+      "K_sigma_Mb": [
+        0.011505299946964443,
+        0.011424833093265809,
+        0.011345475370917249,
+        0.009980771902623604
+      ],
+      "anchor": {
+        "photon_eV": 20000.0,
+        "K_mass_cm2_g": 64.69482479086456,
+        "nist_total_cm2_g": 77.12,
+        "nist": "https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z41.html",
+        "kissel_K_barns_per_electron": 5022.38,
+        "kissel_K_Mb_per_atom": 0.01004476,
+        "kissel": "https://github.com/tschoonj/xraylib/blob/17c3e7287a750bdda3e78ba088ad54e56000e69e/data/kissel/041_pe0sl#L683-L745",
+        "K_relative_difference_to_kissel": -0.006370296291439148
+      },
+      "numerical": {
+        "continuum_step_bohr": 0.001219469574805432,
+        "maximum_tail_rV": 3.858972969510771e-05,
+        "maximum_fit_residual": 8.878590127733321e-08,
+        "half_step_max_relative_change": 1.5382339735303674e-08,
+        "larger_atom_max_relative_change": 3.004232509429272e-07,
+        "larger_atom_threshold_change_eV": -0.035943469825724605
+      }
+    }
+  },
+  "passed": true
+}

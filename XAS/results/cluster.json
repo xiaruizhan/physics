@@ -1,0 +1,307 @@
+{
+  "schema": "xas-cluster-tensor/1",
+  "eligible_for_material_ranking": false,
+  "scope": "fixed geometry only, dimensionless finite scalar-vector Coulomb operator",
+  "reference": "dense solution on the same three-shell cluster for three dipole columns",
+  "candidate": "spectral elimination of all exterior degrees of freedom inside that cluster",
+  "real_energy_grid": [
+    -1.0,
+    -0.875,
+    -0.75,
+    -0.625,
+    -0.5,
+    -0.375,
+    -0.25,
+    -0.125,
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "imaginary_shift": 0.05,
+  "coordinates": "angstrom",
+  "strain_axis": [
+    0.2672612419124244,
+    0.5345224838248488,
+    0.8017837257372732
+  ],
+  "rotation": [
+    [
+      -0.6666666666666666,
+      -0.6666666666666666,
+      0.3333333333333333
+    ],
+    [
+      0.6666666666666666,
+      -0.3333333333333333,
+      0.6666666666666666
+    ],
+    [
+      -0.3333333333333333,
+      0.6666666666666666,
+      0.6666666666666666
+    ]
+  ],
+  "translation": [
+    1.0,
+    -2.0,
+    0.25
+  ],
+  "polarization": "(1,i,0)/sqrt(2)",
+  "cases": {
+    "FeO": {
+      "source": "calculation/engine/inputs/FeO/base.inp",
+      "sha256": "a2e3a44b366e0c36e9be49727e500cdef0c4e517abff9daa7f516d1d8a5d6798",
+      "source_sites": 251,
+      "central_element": "Fe",
+      "shell_populations": [
+        1,
+        6,
+        12,
+        8
+      ],
+      "operator_dimension": 108,
+      "original": {
+        "axial_extension": 0.0,
+        "center_field_frobenius": 1.7019068877472774e-16,
+        "max_abs_onsite_trace": 2.1950722027911812e-16,
+        "anisotropy_max_abs": 5.325627972037921e-15,
+        "reciprocity_max_abs": 5.023628218196193e-15,
+        "min_loss_eigenvalue": 0.06013576592610952,
+        "boundaries": [
+          {
+            "shell_depth": 0,
+            "inner_sites": 1,
+            "outer_sites": 26,
+            "embedding_vs_dense_max_abs": 3.8197480911872155e-14,
+            "rotation_translation_max_abs": 2.2309559712217703e-14,
+            "polarization_max_abs": 1.3766765505351941e-14,
+            "site_reordering_max_abs": 2.3134301413135238e-14,
+            "diagonal_sigma_vs_dense_max_abs": 3.8197480911872155e-14,
+            "diagonal_sigma_rotation_defect": 3.050104139678602e-14,
+            "omitted_sigma_vs_dense_max_abs": 13.812250667527143
+          },
+          {
+            "shell_depth": 1,
+            "inner_sites": 7,
+            "outer_sites": 20,
+            "embedding_vs_dense_max_abs": 1.0695084443661335e-14,
+            "rotation_translation_max_abs": 1.371828573063246e-14,
+            "polarization_max_abs": 4.440892098500626e-15,
+            "site_reordering_max_abs": 1.2805474869877168e-14,
+            "diagonal_sigma_vs_dense_max_abs": 3.6303049426921645,
+            "diagonal_sigma_rotation_defect": 1.5749041000566921,
+            "omitted_sigma_vs_dense_max_abs": 6.0425074802756775
+          },
+          {
+            "shell_depth": 2,
+            "inner_sites": 19,
+            "outer_sites": 8,
+            "embedding_vs_dense_max_abs": 1.2378986724570495e-14,
+            "rotation_translation_max_abs": 1.2565767865457095e-14,
+            "polarization_max_abs": 4.884981308350689e-15,
+            "site_reordering_max_abs": 1.2367406112494557e-14,
+            "diagonal_sigma_vs_dense_max_abs": 4.204766041325966,
+            "diagonal_sigma_rotation_defect": 2.0924217921068022,
+            "omitted_sigma_vs_dense_max_abs": 3.1228215118659404
+          }
+        ]
+      },
+      "synthetic_strain": {
+        "axial_extension": 0.125,
+        "center_field_frobenius": 0.07769956178055341,
+        "max_abs_onsite_trace": 2.498001805406602e-16,
+        "anisotropy_max_abs": 2.6619601112375477,
+        "reciprocity_max_abs": 9.198785682719083e-15,
+        "min_loss_eigenvalue": 0.05237768940015374,
+        "boundaries": [
+          {
+            "shell_depth": 0,
+            "inner_sites": 1,
+            "outer_sites": 26,
+            "embedding_vs_dense_max_abs": 1.9066120892492987e-14,
+            "rotation_translation_max_abs": 2.0783422466357178e-14,
+            "polarization_max_abs": 4.884981308350689e-15,
+            "site_reordering_max_abs": 1.260188719923746e-14,
+            "diagonal_sigma_vs_dense_max_abs": 2.466161065019927,
+            "diagonal_sigma_rotation_defect": 2.106873702648377,
+            "omitted_sigma_vs_dense_max_abs": 11.922640571184491
+          },
+          {
+            "shell_depth": 1,
+            "inner_sites": 7,
+            "outer_sites": 20,
+            "embedding_vs_dense_max_abs": 1.0214655190809079e-14,
+            "rotation_translation_max_abs": 1.7696829641852286e-14,
+            "polarization_max_abs": 1.3766765505351941e-14,
+            "site_reordering_max_abs": 1.6910413304902302e-14,
+            "diagonal_sigma_vs_dense_max_abs": 3.52805956695887,
+            "diagonal_sigma_rotation_defect": 1.4451452919975403,
+            "omitted_sigma_vs_dense_max_abs": 6.540317206089308
+          },
+          {
+            "shell_depth": 2,
+            "inner_sites": 19,
+            "outer_sites": 8,
+            "embedding_vs_dense_max_abs": 9.296750665059115e-15,
+            "rotation_translation_max_abs": 1.8120798873069757e-14,
+            "polarization_max_abs": 8.881784197001252e-15,
+            "site_reordering_max_abs": 1.0329251542640533e-14,
+            "diagonal_sigma_vs_dense_max_abs": 2.6484452073519256,
+            "diagonal_sigma_rotation_defect": 2.7041926929248294,
+            "omitted_sigma_vs_dense_max_abs": 2.297747985714873
+          }
+        ]
+      }
+    },
+    "Pd": {
+      "source": "calculation/engine/inputs/Pd/base.inp",
+      "sha256": "62f1c807b494fa3ec2d6af809ef062e2b4826c05f0535edd333a0ca5bf946ee5",
+      "source_sites": 141,
+      "central_element": "Pd",
+      "shell_populations": [
+        1,
+        12,
+        6,
+        24
+      ],
+      "operator_dimension": 172,
+      "original": {
+        "axial_extension": 0.0,
+        "center_field_frobenius": 1.0132923574178605e-16,
+        "max_abs_onsite_trace": 2.706168622523819e-16,
+        "anisotropy_max_abs": 6.113007691822971e-15,
+        "reciprocity_max_abs": 6.533302737475067e-15,
+        "min_loss_eigenvalue": 0.05883077252162886,
+        "boundaries": [
+          {
+            "shell_depth": 0,
+            "inner_sites": 1,
+            "outer_sites": 42,
+            "embedding_vs_dense_max_abs": 3.536299973138038e-14,
+            "rotation_translation_max_abs": 3.218344867404965e-14,
+            "polarization_max_abs": 2.3092638912203256e-14,
+            "site_reordering_max_abs": 1.6172714487288203e-14,
+            "diagonal_sigma_vs_dense_max_abs": 3.536299973138038e-14,
+            "diagonal_sigma_rotation_defect": 3.966604847240209e-14,
+            "omitted_sigma_vs_dense_max_abs": 17.783692513555046
+          },
+          {
+            "shell_depth": 1,
+            "inner_sites": 13,
+            "outer_sites": 30,
+            "embedding_vs_dense_max_abs": 1.1743200032101477e-14,
+            "rotation_translation_max_abs": 1.5619066391420388e-14,
+            "polarization_max_abs": 7.105427357601002e-15,
+            "site_reordering_max_abs": 1.5988753456670228e-14,
+            "diagonal_sigma_vs_dense_max_abs": 1.7335782376247832,
+            "diagonal_sigma_rotation_defect": 0.8565098222221194,
+            "omitted_sigma_vs_dense_max_abs": 4.1658880093262605
+          },
+          {
+            "shell_depth": 2,
+            "inner_sites": 19,
+            "outer_sites": 24,
+            "embedding_vs_dense_max_abs": 1.2687668362298202e-14,
+            "rotation_translation_max_abs": 1.533555207252136e-14,
+            "polarization_max_abs": 3.3306690738754696e-15,
+            "site_reordering_max_abs": 1.4936523181711915e-14,
+            "diagonal_sigma_vs_dense_max_abs": 1.8320864242475525,
+            "diagonal_sigma_rotation_defect": 1.1046453858717424,
+            "omitted_sigma_vs_dense_max_abs": 2.551965750532588
+          }
+        ]
+      },
+      "synthetic_strain": {
+        "axial_extension": 0.125,
+        "center_field_frobenius": 0.021462426570501104,
+        "max_abs_onsite_trace": 1.7520707107365752e-16,
+        "anisotropy_max_abs": 0.9674618980199013,
+        "reciprocity_max_abs": 8.007483565108942e-15,
+        "min_loss_eigenvalue": 0.054963182442132726,
+        "boundaries": [
+          {
+            "shell_depth": 0,
+            "inner_sites": 1,
+            "outer_sites": 42,
+            "embedding_vs_dense_max_abs": 1.8672881944351473e-14,
+            "rotation_translation_max_abs": 1.432144669219779e-14,
+            "polarization_max_abs": 7.549516567451064e-15,
+            "site_reordering_max_abs": 8.636935761597509e-15,
+            "diagonal_sigma_vs_dense_max_abs": 1.0501055597571647,
+            "diagonal_sigma_rotation_defect": 0.5076889964470137,
+            "omitted_sigma_vs_dense_max_abs": 16.73632110211821
+          },
+          {
+            "shell_depth": 1,
+            "inner_sites": 13,
+            "outer_sites": 30,
+            "embedding_vs_dense_max_abs": 9.272854936269104e-15,
+            "rotation_translation_max_abs": 1.0991908819816812e-14,
+            "polarization_max_abs": 5.329070518200751e-15,
+            "site_reordering_max_abs": 9.81025129326275e-15,
+            "diagonal_sigma_vs_dense_max_abs": 1.411017189983516,
+            "diagonal_sigma_rotation_defect": 0.9150731389964586,
+            "omitted_sigma_vs_dense_max_abs": 3.8848581499532493
+          },
+          {
+            "shell_depth": 2,
+            "inner_sites": 19,
+            "outer_sites": 24,
+            "embedding_vs_dense_max_abs": 9.607118501968132e-15,
+            "rotation_translation_max_abs": 1.013652469562605e-14,
+            "polarization_max_abs": 4.218847493575595e-15,
+            "site_reordering_max_abs": 1.0126792072454708e-14,
+            "diagonal_sigma_vs_dense_max_abs": 1.857855118280422,
+            "diagonal_sigma_rotation_defect": 1.0400529400265588,
+            "omitted_sigma_vs_dense_max_abs": 2.3064175263560953
+          }
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "embedding_vs_dense_max_abs": 3.8197480911872155e-14,
+    "rotation_translation_max_abs": 3.218344867404965e-14,
+    "site_reordering_max_abs": 2.3134301413135238e-14,
+    "polarization_max_abs": 2.3092638912203256e-14,
+    "max_abs_onsite_trace": 2.706168622523819e-16,
+    "reciprocity_max_abs": 9.198785682719083e-15,
+    "cubic_anisotropy": 6.113007691822971e-15,
+    "cubic_center_only_diagonal_sigma_false_pass": 3.8197480911872155e-14,
+    "min_loss_eigenvalue": 0.05237768940015374,
+    "min_strained_center_field": 0.021462426570501104,
+    "min_strained_anisotropy": 0.9674618980199013,
+    "min_omitted_sigma_defect": 2.297747985714873,
+    "min_diagonal_sigma_after_including_first_shell": 1.7335782376247832,
+    "min_strained_diagonal_sigma_defect": 1.0501055597571647,
+    "min_strained_diagonal_rotation_defect": 0.5076889964470137
+  },
+  "limits": {
+    "max_error": 1e-10,
+    "min_control_signal": 0.001
+  },
+  "checks": {
+    "embedding_vs_dense_max_abs": true,
+    "rotation_translation_max_abs": true,
+    "site_reordering_max_abs": true,
+    "polarization_max_abs": true,
+    "max_abs_onsite_trace": true,
+    "reciprocity_max_abs": true,
+    "cubic_anisotropy": true,
+    "cubic_center_only_diagonal_sigma_false_pass": true,
+    "min_loss_eigenvalue": true,
+    "min_strained_center_field": true,
+    "min_strained_anisotropy": true,
+    "min_omitted_sigma_defect": true,
+    "min_diagonal_sigma_after_including_first_shell": true,
+    "min_strained_diagonal_sigma_defect": true,
+    "min_strained_diagonal_rotation_defect": true
+  },
+  "passed": true
+}

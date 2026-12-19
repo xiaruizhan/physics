@@ -1,0 +1,573 @@
+{
+  "schema": "xas-spherical-atom/1",
+  "eligible_for_material_ranking": false,
+  "scope": "isolated fixed-occupation nonrelativistic atoms, not experimental K edges",
+  "model": "unpolarized Dirac exchange and VWN V correlation",
+  "reference": "NIST SRD 141 neutral LDA, https://doi.org/10.18434/T4ZP4F",
+  "grid": {
+    "n": [
+      1200,
+      2400,
+      4800
+    ],
+    "rmax_bohr": 40.0,
+    "beta": 8.0,
+    "default_n": 2400
+  },
+  "cases": {
+    "H": {
+      "Z": 1,
+      "occupations": {
+        "1s": 1
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -0.4456740117705008,
+          "eps_1s_Eh": -0.23347143491515188,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -0.4456713923507454,
+          "eps_1s_Eh": -0.23347110938256588,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -0.44567073686063885,
+          "eps_1s_Eh": -0.23347102792121044,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-0",
+        "total_Eh": -0.445671,
+        "eps_1s_Eh": -0.233471
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 1.6564527527407336e-13
+      },
+      "total_energy_order": 1.998601355695708,
+      "extrapolated": {
+        "total_Eh": -0.44567051824254544,
+        "eps_1s_Eh": -0.23347100075233934,
+        "total_abs_error_Eh": 4.817574545401548e-07,
+        "eps_1s_abs_error_Eh": 7.523393297237391e-10
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.23347110938256588,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 2.5283523443962056e-08,
+        "charge_error": 2.220446049250313e-16,
+        "radial_orthogonality_error": 2.220446049250313e-16,
+        "eigen_equation_relative_residual": 3.6528926273382096e-10,
+        "virial_relative_error": 2.359760817654678e-08,
+        "eigenvalue_sum_error_Eh": 2.9062574569138633e-10,
+        "scf_residual_Eh": 5.531391455981804e-10
+      }
+    },
+    "He": {
+      "Z": 2,
+      "occupations": {
+        "1s": 2
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -2.8348588273632727,
+          "eps_1s_Eh": -0.5704249409936066,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -2.834841429704317,
+          "eps_1s_Eh": -0.5704247770529343,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -2.8348370760714525,
+          "eps_1s_Eh": -0.5704247360392898,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-1",
+        "total_Eh": -2.834836,
+        "eps_1s_Eh": -0.570425
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 6.873390745454344e-12
+      },
+      "total_energy_order": 1.9986015314365797,
+      "extrapolated": {
+        "total_Eh": -2.834835624054241,
+        "eps_1s_Eh": -0.5704247223604796,
+        "total_abs_error_Eh": 3.759457589680437e-07,
+        "eps_1s_abs_error_Eh": 2.7763952037407336e-07
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.5704247770529343,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 6.294654712132018e-11,
+        "charge_error": 2.220446049250313e-16,
+        "radial_orthogonality_error": 2.220446049250313e-16,
+        "eigen_equation_relative_residual": 1.0012450263057612e-09,
+        "virial_relative_error": 4.307847059161722e-08,
+        "eigenvalue_sum_error_Eh": 3.2626390478185385e-10,
+        "scf_residual_Eh": 2.961102474330346e-10
+      }
+    },
+    "O": {
+      "Z": 8,
+      "occupations": {
+        "1s": 2,
+        "2s": 2,
+        "2p": 4
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -74.47381664417115,
+          "eps_1s_Eh": -18.758468541561278,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -74.47326191772082,
+          "eps_1s_Eh": -18.75830084013633,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -74.47312310216627,
+          "eps_1s_Eh": -18.758258874216438,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-6",
+        "total_Eh": -74.473077,
+        "eps_1s_Eh": -18.758245
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 3.8973269056441495e-12
+      },
+      "total_energy_order": 1.9986072836105226,
+      "extrapolated": {
+        "total_Eh": -74.47307680460727,
+        "eps_1s_Eh": -18.758244877804735,
+        "total_abs_error_Eh": 1.9539272955171327e-07,
+        "eps_1s_abs_error_Eh": 1.2219526368539846e-07
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.3383767748234394,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 8.369805513726601e-10,
+        "charge_error": 5.329070518200751e-15,
+        "radial_orthogonality_error": 1.3322676295501878e-15,
+        "eigen_equation_relative_residual": 4.771185668736114e-10,
+        "virial_relative_error": 1.7119108103976244e-07,
+        "eigenvalue_sum_error_Eh": 6.835421118012164e-12,
+        "scf_residual_Eh": 2.334488158339809e-11
+      }
+    },
+    "Ti": {
+      "Z": 22,
+      "occupations": {
+        "1s": 2,
+        "2s": 2,
+        "3s": 2,
+        "4s": 2,
+        "2p": 6,
+        "3p": 6,
+        "3d": 2
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -847.2862119407996,
+          "eps_1s_Eh": -177.27898015943103,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -847.2794667627941,
+          "eps_1s_Eh": -177.27722774839222,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -847.2777788436663,
+          "eps_1s_Eh": -177.27678922273407,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-21",
+        "total_Eh": -847.277216,
+        "eps_1s_Eh": -177.276643
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 4.760636329592671e-11
+      },
+      "total_energy_order": 1.9986107337003474,
+      "extrapolated": {
+        "total_Eh": -847.2772158913685,
+        "eps_1s_Eh": -177.2766429663034,
+        "total_abs_error_Eh": 1.0863141142181121e-07,
+        "eps_1s_abs_error_Eh": 3.369660817043041e-08
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.16710837380178378,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 9.103966529431734e-07,
+        "charge_error": 7.105427357601002e-15,
+        "radial_orthogonality_error": 6.661338147750939e-16,
+        "eigen_equation_relative_residual": 4.6520802010053487e-10,
+        "virial_relative_error": 2.534611334177559e-07,
+        "eigenvalue_sum_error_Eh": 6.522668627439998e-09,
+        "scf_residual_Eh": 5.12358155901893e-10
+      }
+    },
+    "Fe": {
+      "Z": 26,
+      "occupations": {
+        "1s": 2,
+        "2s": 2,
+        "3s": 2,
+        "4s": 2,
+        "2p": 6,
+        "3p": 6,
+        "3d": 6
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -1261.1064355516903,
+          "eps_1s_Eh": -254.22897140664986,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -1261.0964035315046,
+          "eps_1s_Eh": -254.22637197457993,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -1261.0938931127841,
+          "eps_1s_Eh": -254.22572148929345,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-25",
+        "total_Eh": -1261.093056,
+        "eps_1s_Eh": -254.225505
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 7.105427357601002e-12
+      },
+      "total_energy_order": 1.9986122352285984,
+      "extrapolated": {
+        "total_Eh": -1261.0930558416355,
+        "eps_1s_Eh": -254.22550454040018,
+        "total_abs_error_Eh": 1.5836440070415847e-07,
+        "eps_1s_abs_error_Eh": 4.595998177592264e-07
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.19798096596262194,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 2.2112186931608738e-07,
+        "charge_error": 0.0,
+        "radial_orthogonality_error": 4.440892098500626e-16,
+        "eigen_equation_relative_residual": 3.709599071674312e-10,
+        "virial_relative_error": 2.4513873900215227e-07,
+        "eigenvalue_sum_error_Eh": 8.184315447579138e-09,
+        "scf_residual_Eh": 5.063469643573626e-10
+      }
+    },
+    "Cu": {
+      "Z": 29,
+      "occupations": {
+        "1s": 2,
+        "2s": 2,
+        "3s": 2,
+        "4s": 1,
+        "2p": 6,
+        "3p": 6,
+        "3d": 10
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -1637.803025167815,
+          "eps_1s_Eh": -320.7930188531552,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -1637.7901554832129,
+          "eps_1s_Eh": -320.7896454013313,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -1637.7869349677294,
+          "eps_1s_Eh": -320.78880122416206,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-28",
+        "total_Eh": -1637.785861,
+        "eps_1s_Eh": -320.78852
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 3.751665644813329e-12
+      },
+      "total_energy_order": 1.9986131646195548,
+      "extrapolated": {
+        "total_Eh": -1637.7858608661556,
+        "eps_1s_Eh": -320.7885196754377,
+        "total_abs_error_Eh": 1.3384442354436032e-07,
+        "eps_1s_abs_error_Eh": 3.2456227927468717e-07
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.17206150351982252,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 4.4419195066986816e-07,
+        "charge_error": 1.4210854715202004e-14,
+        "radial_orthogonality_error": 1.1102230246251565e-15,
+        "eigen_equation_relative_residual": 2.878949763998489e-10,
+        "virial_relative_error": 2.2866372850410428e-07,
+        "eigenvalue_sum_error_Eh": 3.597051545511931e-10,
+        "scf_residual_Eh": 5.806555236631539e-11
+      }
+    },
+    "Nb": {
+      "Z": 41,
+      "occupations": {
+        "1s": 2,
+        "2s": 2,
+        "3s": 2,
+        "4s": 2,
+        "5s": 1,
+        "2p": 6,
+        "3p": 6,
+        "4p": 6,
+        "3d": 10,
+        "4d": 4
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -3751.2368907290306,
+          "eps_1s_Eh": -673.7716510338208,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -3751.206362329036,
+          "eps_1s_Eh": -673.7648122016788,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -3751.198722888698,
+          "eps_1s_Eh": -673.7631008397007,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-39",
+        "total_Eh": -3751.196175,
+        "eps_1s_Eh": -673.76253
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 1.2812506611226127e-10
+      },
+      "total_energy_order": 1.9986131232386815,
+      "extrapolated": {
+        "total_Eh": -3751.1961749938246,
+        "eps_1s_Eh": -673.762530068778,
+        "total_abs_error_Eh": 6.175469025038183e-09,
+        "eps_1s_abs_error_Eh": 6.877803571114782e-08
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.1252447187383856,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 2.6649117377707155e-06,
+        "charge_error": 0.0,
+        "radial_orthogonality_error": 5.551115123125783e-16,
+        "eigen_equation_relative_residual": 4.026744857881642e-10,
+        "virial_relative_error": 1.2404732987115155e-07,
+        "eigenvalue_sum_error_Eh": 9.0540197561495e-09,
+        "scf_residual_Eh": 3.212790034012869e-10
+      }
+    },
+    "Pd": {
+      "Z": 46,
+      "occupations": {
+        "1s": 2,
+        "2s": 2,
+        "3s": 2,
+        "4s": 2,
+        "2p": 6,
+        "3p": 6,
+        "4p": 6,
+        "3d": 10,
+        "4d": 10
+      },
+      "grid": [
+        {
+          "n": 1200,
+          "total_Eh": -4935.422445364366,
+          "eps_1s_Eh": -860.1463930525747,
+          "converged": true
+        },
+        {
+          "n": 2400,
+          "total_Eh": -4935.3819267576055,
+          "eps_1s_Eh": -860.1377825855704,
+          "converged": true
+        },
+        {
+          "n": 4800,
+          "total_Eh": -4935.371787364616,
+          "eps_1s_Eh": -860.1356278824526,
+          "converged": true
+        }
+      ],
+      "nist": {
+        "source": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-44",
+        "total_Eh": -4935.368406,
+        "eps_1s_Eh": -860.134909
+      },
+      "box_test": {
+        "converged": true,
+        "rmax_bohr": 59.66964580902634,
+        "max_energy_change_Eh": 4.1450221033301204e-10
+      },
+      "total_energy_order": 1.9986132818444327,
+      "extrapolated": {
+        "total_Eh": -4935.368405689222,
+        "eps_1s_Eh": -860.1349092490469,
+        "total_abs_error_Eh": 3.1077797757461667e-07,
+        "eps_1s_abs_error_Eh": 2.4904693418648094e-07
+      },
+      "default_grid": {
+        "highest_occupied_Eh": -0.16076584015552076,
+        "density_nonnegative": true,
+        "screened_tail_abs_rV": 3.843712941233499e-07,
+        "charge_error": 1.4210854715202004e-14,
+        "radial_orthogonality_error": 1.3322676295501878e-15,
+        "eigen_equation_relative_residual": 3.052076533237123e-10,
+        "virial_relative_error": 5.7455733884013446e-08,
+        "eigenvalue_sum_error_Eh": 7.2686816565692425e-09,
+        "scf_residual_Eh": 2.965805379062658e-10
+      }
+    }
+  },
+  "one_electron_bare": {
+    "1": {
+      "electrons": 1,
+      "total_Eh": -0.5000014061115677,
+      "relative_energy_error": 2.8122231354732463e-06,
+      "one_s_L2_error": 3.0283341393413155e-06,
+      "trial_above_discrete_minimum_Eh": 0.02000050859801844
+    },
+    "26": {
+      "electrons": 1,
+      "total_Eh": -338.00115124591224,
+      "relative_energy_error": 3.4060529947588236e-06,
+      "one_s_L2_error": 3.858952267452408e-06,
+      "trial_above_discrete_minimum_Eh": 13.520461233917501
+    },
+    "41": {
+      "electrons": 1,
+      "total_Eh": -840.5029100655033,
+      "relative_energy_error": 3.4623028000169143e-06,
+      "one_s_L2_error": 4.202207432750558e-06,
+      "trial_above_discrete_minimum_Eh": 33.62124210935349
+    }
+  },
+  "self_interaction_control": {
+    "H_exchange_only_total_Eh": -0.4065349154564273,
+    "H_exchange_only_eps_1s_Eh": -0.19425014847310396
+  },
+  "interrupted_scf": {
+    "Z": 26,
+    "iterations": 1,
+    "converged": false,
+    "residual_Eh": 17.255013778409776
+  },
+  "metrics": {
+    "charge_error": 1.4210854715202004e-14,
+    "radial_orthogonality_error": 1.3322676295501878e-15,
+    "eigen_equation_relative_residual": 1.0012450263057612e-09,
+    "virial_relative_error": 2.534611334177559e-07,
+    "eigenvalue_sum_error_Eh": 9.0540197561495e-09,
+    "scf_residual_Eh": 5.531391455981804e-10,
+    "screened_tail_abs_rV": 2.6649117377707155e-06,
+    "max_bare_relative_energy_error": 3.4623028000169143e-06,
+    "max_bare_one_s_L2_error": 4.202207432750558e-06,
+    "max_box_energy_change_Eh": 4.1450221033301204e-10,
+    "max_extrapolated_total_abs_error_Eh": 4.817574545401548e-07,
+    "max_extrapolated_eps_1s_abs_error_Eh": 4.595998177592264e-07,
+    "max_order_deviation_from_two": 0.0013986443042919294
+  },
+  "limits": {
+    "charge_error": 1e-10,
+    "radial_orthogonality_error": 1e-11,
+    "eigen_equation_relative_residual": 1e-07,
+    "virial_relative_error": 1e-06,
+    "eigenvalue_sum_error_Eh": 1e-07,
+    "scf_residual_Eh": 1e-09,
+    "screened_tail_abs_rV": 0.0001,
+    "max_bare_relative_energy_error": 1e-05,
+    "max_bare_one_s_L2_error": 1e-05,
+    "max_box_energy_change_Eh": 1e-08,
+    "max_extrapolated_total_abs_error_Eh": 1e-06,
+    "max_extrapolated_eps_1s_abs_error_Eh": 1e-06,
+    "max_order_deviation_from_two": 0.05
+  },
+  "checks": {
+    "charge_error": true,
+    "radial_orthogonality_error": true,
+    "eigen_equation_relative_residual": true,
+    "virial_relative_error": true,
+    "eigenvalue_sum_error_Eh": true,
+    "scf_residual_Eh": true,
+    "screened_tail_abs_rV": true,
+    "max_bare_relative_energy_error": true,
+    "max_bare_one_s_L2_error": true,
+    "max_box_energy_change_Eh": true,
+    "max_extrapolated_total_abs_error_Eh": true,
+    "max_extrapolated_eps_1s_abs_error_Eh": true,
+    "max_order_deviation_from_two": true,
+    "converged": true,
+    "density_nonnegative": true,
+    "occupied_orbitals_bound": true,
+    "discrete_variational_control": true,
+    "interrupted_scf_flagged": true,
+    "one_electron_self_interaction_visible": true
+  },
+  "passed": true
+}
