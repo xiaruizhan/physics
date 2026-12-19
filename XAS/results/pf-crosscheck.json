@@ -1,0 +1,38 @@
+{
+  "version": "PF-Main/1-crosscheck",
+  "stage": "post_reveal",
+  "packet_sha256": "c4cee0823701b84d882ec8589a4f74be16d29c3fd6e39de94e44a3b4f1783084",
+  "independent_physical_model": false,
+  "eligible_for_material_ranking": false,
+  "shared": [
+    "RLDA initial state solver",
+    "K thresholds",
+    "angular weights",
+    "radial grid prescription",
+    "atomic constants"
+  ],
+  "rows": 428,
+  "acquisition": {
+    "3639": {
+      "same_angle_columns": true,
+      "nominal_dwell_sum_s": 4812.0
+    },
+    "3640": {
+      "same_angle_columns": true,
+      "nominal_dwell_sum_s": 5348.0
+    }
+  },
+  "max_prediction_relative_error": 2.371891127950221e-09,
+  "mean_prediction_relative_error": 5.55339280272834e-10,
+  "max_control_relative_error": 0.0,
+  "mare": 0.07000395302962029,
+  "frozen_mare": 0.07000395282523184,
+  "control_mare": 0.9738050318824277,
+  "log_step": 0.1321712107210707,
+  "log_step_terms": {
+    "nb_measured_attenuation": 1.3268583011591697,
+    "nb_model_attenuation": 1.1959453256106036,
+    "zr_measured_transmission": 0.0063493639423767845,
+    "zr_model_attenuation": -0.005091128769872277
+  }
+}

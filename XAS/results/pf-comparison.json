@@ -1,0 +1,35 @@
+{
+  "absolute_error_fraction_in_gap": 0.4200422246811998,
+  "admission": null,
+  "aichi_log_step_per_um": {
+    "3918": 0.007147411370702932,
+    "3919": 0.00709989697567957,
+    "3921": 0.007030369101277325,
+    "3922": 0.007113731175917938
+  },
+  "axes": {
+    "3639": {
+      "all_times_one": true,
+      "angles_equal": true,
+      "records": 4812,
+      "seconds_between_stamps": 181,
+      "sum_time_column": 4812.0
+    },
+    "3640": {
+      "all_times_one": true,
+      "angles_equal": true,
+      "records": 5348,
+      "seconds_between_stamps": 180,
+      "sum_time_column": 5348.0
+    }
+  },
+  "contributions": {
+    "calculated_transmission": -1.2010364543951049,
+    "observed_attenuation": 1.3268583011591697,
+    "total": 0.13217121070644175,
+    "transfer_ratio": 0.006349363942376812
+  },
+  "fit_to_experiment": false,
+  "post_reveal": true,
+  "source_packet": "c4cee0823701b84d882ec8589a4f74be16d29c3fd6e39de94e44a3b4f1783084"
+}

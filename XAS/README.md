@@ -10,6 +10,8 @@
 
 |研究问题|本轮观测和局限|证据|
 |---|---|---|
+|能否在另一光源预测主样透射|Photon Factory BL-9C 的铌箔。先封存 428 点，用另一张锆箔约束仪器。平均绝对相对误差 7.00%，其中 30 点平均低估 41.95%。增益、有效通带、厚度和原生读数单位仍待独立核实|[主样与跨站检验](theory/pf.md) · [预测摘要](results/pf-prediction.json) · [开封](results/pf-reveal.json)|
+|两条光路能否区分误差来源|爱知五次参考臂结果与两次主臂同种箔比较。若直通响应平滑，两臂差异不足以单独解释残差。共同能标和带宽未排除|[光路抵消与反例](theory/paths.md) · [近边与远边](results/paths.json)|
 |换元素后能否直接预测|锆箔的 760 点预测先行封存。近边 474 点 MARE 11.21%，远边 286 点 1.66%。同一束线的条件检验，误差仍集中在开启区|[先后记录与物理](theory/zirconium.md) · [开封](results/zr-reveal.json)|
 |重算各占据壳层能否改善探测器预测|四次铌参考臂近边平均绝对相对误差由初版的 34.56%–34.61% 降至 11.88%–12.02%。电离阈值和表列边之间局部低估 28%–30%。同一批已见数据，未通过验收|[自洽相对论原子](theory/rel_atom.md) · [全壳层响应和负对照](theory/spinor.md) · [逐次结果](results/spinor.json)|
 |无标签结构能否由模拟锁定|543 条未配对双通道记录有至少两个不同模拟。用三处光源的 TiO₂ 做反例，八候选首选与标称相一致为 0/7 和追加 0/3。另查到一张关联衍射图，物样同一性待核对|[候选与跨站比较](theory/candidates.md) · [压片与观测](theory/aichi_ti.md) · [衍射](theory/powder.md)|
@@ -50,11 +52,11 @@ python3 -B -m experiments.verify
 ```sh
 python3 -B -m experiments.atlas_check --atlas-root "$DATA" --index "$LOCAL/records.jsonl" --output "$LOCAL/atlas.json"
 python3 -B -m experiments.atlas_check --verify results/atlas.json --index "$LOCAL/records.jsonl"
-python3 -B -m experiments.verify --atlas-root "$DATA" --run-dir "$RUN" --index "$LOCAL/records.jsonl" --pxrd "$LOCAL/pxrd/Rutile.csv" --zr-packet "$LOCAL/zr-predictions.json"
+python3 -B -m experiments.verify --atlas-root "$DATA" --run-dir "$RUN" --index "$LOCAL/records.jsonl" --pxrd "$LOCAL/pxrd/Rutile.csv" --zr-packet "$LOCAL/zr-predictions.json" --pf-packet "$LOCAL/pf-predictions.json"
 python3 -B -m experiments.currents_check --fe-directory "$BMM/Data/Fe"
 ```
 
-完整本地复算还需要 `mp-xas.zip`、MP 分片索引、候选结构缓存和 BMM 上游 XDI，见[候选档案](theory/candidates.md)。锆箔原先封存的预测包仅保存在本机，省略 `--zr-packet` 时只核对两阶段摘要和合成反例。衍射原件需按[来源说明](theory/powder.md)另取，省略 `--pxrd` 时只验衍射摘要。铌模型在无私有实验文件时仍从头检验自洽原子和各占据子壳的绝对截面。
+完整本地复算还需要 `mp-xas.zip`、MP 分片索引、候选结构缓存和 BMM 上游 XDI，见[候选档案](theory/candidates.md)。Aichi 锆箔和 PF 铌主样的原始封存包只在本机。省略 `--zr-packet` 或 `--pf-packet` 时不复算相应的封存评分。附本地原档仍会重算爱知双光路诊断。衍射原件需按[来源说明](theory/powder.md)另取，省略 `--pxrd` 时只验衍射摘要。铌模型在无私有实验文件时仍从头检验自洽原子和各占据子壳的绝对截面。
 
 ## 边界与署名
 
