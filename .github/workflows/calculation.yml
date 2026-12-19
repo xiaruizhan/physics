@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    name: Recompute scores and test website
+    name: Recompute scores and verify catalog
     runs-on: ubuntu-latest
     timeout-minutes: 8
     defaults:
@@ -38,20 +38,27 @@ jobs:
           .venv/bin/python -B -m unittest discover -s tests -v
       - name: Compile the portable C++ solver interface
         run: c++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only engine/embedding.cpp engine/projected.cpp engine/mixing.cpp
-      - name: Exercise the dashboard in Chrome
+      - name: Check catalog parity and retired bookmarks
         run: |
           npm ci --ignore-scripts --no-audit
           for suite in tests/*.cjs; do
             echo "Running $suite"
             node "$suite"
           done
-      - name: Prepare the public site
+      - name: Isolate the Pages notice from the scientific output
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages/calculation"
+          cp notice/index.html "$RUNNER_TEMP/pages/calculation/index.html"
+          cp dist/index.html "$RUNNER_TEMP/pages/index.html"
+          test "$(find "$RUNNER_TEMP/pages" -type f | wc -l)" -eq 2
+      - name: Prepare the public notice
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: calculation/dist
+          path: ${{ runner.temp }}/pages
   publish:
-    name: Publish XAS benchmark
+    name: Publish notice
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest

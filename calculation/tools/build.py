@@ -1,4 +1,4 @@
-"""Validate contributions, recompute results and build the static XAS site (stdlib only)."""
+"""Validate contributions and recompute XAS results locally (stdlib only)."""
 import hashlib
 import json
 import math
@@ -232,9 +232,8 @@ def build():
     add_baselines(data)
     dest = BASE/'dist/calculation'
     dest.mkdir(parents=True,exist_ok=True)
-    for file in (BASE/'site').iterdir():
-        if file.is_file() and file.suffix in {'.html','.css','.js','.svg'}:
-            shutil.copyfile(file, dest/file.name)
+    # This folder is local scientific output. Pages only receives the notice.
+    shutil.copyfile(BASE/'notice/index.html', dest/'index.html')
     from ofp import registry as studies, execute, package, digest as object_digest
     public = studies()
     for record in public['records'].values():
@@ -262,7 +261,6 @@ def build():
     (dest/'research.json').write_text(json.dumps(public,ensure_ascii=False,allow_nan=False)+'\n')
     raw = json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     (dest/'evaluation.json').write_text(raw+'\n', encoding='utf-8')
-    (dest/'registry.js').write_text('const DB = '+raw+';\n',encoding='utf-8')
     (dest.parent/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Open First Principles</title><meta http-equiv="refresh" content="0; url=./calculation/"><a href="./calculation/">Open First Principles</a></html>')
     print('Scored',len(data['models']),'development entries. Architecture proposals',len(data['architectures']))
     print('Frontier', [m['id'] for m in data['models'] if m['stats']['all']['front']])

@@ -1,5 +1,7 @@
 # 从样品选到可复算的分支
 
+> 本文记录旧版设计或当时的检查结果。旧站已撤下，新的页面设计见[设计稿](site-design.md)。
+
 [最新产品走查、反例与未完成项](product-review.md)
 
 本轮基线为 [1dd264d](https://github.com/xiaruizhan/physics/tree/1dd264d/calculation)。沿用[十二项原始决策与十三节研究设计](design.md)，以下各行是待验收的要求。保留失败和未做项。科学准入与产品可用分别复核。

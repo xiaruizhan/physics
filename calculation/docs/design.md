@@ -1,5 +1,7 @@
 # Open First Principles · 从问题到独立复验
 
+> 本文记录旧版设计或当时的检查结果。旧站已撤下，新的页面设计见[设计稿](site-design.md)。
+
 设计基线为 [388f4e8](https://github.com/xiaruizhan/physics/tree/388f4e8/calculation)。这份文档是范围与验收约定。当前交付进度以[复审记录](review.md)及每项实验原始证据为准。没有原始记录就保持空缺。前端截图、CI 绿灯、代码合入和独立科学验证分开记录。
 
 [本轮完整设计与逐项验收要求](redesign.md) · [逐项产品走查](product-review.md) · [历次复审](review.md)

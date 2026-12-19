@@ -33,7 +33,7 @@ const cases = [
       {cwd:path.join(root,'tools'), input:JSON.stringify(cases),maxBuffer:4*1024*1024}))
     const meta = fs.readFileSync(path.join(root,'catalog/index/manifest.json'),'utf8')
     files.set('/index.html',Buffer.from('<!doctype html><meta charset="utf-8"><script>const DB={index:'+meta+'}</script><script src="index-data.js"></script>'))
-    files.set('/index-data.js',fs.readFileSync(path.join(root,'site/index-data.js')))
+    files.set('/index-data.js',fs.readFileSync(path.join(root,'tools/index-data.js')))
     for (const {name} of JSON.parse(meta).files)
       files.set('/index/'+name,fs.readFileSync(path.join(root,'catalog/index',name)))
     fs.mkdirSync(path.join(folder,'index'))
