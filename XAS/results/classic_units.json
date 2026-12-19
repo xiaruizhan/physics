@@ -1,0 +1,233 @@
+{
+  "scope": "post_reveal_units_only",
+  "ranked": false,
+  "foils": {
+    "Nb": {
+      "fdmnes_allsite": {
+        "points": 11,
+        "site_mismatch": 0.0,
+        "sum_relative_error": 4.872422909585339e-08,
+        "sha256": {
+          "run.inp": "9dd86066d2471ed1fde7928bbdd4c81441fa3af11015c321d07c7f874a2a1564",
+          "xas.txt": "803271d13dd44eeb800aaae3883a43e3d402da61055f1c9b2bb91de2798c7211",
+          "xas_atom1.txt": "8ca8a6b8acca2f562c364547a199b9d0f6e2b96517e2964e15a32b2a4ed31e52",
+          "xas_atom2.txt": "8ca8a6b8acca2f562c364547a199b9d0f6e2b96517e2964e15a32b2a4ed31e52"
+        }
+      },
+      "feff_module_flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "fms": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "normalized_scale_A2": 0.00011195,
+      "normalization_max_relative_error": 1.7092238735472165e-10,
+      "normalized_sha256": "5196b2e0e5ff44da556d6f5a2fdb510858bf7f9c47ee2d759cd48fff08458c16",
+      "feff_repeat_exact": true,
+      "feff_xmu_sha256": "6bb231585dffcbb225daf64a65a12f694478916282b5d4c2d4330181f5b31693",
+      "rlda": {
+        "native_reconstruction_s": 0.6652007079683244,
+        "interpolation_relative_error_11": 4.9182879990894435e-12,
+        "interpolation_relative_error_428": 4.920730489743619e-12,
+        "vs_independent_numpy_max_relative_error": 4.891925531325114e-09
+      },
+      "comparison_20keV": {
+        "kissel_total_photo_cm2_g": 76.27565169021676,
+        "nist_total_attenuation_cm2_g": 77.12,
+        "kissel_photo_over_nist_total": 0.9890515001324787
+      },
+      "anchor_Mb_per_atom": {
+        "energy_eV": [
+          18940.0,
+          19000.0,
+          19080.0
+        ],
+        "Kissel_K": [
+          0.0,
+          0.011392683676612394,
+          0.011312046221750156
+        ],
+        "Kissel_non_K": [
+          0.0020110330350814865,
+          0.0019931444755554016,
+          0.001969533603127825
+        ],
+        "feff_K": [
+          0.0001248919283962547,
+          0.0015053666316244137,
+          0.011220118778448274
+        ],
+        "feff_mu0": [
+          0.0001259319424934777,
+          0.0019287112783569304,
+          0.011057624016075504
+        ],
+        "fdmnes_K": [
+          0.000144838525,
+          0.010656932,
+          0.010706325
+        ],
+        "RLDA_non_K": [
+          0.001848569172452877,
+          0.0018316629790202702,
+          0.0018094382936544812
+        ]
+      },
+      "min_median_max_428_Mb_per_atom": {
+        "feff_K": [
+          0.0001167432646508553,
+          0.006696838320324153,
+          0.011585685600842945
+        ],
+        "feff_mu0": [
+          0.00011736458228016321,
+          0.008475408554290154,
+          0.011071675662416316
+        ],
+        "fdmnes_K": [
+          0.00013223070240467864,
+          0.010191104302153333,
+          0.011239684268814209
+        ],
+        "RLDA_non_K": [
+          0.0018079062018371264,
+          0.0018287539067942692,
+          0.0018498153140060513
+        ],
+        "Kissel_non_K": [
+          0.0019679061806555705,
+          0.0019900536075185132,
+          0.002012351704973455
+        ]
+      }
+    },
+    "Zr": {
+      "fdmnes_allsite": {
+        "points": 11,
+        "site_mismatch": 0.0,
+        "sum_relative_error": 2.1252278492589483e-08,
+        "sha256": {
+          "run.inp": "a074d252af74043f6d64a5c3eb104b125d4b46a82fcc5c6ea91832f7d96055be",
+          "xas.txt": "da3c9910f4521477db1095ac27642154338b02905fe2cbff93f7fb54dbba97d6",
+          "xas_atom1.txt": "56aa2fdeecb8c783c30a8f387293e746596653f418222a6e67038eeb84964898",
+          "xas_atom2.txt": "56aa2fdeecb8c783c30a8f387293e746596653f418222a6e67038eeb84964898"
+        }
+      },
+      "feff_module_flags": {
+        "atomic": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "pot": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "genfmt": [
+          "IEEE_UNDERFLOW_FLAG"
+        ],
+        "ff2x": [
+          "IEEE_INVALID_FLAG"
+        ]
+      },
+      "normalized_scale_A2": 0.00011894,
+      "normalization_max_relative_error": 2.5181471924984322e-05,
+      "normalized_sha256": "9f042bc06617a095c2841d62e429e947eb9ed1089c1861a50a49e9618fe8a7bd",
+      "feff_repeat_exact": true,
+      "feff_xmu_sha256": "a0c01af35deeaaaa7b33998a17b13426b5b4ff5ccbd3615dc99781da749f76b7",
+      "rlda": {
+        "native_reconstruction_s": 0.6689018330071121,
+        "interpolation_relative_error_11": 1.984412634215005e-12,
+        "interpolation_relative_error_428": 2.1025403640351215e-12,
+        "vs_independent_numpy_max_relative_error": 5.602289632200552e-09
+      },
+      "comparison_20keV": {
+        "kissel_total_photo_cm2_g": 71.47653002849752,
+        "nist_total_attenuation_cm2_g": 72.37,
+        "kissel_photo_over_nist_total": 0.9876541388489363
+      },
+      "anchor_Mb_per_atom": {
+        "energy_eV": [
+          18940.0,
+          19000.0,
+          19080.0
+        ],
+        "Kissel_K": [
+          0.010679180755457237,
+          0.010598580000000003,
+          0.01048763219829631
+        ],
+        "Kissel_non_K": [
+          0.001811387538534131,
+          0.0017951716100809635,
+          0.0017737844270487946
+        ],
+        "feff_K": [
+          0.010456823786132774,
+          0.010273936344285082,
+          0.010394501257262198
+        ],
+        "feff_mu0": [
+          0.01050409264593695,
+          0.010417844978633786,
+          0.010300592223624422
+        ],
+        "fdmnes_K": [
+          0.009581133833333333,
+          0.009547469166666668,
+          0.009824709666666665
+        ],
+        "RLDA_non_K": [
+          0.0016650794083420517,
+          0.0016498261009879685,
+          0.001629774650924269
+        ]
+      },
+      "min_median_max_428_Mb_per_atom": {
+        "feff_K": [
+          0.010224839351617913,
+          0.010376012856841291,
+          0.010687785946846055
+        ],
+        "feff_mu0": [
+          0.010293011165888197,
+          0.010399959020531133,
+          0.0105104712310439
+        ],
+        "fdmnes_K": [
+          0.009405772055108673,
+          0.009673945691870297,
+          0.010095275931867017
+        ],
+        "RLDA_non_K": [
+          0.0016283923910656126,
+          0.0016472014666313898,
+          0.0016662037262106934
+        ],
+        "Kissel_non_K": [
+          0.0017723103689767951,
+          0.0017923716994628425,
+          0.001812582968362321
+        ]
+      }
+    }
+  },
+  "cpp_sha256": "8b5a59fffabdb2fb76f254fa02ed69db51f6c811e04510ba9868ac5b718f9b0e",
+  "cpp_flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-dynamiclib"
+  ],
+  "max_relative_change_I1_direct_cpp": {
+    "feff": 4.930031938243928e-10,
+    "fdmnes": 4.930029717797879e-10
+  }
+}
