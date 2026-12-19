@@ -1,0 +1,2041 @@
+{
+  "schema": "xas-relativistic-atom/1",
+  "eligible_for_material_ranking": false,
+  "scope": "isolated point nuclei, spherical spin-averaged RLDA, charged 1s-hole state",
+  "limitations": "Not a neutral solid absorption threshold. No empirical shift.",
+  "reference": "NIST SRD 141 neutral RLDA, https://doi.org/10.18434/T4ZP4F",
+  "c_au": 137.0359895,
+  "hartree_eV_CODATA_2022": 27.211386245981,
+  "grid": {
+    "rmin_bohr": 1e-09,
+    "rmax_bohr": 48.0,
+    "log_intervals": [
+      1200,
+      2400,
+      4800
+    ]
+  },
+  "cases": {
+    "H": {
+      "Z": 1,
+      "occupation": {
+        "1s1/2": 1.0
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-0",
+      "nist_RLDA_Eh": {
+        "total": -0.445668,
+        "eps_1s": -0.233463
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -0.23345854745061456,
+            "total": -0.4456825728585217
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -0.23345854745061456,
+              "max_occupied_Eh": -0.23345854745061456,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.220446049250313e-16,
+              "scaled_residual_Eh": 4.823919041996305e-14,
+              "unscaled_residual_Eh": 5.205112785233723e-09,
+              "small_component_electrons": 1.1316526486646065e-05,
+              "total_Eh": -0.4456825728585217,
+              "eps_1s_Eh": -0.23345854745061456
+            }
+          ],
+          "observables": {
+            "initial_eV": 6.352730707104356
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -0.23346204607776122,
+            "total": -0.44567176492411786
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -0.23346204607776122,
+              "max_occupied_Eh": -0.23346204607776122,
+              "charge_error": 0.0,
+              "norm_error": 1.1102230246251565e-16,
+              "orthogonality_error": 1.1102230246251565e-16,
+              "scaled_residual_Eh": 1.0444019283892005e-13,
+              "unscaled_residual_Eh": 2.65868749238507e-09,
+              "small_component_electrons": 1.1316255999281431e-05,
+              "total_Eh": -0.44567176492411786,
+              "eps_1s_Eh": -0.23346204607776122
+            }
+          ],
+          "observables": {
+            "initial_eV": 6.352825909598974
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -0.2334629205884986,
+            "total": -0.4456690630565351
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -0.2334629205884986,
+              "max_occupied_Eh": -0.2334629205884986,
+              "charge_error": 0.0,
+              "norm_error": 0.0,
+              "orthogonality_error": 0.0,
+              "scaled_residual_Eh": 1.942890293094024e-14,
+              "unscaled_residual_Eh": 3.2562894602961023e-09,
+              "small_component_electrons": 1.1316188380330715e-05,
+              "total_Eh": -0.4456690630565351,
+              "eps_1s_Eh": -0.2334629205884986
+            }
+          ],
+          "observables": {
+            "initial_eV": 6.352849706248425
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -0.23346321209207774,
+        "total": -0.44566816243400753
+      },
+      "nist_error_Eh": {
+        "total": -1.624340075223607e-07,
+        "eps_1s": -2.1209207773376093e-07
+      },
+      "extrapolated": {
+        "initial_eV": 6.352857638464909
+      }
+    },
+    "He": {
+      "Z": 2,
+      "occupation": {
+        "1s1/2": 2.0
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-1",
+      "nist_RLDA_Eh": {
+        "total": -2.834785,
+        "eps_1s": -0.570345
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -0.570317829374714,
+            "total": -2.8348645656497435
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -0.570317829374714,
+              "max_occupied_Eh": -0.570317829374714,
+              "charge_error": 0.0,
+              "norm_error": 1.1102230246251565e-16,
+              "orthogonality_error": 1.1102230246251565e-16,
+              "scaled_residual_Eh": 5.1258088456198354e-14,
+              "unscaled_residual_Eh": 1.4171703810461622e-09,
+              "small_component_electrons": 7.368892467437196e-05,
+              "total_Eh": -2.8348645656497435,
+              "eps_1s_Eh": -0.570317829374714
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -0.9648908088458974,
+              "max_occupied_Eh": -0.9648908088458974,
+              "charge_error": 2.220446049250313e-16,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.220446049250313e-16,
+              "scaled_residual_Eh": 9.158595787301286e-14,
+              "unscaled_residual_Eh": 1.0818581586136133e-09,
+              "small_component_electrons": 6.398337989985471e-05,
+              "total_Eh": -2.453520164465153,
+              "eps_1s_Eh": -0.9648908088458974
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -1.4109169039628546,
+              "max_occupied_Eh": -1.4109169039628546,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.220446049250313e-16,
+              "scaled_residual_Eh": 9.478594917219041e-14,
+              "unscaled_residual_Eh": 5.637730282614939e-10,
+              "small_component_electrons": 4.8690393173460636e-05,
+              "total_Eh": -1.8613413077910876,
+              "eps_1s_Eh": -1.4109169039628546
+            }
+          ],
+          "observables": {
+            "initial_eV": 15.51913873808483,
+            "transition_state_eV": 26.256016484702734,
+            "delta_scf_eV": 26.490917389037644,
+            "simpson_eV": 26.48936825193545
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -0.5703384783121401,
+            "total": -2.8348051044248206
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -0.5703384783121401,
+              "max_occupied_Eh": -0.5703384783121401,
+              "charge_error": 4.440892098500626e-16,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.220446049250313e-16,
+              "scaled_residual_Eh": 5.617728504603292e-13,
+              "unscaled_residual_Eh": 5.591928697867843e-09,
+              "small_component_electrons": 7.368738362812788e-05,
+              "total_Eh": -2.8348051044248206,
+              "eps_1s_Eh": -0.5703384783121401
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -0.9648918259576451,
+              "max_occupied_Eh": -0.9648918259576451,
+              "charge_error": 2.220446049250313e-16,
+              "norm_error": 0.0,
+              "orthogonality_error": 0.0,
+              "scaled_residual_Eh": 5.998328518044552e-13,
+              "unscaled_residual_Eh": 4.004672149449107e-09,
+              "small_component_electrons": 6.398167942204821e-05,
+              "total_Eh": -2.453454933772866,
+              "eps_1s_Eh": -0.9648918259576451
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -1.4108905311259212,
+              "max_occupied_Eh": -1.4108905311259212,
+              "charge_error": 2.220446049250313e-16,
+              "norm_error": 0.0,
+              "orthogonality_error": 0.0,
+              "scaled_residual_Eh": 2.1727064591914313e-13,
+              "unscaled_residual_Eh": 5.867057950581511e-10,
+              "small_component_electrons": 4.8688843519775756e-05,
+              "total_Eh": -1.8612821238182513,
+              "eps_1s_Eh": -1.4108905311259212
+            }
+          ],
+          "observables": {
+            "initial_eV": 15.519700624296703,
+            "transition_state_eV": 26.256044161723356,
+            "delta_scf_eV": 26.490909844624028,
+            "simpson_eV": 26.489360744075807
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -0.5703436400549755,
+            "total": -2.834790239669703
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -0.5703436400549755,
+              "max_occupied_Eh": -0.5703436400549755,
+              "charge_error": 0.0,
+              "norm_error": 0.0,
+              "orthogonality_error": 0.0,
+              "scaled_residual_Eh": 2.843323804983795e-12,
+              "unscaled_residual_Eh": 5.56833157361325e-09,
+              "small_component_electrons": 7.368699838093025e-05,
+              "total_Eh": -2.834790239669703,
+              "eps_1s_Eh": -0.5703436400549755
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -0.96489207991694,
+              "max_occupied_Eh": -0.96489207991694,
+              "charge_error": 2.220446049250313e-16,
+              "norm_error": 1.1102230246251565e-16,
+              "orthogonality_error": 1.1102230246251565e-16,
+              "scaled_residual_Eh": 9.58717856540799e-13,
+              "unscaled_residual_Eh": 1.298658958148735e-10,
+              "small_component_electrons": 6.398125432251938e-05,
+              "total_Eh": -2.453438626865969,
+              "eps_1s_Eh": -0.96489207991694
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -1.410883938051684,
+              "max_occupied_Eh": -1.410883938051684,
+              "charge_error": 0.0,
+              "norm_error": 0.0,
+              "orthogonality_error": 0.0,
+              "scaled_residual_Eh": 1.1834977442504169e-13,
+              "unscaled_residual_Eh": 2.563343315387101e-09,
+              "small_component_electrons": 4.86884561280366e-05,
+              "total_Eh": -1.8612673286475716,
+              "eps_1s_Eh": -1.410883938051684
+            }
+          ],
+          "observables": {
+            "initial_eV": 15.519841082474699,
+            "transition_state_eV": 26.256051072307823,
+            "delta_scf_eV": 26.490907951135014,
+            "simpson_eV": 26.48935885971352
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -0.5703453606359207,
+        "total": -2.8347852847513306
+      },
+      "nist_error_Eh": {
+        "total": -2.8475133051486523e-07,
+        "eps_1s": -3.6063592068202865e-07
+      },
+      "extrapolated": {
+        "initial_eV": 15.519887901867364,
+        "transition_state_eV": 26.25605337583598,
+        "delta_scf_eV": 26.49090731997201,
+        "simpson_eV": 26.489358231592757
+      }
+    },
+    "O": {
+      "Z": 8,
+      "occupation": {
+        "1s1/2": 2.0,
+        "2s1/2": 2.0,
+        "2p1/2": 1.3333333333333333,
+        "2p3/2": 2.666666666666667
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-6",
+      "nist_RLDA_Eh": {
+        "total": -74.508653,
+        "eps_1s": -18.758088
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -18.758615497291302,
+            "total": -74.51218673744006
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -18.758615497291302,
+              "max_occupied_Eh": -0.3375786418706266,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 6.408307044736272e-14,
+              "scaled_residual_Eh": 1.5649703755116207e-11,
+              "unscaled_residual_Eh": 1.4368239931172866e-10,
+              "small_component_electrons": 0.001973389481948427,
+              "total_Eh": -74.51218673744006,
+              "eps_1s_Eh": -18.758615497291302
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -20.217963777416742,
+              "max_occupied_Eh": -0.6674046051097564,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 5.710590420676676e-14,
+              "scaled_residual_Eh": 3.197797582288331e-11,
+              "unscaled_residual_Eh": 1.8609842555861178e-09,
+              "small_component_electrons": 0.001715030694900602,
+              "total_Eh": -64.7705863137009,
+              "eps_1s_Eh": -20.217963777416742
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -21.723731938987413,
+              "max_occupied_Eh": -1.0663159793473724,
+              "charge_error": 8.881784197001252e-16,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.9762837200065775e-14,
+              "scaled_residual_Eh": 8.871126055964851e-12,
+              "unscaled_residual_Eh": 7.274591595773927e-09,
+              "small_component_electrons": 0.0014368567148084416,
+              "total_Eh": -54.28639851317392,
+              "eps_1s_Eh": -21.723731938987413
+            }
+          ],
+          "observables": {
+            "initial_eV": 510.44793173663857,
+            "transition_state_eV": 550.15882145454,
+            "delta_scf_eV": 550.3717354999201,
+            "simpson_eV": 550.3693463417898
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -18.758220192186002,
+            "total": -74.5095366311765
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -18.758220192186002,
+              "max_occupied_Eh": -0.3376617718781949,
+              "charge_error": 0.0,
+              "norm_error": 1.1102230246251565e-16,
+              "orthogonality_error": 3.8216771327398424e-14,
+              "scaled_residual_Eh": 1.004616450495021e-11,
+              "unscaled_residual_Eh": 1.775730673614362e-10,
+              "small_component_electrons": 0.001973319280864768,
+              "total_Eh": -74.5095366311765,
+              "eps_1s_Eh": -18.758220192186002
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -20.217501766752058,
+              "max_occupied_Eh": -0.6674972912978161,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.7980764406854153e-14,
+              "scaled_residual_Eh": 2.4362734052374435e-11,
+              "unscaled_residual_Eh": 1.9722641297903465e-09,
+              "small_component_electrons": 0.0017149661720956989,
+              "total_Eh": -64.76815012438259,
+              "eps_1s_Eh": -20.217501766752058
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -21.72319558579092,
+              "max_occupied_Eh": -1.0664074561121524,
+              "charge_error": 8.881784197001252e-16,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.182475341601763e-13,
+              "scaled_residual_Eh": 5.704547945128979e-12,
+              "unscaled_residual_Eh": 6.639590655055372e-09,
+              "small_component_electrons": 0.0014367988128527022,
+              "total_Eh": -54.28421168854894,
+              "eps_1s_Eh": -21.72319558579092
+            }
+          ],
+          "observables": {
+            "initial_eV": 510.43717493673324,
+            "transition_state_eV": 550.1462495038935,
+            "delta_scf_eV": 550.359128964312,
+            "simpson_eV": 550.3567397557089
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -18.758121368760023,
+            "total": -74.50887415816037
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -18.758121368760023,
+              "max_occupied_Eh": -0.3376825559553529,
+              "charge_error": 1.7763568394002505e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.8244024455223162e-13,
+              "scaled_residual_Eh": 1.1070255823142361e-11,
+              "unscaled_residual_Eh": 1.3846213064994117e-10,
+              "small_component_electrons": 0.0019733017320195793,
+              "total_Eh": -74.50887415816037,
+              "eps_1s_Eh": -18.758121368760023
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -20.2173862669283,
+              "max_occupied_Eh": -0.6675204627935818,
+              "charge_error": 8.881784197001252e-16,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 4.4516029317626105e-13,
+              "scaled_residual_Eh": 2.5213608978447155e-11,
+              "unscaled_residual_Eh": 1.929931769950599e-09,
+              "small_component_electrons": 0.0017149500427778275,
+              "total_Eh": -64.76754112920618,
+              "eps_1s_Eh": -20.2173862669283
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -21.723061500800924,
+              "max_occupied_Eh": -1.0664303243260722,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.2589135423300988e-14,
+              "scaled_residual_Eh": 5.732747609954458e-12,
+              "unscaled_residual_Eh": 6.8963261767862605e-09,
+              "small_component_electrons": 0.0014367843387084725,
+              "total_Eh": -54.28366503302041,
+              "eps_1s_Eh": -21.723061500800924
+            }
+          ],
+          "observables": {
+            "initial_eV": 510.43448581431875,
+            "transition_state_eV": 550.143106593578,
+            "delta_scf_eV": 550.3559774099227,
+            "simpson_eV": 550.3535881886874
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -18.75808842761803,
+        "total": -74.50865333382166
+      },
+      "nist_error_Eh": {
+        "total": -3.3382166009232606e-07,
+        "eps_1s": -4.2761802987456576e-07
+      },
+      "extrapolated": {
+        "initial_eV": 510.4335894401806,
+        "transition_state_eV": 550.1420589568061,
+        "delta_scf_eV": 550.354926891793,
+        "simpson_eV": 550.3525376663468
+      }
+    },
+    "Ti": {
+      "Z": 22,
+      "occupation": {
+        "1s1/2": 2.0,
+        "2s1/2": 2.0,
+        "3s1/2": 2.0,
+        "4s1/2": 2.0,
+        "2p1/2": 2.0,
+        "2p3/2": 4.0,
+        "3p1/2": 2.0,
+        "3p3/2": 4.0,
+        "3d3/2": 0.8,
+        "3d5/2": 1.2
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-21",
+      "nist_RLDA_Eh": {
+        "total": -851.162463,
+        "eps_1s": -178.025322
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -178.0307695164994,
+            "total": -851.2188461533749
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -178.0307695164994,
+              "max_occupied_Eh": -0.16364463695218756,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 4.3029043327556804e-14,
+              "scaled_residual_Eh": 1.3713605869523497e-11,
+              "unscaled_residual_Eh": 6.962750376260374e-10,
+              "small_component_electrons": 0.02260199485751637,
+              "total_Eh": -851.2188461533749,
+              "eps_1s_Eh": -178.0307695164994
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -182.82313255743833,
+              "max_occupied_Eh": -0.3034056313126454,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 9.638906968596761e-14,
+              "scaled_residual_Eh": 1.857358711276902e-11,
+              "unscaled_residual_Eh": 5.672688985214336e-10,
+              "small_component_electrons": 0.02021001187193195,
+              "total_Eh": -761.006119760568,
+              "eps_1s_Eh": -182.82313255743833
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -187.60493014442818,
+              "max_occupied_Eh": -0.4604505021516774,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.85829302934526e-14,
+              "scaled_residual_Eh": 1.3862688774679555e-11,
+              "unscaled_residual_Eh": 1.8928574263554765e-09,
+              "small_component_electrons": 0.01775235574416904,
+              "total_Eh": -668.3972929958072,
+              "eps_1s_Eh": -187.60493014442818
+            }
+          ],
+          "observables": {
+            "initial_eV": 4844.464032982685,
+            "transition_state_eV": 4974.870874720638,
+            "delta_scf_eV": 4974.827897060722,
+            "simpson_eV": 4974.822957945927
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -178.02668368856325,
+            "total": -851.176557730767
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -178.02668368856325,
+              "max_occupied_Eh": -0.16397465891781948,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 4.440892098500626e-16,
+              "orthogonality_error": 1.8769014120678662e-13,
+              "scaled_residual_Eh": 9.968914582714206e-12,
+              "unscaled_residual_Eh": 6.927649565113825e-10,
+              "small_component_electrons": 0.02260087404568172,
+              "total_Eh": -851.176557730767,
+              "eps_1s_Eh": -178.02668368856325
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -182.81885578687843,
+              "max_occupied_Eh": -0.30335236668099963,
+              "charge_error": 0.0,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 8.329881923119231e-14,
+              "scaled_residual_Eh": 1.807620719773695e-11,
+              "unscaled_residual_Eh": 3.680895588331623e-10,
+              "small_component_electrons": 0.020208945814964248,
+              "total_Eh": -760.9659207004437,
+              "eps_1s_Eh": -182.81885578687843
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -187.60044230946733,
+              "max_occupied_Eh": -0.46037618440870354,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.2098889869572443e-13,
+              "scaled_residual_Eh": 1.1056044968427159e-11,
+              "unscaled_residual_Eh": 2.068262006105215e-09,
+              "small_component_electrons": 0.017751347323934925,
+              "total_Eh": -668.3592846303676,
+              "eps_1s_Eh": -187.60044230946733
+            }
+          ],
+          "observables": {
+            "initial_eV": 4844.35285194058,
+            "transition_state_eV": 4974.754497865048,
+            "delta_scf_eV": 4974.711430771959,
+            "simpson_eV": 4974.706489833427
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -178.02566223222317,
+            "total": -851.1659869642692
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -178.02566223222317,
+              "max_occupied_Eh": -0.16405721327672573,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.829831096014257e-13,
+              "scaled_residual_Eh": 1.9362974015271663e-11,
+              "unscaled_residual_Eh": 7.61744445298973e-10,
+              "small_component_electrons": 0.022600593878249968,
+              "total_Eh": -851.1659869642692,
+              "eps_1s_Eh": -178.02566223222317
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -182.81778657891442,
+              "max_occupied_Eh": -0.3033390616606546,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 5.281127098133442e-13,
+              "scaled_residual_Eh": 2.964384293591138e-11,
+              "unscaled_residual_Eh": 1.723492459859699e-10,
+              "small_component_electrons": 0.020208679336366924,
+              "total_Eh": -760.9558722787065,
+              "eps_1s_Eh": -182.81778657891442
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -187.5993203265765,
+              "max_occupied_Eh": -0.4603576141547454,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 5.075634194624118e-13,
+              "scaled_residual_Eh": 1.2093437362636905e-11,
+              "unscaled_residual_Eh": 2.266233423142694e-09,
+              "small_component_electrons": 0.017751095254777565,
+              "total_Eh": -668.3497838923504,
+              "eps_1s_Eh": -187.5993203265765
+            }
+          ],
+          "observables": {
+            "initial_eV": 4844.325056697577,
+            "transition_state_eV": 4974.725403234162,
+            "delta_scf_eV": 4974.6823138136815,
+            "simpson_eV": 4974.677372420701
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -178.02532174677648,
+        "total": -851.1624633754367
+      },
+      "nist_error_Eh": {
+        "total": -3.7543668440775946e-07,
+        "eps_1s": 2.532235043872788e-07
+      },
+      "extrapolated": {
+        "initial_eV": 4844.315791616576,
+        "transition_state_eV": 4974.715705023867,
+        "delta_scf_eV": 4974.672608160922,
+        "simpson_eV": 4974.667666616459
+      }
+    },
+    "Fe": {
+      "Z": 26,
+      "occupation": {
+        "1s1/2": 2.0,
+        "2s1/2": 2.0,
+        "3s1/2": 2.0,
+        "4s1/2": 2.0,
+        "2p1/2": 2.0,
+        "2p3/2": 4.0,
+        "3p1/2": 2.0,
+        "3p3/2": 4.0,
+        "3d3/2": 2.4,
+        "3d5/2": 3.6
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-25",
+      "nist_RLDA_Eh": {
+        "total": -1269.22908,
+        "eps_1s": -255.897914
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -255.90650429044103,
+            "total": -1269.3153940519712
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -255.90650429044103,
+              "max_occupied_Eh": -0.20120493922111127,
+              "charge_error": 0.0,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 1.2361747910027976e-14,
+              "scaled_residual_Eh": 2.333422344236169e-11,
+              "unscaled_residual_Eh": 2.5721362817421323e-09,
+              "small_component_electrons": 0.03370516679333701,
+              "total_Eh": -1269.3153940519712,
+              "eps_1s_Eh": -255.90650429044103
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -261.6908133860097,
+              "max_occupied_Eh": -0.3571386985111138,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.4571924356342478e-14,
+              "scaled_residual_Eh": 2.5508484213787597e-12,
+              "unscaled_residual_Eh": 2.5011104298755527e-10,
+              "small_component_electrons": 0.03027574216905134,
+              "total_Eh": -1139.9161823330692,
+              "eps_1s_Eh": -261.6908133860097
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -267.4473075413139,
+              "max_occupied_Eh": -0.5356269309001851,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 6.870589167040642e-14,
+              "scaled_residual_Eh": 2.1231016944511794e-11,
+              "unscaled_residual_Eh": 4.023590349788719e-09,
+              "small_component_electrons": 0.026766380154451843,
+              "total_Eh": -1007.628981482921,
+              "eps_1s_Eh": -267.4473075413139
+            }
+          ],
+          "observables": {
+            "initial_eV": 6963.570731105985,
+            "transition_state_eV": 7120.969800071645,
+            "delta_scf_eV": 7120.850047741565,
+            "simpson_eV": 7120.843652891154
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -255.90006178001624,
+            "total": -1269.2506561230575
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -255.90006178001624,
+              "max_occupied_Eh": -0.2011408583571539,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 8.638467545452055e-14,
+              "scaled_residual_Eh": 3.2656544135534205e-11,
+              "unscaled_residual_Eh": 2.558039113864652e-09,
+              "small_component_electrons": 0.03370345117248935,
+              "total_Eh": -1269.2506561230575,
+              "eps_1s_Eh": -255.90006178001624
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -261.68410917632775,
+              "max_occupied_Eh": -0.3570550897126217,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 9.467860523360017e-14,
+              "scaled_residual_Eh": 6.077600066512247e-12,
+              "unscaled_residual_Eh": 3.4415847949276213e-10,
+              "small_component_electrons": 0.030274112526180067,
+              "total_Eh": -1139.8547304788822,
+              "eps_1s_Eh": -261.68410917632775
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -267.44033122215217,
+              "max_occupied_Eh": -0.5355171101103755,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.2843589039523984e-13,
+              "scaled_residual_Eh": 2.3575807972520124e-11,
+              "unscaled_residual_Eh": 4.212722615193343e-09,
+              "small_component_electrons": 0.026764840373983734,
+              "total_Eh": -1007.570949511383,
+              "eps_1s_Eh": -267.44033122215217
+            }
+          ],
+          "observables": {
+            "initial_eV": 6963.395421466422,
+            "transition_state_eV": 7120.787369232516,
+            "delta_scf_eV": 7120.6675693452635,
+            "simpson_eV": 7120.661174839258
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -255.8984511604384,
+            "total": -1269.234473929514
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -255.8984511604384,
+              "max_occupied_Eh": -0.20112486081344683,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 3.4494586007016714e-13,
+              "scaled_residual_Eh": 2.525268882891396e-11,
+              "unscaled_residual_Eh": 2.4839437173795886e-09,
+              "small_component_electrons": 0.03370302232796137,
+              "total_Eh": -1269.234473929514,
+              "eps_1s_Eh": -255.8984511604384
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -261.6824331224034,
+              "max_occupied_Eh": -0.3570342063577572,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 4.3213349565363046e-13,
+              "scaled_residual_Eh": 7.887024366937112e-12,
+              "unscaled_residual_Eh": 9.339373718830757e-11,
+              "small_component_electrons": 0.030273705176142522,
+              "total_Eh": -1139.8393698025463,
+              "eps_1s_Eh": -261.6824331224034
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -267.438587133747,
+              "max_occupied_Eh": -0.5354896722270857,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.342185961238391e-13,
+              "scaled_residual_Eh": 2.1664448013325455e-11,
+              "unscaled_residual_Eh": 4.213873694425274e-09,
+              "small_component_electrons": 0.0267644554896154,
+              "total_Eh": -1007.5564438083069,
+              "eps_1s_Eh": -267.438587133747
+            }
+          ],
+          "observables": {
+            "initial_eV": 6963.351594274995,
+            "transition_state_eV": 7120.7417614818105,
+            "delta_scf_eV": 7120.621949715618,
+            "simpson_eV": 7120.6155552963455
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -255.8979142872458,
+        "total": -1269.2290798649994
+      },
+      "nist_error_Eh": {
+        "total": 1.3500061868398916e-07,
+        "eps_1s": -2.8724582534778165e-07
+      },
+      "extrapolated": {
+        "initial_eV": 6963.3369852111855,
+        "transition_state_eV": 7120.726558898242,
+        "delta_scf_eV": 7120.606743172403,
+        "simpson_eV": 7120.600348782042
+      }
+    },
+    "Cu": {
+      "Z": 29,
+      "occupation": {
+        "1s1/2": 2.0,
+        "2s1/2": 2.0,
+        "3s1/2": 2.0,
+        "4s1/2": 1.0,
+        "2p1/2": 2.0,
+        "2p3/2": 4.0,
+        "3p1/2": 2.0,
+        "3p3/2": 4.0,
+        "3d3/2": 4.0,
+        "3d5/2": 6.0
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-28",
+      "nist_RLDA_Eh": {
+        "total": -1650.910397,
+        "eps_1s": -323.589541
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -323.60132365824234,
+            "total": -1651.0227672846781
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -323.60132365824234,
+              "max_occupied_Eh": -0.17821506687737365,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.2553356751608966e-14,
+              "scaled_residual_Eh": 8.401457307627425e-11,
+              "unscaled_residual_Eh": 9.160601166513516e-09,
+              "small_component_electrons": 0.04384098734030825,
+              "total_Eh": -1651.0227672846781,
+              "eps_1s_Eh": -323.60132365824234
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -330.0993436924073,
+              "max_occupied_Eh": -0.33522702367910995,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 5.915146844559516e-14,
+              "scaled_residual_Eh": 1.1731948745818954e-11,
+              "unscaled_residual_Eh": 1.0057306099042762e-09,
+              "small_component_electrons": 0.03951119175413469,
+              "total_Eh": -1487.5976000382664,
+              "eps_1s_Eh": -330.0993436924073
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -336.5628841157504,
+              "max_occupied_Eh": -0.5175170097657831,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 8.102112730723476e-14,
+              "scaled_residual_Eh": 4.973799150320701e-12,
+              "unscaled_residual_Eh": 4.5366732592810877e-10,
+              "small_component_electrons": 0.03509092806852478,
+              "total_Eh": -1320.9289171426415,
+              "eps_1s_Eh": -336.5628841157504
+            }
+          ],
+          "observables": {
+            "initial_eV": 8805.640607775142,
+            "transition_state_eV": 8982.460740758926,
+            "delta_scf_eV": 8982.31125363793,
+            "simpson_eV": 8982.304367757646
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -323.5924862472823,
+            "total": -1650.9384861760439
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -323.5924862472823,
+              "max_occupied_Eh": -0.1780828066537845,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.2570863404046118e-13,
+              "scaled_residual_Eh": 9.677592061052565e-11,
+              "unscaled_residual_Eh": 9.38879907153023e-09,
+              "small_component_electrons": 0.043838753857117455,
+              "total_Eh": -1650.9384861760439,
+              "eps_1s_Eh": -323.5924862472823
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -330.09020439371216,
+              "max_occupied_Eh": -0.33507888167518596,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 7.52364750361556e-14,
+              "scaled_residual_Eh": 1.1660894472242944e-11,
+              "unscaled_residual_Eh": 1.0059579835797194e-09,
+              "small_component_electrons": 0.039509075848333526,
+              "total_Eh": -1487.5178125575774,
+              "eps_1s_Eh": -330.09020439371216
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -336.5534336288508,
+              "max_occupied_Eh": -0.5173448610451565,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.5640779144933392e-13,
+              "scaled_residual_Eh": 3.865352482534945e-12,
+              "unscaled_residual_Eh": 4.5636738832399715e-10,
+              "small_component_electrons": 0.03508893425051829,
+              "total_Eh": -1320.8537768850256,
+              "eps_1s_Eh": -336.5534336288508
+            }
+          ],
+          "observables": {
+            "initial_eV": 8805.400129572094,
+            "transition_state_eV": 8982.212047772116,
+            "delta_scf_eV": 8982.062518410252,
+            "simpson_eV": 8982.055632591058
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -323.59027693306143,
+            "total": -1650.9174191284992
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -323.59027693306143,
+              "max_occupied_Eh": -0.17804979209645566,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 3.2353026507836447e-13,
+              "scaled_residual_Eh": 9.594983050854693e-11,
+              "unscaled_residual_Eh": 9.583345672581345e-09,
+              "small_component_electrons": 0.04383819557197331,
+              "total_Eh": -1650.9174191284992,
+              "eps_1s_Eh": -323.59027693306143
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -330.0879196005254,
+              "max_occupied_Eh": -0.3350418865954987,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 4.440892098500626e-16,
+              "orthogonality_error": 3.5059108394186467e-13,
+              "scaled_residual_Eh": 1.4495071809506044e-11,
+              "unscaled_residual_Eh": 8.391509709326783e-10,
+              "small_component_electrons": 0.039508546957115045,
+              "total_Eh": -1487.4978688997758,
+              "eps_1s_Eh": -330.0879196005254
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -336.55107103406783,
+              "max_occupied_Eh": -0.5173018598744932,
+              "charge_error": 3.552713678800501e-15,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 4.5293518827031753e-13,
+              "scaled_residual_Eh": 6.608047442568932e-12,
+              "unscaled_residual_Eh": 6.067466529202648e-10,
+              "small_component_electrons": 0.0350884358808712,
+              "total_Eh": -1320.8349950184004,
+              "eps_1s_Eh": -336.55107103406783
+            }
+          ],
+          "observables": {
+            "initial_eV": 8805.340011069491,
+            "transition_state_eV": 8982.14987538222,
+            "delta_scf_eV": 8982.000335469611,
+            "simpson_eV": 8981.993449667496
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -323.58954049498783,
+        "total": -1650.9103967793178
+      },
+      "nist_error_Eh": {
+        "total": 2.2068229554861318e-07,
+        "eps_1s": 5.050121671956731e-07
+      },
+      "extrapolated": {
+        "initial_eV": 8805.319971568622,
+        "transition_state_eV": 8982.129151252253,
+        "delta_scf_eV": 8981.97960782273,
+        "simpson_eV": 8981.972722026308
+      }
+    },
+    "Nb": {
+      "Z": 41,
+      "occupation": {
+        "1s1/2": 2.0,
+        "2s1/2": 2.0,
+        "3s1/2": 2.0,
+        "4s1/2": 2.0,
+        "5s1/2": 1.0,
+        "2p1/2": 2.0,
+        "2p3/2": 4.0,
+        "3p1/2": 2.0,
+        "3p3/2": 4.0,
+        "4p1/2": 2.0,
+        "4p3/2": 4.0,
+        "3d3/2": 4.0,
+        "3d5/2": 6.0,
+        "4d3/2": 1.6,
+        "4d5/2": 2.4
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-39",
+      "nist_RLDA_Eh": {
+        "total": -3811.664288,
+        "eps_1s": -687.191097,
+        "kinetic": 3935.847422,
+        "nuclear": -9205.483401,
+        "coulomb": 1568.219778,
+        "xc": -110.248086,
+        "eps_2p1/2": -88.453826,
+        "eps_2p3/2": -84.962401
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -687.2135260045716,
+            "total": -3811.9636749773204,
+            "eps_2p1/2": -88.44438972190761,
+            "eps_2p3/2": -84.9638065680299,
+            "kinetic": 3936.147775305046,
+            "nuclear": -9206.351933003642,
+            "coulomb": 1568.502760014411,
+            "xc": -110.26227729313587
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -687.2135260045716,
+              "max_occupied_Eh": -0.11593408570526265,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 1.160668783306562e-13,
+              "scaled_residual_Eh": 5.2509108172671404e-11,
+              "unscaled_residual_Eh": 2.1609025679936167e-09,
+              "small_component_electrons": 0.10121735555215977,
+              "total_Eh": -3811.9636749773204,
+              "eps_1s_Eh": -687.2135260045716
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -697.3497465456842,
+              "max_occupied_Eh": -0.2718086708506364,
+              "charge_error": 1.4210854715202004e-14,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 4.1304633324745765e-14,
+              "scaled_residual_Eh": 3.68913788406644e-11,
+              "unscaled_residual_Eh": 8.526512829121202e-10,
+              "small_component_electrons": 0.09205638952116525,
+              "total_Eh": -3465.8219117069198,
+              "eps_1s_Eh": -697.3497465456842
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -707.4206843351265,
+              "max_occupied_Eh": -0.4096019982681054,
+              "charge_error": 0.0,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 4.221774839441306e-14,
+              "scaled_residual_Eh": 3.299760464869905e-11,
+              "unscaled_residual_Eh": 3.831985395663651e-09,
+              "small_component_electrons": 0.08275120313522676,
+              "total_Eh": -3114.62448174002,
+              "eps_1s_Eh": -707.4206843351265
+            }
+          ],
+          "observables": {
+            "initial_eV": 18700.032689572905,
+            "transition_state_eV": 18975.85330179157,
+            "delta_scf_eV": 18975.566131640957,
+            "simpson_eV": 18975.55722942975
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -687.1967045782203,
+            "total": -3811.7391250274795,
+            "eps_2p1/2": -88.45146759444884,
+            "eps_2p3/2": -84.96275229616617,
+            "kinetic": 3935.922500372792,
+            "nuclear": -9205.700503746259,
+            "coulomb": 1568.2905115809526,
+            "xc": -110.2516332349653
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -687.1967045782203,
+              "max_occupied_Eh": -0.11598935960844603,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.1342315975326756e-13,
+              "scaled_residual_Eh": 7.189271400420694e-11,
+              "unscaled_residual_Eh": 3.4021923056570813e-09,
+              "small_component_electrons": 0.1012114086015199,
+              "total_Eh": -3811.7391250274795,
+              "eps_1s_Eh": -687.1967045782203
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -697.3324438325658,
+              "max_occupied_Eh": -0.2717261153357886,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 1.7070719837697368e-13,
+              "scaled_residual_Eh": 3.387867764104158e-11,
+              "unscaled_residual_Eh": 9.082441465579905e-10,
+              "small_component_electrons": 0.09205066462585967,
+              "total_Eh": -3465.6058920182313,
+              "eps_1s_Eh": -697.3324438325658
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -707.4028875089289,
+              "max_occupied_Eh": -0.409499471693787,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 4.440892098500626e-16,
+              "orthogonality_error": 1.6302063865492045e-13,
+              "scaled_residual_Eh": 2.9245939003885724e-11,
+              "unscaled_residual_Eh": 3.8123459944472415e-09,
+              "small_component_electrons": 0.08274570768585478,
+              "total_Eh": -3114.417236651181,
+              "eps_1s_Eh": -707.4028875089289
+            }
+          ],
+          "observables": {
+            "initial_eV": 18699.574955243253,
+            "transition_state_eV": 18975.3824709818,
+            "delta_scf_eV": 18975.095242384305,
+            "simpson_eV": 18975.086340449692
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -687.1924990431705,
+            "total": -3811.682996578557,
+            "eps_2p1/2": -88.45323657799685,
+            "eps_2p3/2": -84.96248866494341,
+            "kinetic": 3935.866190500499,
+            "nuclear": -9205.53767457791,
+            "coulomb": 1568.2374602545892,
+            "xc": -110.2489727557348
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -687.1924990431705,
+              "max_occupied_Eh": -0.1160032215844149,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.2724950718942816e-13,
+              "scaled_residual_Eh": 7.239009391923901e-11,
+              "unscaled_residual_Eh": 3.4912090995931067e-09,
+              "small_component_electrons": 0.10120992210300822,
+              "total_Eh": -3811.682996578557,
+              "eps_1s_Eh": -687.1924990431705
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -697.3281179608737,
+              "max_occupied_Eh": -0.2717054986587888,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 5.144933958034503e-13,
+              "scaled_residual_Eh": 2.737010618147906e-11,
+              "unscaled_residual_Eh": 1.042792519001523e-09,
+              "small_component_electrons": 0.0920492336437545,
+              "total_Eh": -3465.5518962278366,
+              "eps_1s_Eh": -697.3281179608737
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -707.3984380977258,
+              "max_occupied_Eh": -0.40947385937103675,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 5.967465698019161e-13,
+              "scaled_residual_Eh": 3.97193389289896e-11,
+              "unscaled_residual_Eh": 3.629821776485187e-09,
+              "small_component_electrons": 0.08274433406800097,
+              "total_Eh": -3114.36543461036,
+              "eps_1s_Eh": -707.3984380977258
+            }
+          ],
+          "observables": {
+            "initial_eV": 18699.460516804644,
+            "transition_state_eV": 18975.264758016336,
+            "delta_scf_eV": 18974.9775148224,
+            "simpson_eV": 18974.968612958484
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -687.1910971981539,
+        "total": -3811.6642870955825,
+        "eps_2p1/2": -88.45382623917952,
+        "eps_2p3/2": -84.96240078786916,
+        "kinetic": 3935.8474205430684,
+        "nuclear": -9205.48339818846,
+        "coulomb": 1568.2197764791347,
+        "xc": -110.24808592932463
+      },
+      "nist_error_Eh": {
+        "total": 9.044174476002809e-07,
+        "eps_1s": -1.981538844120223e-07,
+        "kinetic": -1.4569313862011768e-06,
+        "nuclear": 2.8115391614846885e-06,
+        "coulomb": -1.5208652257570066e-06,
+        "xc": 7.067536955673859e-08,
+        "eps_2p1/2": -2.391795135281427e-07,
+        "eps_2p3/2": 2.121308426694668e-07
+      },
+      "extrapolated": {
+        "initial_eV": 18699.42237065844,
+        "transition_state_eV": 18975.225520361182,
+        "delta_scf_eV": 18974.938272301766,
+        "simpson_eV": 18974.929370461414
+      }
+    },
+    "Pd": {
+      "Z": 46,
+      "occupation": {
+        "1s1/2": 2.0,
+        "2s1/2": 2.0,
+        "3s1/2": 2.0,
+        "4s1/2": 2.0,
+        "2p1/2": 2.0,
+        "2p3/2": 4.0,
+        "3p1/2": 2.0,
+        "3p3/2": 4.0,
+        "4p1/2": 2.0,
+        "4p3/2": 4.0,
+        "3d3/2": 4.0,
+        "3d5/2": 6.0,
+        "4d3/2": 4.0,
+        "4d5/2": 6.0
+      },
+      "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-44",
+      "nist_RLDA_Eh": {
+        "total": -5035.797726,
+        "eps_1s": -882.650191
+      },
+      "grid": [
+        {
+          "intervals": 1200,
+          "neutral_Eh": {
+            "eps_1s": -882.6787272098454,
+            "total": -5036.213747071991
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -882.6787272098454,
+              "max_occupied_Eh": -0.1523413710204764,
+              "charge_error": 1.4210854715202004e-14,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 9.722431193459613e-14,
+              "scaled_residual_Eh": 8.44408987177303e-11,
+              "unscaled_residual_Eh": 7.306653060368262e-10,
+              "small_component_electrons": 0.1337159443560942,
+              "total_Eh": -5036.213747071991,
+              "eps_1s_Eh": -882.6787272098454
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -894.3953545425456,
+              "max_occupied_Eh": -0.3484566141279011,
+              "charge_error": 0.0,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 3.538922627166485e-14,
+              "scaled_residual_Eh": 2.5849544726952445e-11,
+              "unscaled_residual_Eh": 1.2111627256672364e-09,
+              "small_component_electrons": 0.12196138194944722,
+              "total_Eh": -4591.944189077565,
+              "eps_1s_Eh": -894.3953545425456
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -906.0424974532507,
+              "max_occupied_Eh": -0.5783130787239728,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 7.319318762188942e-14,
+              "scaled_residual_Eh": 9.00399754755199e-11,
+              "unscaled_residual_Eh": 1.4186980479280464e-09,
+              "small_component_electrons": 0.11003894575687832,
+              "total_Eh": -4141.829618719664,
+              "eps_1s_Eh": -906.0424974532507
+            }
+          ],
+          "observables": {
+            "initial_eV": 24018.911777218003,
+            "transition_state_eV": 24337.737449068325,
+            "delta_scf_eV": 24337.431968870216,
+            "simpson_eV": 24337.42232116083
+          }
+        },
+        {
+          "intervals": 2400,
+          "neutral_Eh": {
+            "eps_1s": -882.6573250762972,
+            "total": -5035.901716609607
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -882.6573250762972,
+              "max_occupied_Eh": -0.15233620018141458,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 6.836046485825253e-14,
+              "scaled_residual_Eh": 1.858779796748422e-11,
+              "unscaled_residual_Eh": 3.200284481863491e-11,
+              "small_component_electrons": 0.13370768091288118,
+              "total_Eh": -5035.901716609607,
+              "eps_1s_Eh": -882.6573250762972
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -894.3734054681586,
+              "max_occupied_Eh": -0.3484782618643063,
+              "charge_error": 0.0,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 6.017755738163544e-14,
+              "scaled_residual_Eh": 1.8953361193621738e-11,
+              "unscaled_residual_Eh": 1.175465058622649e-09,
+              "small_component_electrons": 0.12195340053130133,
+              "total_Eh": -4591.6429957324,
+              "eps_1s_Eh": -894.3734054681586
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -906.0199894765783,
+              "max_occupied_Eh": -0.5783434153606599,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 5.083260201654838e-14,
+              "scaled_residual_Eh": 7.496533248471518e-12,
+              "unscaled_residual_Eh": 1.1158363122376613e-10,
+              "small_component_electrons": 0.11003125479067856,
+              "total_Eh": -4141.539539347689,
+              "eps_1s_Eh": -906.0199894765783
+            }
+          ],
+          "observables": {
+            "initial_eV": 24018.329395495533,
+            "transition_state_eV": 24337.14018432744,
+            "delta_scf_eV": 24336.83464927058,
+            "simpson_eV": 24336.82500217202
+          }
+        },
+        {
+          "intervals": 4800,
+          "neutral_Eh": {
+            "eps_1s": -882.6519743117756,
+            "total": -5035.823722428454
+          },
+          "states": [
+            {
+              "hole": 0.0,
+              "converged": true,
+              "min_occupied_Eh": -882.6519743117756,
+              "max_occupied_Eh": -0.1523350547725144,
+              "charge_error": 0.0,
+              "norm_error": 3.3306690738754696e-16,
+              "orthogonality_error": 4.11149413126477e-13,
+              "scaled_residual_Eh": 2.7256419343757443e-11,
+              "unscaled_residual_Eh": 1.8070522855850868e-10,
+              "small_component_electrons": 0.13370561540776768,
+              "total_Eh": -5035.823722428454,
+              "eps_1s_Eh": -882.6519743117756
+            },
+            {
+              "hole": 0.5,
+              "converged": true,
+              "min_occupied_Eh": -894.3679179326764,
+              "max_occupied_Eh": -0.3484837899790616,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 4.440892098500626e-16,
+              "orthogonality_error": 4.2250838244717315e-13,
+              "scaled_residual_Eh": 3.2741809263825417e-11,
+              "unscaled_residual_Eh": 7.809717317286413e-10,
+              "small_component_electrons": 0.12195140553589044,
+              "total_Eh": -4591.5677109559765,
+              "eps_1s_Eh": -894.3679179326764
+            },
+            {
+              "hole": 1.0,
+              "converged": true,
+              "min_occupied_Eh": -906.0143621926454,
+              "max_occupied_Eh": -0.5783510996514423,
+              "charge_error": 7.105427357601002e-15,
+              "norm_error": 2.220446049250313e-16,
+              "orthogonality_error": 2.4201322369743483e-13,
+              "scaled_residual_Eh": 1.028865881380625e-11,
+              "unscaled_residual_Eh": 4.553157850750722e-11,
+              "small_component_electrons": 0.11002933241201784,
+              "total_Eh": -4141.467033204021,
+              "eps_1s_Eh": -906.0143621926454
+            }
+          ],
+          "observables": {
+            "initial_eV": 24018.183793775424,
+            "transition_state_eV": 24336.990860879894,
+            "delta_scf_eV": 24336.685312162826,
+            "simpson_eV": 24336.675665220868
+          }
+        }
+      ],
+      "neutral_extrapolated_Eh": {
+        "eps_1s": -882.6501907236017,
+        "total": -5035.79772436807
+      },
+      "nist_error_Eh": {
+        "total": 1.6319299902534112e-06,
+        "eps_1s": 2.7639828203973593e-07
+      },
+      "extrapolated": {
+        "initial_eV": 24018.135259868723,
+        "transition_state_eV": 24336.94108639738,
+        "delta_scf_eV": 24336.63553312691,
+        "simpson_eV": 24336.62588623715
+      }
+    }
+  },
+  "Nb_point_Coulomb": {
+    "1s1/2": {
+      "analytic_Eh": -860.2015866341575,
+      "numerical_Eh": [
+        -860.2457222992648,
+        -860.2126199851386,
+        -860.2043449358125
+      ],
+      "extrapolated_Eh": -860.2015865860371,
+      "abs_error_Eh": 4.812034148926614e-08
+    },
+    "2p1/2": {
+      "analytic_Eh": -216.29605204188758,
+      "numerical_Eh": [
+        -216.30353810969473,
+        -216.29792345494923,
+        -216.2965198886667
+      ],
+      "extrapolated_Eh": -216.2960520332392,
+      "abs_error_Eh": 8.648385119158775e-09
+    },
+    "2p3/2": {
+      "analytic_Eh": -211.3139319179208,
+      "numerical_Eh": [
+        -211.33600237916443,
+        -211.31944875818954,
+        -211.3153110795638
+      ],
+      "extrapolated_Eh": -211.31393185335523,
+      "abs_error_Eh": 6.456556889133935e-08
+    }
+  },
+  "Nb_nonrelativistic": {
+    "grid": [
+      {
+        "initial_eV": 18334.074543770734,
+        "transition_state_eV": 18588.24639658452,
+        "delta_scf_eV": 18587.76916525674,
+        "simpson_eV": 18587.759880203852
+      },
+      {
+        "initial_eV": 18334.02797523894,
+        "transition_state_eV": 18588.198671498314,
+        "delta_scf_eV": 18587.72144031227,
+        "simpson_eV": 18587.71215530124
+      }
+    ],
+    "interior_points": [
+      2400,
+      4800
+    ],
+    "converged": true,
+    "extrapolated": {
+      "initial_eV": 18334.012443770906,
+      "transition_state_eV": 18588.18275429796,
+      "delta_scf_eV": 18587.705523159188,
+      "simpson_eV": 18587.696238162116
+    }
+  },
+  "Nb_relativistic_minus_nonrelativistic_eV": {
+    "initial_eV": 365.40992688753613,
+    "transition_state_eV": 387.0427660632231,
+    "delta_scf_eV": 387.23274914257854,
+    "simpson_eV": 387.2331322992977
+  },
+  "Nb_domain_control": {
+    "rmin_bohr": 1e-10,
+    "rmax_bohr": 68.0,
+    "absolute_change_eV": {
+      "initial_eV": 2.436099748592824e-07,
+      "transition_state_eV": 2.635642886161804e-07,
+      "delta_scf_eV": 2.63309630099684e-07,
+      "simpson_eV": 2.626511559356004e-07
+    },
+    "runs": [
+      {
+        "intervals": 2400,
+        "neutral_Eh": {
+          "eps_1s": -687.1979784809259,
+          "total": -3811.756127839936,
+          "eps_2p1/2": -88.45093170621323,
+          "eps_2p3/2": -84.96283214878969,
+          "kinetic": 3935.9395581316867,
+          "nuclear": -9205.749829223094,
+          "coulomb": 1568.3065824252908,
+          "xc": -110.25243917381977
+        },
+        "states": [
+          {
+            "hole": 0.0,
+            "converged": true,
+            "min_occupied_Eh": -687.1979784809259,
+            "max_occupied_Eh": -0.11598516405705261,
+            "charge_error": 0.0,
+            "norm_error": 3.3306690738754696e-16,
+            "orthogonality_error": 8.8408447229682e-14,
+            "scaled_residual_Eh": 4.716582679975545e-11,
+            "unscaled_residual_Eh": 3.194372766301967e-09,
+            "small_component_electrons": 0.10121185890182931,
+            "total_Eh": -3811.756127839936,
+            "eps_1s_Eh": -687.1979784809259
+          },
+          {
+            "hole": 0.5,
+            "converged": true,
+            "min_occupied_Eh": -697.333754185744,
+            "max_occupied_Eh": -0.27173236216844954,
+            "charge_error": 7.105427357601002e-15,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 9.338710360573543e-14,
+            "scaled_residual_Eh": 3.650087627117957e-11,
+            "unscaled_residual_Eh": 1.0068674782814924e-09,
+            "small_component_electrons": 0.09205109810966364,
+            "total_Eh": -3465.622248825253,
+            "eps_1s_Eh": -697.333754185744
+          },
+          {
+            "hole": 1.0,
+            "converged": true,
+            "min_occupied_Eh": -707.404235283092,
+            "max_occupied_Eh": -0.40950723155085145,
+            "charge_error": 0.0,
+            "norm_error": 4.440892098500626e-16,
+            "orthogonality_error": 1.0059487964841907e-13,
+            "scaled_residual_Eh": 3.026912054338027e-11,
+            "unscaled_residual_Eh": 4.0792542677081656e-09,
+            "small_component_electrons": 0.08274612379343096,
+            "total_Eh": -3114.432928947935,
+            "eps_1s_Eh": -707.404235283092
+          }
+        ],
+        "observables": {
+          "initial_eV": 18699.609619901814,
+          "transition_state_eV": 18975.418127508252,
+          "delta_scf_eV": 18975.130903333273,
+          "simpson_eV": 18975.12200137764
+        }
+      },
+      {
+        "intervals": 4800,
+        "neutral_Eh": {
+          "eps_1s": -687.1928175255614,
+          "total": -3811.68724697858,
+          "eps_2p1/2": -88.45310262225252,
+          "eps_2p3/2": -84.96250863020617,
+          "kinetic": 3935.8704546508025,
+          "nuclear": -9205.55000500902,
+          "coulomb": 1568.2414776020528,
+          "xc": -110.2491742224154
+        },
+        "states": [
+          {
+            "hole": 0.0,
+            "converged": true,
+            "min_occupied_Eh": -687.1928175255614,
+            "max_occupied_Eh": -0.11600217122465395,
+            "charge_error": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 2.7995345570821367e-13,
+            "scaled_residual_Eh": 9.629275155020878e-11,
+            "unscaled_residual_Eh": 3.777131496462971e-09,
+            "small_component_electrons": 0.10121003467021444,
+            "total_Eh": -3811.68724697858,
+            "eps_1s_Eh": -687.1928175255614
+          },
+          {
+            "hole": 0.5,
+            "converged": true,
+            "min_occupied_Eh": -697.3284455564326,
+            "max_occupied_Eh": -0.2717070596184392,
+            "charge_error": 0.0,
+            "norm_error": 3.3306690738754696e-16,
+            "orthogonality_error": 4.1528325916972975e-13,
+            "scaled_residual_Eh": 4.637057708110224e-11,
+            "unscaled_residual_Eh": 8.557776709494647e-10,
+            "small_component_electrons": 0.09204934200674472,
+            "total_Eh": -3465.555985122985,
+            "eps_1s_Eh": -697.3284455564326
+          },
+          {
+            "hole": 1.0,
+            "converged": true,
+            "min_occupied_Eh": -707.3987750489305,
+            "max_occupied_Eh": -0.40947579868427697,
+            "charge_error": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 1.7627913018181118e-13,
+            "scaled_residual_Eh": 3.113598268100759e-11,
+            "unscaled_residual_Eh": 3.845627816190245e-09,
+            "small_component_electrons": 0.08274443808675705,
+            "total_Eh": -3114.3693573742,
+            "eps_1s_Eh": -707.3987750489305
+          }
+        ],
+        "observables": {
+          "initial_eV": 18699.469183151992,
+          "transition_state_eV": 18975.273672345622,
+          "delta_scf_eV": 18974.986430257126,
+          "simpson_eV": 18974.97752838746
+        }
+      }
+    ]
+  },
+  "Nb_successive_extrapolation_shift_eV": {
+    "initial_eV": -6.47492561256513e-06,
+    "transition_state_eV": -7.017362804617733e-06,
+    "delta_scf_eV": -6.996990123298019e-06,
+    "simpson_eV": -6.994927389314398e-06
+  },
+  "Nb_lower_j_first_control": {
+    "Z": 41,
+    "occupation": {
+      "1s1/2": 2,
+      "2s1/2": 2,
+      "3s1/2": 2,
+      "4s1/2": 2,
+      "5s1/2": 1,
+      "2p1/2": 2,
+      "2p3/2": 4,
+      "3p1/2": 2,
+      "3p3/2": 4,
+      "4p1/2": 2,
+      "4p3/2": 4,
+      "3d3/2": 4,
+      "3d5/2": 6,
+      "4d3/2": 4
+    },
+    "nist_url": "https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-39",
+    "nist_RLDA_Eh": {
+      "total": -3811.664288,
+      "eps_1s": -687.191097,
+      "kinetic": 3935.847422,
+      "nuclear": -9205.483401,
+      "coulomb": 1568.219778,
+      "xc": -110.248086,
+      "eps_2p1/2": -88.453826,
+      "eps_2p3/2": -84.962401
+    },
+    "grid": [
+      {
+        "intervals": 2400,
+        "neutral_Eh": {
+          "eps_1s": -687.1898931913256,
+          "total": -3811.7525814087935,
+          "eps_2p1/2": -88.44469059127135,
+          "eps_2p3/2": -84.955987685798,
+          "kinetic": 3935.9619222501474,
+          "nuclear": -9205.974218867545,
+          "coulomb": 1568.5186101589484,
+          "xc": -110.25889495034538
+        },
+        "states": [
+          {
+            "hole": 0.0,
+            "converged": true,
+            "min_occupied_Eh": -687.1898931913256,
+            "max_occupied_Eh": -0.11895193701862272,
+            "charge_error": 7.105427357601002e-15,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 9.697039178580003e-14,
+            "scaled_residual_Eh": 7.710809768468607e-11,
+            "unscaled_residual_Eh": 4.6222794480854645e-09,
+            "small_component_electrons": 0.10121175861871468,
+            "total_Eh": -3811.7525814087935,
+            "eps_1s_Eh": -687.1898931913256
+          },
+          {
+            "hole": 0.5,
+            "converged": true,
+            "min_occupied_Eh": -697.3250443646311,
+            "max_occupied_Eh": -0.2707736337796587,
+            "charge_error": 7.105427357601002e-15,
+            "norm_error": 3.3306690738754696e-16,
+            "orthogonality_error": 1.637878201121712e-13,
+            "scaled_residual_Eh": 3.240074875066057e-11,
+            "unscaled_residual_Eh": 6.619416126341093e-10,
+            "small_component_electrons": 0.09205110872942254,
+            "total_Eh": -3465.6229012373724,
+            "eps_1s_Eh": -697.3250443646311
+          },
+          {
+            "hole": 1.0,
+            "converged": true,
+            "min_occupied_Eh": -707.3948931396394,
+            "max_occupied_Eh": -0.4085156489540842,
+            "charge_error": 1.4210854715202004e-14,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 6.837846261431579e-14,
+            "scaled_residual_Eh": 3.494449174468173e-11,
+            "unscaled_residual_Eh": 4.451948143469053e-09,
+            "small_component_electrons": 0.08274625363623196,
+            "total_Eh": -3114.438093658375,
+            "eps_1s_Eh": -707.3948931396394
+          }
+        ],
+        "observables": {
+          "initial_eV": 18699.38960796359,
+          "transition_state_eV": 18975.181121201815,
+          "delta_scf_eV": 18974.89386109503,
+          "simpson_eV": 18974.884959738003
+        }
+      },
+      {
+        "intervals": 4800,
+        "neutral_Eh": {
+          "eps_1s": -687.1856052490361,
+          "total": -3811.696629452255,
+          "eps_2p1/2": -88.44637342535384,
+          "eps_2p3/2": -84.95563784409808,
+          "kinetic": 3935.905771742353,
+          "nuclear": -9205.814693429107,
+          "coulomb": 1568.4686238775548,
+          "xc": -110.25633164305546
+        },
+        "states": [
+          {
+            "hole": 0.0,
+            "converged": true,
+            "min_occupied_Eh": -687.1856052490361,
+            "max_occupied_Eh": -0.11900158331152699,
+            "charge_error": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 1.843566532072627e-13,
+            "scaled_residual_Eh": 6.31921326433554e-11,
+            "unscaled_residual_Eh": 4.5840806706110016e-09,
+            "small_component_electrons": 0.10121027671864608,
+            "total_Eh": -3811.696629452255,
+            "eps_1s_Eh": -687.1856052490361
+          },
+          {
+            "hole": 0.5,
+            "converged": true,
+            "min_occupied_Eh": -697.3206329586478,
+            "max_occupied_Eh": -0.27073916412620314,
+            "charge_error": 0.0,
+            "norm_error": 3.3306690738754696e-16,
+            "orthogonality_error": 4.998060342334409e-13,
+            "scaled_residual_Eh": 4.439471013029106e-11,
+            "unscaled_residual_Eh": 7.861444828449748e-10,
+            "small_component_electrons": 0.09204968346407602,
+            "total_Eh": -3465.569123945171,
+            "eps_1s_Eh": -697.3206329586478
+          },
+          {
+            "hole": 1.0,
+            "converged": true,
+            "min_occupied_Eh": -707.3903553797109,
+            "max_occupied_Eh": -0.40847609253142725,
+            "charge_error": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "orthogonality_error": 6.846606614985262e-13,
+            "scaled_residual_Eh": 3.8468783714051824e-11,
+            "unscaled_residual_Eh": 4.139451448281761e-09,
+            "small_component_electrons": 0.08274488689192283,
+            "total_Eh": -3114.3865535928544,
+            "eps_1s_Eh": -707.3903553797109
+          }
+        ],
+        "observables": {
+          "initial_eV": 18699.272927109752,
+          "transition_state_eV": 18975.061080729716,
+          "delta_scf_eV": 18974.77380742446,
+          "simpson_eV": 18974.764906157947
+        }
+      }
+    ],
+    "neutral_extrapolated_Eh": {
+      "eps_1s": -687.1841759349396,
+      "total": -3811.6779788000754,
+      "eps_2p1/2": -88.446934370048,
+      "eps_2p3/2": -84.9555212301981,
+      "kinetic": 3935.8870549064213,
+      "nuclear": -9205.761518282961,
+      "coulomb": 1568.451961783757,
+      "xc": -110.25547720729215
+    },
+    "nist_error_Eh": {
+      "total": -0.013690800075437437,
+      "eps_1s": 0.006921065060396359,
+      "kinetic": 0.03963290642150241,
+      "nuclear": -0.2781172829618299,
+      "coulomb": 0.23218378375713655,
+      "xc": -0.007391207292144486,
+      "eps_2p1/2": 0.006891629952008316,
+      "eps_2p3/2": 0.0068797698018983056
+    },
+    "extrapolated": {
+      "initial_eV": 18699.234033491808,
+      "transition_state_eV": 18975.021067239017,
+      "delta_scf_eV": 18974.733789534268,
+      "simpson_eV": 18974.72488829793
+    }
+  },
+  "interrupted": {
+    "Z": 41,
+    "iterations": 1,
+    "converged": false,
+    "residual_Eh": 7.1985509632666576
+  },
+  "metrics": {
+    "max_norm_error": 4.440892098500626e-16,
+    "max_charge_error": 1.4210854715202004e-14,
+    "max_orthogonality_error": 6.846606614985262e-13,
+    "max_scaled_scf_residual_Eh": 9.677592061052565e-11,
+    "max_raw_scf_residual_Eh": 9.583345672581345e-09,
+    "max_point_abs_error_Eh": 6.456556889133935e-08,
+    "max_nist_1s_abs_error_Eh": 5.050121671956731e-07,
+    "max_nist_total_abs_error_Eh": 1.6319299902534112e-06,
+    "max_domain_change_eV": 2.635642886161804e-07,
+    "max_simpson_minus_delta_abs_eV": 0.009646889760915656
+  },
+  "limits": {
+    "max_norm_error": 1e-08,
+    "max_charge_error": 1e-08,
+    "max_orthogonality_error": 1e-07,
+    "max_scaled_scf_residual_Eh": 1e-06,
+    "max_raw_scf_residual_Eh": 1e-06,
+    "max_point_abs_error_Eh": 0.0001,
+    "max_nist_1s_abs_error_Eh": 0.001,
+    "max_nist_total_abs_error_Eh": 0.01,
+    "max_domain_change_eV": 0.05,
+    "max_simpson_minus_delta_abs_eV": 0.1
+  },
+  "checks": {
+    "max_norm_error": true,
+    "max_charge_error": true,
+    "max_orthogonality_error": true,
+    "max_scaled_scf_residual_Eh": true,
+    "max_raw_scf_residual_Eh": true,
+    "max_point_abs_error_Eh": true,
+    "max_nist_1s_abs_error_Eh": true,
+    "max_nist_total_abs_error_Eh": true,
+    "max_domain_change_eV": true,
+    "max_simpson_minus_delta_abs_eV": true,
+    "scf_converged": true,
+    "electron_branch": true,
+    "interrupted_scf_flagged": true,
+    "nonzero_small_components": true
+  },
+  "passed": true
+}
