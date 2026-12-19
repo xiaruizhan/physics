@@ -602,6 +602,102 @@
       "title": "WebElements Zr",
       "url": "https://webelements.com/zirconium/crystal_structure_pdb.html",
       "focus": "室温锆晶格常数量级和晶型，计算所用 c 见晶格方案"
+    },
+    {
+      "id": "srd128Ti",
+      "topic": "reference",
+      "checked": "record",
+      "title": "NIST X-Ray Transition Energies Database · Ti",
+      "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Ti&trans=All&units=eV",
+      "focus": "同电荷 KL₂、KL₃ 两条线及 K 边参照，理论和实验分开比较"
+    },
+    {
+      "id": "srd128Fe",
+      "topic": "reference",
+      "checked": "record",
+      "title": "NIST X-Ray Transition Energies Database · Fe",
+      "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Fe&trans=All&units=eV",
+      "focus": "同电荷 KL₂、KL₃ 两条线及 K 边参照，理论和实验分开比较"
+    },
+    {
+      "id": "srd128Cu",
+      "topic": "reference",
+      "checked": "record",
+      "title": "NIST X-Ray Transition Energies Database · Cu",
+      "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Cu&trans=All&units=eV",
+      "focus": "同电荷 KL₂、KL₃ 两条线及 K 边参照，理论和实验分开比较"
+    },
+    {
+      "id": "srd128Zr",
+      "topic": "reference",
+      "checked": "record",
+      "title": "NIST X-Ray Transition Energies Database · Zr",
+      "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Zr&trans=All&units=eV",
+      "focus": "同电荷 KL₂、KL₃ 两条线及 K 边参照，理论和实验分开比较"
+    },
+    {
+      "id": "srd128Nb",
+      "topic": "reference",
+      "checked": "record",
+      "title": "NIST X-Ray Transition Energies Database · Nb",
+      "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Nb&trans=All&units=eV",
+      "focus": "同电荷 KL₂、KL₃ 两条线及 K 边参照，理论和实验分开比较"
+    },
+    {
+      "id": "srd128Pd",
+      "topic": "reference",
+      "checked": "record",
+      "title": "NIST X-Ray Transition Energies Database · Pd",
+      "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?element=Pd&trans=All&units=eV",
+      "focus": "同电荷 KL₂、KL₃ 两条线及 K 边参照，理论和实验分开比较"
+    },
+    {
+      "id": "srd128-def",
+      "topic": "reference",
+      "checked": "docs",
+      "title": "NIST SRD 128 · Combined results",
+      "url": "https://pml.nist.gov/PhysRefData/XrayTrans/Html/combined.html",
+      "focus": "区分理论值、直接测量与蒸气参考"
+    },
+    {
+      "id": "srd128-terms",
+      "topic": "reference",
+      "checked": "docs",
+      "title": "NIST SRD 128 · Theoretical values",
+      "url": "https://physics.nist.gov/PhysRefData/XrayTrans/Html/theoretical.html",
+      "focus": "理论参考涉及的原子效应和模型差别"
+    },
+    {
+      "id": "cas-centre",
+      "topic": "core-hole",
+      "checked": "text",
+      "title": "CaS K-edge calculations",
+      "url": "https://journals.iucr.org/s/issues/2019/01/00/rv5098/index.html",
+      "focus": "吸收中心和嵌入团簇屏蔽对照"
+    },
+    {
+      "id": "hole-screen",
+      "topic": "core-hole",
+      "checked": "text",
+      "title": "Core-hole screening",
+      "url": "https://onlinelibrary.wiley.com/iucr/itc/Ia/qy5011/",
+      "focus": "局部静态空穴的适用边界"
+    },
+    {
+      "id": "metal-reference",
+      "topic": "core-hole",
+      "checked": "text",
+      "title": "Core level binding energies in solids · arXiv:2306.05928",
+      "url": "https://arxiv.org/abs/2306.05928",
+      "focus": "固体参照、电子数和化学势"
+    },
+    {
+      "id": "fleur-core",
+      "topic": "core-hole",
+      "checked": "docs",
+      "title": "FLEUR · Corehole workflow",
+      "url": "https://www.flapw.de/develop/documentation/AiiDA/Workflows/Properties/corehole/",
+      "focus": "局域芯空穴的超胞参照"
     }
   ]
 }

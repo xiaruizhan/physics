@@ -6,7 +6,28 @@
 
 [物理路线与先例](theory/review.md) · [可检索文献和源码](theory/sources.json) · [研究阶段](docs/superpowers/plans/2026-12-19-xas.md) · [原始信号和百倍协议](docs/superpowers/plans/2026-12-19-raw.md) · [铌箔假设](docs/superpowers/plans/2026-12-19-niobium.md)
 
-## 哪些问题有了证据
+## 金属箔的原生读数预测
+
+以晶体几何、核电荷、测量角和光路为输入，预测 Photon Factory 铌主样透射臂及爱知铌、锆参考臂。共六次开发扫描、2,608 个原生能点。计分为各扫描逐行等权的平均绝对相对误差。下表中两层邻居固定取第 12 阶。最后一列采用同一团簇和动量选阶，与同阶中性宿主比较。**没有逐谱移动能轴、拟合强度、厚度或展宽。**
+
+|光路|原子基线|金属势单中心|两层邻居|局域全孔与 4d 补偿|
+|---|---:|---:|---:|---:|
+|PF · Nb 主样|7.00%|6.21%|6.24%|8.49%|
+|爱知 · Nb 参考箔，四次范围|11.88–12.02%|10.28–10.37%|9.98–10.17%|12.83–13.07%|
+|爱知 · Zr 参考箔|11.21%|9.36%|10.01%|13.68%|
+
+在铌主样上，从孤立原子电离能到标称边这 30 行，模型误差由 41.95% 降到 4.18%。同一次计算的 285 行边后误差由 2.68% 升到 5.09%。关闭邻居散射后，主样和锆参考的全窗误差反而更低。当前还无法从整体改善推断具体物理机制正确。[逐次对照与收敛](theory/resolved.md) · [固定边界的芯空穴反例](theory/absorber.md)
+
+PF 使用另一片有吸收的锆箔作传递参照，读数单位与偏置状态待核。爱知为已扣偏置计数，空路身份还需核实，四次 Nb 扫描不能当四种独立材料。上游氧化物不在本次预测内。所有新增结果均使用已开封扫描，未由独立实验确认晶型和仪器误差上限。[光路及通带检验](theory/beam_check.md)
+
+### 代码与独立对照
+
+- [原子旋量](theory/rel_atom.md) → [嵌入晶格](theory/crystal.md) → [角动量与对称性](theory/angular_check.md) → [局域替换](theory/central_site.md) → [实验读数](experiments/absorber_check.py)。中间量包含绝对跃迁强度、相移、透射与原始能点预测。
+- [同电荷 Kα 双线](theory/core_lines.md)在六元素上重算 108 个自洽状态，区分绝对能量偏差和分裂偏差。[中性补偿检验](theory/promotion.md)另查不同占据对阈值的影响。
+- [自研投影求解器](theory/projected_shell.md)对同阶自研旧版的三组成对冷启动中位比为 **3.61×**，峰值驻留内存中位数从 318.0 MB 升至 620.5 MB。[单独的孤立原子实现](theory/fast_pf.md)十组耗时中位数之比为 1.82×。两项不可相乘。[FEFF10 与 FDMNES 实跑](theory/classic.md)仅有部分计时，能量基准也不同。对经典程序的端到端倍率尚未确定。
+- [Fe 样品归属](theory/eligibility.md)对照 38 组原始 XDI。37 组拒绝现有候选列表，一组仅允许比较，确认结构数为零。
+
+## 先前实验和数值对照
 
 |研究问题|本轮观测和局限|证据|
 |---|---|---|
@@ -55,6 +76,8 @@ python3 -B -m experiments.atlas_check --verify results/atlas.json --index "$LOCA
 python3 -B -m experiments.verify --atlas-root "$DATA" --run-dir "$RUN" --index "$LOCAL/records.jsonl" --pxrd "$LOCAL/pxrd/Rutile.csv" --zr-packet "$LOCAL/zr-predictions.json" --pf-packet "$LOCAL/pf-predictions.json"
 python3 -B -m experiments.currents_check --fe-directory "$BMM/Data/Fe"
 ```
+
+公开检验会重算六元素发射线、原子约束占据与小规模多重散射解。提供 `--atlas-root` 后，会从原档重做光路、通带、晶格势和局域空穴等分支。各阶 1,280 个稠密理论点、外部经典程序与冷启动比较需要按[逐阶计算](theory/resolved.md)、[经典程序](theory/classic.md)、[计时](theory/projected_shell.md)另行执行。校验存档不能替代这些运行。
 
 完整本地复算还需要 `mp-xas.zip`、MP 分片索引、候选结构缓存和 BMM 上游 XDI，见[候选档案](theory/candidates.md)。Aichi 锆箔和 PF 铌主样的原始封存包只在本机。省略 `--zr-packet` 或 `--pf-packet` 时不复算相应的封存评分。附本地原档仍会重算爱知双光路诊断。衍射原件需按[来源说明](theory/powder.md)另取，省略 `--pxrd` 时只验衍射摘要。铌模型在无私有实验文件时仍从头检验自洽原子和各占据子壳的绝对截面。
 
