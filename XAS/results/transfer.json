@@ -1,0 +1,491 @@
+{
+  "from_CLS_1": {
+    "eligible": 2,
+    "matches": 2,
+    "queries": {
+      "canada:Ti_id4vfnoy": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id51p87x"
+        ],
+        "center_only": {
+          "canada:Ti_id51p87x": 0.9656603681001442,
+          "canada:Ti_idlfuo17": 0.9589274571144266
+        },
+        "cosine": {
+          "canada:Ti_id51p87x": 0.9475906573516878,
+          "canada:Ti_idlfuo17": 0.9300176556591213
+        },
+        "first": [
+          "canada:Ti_id51p87x"
+        ],
+        "label": "Brookite",
+        "margin": 0.01757300169256648,
+        "matched": null,
+        "omissions": [
+          [
+            "canada:Ti_idlfuo17"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ]
+        ],
+        "points": 88,
+        "range_eV": [
+          4976.501,
+          5006.398
+        ]
+      },
+      "canada:Ti_id7c35fj": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_idlfuo17"
+        ],
+        "center_only": {
+          "canada:Ti_id51p87x": 0.9342312734443179,
+          "canada:Ti_idlfuo17": 0.9580008564888673
+        },
+        "cosine": {
+          "canada:Ti_id51p87x": 0.8660078221571815,
+          "canada:Ti_idlfuo17": 0.9236175961915795
+        },
+        "first": [
+          "canada:Ti_idlfuo17"
+        ],
+        "label": "Anatase",
+        "margin": 0.05760977403439793,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_idlfuo17"
+          ],
+          [
+            "canada:Ti_idlfuo17"
+          ],
+          [
+            "canada:Ti_idlfuo17"
+          ],
+          [
+            "canada:Ti_idlfuo17"
+          ],
+          [
+            "canada:Ti_idlfuo17"
+          ],
+          [
+            "canada:Ti_idlfuo17"
+          ]
+        ],
+        "points": 88,
+        "range_eV": [
+          4976.5,
+          5006.396
+        ]
+      },
+      "canada:Ti_idwq2dfp": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id51p87x"
+        ],
+        "center_only": {
+          "canada:Ti_id51p87x": 0.9713074274051008,
+          "canada:Ti_idlfuo17": 0.95604843578865
+        },
+        "cosine": {
+          "canada:Ti_id51p87x": 0.9542702910448901,
+          "canada:Ti_idlfuo17": 0.9154190118066161
+        },
+        "first": [
+          "canada:Ti_id51p87x"
+        ],
+        "label": "Rutile",
+        "margin": 0.03885127923827403,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ],
+          [
+            "canada:Ti_id51p87x"
+          ]
+        ],
+        "points": 88,
+        "range_eV": [
+          4976.499,
+          5006.396
+        ]
+      }
+    },
+    "references": {
+      "canada:Ti_id51p87x": "Rutile",
+      "canada:Ti_idlfuo17": "Anatase"
+    }
+  },
+  "from_CLS_2": {
+    "eligible": 2,
+    "matches": 2,
+    "queries": {
+      "canada:Ti_id4vfnoy": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id6dulk2"
+        ],
+        "center_only": {
+          "canada:Ti_id6dulk2": 0.964741700836602,
+          "canada:Ti_idl816ae": 0.9608809840522665
+        },
+        "cosine": {
+          "canada:Ti_id6dulk2": 0.9470386251769012,
+          "canada:Ti_idl816ae": 0.9330695526146289
+        },
+        "first": [
+          "canada:Ti_id6dulk2"
+        ],
+        "label": "Brookite",
+        "margin": 0.013969072562272311,
+        "matched": null,
+        "omissions": [
+          [
+            "canada:Ti_idl816ae"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ]
+        ],
+        "points": 88,
+        "range_eV": [
+          4976.501,
+          5006.398
+        ]
+      },
+      "canada:Ti_id7c35fj": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_idl816ae"
+        ],
+        "center_only": {
+          "canada:Ti_id6dulk2": 0.9338967839706969,
+          "canada:Ti_idl816ae": 0.9606131869424546
+        },
+        "cosine": {
+          "canada:Ti_id6dulk2": 0.8661842924016406,
+          "canada:Ti_idl816ae": 0.9284868162265527
+        },
+        "first": [
+          "canada:Ti_idl816ae"
+        ],
+        "label": "Anatase",
+        "margin": 0.06230252382491208,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_idl816ae"
+          ],
+          [
+            "canada:Ti_idl816ae"
+          ],
+          [
+            "canada:Ti_idl816ae"
+          ],
+          [
+            "canada:Ti_idl816ae"
+          ],
+          [
+            "canada:Ti_idl816ae"
+          ],
+          [
+            "canada:Ti_idl816ae"
+          ]
+        ],
+        "points": 88,
+        "range_eV": [
+          4976.5,
+          5006.396
+        ]
+      },
+      "canada:Ti_idwq2dfp": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id6dulk2"
+        ],
+        "center_only": {
+          "canada:Ti_id6dulk2": 0.9696563373673598,
+          "canada:Ti_idl816ae": 0.9577692569726634
+        },
+        "cosine": {
+          "canada:Ti_id6dulk2": 0.951709546103708,
+          "canada:Ti_idl816ae": 0.9183210308084615
+        },
+        "first": [
+          "canada:Ti_id6dulk2"
+        ],
+        "label": "Rutile",
+        "margin": 0.033388515295246446,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ],
+          [
+            "canada:Ti_id6dulk2"
+          ]
+        ],
+        "points": 88,
+        "range_eV": [
+          4976.499,
+          5006.396
+        ]
+      }
+    },
+    "references": {
+      "canada:Ti_id6dulk2": "Rutile",
+      "canada:Ti_idl816ae": "Anatase"
+    }
+  },
+  "to_CLS": {
+    "eligible": 4,
+    "matches": 3,
+    "queries": {
+      "canada:Ti_id51p87x": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_idwq2dfp"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9647011711129632,
+          "canada:Ti_id7c35fj": 0.9324189673771945,
+          "canada:Ti_idwq2dfp": 0.9707520288202008
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.9499988972848618,
+          "canada:Ti_id7c35fj": 0.8664706266943467,
+          "canada:Ti_idwq2dfp": 0.9562876878194947
+        },
+        "first": [
+          "canada:Ti_idwq2dfp"
+        ],
+        "label": "Rutile",
+        "margin": 0.006288790534632938,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ]
+        ],
+        "points": 43,
+        "range_eV": [
+          4976.6,
+          5006.0
+        ]
+      },
+      "canada:Ti_id6dulk2": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_idwq2dfp"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9638352567526769,
+          "canada:Ti_id7c35fj": 0.9327900489856324,
+          "canada:Ti_idwq2dfp": 0.9689707655150914
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.9498636577388665,
+          "canada:Ti_id7c35fj": 0.8679865746313866,
+          "canada:Ti_idwq2dfp": 0.9539309415451656
+        },
+        "first": [
+          "canada:Ti_idwq2dfp"
+        ],
+        "label": "Rutile",
+        "margin": 0.00406728380629906,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ],
+          [
+            "canada:Ti_idwq2dfp"
+          ]
+        ],
+        "points": 43,
+        "range_eV": [
+          4976.6,
+          5006.0
+        ]
+      },
+      "canada:Ti_idl816ae": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id7c35fj"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9535860131216933,
+          "canada:Ti_id7c35fj": 0.9605687740976406,
+          "canada:Ti_idwq2dfp": 0.9491807803692545
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.9381558939080581,
+          "canada:Ti_id7c35fj": 0.9383835951646521,
+          "canada:Ti_idwq2dfp": 0.9187901811437071
+        },
+        "first": [
+          "canada:Ti_id7c35fj"
+        ],
+        "label": "Anatase",
+        "margin": 0.00022770125659399287,
+        "matched": true,
+        "omissions": [
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ]
+        ],
+        "points": 43,
+        "range_eV": [
+          4976.6,
+          5006.0
+        ]
+      },
+      "canada:Ti_idlfuo17": {
+        "assignment": null,
+        "center_first": [
+          "canada:Ti_id7c35fj"
+        ],
+        "center_only": {
+          "canada:Ti_id4vfnoy": 0.9516092983879811,
+          "canada:Ti_id7c35fj": 0.9582267800836256,
+          "canada:Ti_idwq2dfp": 0.9475164215072496
+        },
+        "cosine": {
+          "canada:Ti_id4vfnoy": 0.9358592806960957,
+          "canada:Ti_id7c35fj": 0.9346961792717043,
+          "canada:Ti_idwq2dfp": 0.9167650821419124
+        },
+        "first": [
+          "canada:Ti_id4vfnoy"
+        ],
+        "label": "Anatase",
+        "margin": 0.0011631014243913551,
+        "matched": false,
+        "omissions": [
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id7c35fj"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ],
+          [
+            "canada:Ti_id4vfnoy"
+          ]
+        ],
+        "points": 43,
+        "range_eV": [
+          4976.6,
+          5006.0
+        ]
+      }
+    },
+    "references": {
+      "canada:Ti_id4vfnoy": "Brookite",
+      "canada:Ti_id7c35fj": "Anatase",
+      "canada:Ti_idwq2dfp": "Rutile"
+    }
+  }
+}
