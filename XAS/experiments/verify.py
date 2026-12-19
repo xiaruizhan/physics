@@ -7,7 +7,7 @@ from . import energy_check as energy, continuum_check, measurement_check, curren
 from . import aichi_ti, ti_controls, powder_check, zr_evidence, paths_check
 from . import pf_evidence, pf_diagnostics, pf_crosscheck
 from . import crystal_check, metal_check, fast_pf, beam_check, classic_check, classic_units
-from . import projected_check, eligibility_check, core_lines_check
+from . import projected_check, eligibility_check, core_lines_check, absorber_check
 from . import promotion_check, angular_check, resolved_check, adaptive_check
 from . import cluster_check, foils_check, rel_atom_check, spinor_check, candidates_check, transfer
 from src import atlas
@@ -127,7 +127,7 @@ def main():
     print('Verified recorded angular diagnostics. Dense solves require a separate run.')
     promotion_check.verify(saved('promotion'))
     compare('promotion',promotion_check.run())
-    for code,module in [('beam_check',beam_check),('crystal',crystal_check),('metal',metal_check)]:
+    for code,module in [('beam_check',beam_check),('crystal',crystal_check),('metal',metal_check),('absorber',absorber_check)]:
         module.verify(saved(code))
         if args.atlas_root:
             compare(code,module.run(args.atlas_root))
