@@ -1,0 +1,77 @@
+{
+  "archived_file_sha256": {
+    "3950": "749a83b7763923ac30f7e25c5527711e574bb2ad4d42e0f64b3b6acc8c50c845",
+    "3951": "cf1f7b301fe25d15996d0d7525149d249654b604d52d519c28751458fb339353"
+  },
+  "candidate": "fc4fa43d-6bd1-45b9-b783-264e62f1923d",
+  "density_g_cm3": 6.506,
+  "edge_for_windows_eV": 17997.6,
+  "eligible_for_material_ranking": false,
+  "fit_to_experiment": false,
+  "known_illumination": false,
+  "model": "Zr neutral-field RLDA E1, charged K threshold, all occupied subshells",
+  "molar_mass_g_mol": 91.222,
+  "packet_sha256": "93d482790039fd3356f5b2b268a43c794706468449209680d995e2068380f033",
+  "physics": {
+    "delta_scf_eV": 17990.58243498707,
+    "delta_scf_grid_eV": {
+      "2400": 17990.730799696506,
+      "4800": 17990.61952616443
+    },
+    "non_K_interpolation_max_relative_error": {
+      "far_edge": 1.851852005074761e-13,
+      "near_edge": 3.26272342476841e-12
+    },
+    "occupied_subshells": [
+      "1s1/2",
+      "2p1/2",
+      "2p3/2",
+      "2s1/2",
+      "3d3/2",
+      "3d5/2",
+      "3p1/2",
+      "3p3/2",
+      "3s1/2",
+      "4d3/2",
+      "4d5/2",
+      "4p1/2",
+      "4p3/2",
+      "4s1/2",
+      "5s1/2"
+    ]
+  },
+  "predictor_sha256": {
+    "blank_energy": "5c9d12397aeb7e12c3edbfbb6fbbc0b19cd93164e2baff928c278fdb808ff776",
+    "blank_i1": "c7e4087bcdf29dd3b40f7cbbd5c2fbfba9c1a18bc15814cfef26e58a6a9436a3",
+    "blank_i2": "820fd9859d40832798f9dfb08e81c686f3bb09eeb72fcda67250375617926932",
+    "energy": "f10b1f823bdb55837c69b2b2e3a75b6f04e1fad67720f05b5cb4a0c822a282a6",
+    "i1": "cd48f76bebf7f0eb0dfa3ba66dd16088d4b1b2aefeb8c04d1d0c13eefa44487a"
+  },
+  "stage": "reveal",
+  "target": "edad880c-c8ad-4615-b5ba-ff77eb528623",
+  "thickness_um": 20.0,
+  "verified_blank": false,
+  "version": "aichi-zr/1",
+  "windows": {
+    "far_edge": {
+      "mean_absolute_relative_error": 0.01657816905246612,
+      "rows": 286,
+      "signed_mean_relative_error": 0.01657816905246612
+    },
+    "near_edge": {
+      "mean_absolute_relative_error": 0.11212503784291646,
+      "rows": 474,
+      "signed_mean_relative_error": 0.07100953875513542
+    }
+  },
+  "windows_eV_left_closed": {
+    "far_edge": [
+      18897.6,
+      18997.6
+    ],
+    "near_edge": [
+      17947.6,
+      18097.6
+    ]
+  }
+}
