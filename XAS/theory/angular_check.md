@@ -35,7 +35,7 @@ $$
  =\mathrm{Re}\langle X,X+HX\rangle.
 $$
 
-此等式要求弹性散射，含虚部自能的模型需要另计损失项。两组源求和除以三，得到非偏振平均。实现见 [angular_shell.py](../src/angular_shell.py)。
+此等式要求弹性散射，含虚部自能的模型需要另计损失项。两组等价源求和除以三，得到随机取向的三向迹平均。固定入射方向的非偏振平均仅含两条横向偏振。hcp Zr 的轴向与面内响应可以不同，箔材织构和偏振未知。实现见 [angular_shell.py](../src/angular_shell.py)。
 
 ## 逐点结果
 
