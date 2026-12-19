@@ -2,7 +2,20 @@
 
 [冻结协议](../docs/superpowers/plans/2026-12-19-zr.md) · [两阶段程序](../experiments/zirconium.py) · [列隔离与反例测试](../tests/test_zirconium.py)
 
-**检验问题**　从铌开发组迁移到锆，能否用中性孤立原子的全壳相对论光电截面、箔厚和邻近扫描给出的条件传递，预测下游电离室的已扣偏置读数？本页在目标开封前撰写。目标公开且曾被全库索引，属于研究过程中的留出，不能据此声称严格盲测或独立实验室复验。
+**检验问题**　从铌开发组迁移到锆，能否用中性孤立原子的全壳相对论光电截面、箔厚和邻近扫描给出的条件传递，预测下游电离室的已扣偏置读数？原方案和程序在目标开封前提交，本页追加结果。目标公开且曾被全库索引，属于研究过程中的留出，不能据此声称严格盲测或独立实验室复验。
+
+## 按封存结果计分
+
+[协议](https://github.com/xiaruizhan/physics/commit/281a845b6c7662cdc1d3520364c4ac546689dd85) → [程序与反例](https://github.com/xiaruizhan/physics/commit/ead204a7cbfa2bf7e99e42031932f28d26dbfe9d) → [预测摘要](https://github.com/xiaruizhan/physics/blob/bb6464d19c9af72448ddd4b3f04bd0eecac84145/XAS/results/zr-prediction.json) → [开封摘要](../results/zr-reveal.json)
+
+|预定窗口|含全部原生点|平均绝对相对误差|平均有符号相对误差|
+|---|---:|---:|---:|
+|近边 17947.6 至 18097.6 eV|474|11.21%|+7.10%|
+|远边 18897.6 至 18997.6 eV|286|1.66%|+1.66%|
+
+模型给出的孤立原子带电 K 电离能为 17990.582 eV，低于 [NIST 表列边](https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z40.html) 7.018 eV。事后检查两个能量间的 23 点，预测平均低估 35.79%。在更低的 137 点平均高估 9.98%，余下 314 点平均高估 8.99%。相反方向的误差会抵消。绝对能量、展宽和晶体响应仍待解释，禁止用该结果给每条谱添加平移。远边误差较低也不能证明近边物理已解决。
+
+用 [NIST 中性 Zr 参考](https://www.nist.gov/pml/atomic-reference-data-electronic-structure-calculations/atomic-reference-data-electronic-7-17)另验原子数值。记录 3951 的上游读数只作为输入。两个样品共享同一光源，不能证明跨光源泛化。原始几何、样品批次、空路和传递系数缺独立证明。模型完整性、科学验收和速度均留空。
 
 ## 几何与适用条件
 
@@ -37,7 +50,7 @@ from experiments.zirconium import canonical, predict
 root = Path("../../..")
 private = Path("../../studies/atlas")
 packet, summary = predict(root)
-with (private / "zr-prediction.json").open("xb") as f:
+with (private / "zr-predictions.json").open("xb") as f:
     f.write(canonical(packet))
 print(canonical(summary).decode("utf-8"))
 ```
@@ -50,7 +63,8 @@ print(canonical(summary).decode("utf-8"))
 import json
 from experiments.zirconium import reveal
 
-packet = json.loads((private / "zr-prediction.json").read_bytes())
+archived_summary = json.loads(Path("results/zr-prediction.json").read_bytes())
+packet = json.loads((private / "zr-predictions.json").read_bytes())
 result = reveal(root, packet, expected_sha256=archived_summary["packet_sha256"],
                 local_points=private / "zr-revealed-curves.json")
 print(canonical(result).decode("utf-8"))

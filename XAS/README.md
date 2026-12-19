@@ -10,6 +10,7 @@
 
 |研究问题|本轮观测和局限|证据|
 |---|---|---|
+|换元素后能否直接预测|锆箔的 760 点预测先行封存。近边 474 点 MARE 11.21%，远边 286 点 1.66%。同一束线的条件检验，误差仍集中在开启区|[先后记录与物理](theory/zirconium.md) · [开封](results/zr-reveal.json)|
 |重算各占据壳层能否改善探测器预测|四次铌参考臂近边平均绝对相对误差由初版的 34.56%–34.61% 降至 11.88%–12.02%。电离阈值和表列边之间局部低估 28%–30%。同一批已见数据，未通过验收|[自洽相对论原子](theory/rel_atom.md) · [全壳层响应和负对照](theory/spinor.md) · [逐次结果](results/spinor.json)|
 |无标签结构能否由模拟锁定|543 条未配对双通道记录有至少两个不同模拟。用三处光源的 TiO₂ 做反例，八候选首选与标称相一致为 0/7 和追加 0/3。另查到一张关联衍射图，物样同一性待核对|[候选与跨站比较](theory/candidates.md) · [压片与观测](theory/aichi_ti.md) · [衍射](theory/powder.md)|
 |哪些实验可追到探测器|12,213 条 XAS 记录中 3,621 条有入射和响应读数。按数值信号去重后 2,602 组。主入口同时有结构配对的 444 条都是暂定归属|[口径](theory/atlas.md) · [汇总](results/atlas.json)|
@@ -49,11 +50,11 @@ python3 -B -m experiments.verify
 ```sh
 python3 -B -m experiments.atlas_check --atlas-root "$DATA" --index "$LOCAL/records.jsonl" --output "$LOCAL/atlas.json"
 python3 -B -m experiments.atlas_check --verify results/atlas.json --index "$LOCAL/records.jsonl"
-python3 -B -m experiments.verify --atlas-root "$DATA" --run-dir "$RUN" --index "$LOCAL/records.jsonl" --pxrd "$LOCAL/pxrd/Rutile.csv"
+python3 -B -m experiments.verify --atlas-root "$DATA" --run-dir "$RUN" --index "$LOCAL/records.jsonl" --pxrd "$LOCAL/pxrd/Rutile.csv" --zr-packet "$LOCAL/zr-predictions.json"
 python3 -B -m experiments.currents_check --fe-directory "$BMM/Data/Fe"
 ```
 
-完整本地复算还需要 `mp-xas.zip`、MP 分片索引、候选结构缓存和 BMM 上游 XDI，见[候选档案](theory/candidates.md)。衍射原件需按[来源说明](theory/powder.md)另取，省略 `--pxrd` 时只验衍射摘要。铌模型在无私有实验文件时仍从头检验自洽原子和各占据子壳的绝对截面。
+完整本地复算还需要 `mp-xas.zip`、MP 分片索引、候选结构缓存和 BMM 上游 XDI，见[候选档案](theory/candidates.md)。锆箔原先封存的预测包仅保存在本机，省略 `--zr-packet` 时只核对两阶段摘要和合成反例。衍射原件需按[来源说明](theory/powder.md)另取，省略 `--pxrd` 时只验衍射摘要。铌模型在无私有实验文件时仍从头检验自洽原子和各占据子壳的绝对截面。
 
 ## 边界与署名
 
