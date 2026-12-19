@@ -1,0 +1,194 @@
+{
+  "schema": "aichi-ti-acquisition/v1",
+  "facility": "Aichi SR BL5S1",
+  "channel_state": "offset_subtracted",
+  "angle": "observed_uncalibrated",
+  "crystal_d_A": 3.13553,
+  "bragg_order": 1,
+  "pellet_mm": 0.5,
+  "reference_Ti_um": 3,
+  "planned_step_eV": 0.3,
+  "planned_dwell_s": 0.02,
+  "phase_evidence": "supplier_and_archive_label",
+  "same_lot_xrd": false,
+  "diluent": "BN",
+  "diluent_mass_fraction": null,
+  "pellet_source": "https://www.aichisr.jp/content/files/BL5S1/HX-XAFS_reference_sample_list.pdf#page=2",
+  "absolute_calibration_verified": false,
+  "fit_or_shift_applied": false,
+  "samples": {
+    "anatase": {
+      "uid": "7069e04d-7fa2-48ac-9f3d-d8d248b19ab0",
+      "product": "TIO17PB",
+      "date": "2022-09-16",
+      "doi": "https://doi.org/10.48505/nims.3936",
+      "sha256": {
+        "spectrum_source.dat": "9ca3a6915c762c0109633de6fdc03002fdceaccaeed310a6c6081c16d84f17ae",
+        "metadata.json": "21b18b0a494576af7d253b145b806dc7f719578e80dab49c92a84d97f8f97222",
+        "primary.tsv": "0ab5b33c6b89160d916f7e2d9bdf4e21f3a0b2578158de4209310e11ecbfc9a6",
+        "source_api.json": "60ca231181edd9beff9a0a1aa8e01e11c5784e6bd34d1a5021bcc29bbc46e11d"
+      },
+      "nims_fileset_checks": 3,
+      "rows": 4632,
+      "planned_minus_observed_rows": 2,
+      "same_specimen_rescans": 0,
+      "equal_adjacent_triplets": 1,
+      "repeated_observed_angles": 0,
+      "energy_eV": [
+        4665.377622713,
+        6064.196831984
+      ],
+      "step_eV": [
+        0.217557515,
+        0.411284386
+      ],
+      "step_near_edge_median_eV": 0.260247908,
+      "observed_minus_command_eV": [
+        -0.501245205,
+        -0.047256275
+      ],
+      "observed_minus_command_near_edge_median_eV": -0.24665923,
+      "roundtrip_max_deg": 1.0658141036401503e-14,
+      "dwell_s": [
+        0.0234,
+        0.0234
+      ],
+      "integrated_s": 108.3888,
+      "elapsed_s": 124.175,
+      "elapsed_minus_integrated_s": 15.7862,
+      "negative_sample_log_rows": 1205,
+      "negative_foil_log_rows": 1024,
+      "cu_reported_eV": 8980.108,
+      "cu_bragg_minus_reported_eV": 0.20257743,
+      "controls": {
+        "double_angle_near_edge_max_error_eV": 2275.883855101,
+        "second_offset_sample_max_abs": 0.000305339,
+        "second_offset_foil_max_abs": 0.007546981
+      }
+    },
+    "rutile": {
+      "uid": "749ba36f-86f5-4cc0-a487-e4d73aa4f430",
+      "product": "TIO14PB",
+      "date": "2021-10-13",
+      "doi": "https://doi.org/10.48505/nims.3938",
+      "sha256": {
+        "spectrum_source.dat": "28ec521449f82bfed41b7329aceae891bf28345192e59f70cafeb71449c5e9f5",
+        "metadata.json": "36a32719619a6399d150ac6e8319ce1fe121b4c1678a074d41121cf069047359",
+        "primary.tsv": "83fdc892b07426201692be34a5a7c1056df0be20022b2600e212bce04a525566",
+        "source_api.json": "3df6174281bc417981b51af43f657d03a4d996eb56915dd9e52c1db31b6109c6"
+      },
+      "nims_fileset_checks": 3,
+      "rows": 4632,
+      "planned_minus_observed_rows": 2,
+      "same_specimen_rescans": 0,
+      "equal_adjacent_triplets": 1,
+      "repeated_observed_angles": 0,
+      "energy_eV": [
+        4665.46638346,
+        6064.365631684
+      ],
+      "step_eV": [
+        0.21947461,
+        0.410896706
+      ],
+      "step_near_edge_median_eV": 0.26068339,
+      "observed_minus_command_eV": [
+        -0.335183024,
+        0.069535128
+      ],
+      "observed_minus_command_near_edge_median_eV": -0.138664516,
+      "roundtrip_max_deg": 1.0658141036401503e-14,
+      "dwell_s": [
+        0.0233,
+        0.0233
+      ],
+      "integrated_s": 107.9256,
+      "elapsed_s": 123.862,
+      "elapsed_minus_integrated_s": 15.9364,
+      "negative_sample_log_rows": 867,
+      "negative_foil_log_rows": 1128,
+      "cu_reported_eV": 8980.11,
+      "cu_bragg_minus_reported_eV": 0.20057743,
+      "controls": {
+        "double_angle_near_edge_max_error_eV": 2275.943553022,
+        "second_offset_sample_max_abs": 0.00050983,
+        "second_offset_foil_max_abs": 0.018261224
+      }
+    },
+    "brookite": {
+      "uid": "4c66eca7-5ce1-4e93-a2d0-ad6e283763a8",
+      "product": "TIO19PB",
+      "date": "2021-10-13",
+      "doi": "https://doi.org/10.48505/nims.3937",
+      "sha256": {
+        "spectrum_source.dat": "3399800ad8284ede0558b7332907f43f5ab628390aaeb16be3d01f4e5e8c5575",
+        "metadata.json": "e15502d3ff0ab31773ea9188a51cd0b137c36a5134180b27eb25ba219b5c9cd5",
+        "primary.tsv": "4ed6b3b0cd83e7e67a2d2c9c5224cd3eba23a5e9197333d11ddac7a476f8fc4c",
+        "source_api.json": "f4b01b9388fab6c978ed99e063e51d72c0b9775691c8b878e21b0dfb36a50985"
+      },
+      "nims_fileset_checks": 3,
+      "rows": 4632,
+      "planned_minus_observed_rows": 2,
+      "same_specimen_rescans": 0,
+      "equal_adjacent_triplets": 1,
+      "repeated_observed_angles": 0,
+      "energy_eV": [
+        4665.464643017,
+        6064.365631684
+      ],
+      "step_eV": [
+        0.219664097,
+        0.410896265
+      ],
+      "step_near_edge_median_eV": 0.260563318,
+      "observed_minus_command_eV": [
+        -0.337058289,
+        0.069535128
+      ],
+      "observed_minus_command_near_edge_median_eV": -0.140301981,
+      "roundtrip_max_deg": 1.0658141036401503e-14,
+      "dwell_s": [
+        0.0233,
+        0.0233
+      ],
+      "integrated_s": 107.9256,
+      "elapsed_s": 123.779,
+      "elapsed_minus_integrated_s": 15.8534,
+      "negative_sample_log_rows": 1527,
+      "negative_foil_log_rows": 1135,
+      "cu_reported_eV": 8980.109,
+      "cu_bragg_minus_reported_eV": 0.20157743,
+      "controls": {
+        "double_angle_near_edge_max_error_eV": 2275.942426624,
+        "second_offset_sample_max_abs": 0.000201763,
+        "second_offset_foil_max_abs": 0.006575881
+      }
+    }
+  },
+  "foil_grid_eV": {
+    "start": 4936.0,
+    "stop": 4996.0,
+    "step": 0.5,
+    "points": 121
+  },
+  "foil_log_differences": {
+    "anatase-rutile": {
+      "same_day": false,
+      "mean_first_minus_second": 0.027424479,
+      "mae": 0.070464906,
+      "centered_rms": 0.070710044
+    },
+    "anatase-brookite": {
+      "same_day": false,
+      "mean_first_minus_second": 0.062703591,
+      "mae": 0.0632689,
+      "centered_rms": 0.021446466
+    },
+    "rutile-brookite": {
+      "same_day": true,
+      "mean_first_minus_second": 0.035279112,
+      "mae": 0.036243554,
+      "centered_rms": 0.054023962
+    }
+  }
+}
