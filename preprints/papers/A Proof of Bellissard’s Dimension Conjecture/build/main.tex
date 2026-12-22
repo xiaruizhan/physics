@@ -1,0 +1,1893 @@
+% Main file. Compile with pdfLaTeX; the bibliography is self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,mathtools}
+\usepackage{microtype}
+\usepackage[top=25mm,bottom=27mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163D53}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{
+  pdftitle={A Proof of Bellissard’s Dimension Conjecture},
+  pdfauthor={Xiarui Zhan},
+  pdfsubject={Spectral theory of the critical almost Mathieu operator},
+  pdfkeywords={almost Mathieu operator, Hausdorff dimension, Gauss map, monodromization, Lean}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Xiarui Zhan}}
+\fancyhead[R]{\small\textit{A Proof of Bellissard’s Dimension Conjecture}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\LARGE\bfseries A Proof of Bellissard’s Dimension Conjecture}
+\author{Xiarui Zhan\\[4pt]\normalsize Peking University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the Hausdorff dimension of the spectrum of the critical almost Mathieu operator is constant for Lebesgue-almost every frequency, on a single set of frequencies that works for all phases. The proof compares the full spectra at selected returns of the Gauss map. By exchanging the two translation directions of an entire matrix solution, we construct arcs along which bounded solutions can be transferred back to the initial frequency. A mixed Wronskian estimate controls the relative motion of rational spectral centers along these arcs. It yields an injection of the return spectrum into the initial spectrum whose inverse has a H\"older exponent arbitrarily close to one. A recurrence argument then proves constancy without identifying the common value. The constancy theorem is formalized in Lean 4.
+\end{abstract}
+\medskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 47B36; Secondary 47A10, 28A78, 37A44.
+
+\smallskip
+\noindent\textit{Keywords.}
+Almost Mathieu operator, Hausdorff dimension, continued fractions,
+monodromization, spectral theory.
+\medskip
+\tableofcontents
+\clearpage
+\section{Introduction}\label{introduction}
+
+For a frequency \(\alpha\) and a phase \(\theta\) in \(\mathbb R\), the critical almost
+Mathieu operator acts on \(\ell^2(\mathbb Z;\mathbb C)\) by
+\[
+ (H_{\alpha,\theta}u)_n=u_{n+1}+u_{n-1}
+ +2\cos(2\pi(n\alpha+\theta))u_n .
+\]
+Write \(\Sigma_\alpha=\sigma(H_{\alpha,0})\) and
+\(d(\alpha)=\dim_{\mathrm H}\Sigma_\alpha\). For irrational \(\alpha\), the
+spectrum is independent of \(\theta\). This fact compares the phases of a
+single operator family. Bellissard's question concerns the variation of
+\(d\) with the \emph{frequency}. We use the formulation recorded by Qu
+and Wang \cite[Remark 1.2(i)]{QW}, who attribute it to a conversation
+between Bellissard and Last around 1995.
+
+\begin{theorem}[Almost-sure constancy]\label{thm:main}
+There exist a constant \(\kappa\in[0,1]\) and a set
+\(\Omega\subset(0,1)\) of full Lebesgue measure such that
+\[
+ \dim_{\mathrm H}\sigma(H_{\alpha,\theta})=\kappa
+ \qquad(\alpha\in\Omega,\ \theta\in\mathbb R).
+\]
+\end{theorem}
+
+The theorem concerns the entire operator spectrum, not the dimension of a
+measure supported on it. By periodicity in \(\alpha\) the same assertion holds
+for almost every real frequency. One cannot replace almost every frequency
+by every irrational frequency: Avila, Last, Shamis and Zhou \cite{ALSZ}
+exhibit frequencies of dimension zero, whereas Qu and Wang
+\cite[Theorem 1.1]{QW} prove a positive lower bound almost everywhere.
+
+\begin{corollary}[Bellissard's dimension conjecture]\label{cor:bellissard}
+The constant in Theorem~\ref{thm:main} satisfies \(0<\kappa\le 1/2\).
+\end{corollary}
+\begin{proof}
+Intersect \(\Omega\) with the irrationals and the full-measure set in
+\cite[Theorem 1.1]{QW}. At any frequency in this intersection the lower
+bound of Qu and Wang is positive, while the upper bound of Becker,
+Jitomirskaya and Krasovsky \cite{BJK} is \(1/2\).
+\end{proof}
+
+Neither estimate enters the proof of Theorem~\ref{thm:main}. The Lean
+formalization proves that theorem; the corollary also uses the two cited
+results. The argument does not determine the value of \(\kappa\).
+
+\subsection{Why a comparison at selected returns suffices}\label{why-a-comparison-at-selected-returns-suffices}
+
+Let \(Gx=\{1/x\}\) denote the Gauss map. Exact invariance of \(d\) under \(G\)
+would imply constancy by ergodicity. We prove a one-sided comparison instead.
+Suppose \(h=G^i\omega\) and \(\alpha=Gh\). For almost every \(\omega\), for
+each \(\epsilon>0\) and each bound on the arithmetic cost of the target
+\(\alpha\) in \eqref{eq:T16}, we prove
+\[
+ d(\alpha)\le e^\epsilon d(\omega)
+\]
+whenever \(h\) is sufficiently small and the cost bound holds. The threshold
+may depend on \(\omega\), the cost bound and \(\epsilon\), but not on the
+length \(i\) of the prefix. This order of quantifiers is important. Any
+positive-measure upper level set of \(d\) has a positive-measure subset
+of bounded cost. Its image under \(x\mapsto1/(b+x)\) has positive measure
+for each positive integer \(b\). An orbit typical for these countably many
+sets therefore realizes the comparison at arbitrarily small \(h\). Letting
+\(\epsilon\) decrease to zero rules out a positive-measure set below that level.
+
+\subsection{Two parts of the comparison}\label{two-parts-of-the-comparison}
+
+Our construction uses the monodromization idea of Buslaev and Fedotov \cite{BF,F}: exchange the two translation directions of an entire matrix solution. There are two difficulties with applying it directly to dimension. The output does not in general remain a Harper matrix, and even a very small change of the matrix does not imply a small change in spectral dimension.
+
+We treat the first problem in a larger real Laurent family. Two-end frames realize a finite-dimensional passage. At a point where an ordinary frame fails, a horizontal change of chart restores it. A two-point maximum estimate gives local Lipschitz control without choosing a global analytic family of frames. The sign of the real readout gives a continuous open plane lift. Its label determines the integer action. Control of the Harper midline, the open mapping property, and a two-step contraction bound then control an arbitrarily long prefix. Near the upper spectral edge a fixed band has a nonzero limiting label gap but exponentially small output coupling. These ingredients produce an arc of original energies reflecting bounded states of the target, with coupling as small as prescribed. This is assertion \hyperref[res:arc]{(W12)}, stated explicitly in \eqref{eq:T4}--\eqref{eq:T5}.
+
+For the second problem we compare the slopes of two rational center branches in the larger family. The relevant modulus is \(d\log(32/d)\), not a uniform estimate on each individual slope. A mixed Wronskian identity and averaging at adjacent convergent denominators bound the loss by a prefix average of square roots of digits. Along a thin arc, integrating this modulus gives an inverse Hölder exponent as close to one as desired. Rational centers approximate every target spectral point. A common limit procedure preserves pairwise separation, so no passage from the dimension of a measure to that of its support is required.
+
+All frequency qualifications at the analytic stage are simultaneous. Indeed, for fixed \(\eta>0\) the exceptional sets \(|1-e^{2\pi inh}|<e^{-\eta n}\) have summable lengths in \((0,1)\) by the measure-preserving multiplication map modulo one and the elementary sine bound. Borel--Cantelli, then a countable sequence \(\eta\downarrow0\), gives \eqref{eq:F1} below. Countable intersection over \(G^i\) is legitimate because \(G\) is nonsingular, as is also seen from its countably many smooth inverse branches. Thus throughout the construction we may assume that all the tails of \(\omega\) are irrational, in \((0,1)\), and satisfy \eqref{eq:F1}. There is no further exception depending on a point of a spectrum.
+
+\section{Two-end frames and the passage of bounded states}\label{two-end-frames-and-the-passage-of-bounded-states}
+
+Fix \(0<h<1\) and suppose \[
+\text{for every }\epsilon>0,\qquad
+|1-e^{2\pi i n h}|\ge e^{-\epsilon n}
+\quad\text{for all sufficiently large }n\in\mathbb N.
+\tag{F1}\label{eq:F1}
+\] In particular \(h\) is irrational. We use the abbreviations \[
+\begin{gathered}
+\xi=e^{2\pi iz},\quad \rho=e^{2\pi i h},\qquad
+w=e^{2\pi iz/h},\quad \tau=e^{\pi iz/h},\\[3pt]
+H=e^{\pi i/h},\quad \nu=H^2,\quad h'=h^{-1}-\lfloor h^{-1}\rfloor.
+\end{gathered}
+\] Thus \(z\mapsto z+h\) rotates \(\xi\) by \(\rho\) and reverses the sign of \(\tau\); \(z\mapsto z+1\) rotates \(w\) by \(\nu\) and \(\tau\) by \(H\).
+
+Let \(p=(e,s,k)\) with \(e,k\in\mathbb R\), \(|s|=1\), \(t=ik\), and \[
+ke+2(1+k^2)\operatorname{Im}s=0
+\quad\Longleftrightarrow\quad est+(1-t^2)(s^2-1)=0.
+\tag{F2}\label{eq:F2}
+\] We distinguish the Laurent matrix from its realization in a fixed real basis: \[
+\begin{aligned}
+T_p(\xi)&=A_p-\xi P_t-\xi^{-1}Q_t,\\
+A_p&=\begin{pmatrix}e-st&s\\-s&st\end{pmatrix},
+& P_t&=\begin{pmatrix}1&0\\t&0\end{pmatrix},
+& Q_t&=\begin{pmatrix}1&-t\\0&0\end{pmatrix},\\
+S_k&=\begin{pmatrix}r+1&t\\t&r+1\end{pmatrix},\quad r=\sqrt{1+k^2},
+& M_p(z)&=S_k^{-1}T_p(e^{2\pi iz})S_k .
+\end{aligned}
+\tag{F3}\label{eq:F3}
+\] The raw transfer matrix, sometimes written \(M_p(\xi)\) when the argument is a Laurent variable, is \(T_p(\xi)\) in this section and in the oriented atlas. All complex conjugations of matrices are entrywise.
+
+\begin{theorem}[Two-end frames]\label{res:frame}
+There is a canonical upper reference frame \(\mathcal E_p\) on a sufficiently high half-plane. Exactly one of the following two cases occurs.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There is an entire unimodular matrix \(A\) with \(A(0)=I\), real on \(\mathbb R\), such that \(A(z+h)=M_p(z)A(z)\) and \(A(z)=\mathcal E_p(z)W(w)\) near the upper end, where \(W\) is holomorphic and invertible at zero. There are a finite parameter \(q\) satisfying \eqref{eq:F2} and a constant invertible matrix \(X\) such that \[
+  A(z+1)X=A(z)X T_q(w)^{\mathsf T}.
+  \tag{F4}\label{eq:F4}
+  \]
+\item
+  There is an entire matrix \(B\), real on \(\mathbb R\) with constant nonzero determinant, such that \(B(z+h)=-M_p(z)B(z)\) and \(B(z)=\mathcal E_p(z)\operatorname{diag}(\tau^{-1},\tau)V(w)\) at the upper end, where \(V\) is holomorphic and invertible at zero. For some real \(E\) its second shift satisfies \[
+  B(z+1)=B(z)
+       \begin{pmatrix}E-H/w-w/H&1\\-1&0\end{pmatrix}
+       =B(z)T_{(E,-1,0)}(w/H)^{\mathsf T}.
+  \tag{F5}\label{eq:F5}
+  \]
+\end{enumerate}
+\end{theorem}
+
+Call these the \emph{ordinary} and \emph{exceptional} cases. The Harper multiplier in \eqref{eq:F5} is part of the exceptional condition: the exclusion below does not concern general half-order frames. The normalized ordinary frame is unique. The output, recorded as \((s_q i k_q,e_q)\) in the first case and as a separately marked energy \(E\) in the second, determines and is determined by the intrinsic input \((sik,e)\) on this graph. Neither direction asserts that the graph exhausts a prescribed output space.
+
+\subsection{Canonical end germs}\label{canonical-end-germs}
+
+Equation \eqref{eq:F2} gives \(\det T_p(\xi)=1\) and \(\det A_p=1+k^2\). To see the real structure directly, let \(C_k=\left(\begin{smallmatrix}1&t\\t&1\end{smallmatrix}\right)\). Using \(et+(1-t^2)(s-\overline s)=0\) in the constant term gives \[
+T_p(\xi)C_k=C_k\overline{T_p(1/\overline{\xi})},\qquad
+C_k\overline{S_k}=rS_k,\qquad \det S_k=2r(r+1).
+\] Thus \(M_p\) is entire, \(1\)-periodic, real on the real axis and unimodular.
+
+Write \(\Delta(a)=\operatorname{diag}(a,a^{-1})\) for \(a\ne0\). We construct a holomorphic germ \(F\) at zero with \[
+F(0)=\begin{pmatrix}t&1\\1&0\end{pmatrix},\qquad
+\det F=-1,\qquad T_p(\xi)F(\xi)=F(\rho\xi)\Delta(-\xi).
+\tag{F6}\label{eq:F6}
+\] Let \(D(\xi)=-\xi T_p(\xi)=Q_t-\xi A_p+\xi^2P_t\). Its determinant is \(\xi^2\) and \(D(0)=Q_t\) is a rank-one projection. The first and second directions are sought as \((u(\xi),1)^{\mathsf T}\) and \((1,v(\xi))^{\mathsf T}\), with \(u(0)=t\), \(v(0)=0\). If \((d_{ij})=D(\xi)\), use the two fixed point equations \[
+\begin{aligned}
+u(\xi)&=\frac{d_{22}u(\rho\xi)-d_{12}}{d_{11}-d_{21}u(\rho\xi)},\\
+v(\xi)&=\left.
+  \frac{d_{21}(\zeta)+d_{22}(\zeta)v(\zeta)}
+       {d_{11}(\zeta)+d_{12}(\zeta)v(\zeta)}
+  \right|_{\zeta=\rho^{-1}\xi}.
+\end{aligned}
+\tag{F7}\label{eq:F7}
+\] The first uses the adjugate, the second forward transport. At zero the fractional linear maps are constant \(t,0\), respectively, on sufficiently small closed disks about those values, and their denominators stay away from zero there. For \(|\xi|\le R\) with \(R>0\) sufficiently small, both maps carry their disks into themselves and have derivative in the scalar argument of modulus at most \(1/2\). Rotation of the argument preserves the disk. Thus iteration starting from the two constants converges uniformly on the closed \(\xi\)-disk, and the limits are holomorphic on its interior. Cross multiplication in \eqref{eq:F7} shows that each direction is carried by \(D(\xi)\) to the corresponding direction at \(\rho\xi\) for \(\xi\ne0\).
+
+Set \(a(\xi)=d_{11}(\xi)+d_{12}(\xi)v(\xi)\), so \(a(0)=1\). Choose the local logarithm \(\log a=\sum_{n\ge1} a_n\xi^n\) with zero constant term. By \eqref{eq:F1}, \[
+b(\xi)=\exp\!\left(\sum_{n\ge1}\frac{a_n\xi^n}{\rho^n-1}\right)
+\quad\text{satisfies}\quad b(\rho\xi)=a(\xi)b(\xi).
+\] Indeed the coefficient multipliers have upper exponential growth rate at most one, so the series converges inside the original disk of convergence of \(\log a\). Now take \[
+F(\xi)=\begin{pmatrix}
+u/((1-uv)b)& b\\
+1/((1-uv)b)&vb
+\end{pmatrix}.
+\] The second column transforms under \(D\) with multiplier one. Since \(\det F=-1\) and \(\det D=\xi^2\), the first column has multiplier \(\xi^2\), proving \eqref{eq:F6}. None of these steps divides by \(t\).
+
+Define the determinant-one germs and frames \[
+\begin{aligned}
+O_p(\xi)&=S_k^{-1}F(\xi)\operatorname{diag}(-\det S_k,1),\\
+g(z)&=\exp\!\left(\frac{\pi i}{h}\left(z-\frac{1+h}{2}\right)^2\right),
+&\mathcal E_p(z)&=O_p(\xi)\Delta(g(z)).
+\end{aligned}
+\] The identities \(g(z+h)=-\xi g(z)\) and \(g(z+1)=-w g(z)\) give \[
+\mathcal E_p(z+h)=M_p(z)\mathcal E_p(z),\qquad
+\mathcal E_p(z+1)=\mathcal E_p(z)\Delta(-w).
+\tag{F8}\label{eq:F8}
+\] The lower reference frame is \(\overline{\mathcal E_p(\overline z)}\). It has the same input equation. If two invertible germs satisfy \eqref{eq:F6}'s difference equation, their relative matrix \(R\) obeys \(\Delta(-\xi)R(\xi)=R(\rho\xi)\Delta(-\xi)\). A nonzero off-diagonal entry would have orders at zero differing by two on the two sides. The diagonal entries are rotation-invariant, hence constant by their Taylor series and irrationality. Thus the normalization at zero in \eqref{eq:F6} gives uniqueness.
+
+\subsection{Sealing the cylinder}\label{sealing-the-cylinder}
+
+On \(\mathbb C^*\) in the variable \(w\) identify \((z,v)\) with \((z+h,M_p(z)v)\). Local logarithms give holomorphic coordinates with holomorphic transitions of determinant one. Use \(\mathcal E_p\) at the upper end \(w=0\) and its reflected frame at \(w=\infty\) to attach two disks, with coordinates \(w\) and \(1/w\). The first equation of \eqref{eq:F8} ensures that the changes of frame on the overlaps are single-valued in the bundle. We obtain a holomorphic rank-two bundle on the sphere with a fixed determinant trivialization. The purpose of the next construction is to work with an explicit smooth basis that is exactly the designated holomorphic basis near each pole.
+
+On \(0\le\operatorname{Re}z\le h\) take the identity near the left edge and \(M_p(z-h)\) near the right. A smooth interpolation of determinant one can be made as follows. Put \[
+U(a)=\begin{pmatrix}1&a\\0&1\end{pmatrix},\qquad
+L(a)=\begin{pmatrix}1&0\\a&1\end{pmatrix}.
+\] Any determinant-one matrix \(G\) admits the factorization, for \(B=L(c)G\) with \(B_{21}\ne0\), \[
+G=L(-c)U\left(\frac{B_{11}-1}{B_{21}}\right)
+  L(B_{21})U\left(\frac{B_{22}-1}{B_{21}}\right).
+\tag{F9}\label{eq:F9}
+\] Such \(c\) exists since the first column is nonzero; \eqref{eq:F9} follows by multiplication using \(\det B=1\). Apply \eqref{eq:F9} to \(M_p(0)\) and multiply the four shear parameters by a smooth cutoff rising from zero to one in the first half of the strip. In the second half take \(M_p(\chi(\operatorname{Re}z)(z-h))\), with \(\chi\) rising from zero to one and constant near both ends of this half. Extend by \(\mathcal B_0(z+h)=M_p(z)\mathcal B_0(z)\). Agreement on edge collars makes the extension smooth.
+
+At the top, \(G(w)=\mathcal B_0(z)^{-1}\mathcal E_p(z)\) is smooth on a punctured disk and has determinant one. Choose a circle in that disk. The values of \(c\) excluded in \eqref{eq:F9} along this circle form the image of \(-G_{21}/G_{11}\) on the open subset where \(G_{11}\ne0\). This subset is covered by countably many compact arcs on each of which the quotient is Lipschitz. Each such image has planar measure zero, as is seen by dividing the arc into \(n\) pieces and covering the images by \(n\) disks of radius \(O(n^{-1})\). At a zero of \(G_{11}\) the entry \(G_{21}\) is nonzero. Thus a single \(c\) works on the circle and, by compactness, in a thin annulus around it. Multiply the four shear parameters in \eqref{eq:F9} by one smooth radial cutoff equal to one near the inner edge and zero near the outer edge. Right multiplication of \(\mathcal B_0\) by this product gives exactly the upper frame on one collar and the original smooth frame on the other. Use the upper frame throughout the inner disk. Apply the same construction with \(1/w\) and the reflected frame at the bottom, using disjoint annuli. Denote the resulting smooth unimodular frame by \(\mathcal B\). Reflection symmetry is required of the prescribed end frames, not of the interpolation.
+
+In this smooth basis, a column \(u\) is a holomorphic section precisely when \(\mathcal B_{\rm loc}u\) is holomorphic in each local holomorphic coordinate frame; \(\mathcal B_{\rm loc}\) is the local matrix of \(\mathcal B\). On the finite plane put \[
+\Gamma=\mathcal B_{\rm loc}^{-1}\partial_{\bar w}\mathcal B_{\rm loc},
+\qquad
+\partial_{\bar w}=\tfrac12(\partial_{\operatorname{Re}w}
+                        +i\partial_{\operatorname{Im}w}).
+\] This matrix is independent of the local frame since changes on the left are holomorphic. It is smooth and supported in a compact annulus because the frame is holomorphic near the poles.
+
+\subsection{The integral alternative}\label{the-integral-alternative}
+
+We show that either there is a global holomorphic basis, or a nonzero holomorphic section vanishes at infinity. This argument uses no classification of bundles. Take a closed disk \(D\) containing \(\operatorname{supp}\Gamma\) in its interior and work in \(\mathfrak X=C(D,\mathbb C^2)\) with the supremum norm. Define \[
+K(z)=\overline z
+\begin{cases}2-|z|^2,& |z|\le1,\\ |z|^{-2},&|z|>1,\end{cases}
+\qquad m(z)=2(1-|z|^2)_+,\qquad m_*=\int_{\mathbb C}m\,d^2z=\pi .
+\] The two radial factors and their first derivatives agree at \(|z|=1\). Consequently \(K\) is \(C^1\), equals \(1/z\) outside the disk, and \(\partial_{\bar z}K=m\). For \(r>0\) put \(K_r(z)=r^{-1}K(z/r)\), \(m_r(z)=r^{-2}m(z/r)\). Then \(\partial_{\bar z}K_r=m_r\), \(\int m_r=m_*\), and \[
+\|K_{r/2}-K_r\|_{L^1(\mathbb C)}
+ = r\|K_{1/2}-K_1\|_{L^1(\mathbb C)} .
+\] Only the difference, supported in \(|z|\le r\), is integrated over the whole plane. Define \[
+\mathcal K_r u(w)=-m_*^{-1}\int_D K_r(w-\zeta)\Gamma(\zeta)u(\zeta)
+                   \,d^2\zeta.
+\] Restricted to \(D\), each \(\mathcal K_r\) is compact by Arzelà--Ascoli: the kernel is continuous on \(D\times D\), giving uniform boundedness and equicontinuity on the unit ball. The preceding difference estimate bounds the operator norm of the dyadic difference by \(C r\|\Gamma\|_\infty\), even if the target supremum is over the whole plane. The limits along \(r=2^{-n}\) thus give a compact operator \(\mathcal K\) on \(\mathfrak X\) and a uniform integral extension over the plane.
+
+For a constant column \(c\), suppose \[
+(I-\mathcal K)u=c.
+\tag{F10}\label{eq:F10}
+\] Use \(u=c+\mathcal K u\) to extend \(u\) outside \(D\). There \(u\) is holomorphic sufficiently far from the disk, with \(u(w)=c+O(1/w)\) by the unregularized kernel. Write \(u_r=c+\mathcal K_r u\), and let \(f=\Gamma u\) extended by zero. Differentiation under the integral gives \(\partial_{\bar w}u_r=-m_*^{-1}m_r*f\to-f\) uniformly, since the error is bounded by the modulus of continuity of \(f\) at scale \(r\). On every compact subset of a finite chart, \[
+\partial_{\bar w}(\mathcal B_{\rm loc}u_r)
+=\mathcal B_{\rm loc}(\Gamma u_r+\partial_{\bar w}u_r)\longrightarrow0 .
+\] Green's formula on rectangles and uniform convergence now show that the integral of \(\mathcal B_{\rm loc}u\) around every sufficiently small rectangle is zero. Morera's theorem gives holomorphy. At infinity the expansion already gives a removable singularity and value \(c\). Conversely a holomorphic section with value \(c\) at infinity has smooth coefficients \(u\) in this basis, and \(\partial_{\bar w}u=-\Gamma u\). Applying the same rectangle argument to \(u-c-\mathcal K_r u\) gives an entire limit tending to zero at infinity, proving \eqref{eq:F10}.
+
+For completeness, if \(T=I-\mathcal K\) is injective then \(\|Tu\|\ge c_0\|u\|\) for some \(c_0>0\): otherwise a sequence of unit vectors with \(Tu_j\to0\) would have a convergent subsequence by compactness of \(\mathcal K\), with nonzero limit in the kernel. Thus all ranges \(T^n\mathfrak X\) are closed. If \(T\) were not onto, injectivity would make each inclusion \(T^{n+1}\mathfrak X\subset T^n\mathfrak X\) strict. Choose a unit vector \(u_n\) in the latter space at distance greater than \(1/2\) from the former, by normalizing a difference from a sufficiently good approximation in the smaller subspace. For \(m>n\), \(\mathcal K u_n-\mathcal K u_m\) differs from \(u_n\) by an element of \(T^{n+1}\mathfrak X\), contradicting compactness. Hence \(T\) is onto.
+
+In this case take the two standard basis columns as \(c\) in \eqref{eq:F10}. The determinant of the resulting sections is holomorphic on the sphere because all transition determinants equal one. Its value at infinity is one, so it is one everywhere. We have obtained a global holomorphic basis. If \(T\) has nonzero kernel, \eqref{eq:F10} with \(c=0\) gives a nonzero holomorphic section vanishing at infinity. These alternatives are disjoint: in a global holomorphic basis every holomorphic section has constant coefficients.
+
+\subsection{Translation, reflection and the vanishing section}\label{translation-reflection-and-the-vanishing-section}
+
+Write \(w^*=1/\overline w\). In the smooth basis put \[
+L(w)=\mathcal B(z)^{-1}\mathcal B(z+1),\qquad
+J_w v=\mathcal B(z)^{-1}\overline{\mathcal B(\overline z)v}.
+\] These expressions do not depend on the choice of \(z\) over \(w\). For \(L\) this follows from \(1\)-periodicity of \(M_p\), and for \(J\) from \(M_p(z)=\overline{M_p(\overline z)}\). Define \[
+u_+(w)=L(w)u(\nu w),\qquad
+u_-(w)=L(w/\nu)^{-1}u(w/\nu),\qquad
+(\sigma u)(w)=J_w u(w^*).
+\tag{F11}\label{eq:F11}
+\] On \(\mathbb C^*\) these operations preserve holomorphy of sections. Indeed on the covering plane, writing \(a(z)=\mathcal B(z)u(w)\), the three operations give \(a(z+1),a(z-1),\overline{a(\overline z)}\). Thus \(\sigma\) is an antilinear involution commuting with the shifts. The reflection also preserves regularity across the two poles by our choice of end bases. Determinants are unchanged under transport by \(L\) and conjugated under \(J\). Near zero, \(L(w)=\Delta(-w)\) by \eqref{eq:F8}.
+
+Suppose now there is a nonzero holomorphic section vanishing at infinity. It has only finitely many zeros: an accumulation point in any chart, including the chart at infinity, would force both local components to vanish identically, then the section itself by analytic continuation. At a finite zero \(a\) divide out the common order \((w-a)^m\), the smaller order of the two components, and fill in the resulting value. This order is independent of the frame since the transition matrix is holomorphic and invertible. At infinity division multiplies by \((\zeta/(1-a\zeta))^m\) in the coordinate \(\zeta=1/w\), so vanishing there is preserved. After all divisions we have a section \(u\) nonzero at every finite point with \(u(1/\zeta)=\zeta^n u_\infty(\zeta)\) in the lower basis, \(n\ge1\), \(u_\infty(0)\ne0\).
+
+The section \(v=w^{-n}\sigma u\) is holomorphic: at zero this cancels the order \(n\) of the reflected section, and at infinity it gives a zero of the same order as that of \(u\). Hence \(\det(u,v)\) is holomorphic on the sphere with value zero at infinity. Write \(v=b u\) by division by a nonzero local coordinate of \(u\) at each finite point. At infinity cancel the common order \(n\) before dividing. Thus \(b\) is holomorphic on the sphere, hence constant. Applying \(\sigma\) twice at \(w=1\) gives \(|b|=1\). Replace \(u\) by \(d u\) with \(|d|=1\), \(d^2=b\). We now have \[
+\sigma u=w^n u,\qquad \sigma u_+=(\nu w)^n u_+,\qquad
+\sigma u_-=(w/\nu)^n u_- .
+\tag{F12}\label{eq:F12}
+\]
+
+Let \(\mathcal W(w)=\det(u(w),u_+(w))\), holomorphic on \(\mathbb C^*\). In upper coordinates write \(u(w)=(x(w),y(w))^{\mathsf T}\). Then \[
+w\mathcal W(w)=w^2 y(w)x(\nu w)-x(w)y(\nu w).
+\tag{F13}\label{eq:F13}
+\] If \(\mathcal W\) vanished identically, we could write \(u_+=a u\) with \(a\) holomorphic and nowhere zero on \(\mathbb C^*\). By \eqref{eq:F12}, \(|a(w^*)|=|a(w)|\). If \(x(0)\ne0\), then \(a=-w x(\nu w)/x(w)\) extends across zero with value zero. If \(y(0)\ne0\), the same holds for \(a^{-1}=-w y(w)/y(\nu w)\). At least one case holds. Reflection of the modulus bounds the resulting entire function outside the unit disk by its bound inside. Liouville's theorem contradicts its nonvanishing off zero.
+
+By \eqref{eq:F12}, \(|\mathcal W(w^*)|=|w|^{2n}|\mathcal W(w)|\). Thus \(G(w)=w\mathcal W(w)\) is entire by \eqref{eq:F13} and satisfies \(|G(w^*)|=|w|^{2n-2}|G(w)|\). Since \(n\ge1\), the same comparison of the two disks bounds \(G\) on the plane. Consequently \[
+w\mathcal W(w)=c\ne0,\qquad n=1,\qquad c=-x(0)y(0).
+\tag{F14}\label{eq:F14}
+\] In particular neither upper coordinate vanishes at zero.
+
+\subsection{The exceptional frame}\label{the-exceptional-frame}
+
+On the double cover \(\tau^2=w\) put \[
+\mathcal F(\tau)=\big(\tau u(w),\,(\tau/H)u_-(w)\big),\qquad
+B(z)=\mathcal B(z)\mathcal F(\tau).
+\] The second column uses the backward translate. Indeed \(\det(u_-,u)=\mathcal W(w/\nu)=\nu c/w\), so \(\det\mathcal F=-Hc\). Both columns in the covering plane are holomorphic, and both are fixed by reflection \(z\mapsto\overline z\) followed by conjugation, by \eqref{eq:F12} with \(n=1\) and \(\overline{\tau(\overline z)}=\tau^{-1}\). Oddness of \(\mathcal F\) under \(\tau\mapsto-\tau\) gives \(B(z+h)=-M_p(z)B(z)\). Near zero, \[
+\mathcal F(\tau)=\Delta(\tau^{-1})V(w),\qquad
+V(w)=\begin{pmatrix}
+w x(w)&-H x(w/\nu)\\
+y(w)&-w y(w/\nu)/(H\nu)
+\end{pmatrix}.
+\tag{F15}\label{eq:F15}
+\] This is a holomorphic invertible germ \(V\), with \(V_{11}(w)=-(w/H)V_{12}(\nu w)\). The lower germ is given by reflection.
+
+Since \(\det(u,H u_++H^{-1}u_-)=H c/w-H^{-1}\nu c/w=0\), there is a holomorphic \(a\) on \(\mathbb C^*\) such that \[
+H u_++H^{-1}u_-=a(w)u.
+\] Applying \eqref{eq:F12} gives \(\overline{a(w^*)}=a(w)\). On the first upper coordinate this equation reads \[
+a(w)x(w)=-Hw x(\nu w)-(H/w)x(w/\nu).
+\] As \(x(0)\ne0\), the function \(a(w)+H/w+w/H\) extends across zero. By reflection it also extends across infinity. It is thus a real constant \(E\). Direct substitution in the two columns now gives \[
+L(w)\mathcal F(H\tau)=\mathcal F(\tau)
+   \begin{pmatrix}E-H/w-w/H&1\\-1&0\end{pmatrix},
+\] which proves \eqref{eq:F5}, including its phase.
+
+\subsection{The ordinary multiplier}\label{the-ordinary-multiplier}
+
+In the other case choose a global holomorphic basis. Evaluation of global sections at \(w=1\) is an isomorphism onto that fiber since the coefficients in the basis are constant on the sphere. Pull back to the covering plane and choose the basis uniquely by imposing \(A(0)=I\). Reflection gives a global holomorphic basis with the same value there; hence \(A\) is real on the real axis. Its determinant is one by the same constancy argument. By definition of the bundle, \(A(z+h)=M_p(z)A(z)\) and \(A(z)=\mathcal E_p(z)W(w)\) at the top, where \(W\) is holomorphic and invertible at zero.
+
+The matrix \(N(w)=A(z)^{-1}A(z+1)\) is well defined, holomorphic on \(\mathbb C^*\) and satisfies \(N(w)=\overline{N(w^*)}\). By \eqref{eq:F8}, near zero \[
+-wN(w)=W(w)^{-1}\operatorname{diag}(w^2,1)W(\nu w).
+\] Its value at zero is therefore a rank-one projection \(Q_0\). The function \(N(w)+w^{-1}Q_0+w\overline{Q_0}\) extends across zero and, by reflection, across infinity. It is a real constant matrix \(C_0\). Thus \[
+N(w)=C_0-wP_0-w^{-1}Q_0,\qquad P_0=\overline{Q_0}.
+\tag{F16}\label{eq:F16}
+\]
+
+\hypertarget{a-winding-estimate}{%
+\subsubsection{A winding estimate}\label{a-winding-estimate}}
+
+We prove \(\det C_0\ge1\). Along the real axis write \(M(x)=M_p(x)\), \(R(x)=N(e^{2\pi i x/h})\), and \(C_{\rm in}=S_k^{-1}A_p S_k\). Then \(C_{\rm in}\) is real, of determinant \(1+k^2\), and \[
+M(x+1/2)=2C_{\rm in}-M(x),\qquad R(x+h/2)=2C_0-R(x).
+\] For a real matrix \(X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\) the associated real linear map of the complex line is \(z\mapsto\alpha_X z+\beta_X\overline z\), where \[
+\alpha_X=(a+d+i(c-b))/2,\qquad
+\beta_X=(a-d+i(c+b))/2.
+\] Since \(|\alpha_X|^2-|\beta_X|^2=\det X\), if \(X,Y\) have positive determinant the ratio \[
+\frac{\alpha_{XY}}{\alpha_X\alpha_Y}
+=1+\frac{\beta_X\overline{\beta_Y}}{\alpha_X\alpha_Y}
+\] lies in the open unit disk centered at \(1\). Write \(\epsilon(X,Y)\) for its principal logarithm; \(|\operatorname{Im}\epsilon(X,Y)|<\pi/2\).
+
+Take a continuous logarithm \(b(x)\) of \(\alpha_{A(x)}\) on the real line (successively matching local branches on intervals). Put \(\nabla_s b(x)=b(x+s)-b(x)\) and set \[
+u(x)=\epsilon(M(x),A(x)),\quad v(x)=\epsilon(A(x),R(x)),\qquad
+m=\nabla_h b-u,\quad n=\nabla_1 b-v.
+\] The two shift relations make \(m,n\) continuous logarithms of \(\alpha_M,\alpha_R\), respectively. If \(\alpha_M\) admits a \(1\)-periodic logarithm, \(m\) is also periodic since two continuous logarithms differ by a constant. Commuting the differences gives \[
+\nabla_h n(x)=u(x+1)-v(x+h)-u(x)+v(x).
+\] The left side belongs to \(2\pi i\mathbb Z\) by the period \(h\) of \(R\). The imaginary part on the right has modulus strictly less than \(2\pi\). Hence \(n\) has period \(h\).
+
+For \(\det X=\det(2Y-X)=1\), the constant and quadratic terms and the value at \(\lambda=-2\) determine the polynomial \[
+\det(X+\lambda Y)=1+(2\lambda+\lambda^2)\det Y .
+\tag{F17}\label{eq:F17}
+\] When \(\det Y>0\) this is positive for \(\lambda\ge0\), so \(\alpha_X/\alpha_Y\) cannot lie on the nonpositive real axis: otherwise \(\alpha_{X+\lambda Y}=0\) for some \(\lambda\ge0\). For continuous periodic matrices \(X,Y\) with a common period this principal logarithm of the ratio transfers a periodic logarithm in either direction.
+
+Apply this observation first to \(X=M\), \(Y=C_{\rm in}\). This gives the required periodic logarithm for \(\alpha_M\), and hence for \(\alpha_R\) by the preceding rectangle of differences. If \(\det C_0<1\), \eqref{eq:F17} for \(X=R\), \(Y=C_0\), \(\lambda=-1\) gives \(\det(R-C_0)=1-\det C_0>0\). Apply the observation again to \(X=R\), \(Y=R-C_0\), since \(2Y-X=-R(x+h/2)\) has determinant one. Then \(\alpha_{R-C_0}\) has an \(h\)-periodic logarithm \(\ell\). But \(R-C_0\) changes sign after half a period, so \(\nabla_{h/2}\ell\) is continuous with values in \((2\mathbb Z+1)\pi i\). It is a nonzero constant, which contradicts \(\nabla_h\ell=0\). This proves the estimate.
+
+\hypertarget{a-constant-change-of-basis}{%
+\subsubsection{A constant change of basis}\label{a-constant-change-of-basis}}
+
+Write \(C=C_0^{\mathsf T}\), \(P=P_0^{\mathsf T}\), \(Q=Q_0^{\mathsf T}\), \(d=\det C\ge1\), \(E=\operatorname{tr}C\in\mathbb R\). The determinant of \(C-wP-w^{-1}Q\) is one. Expanding, using \(\operatorname{tr}P=\operatorname{tr}Q=1\) and \(\det P=\det Q=0\), gives \[
+0=d-\operatorname{tr}(PQ)
+ -w(E-\operatorname{tr}(CP))-w^{-1}(E-\operatorname{tr}(CQ)).
+\] Thus \(\operatorname{tr}(PQ)=d\) and \(\operatorname{tr}(CP)=\operatorname{tr}(CQ)=E\). For a rank-one matrix \(U\) we will use \(UXU=\operatorname{tr}(UX)U\), immediate by writing \(U\) as a column times a row.
+
+If \(d>1\), put \(k'=\sqrt{d-1}\), \(t'=ik'\), and choose \(Qv=v\ne0\). For \(v_2=(Pv-v)/t'\) we have \[
+QPv=dv,\qquad Qv_2=-t'v,\qquad Pv_2=0.
+\] Thus both \(Pv\) and \(v_2\) are nonzero, and \(v,v_2\) are independent. In this basis the two mixed traces and the trace of \(C\) give \[
+P'=\begin{pmatrix}1&0\\t'&0\end{pmatrix},\quad
+Q'=\begin{pmatrix}1&-t'\\0&0\end{pmatrix},\quad
+C'=\begin{pmatrix}E-s't'&s'\\-s'&s't'\end{pmatrix},
+\qquad s'=C'_{12}.
+\] The condition \(\det C'=d=1-(t')^2\) is precisely \[
+E s't'+d((s')^2-1)=0.
+\tag{F18}\label{eq:F18}
+\] The modulus of \(s'\) requires a further argument. Conjugation is entrywise in the original basis, so \(\overline{\operatorname{tr}(CPQ)}=\operatorname{tr}(CQP)\). Evaluating the invariant traces in the new basis with \(b'=s't'\) gives \[
+\overline{E+d b'}=d(E-b'),\qquad
+d(b'+\overline{b'})=(d-1)E.
+\] Multiply the last identity by \(b'\) and use \eqref{eq:F18} and \((b')^2=(1-d)(s')^2\). This yields \(|b'|^2=d-1=|t'|^2\) and therefore \(|s'|=1\). In particular, we have not assumed that \(P',Q'\) are conjugates in this possibly complex basis.
+
+If \(d=1\), take \(Pv=v\ne0\) and \(v_2=Cv-Ev\). Then \(Pv_2=0\) by \(PCP=EP\), and \(Cv_2=-v\) by Cayley--Hamilton. Thus \(v,v_2\) are a basis in which \[
+P'=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+C'=\begin{pmatrix}E&-1\\1&0\end{pmatrix}.
+\] The two traces \(\operatorname{tr}(P'Q')=\operatorname{tr}Q'=1\) give diagonal entries \(1,0\) for \(Q'\). The equation \(\operatorname{tr}(C'Q')=E\) equates its off-diagonal entries, which must now vanish by \(\det Q'=0\). Hence \(Q'=P'\), giving \(k'=0\), \(s'=-1\).
+
+In either case \(Y=(v,v_2)\) gives \(Y^{-1}N(w)^{\mathsf T}Y=T_q(w)\) with \(q=(E,s',k')\) satisfying \eqref{eq:F2}. Taking \(X=Y^{-\mathsf T}\) proves \eqref{eq:F4}. This is a pointwise choice of basis; no regularity of \(Y\) at \(d=1\) is asserted.
+
+\subsection{Rigidity and exclusion}\label{rigidity-and-exclusion}
+
+Define \(c(p)=(st,e)\) and \(\iota p=(e,-s,-k)\). Two finite parameters with equal \(c\) are equal up to \(\iota\): the modulus of \(st\) determines \(|k|\), and for \(k=0\) \eqref{eq:F2} leaves only \(s=\pm1\). With \(Z=\operatorname{diag}(1,-1)\) one has \(T_{\iota p}=Z T_p Z\) and \(S_{-k}=Z S_k Z\). Thus \(M_{\iota p}=Z M_p Z\). Also the constant conjugacy class of the Laurent family determines \(c\) by the three identities \[
+\operatorname{tr}A_p=e,\qquad
+\operatorname{tr}(P_tQ_t)=1-t^2,\qquad
+\operatorname{tr}(A_pP_tQ_t)=e+(1-t^2)st.
+\tag{F19}\label{eq:F19}
+\] Indeed a constant conjugacy intertwines each Laurent coefficient, and \(1-t^2>0\).
+
+\textbf{Fixed input.} For two presentations of the same intrinsic input, align their left shifts by a real constant \(U\) equal to \(I\) or \(Z\), so \(M_1 U=U M_2\). The germs \(O_1\) and \(U O_2\) solve the same difference equation, whence \(O_1^{-1}U O_2\) is constant diagonal by the argument following \eqref{eq:F8}. For two frames \(B_1,B_2\) of the same type, \(B_1^{-1}U B_2\) is entire and \(h\)-periodic. In the upper factors the common \(\Delta(g)\), and in the exceptional case the common \(\Delta(\tau^{-1})\), cancel across the constant diagonal matrix. Thus the quotient is bounded in an upper half-plane, and by reflection in a lower half-plane. The remaining strip is bounded by periodicity and compactness of a fundamental rectangle. Liouville's theorem makes the quotient constant. In particular the ordinary normalization is unique for a fixed representative. The right shifts are now constantly conjugate; in the ordinary case apply \eqref{eq:F19} to their transposes, and in the exceptional case compare their traces. This gives equality of the respective outputs.
+
+If the first frame were ordinary and the second exceptional, their relative matrix would instead be \(h\)-antiperiodic, with upper form \(R(w)\Delta(\tau^{-1})V(w)\) for a holomorphic germ \(R\). For \emph{any} frame having \eqref{eq:F5}, comparison of the second columns of \eqref{eq:F5} at the upper end, using \eqref{eq:F8}, forces \(V_{11}(w)=-(w/H)V_{12}(\nu w)\). Hence each entry of the first column of the relative matrix is \(\tau\) times a holomorphic germ in \(w\). Its square is entire, \(h\)-periodic, and tends to zero at the upper end and by reflection at the lower end. Such a square vanishes identically by the same boundedness argument. This contradicts invertibility, and proves exclusion.
+
+\textbf{Fixed output.} Suppose two inputs have the same recorded output, including the type. Use the underlying real-on-real frames \(B_j\) before any constant right change of basis, and write \(N_j(z)=B_j(z)^{-1}B_j(z+1)\). There is a constant invertible matrix \(X\) such that \(N_1 X=X N_2\). In the ordinary case this follows from \eqref{eq:F4}, since equal intrinsic outputs are related by \(I\) or \(Z\); in the exceptional case \eqref{eq:F5} gives \(X=I\). Consequently \(C_X(z)=B_1(z)X B_2(z)^{-1}\) is entire and \(1\)-periodic. At the upper end write \[
+C_X(z)=O_1(\xi)\Delta(f(z))K(w)\Delta(f(z))^{-1}O_2(\xi)^{-1},
+\] where \(f=g\) or \(g/\tau\), respectively, and \(K\) is a holomorphic invertible germ at zero. Since \(f(z+1)/f(z)\) equals \(\gamma(w)=-w\) or \(-w/H\), periodicity implies \[
+\Delta(\gamma(w))K(\nu w)=K(w)\Delta(\gamma(w)).
+\] Comparing orders of vanishing shows that both off-diagonal entries are zero. Hence the diagonal factors cancel and \(C_X\) is bounded in an upper half-plane. Here \(X\) need not be real. Since \(N_j(z)=\overline{N_j(\overline z)}\), the same intertwining equation holds for \(\overline X\). Apply the upper estimate to \(C_{\overline X}\) and use \(C_X(z)=\overline{C_{\overline X}(\overline z)}\) to get the lower estimate. As before, periodicity makes \(C_X\) constant. The common sign in the left shifts cancels, so \(M_1 C_X=C_X M_2\). After returning to the raw bases \eqref{eq:F19} gives equality of the intrinsic inputs. This completes the frame theorem.
+
+\subsection{Bounded states on the double lattice}\label{bounded-states-on-the-double-lattice}
+
+For a real frequency \(a\) let \(\mathscr S_a\) consist of the finite parameters \(p\) for which there are a real phase \(x\) and a bounded sequence \(u:\mathbb Z\to\mathbb C^2\) with \(u_0\ne0\) satisfying \[
+u_{n+1}=T_p(e^{2\pi i(x+na)})u_n\qquad(n\in\mathbb Z).
+\tag{F20}\label{eq:F20}
+\] Equivalently one can use \(M_p(x+na)\) and \(S_k^{-1}u_n\). In the chart \(s=s_+(e,k)\) on the box of \eqref{eq:T2}, this condition is precisely \eqref{eq:T3}.
+
+\textbf{Bounded-state passage.} In either case of the frame theorem, \[
+p\in\mathscr S_h\quad\Longleftrightarrow\quad q\in\mathscr S_{h'},
+\tag{F21}\label{eq:F21}
+\] where the exceptional output parameter is \(q=(E,-1,0)\). For the ordinary case take \(\mathscr B=S_k A X\), \(\varepsilon=1\), \(\delta=0\). For the exceptional case take \(\mathscr B=S_k B\), \(\varepsilon=-1\), \(\delta=-1/(2h)\). In both cases \[
+\mathscr B(z+h)=\varepsilon T_p(e^{2\pi i z})\mathscr B(z),\qquad
+\mathscr B(z+1)=\mathscr B(z)T_q(e^{2\pi i(z/h+\delta)})^{\mathsf T}.
+\] Put \(J_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), \(\mathscr A=\mathscr B J_0\). The identity \(U^{\mathsf T}J_0 U=J_0\) for unimodular \(U\) gives \(\mathscr A(z+1)T_q(e^{2\pi i(z/h+\delta)})=\mathscr A(z)\).
+
+Let \(y=x/h+\delta\) and let \(v_m\) solve \eqref{eq:F20} for \(q,h',y\). The relation \[
+u_n=\varepsilon^n\mathscr A(x+nh)v_0
+   =\varepsilon^n\mathscr A(x+nh+m)v_m
+   \qquad (n,m\in\mathbb Z)
+\tag{F22}\label{eq:F22}
+\] holds because \((x+nh+m)/h+\delta-y-mh'\) is an integer, so the right side is unchanged under \(m\mapsto m+1\). The first expression gives the input recurrence for \(p,h,x\). Conversely, from an input solution take \(v_m=\mathscr A(x+m)^{-1}u_0\). These vectors solve the output recurrence, and \eqref{eq:F22} follows by uniqueness from the common value at \(n=0\). Invertibility preserves nonzero initial data. For each \(n\) choose \(m\) so that \(x+nh+m\in[0,1]\); for each \(m\) choose \(n\) so that \(x+nh+m\in[0,h]\). Then, using induced operator norms, \[
+\sup_n\|u_n\|\le \max_{[0,1]}\|\mathscr A\|\sup_m\|v_m\|,\qquad
+\sup_m\|v_m\|\le \max_{[0,h]}\|\mathscr A^{-1}\|\sup_n\|u_n\|.
+\] Both constants are finite, and \(x\mapsto y\) is onto. This proves \eqref{eq:F21}.
+
+\textbf{Changes of representative and chart.} For every \(a\), membership in \(\mathscr S_a\) is invariant under \(\iota\), under \(Jp=(-e,-s,k)\), and for \(k\ne0\) under \(D_a p=(e_*,e^{\pi i a}/s,-1/k)\) with \(e_*\) fixed by \eqref{eq:F2}. Indeed \(\iota\) acts by \(Z\). The identity \(T_{Jp}(\xi)=-T_p(-\xi)\) takes \((x,u_n)\) to \((x-1/2,(-1)^n u_n)\). For \(D_a\) use the explicit gauge \eqref{eq:A12} and the matrix identity \eqref{eq:A13} of the oriented atlas. In real coordinates, if \(b_n=S_k^{-1}u_n\), then \(K_{a,p}(x+na)b_n\) satisfies the equation for \(M_{D_a p}\) with phase \(x-a/2\). Both \(K_{a,p}\) and its inverse are bounded along the real axis by continuity, antiperiodicity and nonzero constant determinant. This change of variables is invertible at every site with uniform bounds in both directions. Only the algebraic identities for the gauge enter here.
+
+Finally \(T_{(E,-1,0)}\) is the transfer matrix of \eqref{eq:T1}: the vector at \(n\) is \((u_n,u_{n-1})^{\mathsf T}\) for the scalar solution \(u\). The bounded-state criterion \eqref{eq:T7} therefore gives, at irrational \(a\), \[
+(E,-1,0)\in\mathscr S_a
+\quad\Longleftrightarrow\quad E\in\Sigma_a .
+\tag{F23}\label{eq:F23}
+\] Together, \eqref{eq:F21} and \eqref{eq:F23} allow a bounded state to be transported back through any finite chain of passages and admissible chart changes to a spectral energy on the initial Harper line. No claim is needed that the intermediate parameters lie on that line.
+
+\section{A two-point maximum principle for stability of the ordinary chart}\label{a-two-point-maximum-principle-for-stability-of-the-ordinary-chart}
+
+\subsection{Common ends}\label{common-ends}
+
+Fix \(0<h<1\) satisfying \eqref{eq:F1} and a point \(p_0=(e_0,s_0,k_0)\) on the real surface \eqref{eq:F2}. In complex parameter space write \(p=(e,s,t)\) with \(t=ik\) on the real slice. The scaled matrix \(D=-\xi T_p(\xi)\) at zero has image generated by \((1,0)\) and kernel generated by \((t,1)\). Obtain the two invariant directions \((u,1),(1,v)\) by the adjugate and forward graph transforms respectively. At the base point each of the two projective maps is constant on a disc about the selected direction. Shrinking the discs, both are contractions with constant \(1/2\) on fixed fiber discs, and have a fixed Lipschitz bound \(L\) in the parameter. Start the graph transforms at the common constants \((t_0,0)\). Since the two rotations preserve the base disc, the difference of iterates at \(p,q\) is at most \(2L|p-q|\) there. Locally uniform limits give the holomorphic directions. This is a statement on a product neighborhood, stronger than the existence of an individual germ at each parameter.
+
+For the scalar multiplier \(g=D_{11}+D_{12}v\), one has \(g(p,0)=1\). Shrink the product so that the principal logarithm is defined. The normalized solution of the additive equation over \(\eta=\exp(2\pi i h)\) has \(n\)th Taylor coefficient \([\xi^n]\log(g)/(\eta^n-1)\) for \(n>0\) and zero constant coefficient. Passing to a common half disc multiplies the uniform Lipschitz bound by at most \(\sum_{n>0}2^{-n}|\eta^n-1|^{-1}\). Exponentiating gives \(b\); form \[
+ F_p=\begin{pmatrix}u/((1-uv)b)&b\\1/((1-uv)b)&vb\end{pmatrix}.
+\] The determinant is \(-1\). For \(p\) on the surface only, \(\det D=\xi^2\) yields the two column multipliers \(\xi^2,1\) for \(D\), hence \(-\xi,-1/\xi\) for \(T_p\). No division by \(t\) is used. The prescribed Gaussian and real changes of basis now give common upper and lower frames \(H_p^\pm\), holomorphic and unimodular on neighborhoods of the two closed half-planes \(\pm\Im z\ge Y\). On any fixed compact subsets there, the frames and inverses are uniformly Lipschitz in \(p\). Nothing is asserted about a Lipschitz constant on an unbounded end.
+
+The comparison of normalized germs uses the twisted-rotation uniqueness argument; the constant right multiplier must be the identity by evaluation at zero.
+
+\subsection{A strict two-point estimate}\label{a-strict-two-point-estimate}
+
+Choose \(Y>0\) sufficiently large as above. Put \(K=[0,h]+i[-Y,Y]\), \(K_*=[-h,2h]+i[-Y-1,Y+1]\), \(U=\operatorname{int} K_*\). There is a \(0\le\kappa<1\) such that every scalar function holomorphic on \(U\) with \(|f|\le1\) and \(|f(0)+f(h)|\le1\) satisfies \(\sup_K|f|\le\kappa\). Otherwise, by Montel's theorem a sequence of near extremizers has a subsequence converging locally uniformly, with its near-extremizing points converging in \(K\). The limit has modulus one at an interior point, so is constant of modulus one, contrary to the two-point inequality. Equivalently one can take one ultrafilter limit, using the local Cauchy estimate to pass to moving points. Apply the scalar statement entrywise with the maximum-entry norm.
+
+\subsection{A priori estimate with two ends}\label{a-priori-estimate-with-two-ends}
+
+Let \(A\) be the ordinary real frame at \(p_0\), right-normalized by \(A(0)=I\). For two inputs \(p,q\) on \eqref{eq:F2} near \(p_0\), take entire matrix solutions \(V_p,V_q\) with the same sign \(\sigma=\pm1\) in the horizontal equation. Require each \((H^\pm)^{-1}V\) to be bounded sufficiently far out its respective end, with no uniform bound across inputs. In the positive case compare solutions having the same value at zero. In the negative case compare a solution to zero, using \(q=p\). Set \[
+\begin{gathered}
+ X_p=A^{-1}V_p,\qquad C=X_p-X_q,\\[3pt]
+ m=\|C\|_{K_*},\quad b=\|X_q\|_{K_*},\quad d=|p-q|,\quad
+ r=\max(|p-p_0|,|q-p_0|).
+\end{gathered}
+\] Here \(X_q\) denotes the second solution in the comparison, even when the parameters agree. With constants depending on the center and rectangles, put \(D=L(rm+db)\). The following three errors can all be bounded by \(D\), increasing \(L\) once:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\|C(z+h)-\sigma C(z)\|\) for \(z,z+h\in K_*\), by the horizontal equation with coefficient \(A(z+h)^{-1}M_p(z)A(z)\).
+\item
+  \(\|C(0)+C(h)\|\), by (1), since \(C(0)=0\) when \(\sigma=+1\).
+\item
+  \(\|C(z)-Z^\pm(z)\|\) on the intersections of \(K_*\) with the respective half-planes, where \[
+   Z^\pm=A^{-1}H_0^\pm\left((H_p^\pm)^{-1}V_p-(H_q^\pm)^{-1}V_q\right).
+  \] Indeed, the two coefficient families in (1), (3) are uniformly Lipschitz on the indicated compact sets and equal the identity at \(p_0\); in (3) the coefficient is \(A^{-1}H_0^\pm (H_p^\pm)^{-1}A\). Subtract by first grouping the error at \(p\) times \(C\), then the coefficient difference times \(X_q\).
+\end{enumerate}
+
+Each \(Z^\pm\) is holomorphic, periodic up to sign, and bounded far out its end: \(A^{-1}H_0^\pm\) is the inverse of a bounded determinant-one matrix there. To apply the maximum principle, square each entry of \(Z^\pm\). The result is \(h\)-periodic, hence descends under \(z\mapsto\exp(\pm 2\pi i z/h)\) to a bounded holomorphic function on a punctured disc. The singularity at zero is removable. Applying the maximum modulus principle on the disc and taking square roots gives \(\|Z^\pm\|\le\|C\|_K+D\) throughout the end. By (3) this controls the outer horizontal strips of \(K_*\); (1) covers its remaining side strips by one translation. Thus \(m\le\|C\|_K+2D\). If \(0<m\) and \(D\le m\), the strict two-point estimate applied to \(C/m\) gives \((1-\kappa)m\le2D\); the same estimate holds trivially for \(m=0\) or \(m<D\) when \(\kappa\ge0\). Choose \(r\) small enough to absorb \(2Lrm\). This proves \[
+ m\le \frac{4L}{1-\kappa}\, d b .
+\]
+
+\subsection{The two uses of the estimate}\label{the-two-uses-of-the-estimate}
+
+For a nonordinary input use the first column of the entire frame \(B\) of \eqref{eq:F5}, whose shift equation has the negative sign. By \eqref{eq:F15} its upper end coordinates are \((\tau x(w),\tau y(w))^{\mathsf T}\), bounded there; reflection gives the lower end bound. The column never vanishes since \(B\) is invertible. Append a zero column. In the preceding estimate take the other solution to be zero with the same input. The estimate forces the column to vanish on the rectangle, a contradiction even at its center. This proves openness of the ordinary locus without a parameter-dependent choice of a splitting.
+
+For an ordinary input normalize its fundamental matrix by right multiplication by the inverse of its value at zero. Compare first to the fixed solution at the center: \(X_q=I\), so all nearby \(X_p\) are bounded on \(K_*\). Compare next any two nearby normalized solutions; the estimate now gives a uniform parameter Lipschitz bound there. To obtain any specified finite list of real evaluation points, continue by finitely many applications of the recurrence, or select the evaluation points on one period and continue only the shifted evaluations. In particular the samples of \(A(z)^{-1}A(z+1)\) at \(0,h/2,h/4\) are Lipschitz, since \(A^{-1}=\operatorname{adj}A\). The estimates are for fixed \(h\), with no uniformity as \(h\to0\) required. This distinction is necessary in using this result alongside the separate small-frequency edge estimate.
+
+\section{The oriented atlas and its open plane lift}\label{the-oriented-atlas-and-its-open-plane-lift}
+
+Fix \(0<h<1\), write \(h^{-1}=N+h'\) with \(N\in\mathbb N\) and \(0<h'<1\), and suppose that, for every \(\epsilon>0\), \[
+|1-e^{2\pi i n h}|\ge e^{-\epsilon n}
+\qquad\text{for all sufficiently large }n.
+\tag{A1}\label{eq:A1}
+\] In particular \(h\) is irrational. The arithmetic assumption is used for existence of the end germs; their relative uniqueness below needs only irrationality. Set \(\Lambda=\mathbb Z^2\). Write \(v\equiv_m w\) for \(v-w\in m\Lambda\), and put \[
+\mathcal W(v)=(e^{2\pi i v_1},e^{2\pi i v_2}).
+\] Two distinct quotients will occur. The ordinary signed chart is injective modulo \(2\Lambda\). Translations by \(\Lambda\) encode changes of chart; reflection is a separate operation.
+
+\begin{theorem}[Open lift]\label{res:open}
+There is a continuous open map \(F_h:\mathbb R^2\to\mathbb R^2\) such that \[
+\begin{gathered}
+F_h(0)=0,\qquad F_h(-v)=-F_h(v),\\
+F_h(v+j)\equiv_1 F_h(v)\quad(j\in\Lambda),\\
+p\longrightarrow_h q\quad\Longrightarrow\quad
+F_h(\pi_h(p))\equiv_1 \pi_{h'}(q).
+\end{gathered}
+\tag{A2}\label{eq:A2}
+\] Here \(\pi_h\) denotes the signed coordinates and \(\longrightarrow_h\) denotes ordinary passage with the negative determinant convention defined below. The map \(F_h\) is locally injective off \(\Lambda\). No injectivity at a grid point, global inverse, or prescribed integer action is needed for this assertion.
+\end{theorem}
+
+\subsection{Signed finite coordinates}\label{signed-finite-coordinates}
+
+The finite parameters are \(p=(e,s,k)\), with \(e,k\in\mathbb R\), \(|s|=1\), and \[
+ke+2(1+k^2)\operatorname{Im}s=0.
+\tag{A3}\label{eq:A3}
+\] Put \(t=ik\), \(b=st\) and \(c(p)=(b,e)\). The intrinsic fiber of \(c\) consists of \(p\) and \(\iota p=(e,-s,-k)\): equality of \(|b|\) fixes \(|k|\) and, at \(k=0\), \eqref{eq:A3} forces \(s=\pm1\). Define \[
+Jp=(-e,-s,k),\qquad
+D_a p=(e_*,e^{\pi i a}/s,-1/k)\quad(k\ne0),
+\] where \(e_*\) is determined by \eqref{eq:A3}. Thus \(c(Jp)=-c(p)\) and the first coordinate of \(c(D_a p)\) is \(e^{\pi i a}/b\). In particular \(D_a\) is never used at \(k=0\).
+
+Let \(y=2\arctan(k)/\pi\in(-1,1)\). Define \[
+\delta_a(y)=\pi a\min(1,\max(0,2|y|-1/2)),\quad
+u=s e^{-i\delta_a(y)},\qquad
+B(k)=2(|k|+|k|^{-1})\quad(k\ne0).
+\] Set \(C(k)=\arctan B(k)\) for \(k\ne0\) and \(C(0)=\pi/2\). Introduce \[
+\begin{gathered}
+E=\begin{cases}-2(1+k^2)\operatorname{Im}u/k,& k\ne0,\\ e,& k=0,\end{cases}
+\qquad
+X=\tfrac12\left(1-\frac{\arctan E}{C(k)}\right),\\[3pt]
+\pi_a(p)=(x,y),\quad
+x=\begin{cases} X,&\operatorname{Re}u\ge0,\\-X,&\operatorname{Re}u<0.\end{cases}
+\end{gathered}
+\tag{A4}\label{eq:A4}
+\] In the entire strip \(|y|\le1/4\) we have \(E=e\). For \(k\ne0\) the bound \(|E|\le B(k)\) is sharp exactly at \(\operatorname{Re}u=0\), where \(X=0\) or \(1\). Thus \(0\le X\le1\), and the two horizontal values on the seam coincide modulo \(2\). Consequently \(\pi_a\) is continuous as a map modulo \(2\Lambda\). Conversely \(y\bmod 2\) fixes \(k\), and \(|x|\) fixes \(E\). For \(k\ne0\) these data fix \(\operatorname{Im}u\) and the signed half of the horizontal circle fixes \(\operatorname{Re}u\). For \(k=0\) the two open halves distinguish \(s=\pm1\), and \(E\) fixes \(e\). This proves injectivity modulo \(2\Lambda\).
+
+The coordinate rules are \[
+\pi_a(\iota p)\equiv_2-\pi_a(p),\qquad
+\pi_a(Jp)\equiv_2\pi_a(p)+(1,0),\qquad
+\pi_a(D_a p)\equiv_2\pi_a(p)+(0,1).
+\tag{A5}\label{eq:A5}
+\] Indeed \(\iota\) negates \(u,k\) and preserves \(E\), while \(J\) negates \(u,E\) and replaces \(X\) by \(1-X\). For the third rule the new height is \(y-\operatorname{sgn}(k)\); the two twists sum to \(\pi a\), so the new untwisted phase is \(\overline u\). Replacing \(k\) by \(-1/k\) now preserves \(E\), \(C(k)\) and \(x\).
+
+A fundamental panel with its two missing points is \[
+\mathcal P=([0,1]\times[-1/2,1/2])\setminus\{(0,0),(1,0)\}.
+\] A continuous section over this panel is obtained by taking \(k=\tan(\pi y/2)\), \(E=\tan((1-2x)C(k))\), \(\operatorname{Im}u=-kE/(2(1+k^2))\) and \(\operatorname{Re}u=\sqrt{1-(\operatorname{Im}u)^2}\). Set \(s=u e^{i\delta_a(y)}\) and use \eqref{eq:A3} for \(e\) when \(k\ne0\), and \(e=E\) otherwise. Continuity at \(k=0\) follows from the identity \(e=E\) in the central strip. Every non-grid point is an integer translate of a point in \(\mathcal P\). Conversely no finite \(\pi_a(p)\) is a grid point: an integer height would be zero and then \(0<X<1\).
+
+In particular, if \(\pi_a(p')\equiv_1\pi_a(p)\), then \[
+p'\in\{p,Jp,D_a p,JD_a p\},
+\tag{A6}\label{eq:A6}
+\] with the last two possibilities omitted when \(k=0\). This follows from the two parities of the translating vector and injectivity modulo \(2\Lambda\). An odd vertical translation at \(k=0\) would give an integer height different from zero, outside \((-1,1)\).
+
+\subsection{Ordinary frames and the sign of the readout}\label{ordinary-frames-and-the-sign-of-the-readout}
+
+Write \(\xi=e^{2\pi i z}\), \(r(k)=\sqrt{1+k^2}\), \(d(k)=1+r(k)\) and \[
+T_p(\xi)=
+\begin{pmatrix}
+e-st-\xi-\xi^{-1}&s+t\xi^{-1}\\
+-s-t\xi&st
+\end{pmatrix},\qquad
+S_k=\begin{pmatrix}d(k)&ik\\ik&d(k)\end{pmatrix},\qquad
+M_p(z)=S_k^{-1}T_p(\xi)S_k.
+\] By \eqref{eq:A3}, \(M_p\) has determinant one and is real on the real axis. We use the two-end frame construction in the following form. Put \[
+\begin{gathered}
+w=e^{2\pi i z/h},\quad \tau=e^{\pi i z/h},\quad H=e^{\pi i/h},\\[3pt]
+g(z)=\exp\!\left(\frac{\pi i}{h}(z-(1+h)/2)^2\right),
+\quad \Delta(a)=\operatorname{diag}(a,a^{-1}).
+\end{gathered}
+\] The upper reference frame is \(\mathcal E_p(z)=O_p(\xi)\Delta(g(z))\), with \(O_p\) a holomorphic invertible matrix germ at zero. With \(\rho=e^{2\pi i h}\) this germ obeys \[
+S_k^{-1}T_p(\xi)S_k\,O_p(\xi)
+ =O_p(\rho\xi)\Delta(-\xi),\qquad
+O_p(0)=S_k^{-1}
+ \begin{pmatrix}ik&1\\1&0\end{pmatrix}
+ \operatorname{diag}(-\det S_k,1).
+\tag{A7}\label{eq:A7}
+\] Any two invertible germs satisfying the same equation differ on the right by a constant diagonal matrix. In fact their relative matrix \(R\) satisfies \(\Delta(-\xi)R(\xi)=R(\rho\xi)\Delta(-\xi)\). Comparing orders at zero kills the off-diagonal entries, and comparing coefficients in the diagonal entries gives constancy.
+
+We recall the precise inputs from the frame construction and stability lemmas.
+
+\begin{itemize}
+\tightlist
+\item
+  An ordinary frame \(A\) is entire, real on \(\mathbb R\), and can be normalized by \(A(0)=I\), \(\det A=1\). It satisfies \(A(z+h)=M_p(z)A(z)\) and, at the upper end, \(A(z)=\mathcal E_p(z)W(w)\) with \(W\) holomorphic and invertible at zero. Its right multiplier is, in a constant basis, the transpose of \(T_q(w)\) for a finite output \(q\). In the raw standard form the representative at zero output coupling is chosen with \(s_q=-1\).
+\item
+  In the absence of an ordinary frame there is an entire invertible real-on-real frame \(B\) with \(B(z+h)=-M_p(z)B(z)\) and upper form \(\mathcal E_p(z)\Delta(\tau^{-1})V(w)\), \(V\) holomorphic and invertible at zero. Its complementary Harper multiplier gives \(V_{11}(w)=-w H^{-1}V_{12}(H^2w)\). Here and below matrix indices start at \(1\). This particular complementary solution is distinguished from an arbitrary solution satisfying just the two half-order end conditions.
+\item
+  Through every ordinary input the normalized ordinary frames can be chosen locally so that the three right multiplier samples at \(z=0,h/2,h/4\) are locally Lipschitz functions of the finite parameters. Only this local statement, with constants allowed to depend on the base point, is used below.
+\end{itemize}
+
+The normalized ordinary frame is independent of all choices. Indeed the relative matrix of two such frames is entire and \(h\)-periodic, is bounded on an upper half-plane by the upper factorizations and \eqref{eq:A7}, and on a lower half-plane by reflection. Periodicity bounds it in the intervening strip. It is constant by Liouville's theorem, hence the identity by normalization.
+
+Put \(R(z)=(A(z)^{-1}A(z+1))^{\mathsf T}\). In real coordinates the standard form gives a complex invertible intertwiner from \(M_q(x)\) to \(R(hx)\). It admits a real invertible replacement: both real and imaginary parts intertwine, and their real pencil has a determinant polynomial that is nonzero at the complex parameter \(i\). The simultaneous sign change \(\iota\) is conjugation by \(Z=\operatorname{diag}(1,-1)\), so exactly one sign admits a real intertwiner \(U\) of negative determinant. To see uniqueness, the centralizer of all \(M_q(x)\) is scalar. The difference at \(0\) and \(1/2\) is diagonal with distinct entries. A commuting matrix is therefore diagonal; the sine coefficient if \(k_q\ne0\), or the constant off-diagonal coefficient if \(k_q=0\), equates the two diagonal entries. The same argument shows that the original complex intertwiner and the real one for a fixed signed output are proportional.
+
+By \(p\longrightarrow_h q\) we mean that \(p\) is ordinary and \(q\) is this signed output. Equivalently, with \(V=U^{-\mathsf T}\), the real frame \(A(z)V\) satisfies \[
+A(z+1)V=A(z)V M_q(z/h)^{\mathsf T},\qquad \det V<0.
+\tag{A8}\label{eq:A8}
+\] Thus if a candidate frame for the same input differs from the normalized one by a constant right factor, satisfies the proposed right shift and is real with negative determinant at zero, it identifies the signed output. The raw convention at zero coupling does not constrain the signed output to have phase \(-1\).
+
+For clarity, this sign choice is smooth in the three samples even where \(k_q=0\). Write \(R_j=R(hj)\) for \(j=0,1/2,1/4\) and put \[
+\begin{gathered}
+X_0=R_0-R_{1/2},\quad C_0=R_0+R_{1/2},\quad Y_0=2R_{1/4}-C_0,\\[3pt]
+K_0=-[X_0,Y_0]_{12},\quad L_0=[X_0,[X_0,C_0]]_{12}.
+\end{gathered}
+\] Writing \(q=(e',s',k')\), direct substitution into the physical matrices gives \[
+\begin{aligned}
+E_0&=\operatorname{tr}R_{1/4}=e',&
+b_0&=-\det Y_0/4=(k')^2,\\
+(K_0,L_0)&=\lambda\big(k',4(1+(k')^2)\operatorname{Re}s'\big),&
+\lambda&=8r(k')\frac{U_{11}^2+U_{12}^2}{\det U}<0 .
+\end{aligned}
+\] Indeed in the physical basis \(X_0\) has diagonal entries \(-2(r+1),2(r-1)\) and \(Y_0\) has zero diagonal and off-diagonal entries \(2k'\). Each displayed commutator is skew-symmetric in that basis; conjugating a skew matrix by \(U\) multiplies its upper right entry by \((U_{11}^2+U_{12}^2)/\det U\). By \eqref{eq:A3}, \[
+D_0=b_0+16(1+b_0)^2-4E_0^2 b_0
+   =(k')^2+\big(4(1+(k')^2)\operatorname{Re}s'\big)^2>0.
+\] At \(k'=0\) the right side is \(16\). Hence \(\lambda^{-1}=-\sqrt{D_0/(K_0^2+L_0^2)}\) is smooth locally, and \(k',\operatorname{Re}s'\) are recovered from \((K_0,L_0)\) while \(\operatorname{Im}s'=-k'E_0/(2(1+b_0))\). In particular, ordinary passage is single-valued and has a locally Lipschitz realization through every ordinary pair.
+
+Two elementary comparisons will be useful. First, suppose an entire invertible real-on-real frame has the ordinary input shift and ordinary upper form for \(p\). The exceptional alternative of the frame construction is impossible. Otherwise the relative matrix of this frame and the exceptional one would be entire, invertible, real on the real axis, \(h\)-antiperiodic and, at the upper end, of the form \[
+Q(w)\Delta(\tau^{-1})V(w),\qquad Q\ \text{holomorphic at }0,
+\qquad V_{11}(w)=-wH^{-1}V_{12}(H^2w).
+\tag{A9}\label{eq:A9}
+\] Each entry of its first column is \(\tau\) times a holomorphic germ in \(w\). Its square is \(h\)-periodic, tends to zero at the top and at the bottom by reflection, and is therefore zero. This contradicts invertibility. Thus an ordinary frame exists, and comparison by periodicity and reflection as above identifies the given frame up to a constant right factor. This argument excludes only the exceptional Harper alternative, not the general half-order overlap.
+
+Applying this observation to \(Z A(z) Z\) and using \(M_{\iota p}=ZM_pZ\) shows that \[
+p\longrightarrow_h q\quad\Longrightarrow\quad
+\iota p\longrightarrow_h\iota q.
+\tag{A10}\label{eq:A10}
+\] Indeed the upper germs align by \eqref{eq:A7}, and \(ZVZ\) in \eqref{eq:A8} still has negative determinant.
+
+Second, the inputs are equal if the signed outputs are equal. To prove this, let \(B_1,B_2\) be the real frames in \eqref{eq:A8} for a common output \(q\) and inputs \(p_1,p_2\). The left quotient \(B_1B_2^{-1}\) is entire and \(1\)-periodic. Its upper form is \[
+O_{p_1}(\xi)\Delta(g(z)) K(w)\Delta(g(z))^{-1}O_{p_2}(\xi)^{-1},
+\] with \(K\) holomorphic at zero. Since \(g(z+1)=-w g(z)\), periodicity implies \(\Delta(-w) K(H^2w)=K(w)\Delta(-w)\). The same comparison of orders as in \eqref{eq:A7}, now with irrational \(1/h\), makes \(K\) constant diagonal. Thus the left quotient is bounded on an upper half-plane, and reflection and periodicity make it constant. It intertwines the input matrices. For \(T_p(\xi)=C-\xi P-\xi^{-1}Q\) the three simultaneous conjugacy invariants \[
+\operatorname{tr}C=e,\qquad
+\operatorname{tr}(PQ)=1-t^2,\qquad
+\operatorname{tr}(CPQ)=e+(1-t^2)st
+\] recover \(c(p)\) since \(1-t^2=1+k^2\). Hence \(p_1=p_2\) or \(p_1=\iota p_2\). The latter would force \(q=\iota q\) by \eqref{eq:A10} and single-valuedness, contrary to \(|s_q|=1\). We have proved \[
+p_1\longrightarrow_h q,\quad p_2\longrightarrow_h q
+\quad\Longrightarrow\quad p_1=p_2.
+\tag{A11}\label{eq:A11}
+\] This is an assertion about \emph{equal} signed outputs, not yet outputs equal modulo \(\Lambda\).
+
+\subsection{The reciprocal gauge, with its real sign}\label{the-reciprocal-gauge-with-its-real-sign}
+
+For \(k\ne0\) and a real number \(a\), let \(H_a=e^{\pi i a}\), \(\eta=e^{\pi i z}\), \(\xi=\eta^2\). Choose \(|\alpha|=1\) with \(\alpha^2=|k|H_a^2/(ts)\). Define \[
+C_a(\xi)=S_{-1/k}^{-1}\alpha
+\begin{pmatrix}0&1\\-ts\xi/H_a^2&t+s\xi/H_a^2\end{pmatrix}S_k,
+\qquad K_{a,p}(z)=\eta^{-1}C_a(\xi).
+\tag{A12}\label{eq:A12}
+\] The gauge is entire and \(1\)-antiperiodic. Direct multiplication, using \(est+(1-t^2)(s^2-1)=0\) and \(e_*=(t-t^{-1})(s/H_a-H_a/s)\), gives \[
+M_{D_a p}(z-a/2)\,K_{a,p}(z)=K_{a,p}(z+a)\,M_p(z).
+\tag{A13}\label{eq:A13}
+\] For real \(z\) write \(v=\alpha e^{-\pi i z}\). Substitution of \(\alpha ts/H_a^2=|k|\overline\alpha\) into \eqref{eq:A12} gives the real matrix \[
+K_{a,p}(z)=
+\begin{pmatrix}
+-k\,\operatorname{Im}v/d(-1/k)&d(k)\operatorname{Re}v/d(-1/k)\\
+-k^2\operatorname{Re}v&-k d(k)\operatorname{Im}v
+\end{pmatrix}.
+\] Its determinant is \(k^2d(k)/d(-1/k)>0\), hence is the same nonzero constant everywhere by analyticity. Either square root of the phase yields the same determinant sign.
+
+\textbf{Vertical change of input.} We claim that \[
+p\longrightarrow_h q,\quad k_p\ne0
+\quad\Longrightarrow\quad D_hp\longrightarrow_h Jq .
+\tag{A14}\label{eq:A14}
+\] Here preservation of ordinariness is part of the assertion. Set \(K=K_{h,p}\) and \(C=C_h\). The transported frame \(\widetilde A(z)=K(z+h/2)A(z+h/2)\) has the required input shift by \eqref{eq:A13}. We verify its upper form. The matrix \[
+\widetilde O(\xi)=C(\xi)O_p(\xi)\operatorname{diag}(1,\xi^{-1})
+\] extends holomorphically across zero: the second column of \(C(0)O_p(0)\) vanishes by \eqref{eq:A7}. Its determinant is nonzero there since \(\det C(\xi)\) is a nonzero constant times \(\xi\). With \(H_h=e^{\pi i h}\) the germ \(\zeta\mapsto\widetilde O(H_h\zeta)\) satisfies \eqref{eq:A7}'s difference equation for \(D_hp\). Indeed \eqref{eq:A13} gives \[
+S_{-1/k}^{-1}T_{D_hp}(\xi/H_h)S_{-1/k} C(\xi)
+ =H_h^{-1} C(\rho\xi) S_k^{-1}T_p(\xi)S_k ,
+\] and \(H_h^{-1}\Delta(-\xi)\operatorname{diag}(1,\xi^{-1}) =\operatorname{diag}(1,(\rho\xi)^{-1})\Delta(-\xi/H_h)\). Relative uniqueness now identifies this germ with \(O_{D_hp}\) up to a constant diagonal factor. Finally \[
+g(z-h/2)=g(z)\eta^{-1}\frac{g(-h/2)}{g(0)},\qquad
+e^{2\pi i (z-h/2)/h}=-w .
+\] In fact \(K(z)\mathcal E_p(z)=\widetilde O(\xi)\Delta(g(z)/\eta)\). It follows that \(\widetilde A(z)\) has upper form \(\mathcal E_{D_hp}(z)LW(-w)\) for an invertible constant diagonal \(L\). The exclusion argument \eqref{eq:A9} proves that \(D_hp\) is ordinary and that its normalized frame agrees with \(\widetilde A\) up to a constant right factor. The frame \(\widetilde A(z)V\) is real with negative determinant on the real axis. Antiperiodicity of \(K\) and \(M_{Jq}(x)=-M_q(x+1/2)\) give precisely the right shift for \(Jq\). This proves \eqref{eq:A14}, including \(k_q=0\).
+
+\subsection{Horizontal change and the half-order overlap}\label{horizontal-change-and-the-half-order-overlap}
+
+There is an ordinary input among \(p,Jp\). To see this, note first that \(M_{Jp}(z-1/2)=-M_p(z)\). The germ \(O_{Jp}(-\xi)\) satisfies the same difference equation as \(O_p(\xi)\) because \(\Delta(\xi)=-\Delta(-\xi)\). Using \(g(z-1/2)=g(z)\tau^{-1}g(-1/2)/g(0)\) gives at the upper end \[
+\mathcal E_{Jp}(z-1/2)=\mathcal E_p(z)\Delta(\tau^{-1})L
+\tag{A15}\label{eq:A15}
+\] for an invertible constant diagonal \(L\). If both inputs were exceptional with exceptional frames \(B_p,B_{Jp}\), the comparison \(B_p(z+1/2)^{-1}B_{Jp}(z)\) would be entire, invertible, real on the real axis and \(h\)-antiperiodic. By \eqref{eq:A15} its upper form would be \(V_p(Hw)^{-1}L\Delta(\tau^{-1})V_{Jp}(w)\). This is again \eqref{eq:A9}, a contradiction.
+
+If both inputs are ordinary, then \[
+p\longrightarrow_h q,\quad Jp\longrightarrow_h q_1
+\quad\Longrightarrow\quad k_q\ne0,\qquad q_1=D_{1/h}q .
+\tag{A16}\label{eq:A16}
+\] Let \(A_1\) be the normalized ordinary frame at \(Jp\), and put \(t'=ik_q\), \(B(z)=A(z)V\), \(B_*(z)=B(z)S_{k_q}^{\mathsf T}\). By \eqref{eq:A8} the right multiplier of \(B_*\) is \(T_q(w)^{\mathsf T}\). Write \(B_*=\mathcal E_p W_*(w)\) at the upper end and \(T_q(\xi)=C'-\xi P'-\xi^{-1}Q'\). Then \[
+W_*(w)T_q(w)^{\mathsf T}=\Delta(-w)W_*(H^2w),\qquad
+W_*(0)(Q')^{\mathsf T}=\operatorname{diag}(0,1)W_*(0).
+\] The second equality follows after multiplication by \(-w\) and passage to zero.
+
+The matrix \(Y(z)=B_*(z)^{-1}A_1(z-1/2)\) is \(h\)-antiperiodic, so \(G(w)=\tau Y(z)\) is holomorphic on \(\mathbb C^*\). By \eqref{eq:A15}, \[
+G(w)=W_*(w)^{-1}\operatorname{diag}(1,w)LW_1(w/H)
+\] near zero, where \(W_1\) is the upper germ of \(A_1\). Thus \(G\) is entire and the columns of \(G(0)\) belong to \(\ker (Q')^{\mathsf T}=\mathbb C(0,1)^{\mathsf T}\). To control the other end, use reality of \(B,A_1\) on the real axis. With \(S=S_{k_q}\) one has \[
+Y(z)=S^{-\mathsf T}\overline S^{\mathsf T}\overline{Y(\overline z)},
+\qquad
+G(w)=w S^{-\mathsf T}\overline S^{\mathsf T}
+                 \overline{G(1/\overline w)} .
+\] Hence \(G(w)=G_0+wG_1\) by the linear growth bound. Since \(S^{-\mathsf T}\overline S^{\mathsf T}= r(k_q)^{-1}\begin{pmatrix}1&-t'\\-t'&1\end{pmatrix}\), the columns of \(G_1\) lie in \(\mathbb C(-t',1)^{\mathsf T}\). This gives \[
+Y(z)=L_{t'}(\tau)C_1,\qquad
+L_{t'}(\tau)=\begin{pmatrix}0&-t'\tau\\ \tau^{-1}&\tau\end{pmatrix}
+\] with \(C_1\) constant. Invertibility forces \(t'\ne0\) since \(\det L_{t'}(\tau)=t'\).
+
+For the sign, take \(a=1/h\) and \(K'=K_{a,q}\). With \(J_*=\begin{pmatrix}1&-t'\\0&-s_q/H^2\end{pmatrix}\), formula \eqref{eq:A12} reads \[
+K'(z/h)^{\mathsf T}
+ =\alpha\, S_{k_q}^{\mathsf T} L_{t'}(\tau)J_* Z^{\mathsf T}
+                   S_{-1/k_q}^{-\mathsf T}.
+\] Consequently \(A_1(z)\) differs by a constant right factor from \[
+B(z+1/2)K'((z+1/2)/h)^{\mathsf T}.
+\] This frame has negative determinant on the real axis, and \eqref{eq:A13} transposed gives its right multiplier \(M_{D_{1/h}q}(z/h)^{\mathsf T}\). The negative sign convention therefore gives \eqref{eq:A16}. In the coordinates at frequency \(h'\) the result is \[
+\pi_{h'}(q_1)\equiv_2\pi_{h'}(q)+(N,1)
+\tag{A17}\label{eq:A17}
+\] because \(D_{a+1}=JD_a\). Replacing \(1/h\) by \(h'\) in \eqref{eq:A16} before performing this calculation would lose the horizontal parity when \(N\) is odd.
+
+\subsection{Descent and local separation}\label{descent-and-local-separation}
+
+We first prove the positive translation law \[
+p\longrightarrow_h q,\quad p'\longrightarrow_h q',\quad
+\pi_h(p')\equiv_1\pi_h(p)
+\quad\Longrightarrow\quad
+\pi_{h'}(q')\equiv_1\pi_{h'}(q).
+\tag{A18}\label{eq:A18}
+\] Use \eqref{eq:A6}. Equality of the inputs gives equality of the outputs. The case \(p'=Jp\) is \eqref{eq:A17}, and \(p'=D_hp\) is \eqref{eq:A14} followed by \eqref{eq:A5}. In the last case \(p'=JD_hp\) we first use the existence assertion in \eqref{eq:A14} to obtain \(D_hp\longrightarrow_h Jq\) and then apply \eqref{eq:A17}. No reflection appears in \eqref{eq:A18}. In particular the proof does not require \(Jp\) to be ordinary in the last case.
+
+For \(v\notin\Lambda\), choose a finite \(p\) with \(\pi_h(p)\equiv_1 v\). Replacing \(p\) by \(Jp\) if necessary, obtain \(p\longrightarrow_h q\) and set \(f(v)=\pi_{h'}(q)\). Define \(f(v)=0\) on \(\Lambda\). By \eqref{eq:A5}, \eqref{eq:A10}, \eqref{eq:A18} and the finite panel description, \[
+f^{-1}(\Lambda)=\Lambda,\qquad f(-v)\equiv_1-f(v),\qquad
+f(v+j)\equiv_1 f(v)\quad(j\in\Lambda).
+\tag{A19}\label{eq:A19}
+\] Furthermore \(f(\pi_h(p))\equiv_1\pi_{h'}(q)\) for \emph{every} ordinary pair. We prove continuity of \(\mathcal W\circ f\), not of this arbitrary choice of representatives.
+
+\textbf{Local section.} For any \(p\) there is a section through \(p\) at \(v_0=\pi_h(p)\): for all nearby \(v\) one can choose \(p(v)\) with \(\pi_h(p(v))\equiv_2 v\), \(p(v_0)=p\), and \(p(v)\to p\) as \(v\to v_0\). To verify this even on the seams, consider the finitely many translates of the closed panel meeting a fixed small closed neighborhood of \(v_0\). Discard those not containing \(v_0\) by shrinking the neighborhood. The two deleted panel points and their integer translates are avoided since \(v_0\notin\Lambda\). In a remaining panel of index \(j\), apply the explicit section at \(v-j\), then \(D_h\) if \(j_2\) is odd, then \(J\) if \(j_1\) is odd. When \(j_2\) is odd the central panel point \(v_0-j\) cannot have zero height, since then \((v_0)_2=j_2\) would lie outside \((-1,1)\). Thus \(D_h\) is continuous on the required neighborhood. By \eqref{eq:A5} the corrected representatives all have position \(v\) modulo \(2\Lambda\); injectivity modulo \(2\Lambda\) makes them agree on intersections and take the value \(p\) at \(v_0\). The same construction after shifting the argument by a fixed integer vector gives a section modulo \(\Lambda\) at any \(v_0\equiv_1\pi_h(p)\), with the prescribed value \(p\).
+
+\textbf{Local separation.} Fix \(v_0\notin\Lambda\) and an ordinary pair \(p\longrightarrow_h q\) above it. Compose the local section through \(p\) with the locally Lipschitz ordinary output near \(p\) to obtain \(p(v)\longrightarrow_h q(v)\) with \(q(v)\to q\) at \(v_0\). Then \(\mathcal W(f(v))=\mathcal W(\pi_{h'}(q(v)))\), proving continuity at \(v_0\). To obtain local injectivity, restrict to a neighborhood of \(q\) in which all pairs \(q_1,q_2\) satisfy \[
+s_{q_1}+s_{q_2}\ne0,\qquad k_{q_1}k_{q_2}\ne-1.
+\] Such a neighborhood exists since \(s_q\ne0\) and \(k_q^2\ge0\). The first inequality excludes the \(J\) alternative of \eqref{eq:A6}, the second excludes both reciprocal alternatives. Thus equal torus outputs at two nearby arguments give exactly equal signed outputs. Equation \eqref{eq:A11} makes the input representatives equal. The two arguments then differ by an integer vector and are equal on a neighborhood of diameter less than one. This proof never inverts a reciprocal transformation at zero coupling.
+
+\subsection{Escape and continuity at the puncture}\label{escape-and-continuity-at-the-puncture}
+
+When \(p\longrightarrow_h q\) and \(k_q\ne0\), the input \(Jp\) must also be ordinary. Otherwise its exceptional frame and \(A(z-1/2)\) have the same negative input shift and the same upper half-order type by \eqref{eq:A15} with \(p,Jp\) interchanged. Their relative matrix is \(h\)-periodic, bounded at the top and real on the real axis, hence constant. Their right multipliers, now in the common variable \(w/H\), are therefore conjugate. The exceptional multiplier is \(T_{(\widetilde e,-1,0)}(w/H)^{\mathsf T}\) for a real \(\widetilde e\). The three trace invariants used in \eqref{eq:A11} force \(s_q i k_q=0\), a contradiction.
+
+For any panel input \(p\) we can thus choose an ordinary pair \(\widehat p\longrightarrow_h q\) with \(\widehat p\in\{p,Jp\}\) and \(|k_q|\le1\): first take either ordinary input, then switch to its \(J\)-translate if the output coupling exceeds one in modulus, using \eqref{eq:A16}. In particular \(|k_{\widehat p}|\le1\), \(|e_{\widehat p}|=|e_p|\), and \eqref{eq:A18} preserves the output torus value.
+
+For this pair the following coarse bound suffices: \[
+|e_p|\le 2|e_q|+20 .
+\tag{A20}\label{eq:A20}
+\] Indeed for \(|e_p|\ge8\), the matrices \(T_{\widehat p}\) on the unit circle preserve \(|v_2|\le |v_1|\) and expand the first coordinate there by at least \(|e_p|-5\). The \((1,1)\) entry has modulus at least \(|e_p|-3\), the off-diagonal entries have modulus at most two, and the \((2,2)\) entry has modulus at most one. On the output side the entries of \(T_q\) have modulus at most \(|e_q|+3\). To see the comparison of rates directly, pass in \eqref{eq:A8} to the raw frame \(D(z)=S_{k_{\widehat p}} A(z)V S_{k_q}^{\mathsf T}\). It satisfies \[
+D(z+h)=T_{\widehat p}(e^{2\pi iz})D(z),\qquad
+D(z+1)=D(z)T_q(e^{2\pi iz/h})^{\mathsf T}.
+\] Apply \(D(nh)D(0)^{-1}\) to \((1,0)^{\mathsf T}\). The first identity gives the cone lower bound. The second, applied \(\lfloor nh\rfloor\) times starting at \(nh-\lfloor nh\rfloor\), gives \[
+(|e_p|-5)^n\le C_D\big(2(|e_q|+3)\big)^{\lfloor nh\rfloor},
+\] where \(C_D\) is finite by continuity of \(D\) on \([0,1]\) and invertibility at zero. It need not be uniform in the pair. Taking \(n\)-th roots and using \(h<1\) gives \eqref{eq:A20}, also immediate for \(|e_p|<8\).
+
+As \(v\) in the panel tends to \((0,0)\) we have \(e_p=\tan((1-2v_1)C(k_p))\to+\infty\) in the central strip. Thus \(|e_q|\to\infty\). By \eqref{eq:A3}, \(|k_q e_q|\le4\), so \(k_q\to0\), \(E_q=e_q\) eventually and \(|\arctan E_q|/C(k_q)\to1\). Formula \eqref{eq:A4} implies \(\operatorname{dist}(\pi_{h'}(q),\Lambda)\to0\). This estimate applies to the chosen torus value by \eqref{eq:A18}, independently of the choice of the small-coupling output. In a neighborhood of the origin, one of \(v,-v\) lies on the panel unless \(v=0\). By \eqref{eq:A19}, reflection preserves the distance of the output to \(\Lambda\), and integer translations leave the torus value unchanged. Consequently \(\mathcal W\circ f\) extends continuously over the entire grid with value \((1,1)\).
+
+\subsection{Lifting and openness at the grid}\label{lifting-and-openness-at-the-grid}
+
+Since the plane is simply connected, the two continuous circle coordinates of \(\mathcal W\circ f\) admit continuous real arguments. Divide by \(2\pi\) and normalize at the origin to obtain \(F_h\) with \(\mathcal W\circ F_h=\mathcal W\circ f\) and \(F_h(0)=0\). It follows from \eqref{eq:A19} that \(F_h(v+j)\equiv_1 F_h(v)\). Also \(F_h(-v)+F_h(v)\) is a continuous \(\Lambda\)-valued function vanishing at zero, hence identically zero. This gives all the identities in \eqref{eq:A2}. We record two properties of the construction for the openness argument: \(F_h^{-1}(\Lambda)=\Lambda\) by \eqref{eq:A19}, and \(\mathcal W\circ F_h=\mathcal W\circ f\) is locally injective off \(\Lambda\) by local separation.
+
+It remains to prove openness. Off \(\Lambda\), local injectivity of \(\mathcal W\circ F_h\) implies local injectivity of \(F_h\). We recall the planar argument for openness at such a point \(a\). Identify the plane with \(\mathbb C\) and take a small closed disk of radius \(r\) about \(a\) on which \(F_h\) is injective. The boundary loop relative to \(F_h(a)\) is homotopic in \(\mathbb C^*\), via \[
+F_h(a+r e^{i\theta})-F_h(a-t r e^{i\theta}),\qquad 0\le t\le1,
+\] to an antipodal loop. The latter has odd winding: a continuous argument changes by a constant odd multiple of \(\pi\) in a half turn. Therefore every point sufficiently close to \(F_h(a)\) is in the image of the disk. Indeed moving the target within a small ball avoiding the boundary image preserves the winding, whereas a missing target allows the loop to contract by shrinking the disk.
+
+Now let \(a\in\Lambda\) and let \(B\) be a closed disk about \(a\), as small as desired, containing no other grid point. The fiber of \(F_h(a)\) in \(B\) is exactly \(\{a\}\), because \(F_h^{-1}(\Lambda)=\Lambda\). Choose an open ball \(U\) around \(F_h(a)\) disjoint from \(F_h(\partial B)\). The intersection \[
+F_h(B)\cap (U\setminus\{F_h(a)\})
+\] is relatively closed in the punctured ball by compactness. It is relatively open there by the preceding argument: every preimage in \(B\) lies in its interior and is not \(a\). It is nonempty by continuity at \(a\) and isolation of this fiber. Since the punctured ball is connected, \(U\subset F_h(B)\). This proves openness at \(a\) and completes the proof of the open lift theorem. \(\square\)
+
+\section{The physical label and the integer action}\label{the-physical-label-and-the-integer-action}
+
+We identify the translations in \eqref{eq:A2} using a continuous real lift of the rotation number. In the computation of its scale it matters both that the output is transposed and that the frame has negative determinant.
+
+\subsection{A bounded argument defect}\label{a-bounded-argument-defect}
+
+For an orientation-preserving real matrix \(A\), identify the oriented plane with \(\mathbb C\) and write its action as \(a(A)z+b(A)\bar z\). Thus \(a=(A_{11}+A_{22}+i(A_{21}-A_{12}))/2\) and \(|a|^2-|b|^2=\det A>0\). Lift \(A\) by a choice of \(\log a(A)\). The lifted product adds the two logarithms and \[
+ \log\left(1+\frac{b(A)\overline{b(B)}}{a(A)a(B)}\right).
+\] This last logarithm is principal, with imaginary part in \((-\pi/2,\pi/2)\). Associativity follows because the two possible sums of the two corrections have the same exponential and imaginary parts in \((-\pi,\pi)\).
+
+Let \(M(z)\) be a continuous \(1\)-periodic loop with a continuous periodic lift. Take the lifted product \(M(z+(n-1)h)\cdots M(z)\). Denote its lifted argument by \(\theta_n(z)\) and its integral over \([0,1]\) by \(u_n\). Translation invariance and the product rule give \(|u_{n+m}-u_n-u_m|\le\pi/2\). Comparing both \(u_n/n\) and \(u_m/m\) with \(u_{mn}/(mn)\) proves \[
+ U(M,h)=\lim_n u_n/n,\qquad |u_n-nU(M,h)|\le \pi/2. \tag{L1}\label{eq:L1}
+\] The convergence after division is uniform in all loops and frequencies, so the limit is continuous in a jointly continuous family of lifted loops. We use the label \(-U/\pi\). An arbitrary periodic change of lift changes the label by an integer. We do not replace \(U\) by the one-step mean.
+
+A positive determinant change of coordinates \(K\) of projective degree \(j\) changes \(U\) by \(j\pi h\) modulo \(\pi\). More precisely, suppose \(K(z+h)M(z)=\pm N(z+\alpha)K(z)\) and a continuous lifted argument of \(a(K(z))\) is \(j\pi z\) plus a periodic function. On taking lifted arguments of both sides the difference is an integer multiple of \(\pi\), constant by continuity. Iterating the two lifted products gives the same integer multiplied by \(n\), since a central change of sign contributes additively and leaves every product correction unchanged. The two exterior products with \(K\) have bounded defects. Integrate, divide by \(n\) and use \eqref{eq:L1}. This also proves invariance modulo \(\pi\) for a signed phase translation.
+
+For the reciprocal gauge, \(j=\operatorname{sgn} k\). Here is a way to check its sign. In the real gauge of the atlas, put \(w=u_0 e^{-\pi iz}\), where \(u_0\) denotes the phase \(\alpha\) of \eqref{eq:A12}, and compare the complex-linear coefficient with \(r_*=-i\overline w\) for \(k>0\), \(r_*=-iw\) for \(k<0\). Up to a fixed nonzero real normalization, chosen positive, twice the real part of \(a(K)\overline{r_*}\) is \[
+ |k|(d(-1/k)^{-1}+d(k))(\operatorname{Im} w)^2
+ +(k^2+d(k)/d(-1/k))(\operatorname{Re} w)^2,
+ \qquad d(k)=1+\sqrt{1+k^2}.
+\] This follows by multiplying the gauge entries. It is positive, so the argument difference has a periodic real lift. The asserted degree is the degree of \(r_*\).
+
+\subsection{Calibrating the fundamental panel}\label{calibrating-the-fundamental-panel}
+
+For \(r=\sqrt{1+k^2}\) the real matrix of a finite point has \[
+ a(M_p(z))=c_p-\cos(2\pi z),\qquad
+ c_p=e/2-ir\operatorname{Re}s,\qquad |c_p|^2=1+k^2+e^2/(4r^2).
+\] Use the lift \[
+ \log(ic_p)+\log(a(M_p(z))/c_p)+\log(-i). \tag{L2}\label{eq:L2}
+\] The middle quotient has positive real part, by \(|c_p|\ge1\) (at equality \(c_p\) is purely imaginary). The first logarithm stays off its cut on the panel: a point on the cut would require \(e=0\), \(\operatorname{Re}s\le0\), hence \(s=-1\), excluded by the untwisted right semicircle and a twist less than \(\pi/2\). The lifted argument is bounded by \(2\pi\), so the panel label has absolute value at most \(5/2\) by \eqref{eq:L1}.
+
+At \(e>8\), \(|k|\le1\), conjugating \(M_p\) by the Hadamard matrix makes all entries positive. In fact, twice the conjugated matrix has diagonal entries \(e-2X\pm2kY\) and off-diagonal entries \(e/r-2rX\pm2r\operatorname{Re}s\), where \(X+iY=e^{2\pi iz}\). Thus \(a\) has positive real part for every product. The one-step lifted angle lies in \((-\pi/2,\pi/2)\) by \eqref{eq:L2} and \(e>8\). The product correction keeps the new angle in \((-3\pi/2,3\pi/2)\), which, with the positive real part, implies the original bound by induction. The label is therefore zero. For \(e>0\), \(J\) changes the matrix to its negative after translating \(z\) by \(1/2\); \eqref{eq:L2} subtracts exactly \(\pi\) since \(\operatorname{Im}(ic_p)>0\). Hence the label for \(Jp\) increases by one. This gives the exact value one for \(e<-8\) and \(|k|\le1\) on this panel, and proves continuity at both missing points on assigning the values \(0,1\).
+
+On the left edge away from the puncture, \(e=B(k)\cos\delta_h(y)>0\), so the side identification increases the label by one. From the bottom to the top seam the change is \(D_h\) at \(k=-1\). The degree computation gives an increase of \(h\) modulo integers. The integer error is continuous on \([0,1)\times[0,1]\) in \((h,x)\) and vanishes at \((0,1/2)\): there \(e=0\), \(s=1\), \(k=\pm1\) and the two frozen loops are identified by \(z\mapsto 1-z\). The seam increment is exactly \(h\). Subtracting \(x+hy\) now gives a continuous periodic function with matching values on both pairs of sides. Extending it and adding \(x+hy\) back gives the label \(L_h\): \[
+ L_h(0)=0,\quad L_h(v+(m,n))=L_h(v)+m+hn,\quad
+ |L_h(x,y)-x-hy|\le4 . \tag{L3}\label{eq:L3}
+\] The construction is jointly continuous for \(0\le h<1\). For any finite point \(p\), \(L_h(\pi_h(p))\) agrees with its label from \eqref{eq:L2} modulo \(\mathbb Z+h\mathbb Z\). Off the panel a fixed logarithm of \(ic_p\) suffices at each individual \(p\); continuity in \(p\) there is not needed. Indeed a reciprocal change if \(|k|>1\), followed if necessary by \(J\), brings it into the panel, and the general degree calculation applies independently of the chosen lift.
+
+\subsection{Comparison of the two step lengths}\label{comparison-of-the-two-step-lengths}
+
+For an ordinary passage take the negative determinant real frame, and multiply it on the right by \(D_0=\operatorname{diag}(1,-1)\) to obtain a positive determinant frame \(\beta\). Its equations on the real axis are \[
+ \beta(z+h)=\pm M(z)\beta(z),\qquad
+ \beta(z+1)=\pm\beta(z)D_0 N(z/h+\alpha)^{\mathsf T}D_0 .
+\] The anti-automorphism \(A\mapsto D_0 A^{\mathsf T}D_0\) preserves \(a(A)\) and conjugates \(b(A)\). Thus reversing the product also preserves the logarithmic correction, so the right product reads the \textbf{forward} lifted angle of the output loop. Choose a continuous argument \(b(z)\) of \(a(\beta(z))\). As in the degree argument, each lifted equation has a constant integer multiple of \(\pi\) as ambiguity; absorb the two constants into the two lifted rates \(U,V\). Then \[
+ b(z+nh)-b(z)=f_n(z)+O(1),\quad
+ b(z+m)-b(z)=g_m(z/h)+O(1),
+\] where \(f_n,g_m\) are periodic of period one and their integrals are \(nU+O(1)\) and \(mV+O(1)\) by \eqref{eq:L1}, respectively. The errors are bounded independently of \(z,n,m\), since only one exterior multiplication remains after the lifted product is formed.
+
+Put \(m=\lfloor nh\rfloor\), \(r_0=nh-m\). Start the second relation at \(z+r_0\), so the endpoints coincide. On \(0\le z\le1+h\) the two initial values of \(b\) differ by \(O_h(1)\) for the given frame. Average at \(z=x+y\) over \([0,1]\times[0,h]\), using \(x\) first for the first product and \(y\) first for the second. This gives \(nU-mV=O_h(1)\), and hence \(U=hV\). No pointwise ergodic theorem is used for the varying loops.
+
+At each nonlattice input, choose a panel representative. At least one of it and its horizontal translate is ordinary; their plane positions agree modulo the lattice. By \eqref{eq:A2}, the label calibration and \(h(\mathbb Z+h'\mathbb Z)=\mathbb Z+h\mathbb Z\), the continuous function \[
+ L_{h'}(F_h(v))-L_h(v)/h
+\] takes values in the countable group \(\mathbb Z+h'\mathbb Z\) off the lattice. Adding its values on the lattice still leaves a countable set. Its image is connected, hence a singleton, and evaluation at zero gives zero. Finally, write \(F_h(v+(m,n))-F_h(v)=(i,j)\in\mathbb Z^2\). We obtain \(i+h'j=(m+hn)/h\); irrationality makes the coordinates unique. Therefore \[
+ L_{h'}\circ F_h=L_h/h,\qquad
+ F_h(v+(m,n))=F_h(v)+(Nm+n,m). \tag{L4}\label{eq:L4}
+\] Both identities concern the very same plane map as in \eqref{eq:A2}.
+
+\section{The Harper midline and exponential flattening at the upper edge}\label{the-harper-midline-and-exponential-flattening-at-the-upper-edge}
+
+Write \(h^{-1}=N+h'\), where \(N=\lfloor h^{-1}\rfloor\) and \(h'=G(h)\). Throughout, \(0<h<1\) satisfies the subexponential small-divisor condition \eqref{eq:F1}. The two estimates in this section have different ranges of uniformity. The first controls a single horizontal line for \textbf{all} such \(h\). The second controls a full, fixed band of parameters for sufficiently small \(h\).
+
+We use Theorem~\ref{res:frame} \eqref{eq:F2}--\eqref{eq:F5} and the signed atlas \eqref{eq:A2}--\eqref{eq:A16}. Thus the finite input \(p=(e,s,k)\) has \(e,k\) real, \(|s|=1\), and \(ke+2(1+k^2)\operatorname{Im}s=0\). Write \(t=ik\) and \[
+T_p(\xi)=
+\begin{pmatrix}
+ e-st-\xi-\xi^{-1}&s+t\xi^{-1}\\
+ -s-t\xi&st
+\end{pmatrix},
+\qquad M_p(z)=S_k^{-1}T_p(e^{2\pi iz})S_k .
+\] An ordinary passage \(p\longrightarrow_h q\), \(q=(e',s',k')\), uses the signed representative of \eqref{eq:A8}. Its squared height parameter \((k')^2\) is the same for either choice of the sign \(\iota q=(e',-s',-k')\). For the plane conclusions we use the continuous odd lift \(F_h=(X_h,Y_h)\) with \(F_h(0)=0\) and the identities \eqref{eq:L4}, \eqref{eq:A2}: \[
+\begin{aligned}
+F_h(v+(m,n))&=F_h(v)+(Nm+n,m),\qquad (m,n)\in\mathbb Z^2,\\
+F_h(\pi_h(p))&\equiv\pi_{h'}(q)\pmod{\mathbb Z^2}
+                   \qquad(p\longrightarrow_h q).
+\end{aligned}
+\tag{B1}\label{eq:B1}
+\] Only the second component of these identities will be needed here.
+
+\begin{proposition}[Midline estimate]\label{res:midline}
+For every admissible frequency, \[
+                 |Y_h(x,0)-x|\le 4 \qquad(x\in\mathbb R).
+\tag{I9}\label{eq:I9}
+\]
+\end{proposition}
+
+\begin{proposition}[Real edge estimate]\label{res:edge}
+There is a number \(0<d\le1\) such that for \(0<h<d\) every actual input satisfying \[
+|e-4|\le d,\qquad |k|\le1
+\] is ordinary, and its output satisfies \[
+                         (k')^2\le \exp[-1/(8h)] .
+\tag{B2}\label{eq:B2}
+\]
+\end{proposition}
+In particular, this concerns the actual output of the matrix problem, not a choice between a number and its reciprocal made after the estimate. We shall deduce \eqref{eq:W11} on the very band used for the frozen label gap \eqref{eq:W10}. No analytic choice of a signed square root in complex parameters is required.
+
+\subsection{A decaying column in the exceptional case}\label{a-decaying-column-in-the-exceptional-case}
+
+Put \(x_0=(1+h)/2\), \(z(y)=x_0+iy\) and \(\xi(y)=-e^{\pi ih}e^{-2\pi y}\). An input step \(z\mapsto z+h\) is \(y\mapsto y-ih\). For a function of \(y\) we write \(f_+(y)=f(y-ih)\) and \(f_-(y)=f(y+ih)\).
+
+If the input is not ordinary, take the first column of its exceptional frame \(B\) in \eqref{eq:F5} and put \(v(y)=S_k B(z(y))(1,0)^{\mathsf T}\). This is an entire vector, nowhere zero, and \[
+                    v_+(y)=-T_p(\xi(y))v(y).
+\tag{B3}\label{eq:B3}
+\] It is important here to use the distinguished exceptional frame. In the notation of \eqref{eq:A9}, \(w=e^{2\pi iz/h}\), \(\tau=e^{\pi iz/h}\), \(w=\tau^2\) and \(V_{11}(w)=O(w)\). Consequently the first column of \(\operatorname{diag}(\tau^{-1},\tau)V(w)\) is \(O(|\tau|)\) at the upper end. This gains the factor \(e^{-\pi\operatorname{Im}z/h}\). The two Gaussian factors in the reference frame have moduli bounded by \[
+ \exp\!\left(\frac{2\pi}{h}
+       |\operatorname{Re}z-x_0|\,|\operatorname{Im}z|\right).
+\] The remaining germ is bounded. Reflection of \(B\) gives the same estimate at the lower end, and continuity covers the intervening compact rectangle. Thus, for every fixed \(\alpha>0\), \[
+  \|v(y)\|\le C_\alpha
+  \exp\!\left[-(\pi/h-2\pi\alpha)|\operatorname{Re}y|\right],
+                  \qquad |\operatorname{Im}y|\le\alpha h .
+\tag{B4}\label{eq:B4}
+\] The constants here may depend arbitrarily on the input and \(h\). For an ordinary frame the identical argument, without the factor \(|\tau|\), gives the growth bound \(C_\alpha e^{2\pi\alpha|\operatorname{Re}y|}\). We shall exclude \eqref{eq:B3}--\eqref{eq:B4} by shifting contours through half a step.
+
+\subsection{The full Harper half-line}\label{the-full-harper-half-line}
+
+Take \(k=0\), so \(s=\pm1\). If \(v=(a,b)^{\mathsf T}\) solves \eqref{eq:B3}, then \[
+ a_+=-(e-\xi-\xi^{-1})a-sb,\qquad b_+=s a.
+\] Center the first component at \(f(y)=a(y+ih/2)\). For real \(r\) this gives \[
+ f(r-ih)+f(r+ih)+\big(e+e^{-2\pi r}+e^{2\pi r}\big)f(r)=0 .
+\tag{B5}\label{eq:B5}
+\] On \(-h\le\operatorname{Im}y\le0\) we apply \eqref{eq:B4} with \(\alpha=1/2\). On \(0\le\operatorname{Im}y\le h\) use \(f(y)=s^{-1}b(y-ih/2)\) and the very same narrow strip. Thus \(f\) decays on the \textbf{whole} strip \(|\operatorname{Im}y|\le h\) at rate \(\pi/h-\pi>0\), however close \(h\) is to \(1\).
+
+To pair \eqref{eq:B5} with \(f\), observe first that \(\overline{f(r)}f(r\pm ih)\) are integrable. By the equation this also proves integrability of \((e+e^{-2\pi r}+e^{2\pi r})|f(r)|^2\), which need not follow from the decay rate alone. In the first two integrals move the contour to \(\operatorname{Im}r=h/2\) and \(-h/2\), respectively, using the holomorphic reflection \(f^*(z)=\overline{f(\bar z)}\) in the first factor. The vertical sides tend to zero by the strip estimate. We obtain \[
+ 0=\int_{\mathbb R}\left\{
+ |f(r-ih/2)|^2+|f(r+ih/2)|^2+
+ (e+2\cosh(2\pi r))|f(r)|^2\right\}\,dr .
+\] For \(e\ge-2\) all three terms are nonnegative. Thus \(f\) vanishes identically, and so do \(a\) and \(b\), a contradiction. In particular the input \((E,-1,0)\) is ordinary for every \(E\ge0\).
+
+\textbf{Proof of \eqref{eq:I9}.} By the flip \eqref{eq:A10}, \(p_E=(E,1,0)\) has an ordinary signed output \(q_E\) for every \(E\ge0\). Local stability and uniqueness of ordinary passage give a continuous function \(E\mapsto q_E\) on the entire half-line: at each point the local continuous choice agrees with every pointwise choice nearby. Write \[
+ x(E)=\tfrac12-\frac{\arctan E}{\pi},\qquad
+ \mathfrak y(k)=\frac2\pi\arctan k .
+\] It is the \textbf{positive} representative \(p_E\) that satisfies \(\pi_h(p_E)=(x(E),0)\). By \eqref{eq:B1}, \(Y_h(x(E),0)-\mathfrak y(k_{q_E})\) is a continuous integer and hence constant. Since \(-1<\mathfrak y<1\), it follows that \[
+ |Y_h(x(E),0)-Y_h(1/2,0)|\le2.
+\] Oddness and \(Y_h(x+1,0)=Y_h(x,0)+1\) give \(Y_h(1/2,0)=1/2\). The values \(x(E)\) exhaust \((0,1/2]\), and \(Y_h(0,0)=0\). This proves the stated bound on \([0,1/2]\) with room to spare. Oddness and integer translation extend it to all \(x\). In particular no compactness argument in the frequency is needed. \(\square\)
+
+\subsection{A complex window independent of the frequency}\label{a-complex-window-independent-of-the-frequency}
+
+We now restrict to \(0<h<1/8\). The main analytic assertion is as follows.
+
+\begin{lemma}[Complex window]\label{res:window}
+At each real center \(p_0=(e_0,s_0,k_0)\) with \(e_0>-4\) and \(|k_0|\le1\), there exist a bounded complex neighborhood \(\mathcal U\) of \((e_0,s_0,ik_0)\) in \(\mathbb C^3\) and constants \(K,h_0>0\), all fixed before choosing \(h\), with the following properties for \(h<h_0\). Every actual input with \((e,s,ik)\in\mathcal U\) is ordinary. There is a holomorphic function \(g_h\) on \(\mathcal U\) such that \[
+ |g_h|\le e^{K/h}\quad\text{on }\mathcal U,\qquad
+ g_h(e,s,ik)=(k')^2\quad\text{at actual inputs}.
+\tag{B6}\label{eq:B6}
+\] The same construction for the Harper family \((\zeta,-1,0)\) gives, for each fixed \(h<1/8\), a holomorphic function \(g_h^{\rm H}\) on \(\operatorname{Re}\zeta>-1\) with \[
+ |g_h^{\rm H}(\zeta)|\le C_h(1+|\zeta|)^{m_h}
+       \quad(\operatorname{Re}\zeta\ge0),\qquad
+ g_h^{\rm H}(E)=(k')^2\quad(E>-1,\ E\text{ real}).
+\tag{B7}\label{eq:B7}
+\]
+\end{lemma}
+Neither the degree nor the constant in \eqref{eq:B7} needs to be uniform in \(h\). Growth on a bounded window alone would not give \eqref{eq:B7}.
+
+\hypertarget{scalar-equation-on-the-negative-ray}{%
+\subsubsection{Scalar equation on the negative ray}\label{scalar-equation-on-the-negative-ray}}
+
+Use independent complex parameters \((\zeta,s,t)\); a real input has \(\zeta=e\) and \(t=ik\). We use the polynomial Laurent formula for \(T\) also off the surface. Its determinant need only equal one on actual inputs. Choose a constant shear \[
+ U=\begin{pmatrix}1&i\kappa\\0&1\end{pmatrix},
+ \qquad
+ \kappa=\begin{cases}1/3&k_0\ge0,\\-1/3&k_0<0,\end{cases}
+ \qquad
+ -UT(\xi(y))U^{-1}=\begin{pmatrix}a&b\\c&d_0\end{pmatrix}.
+\] The sign of the shear is fixed throughout the window. At the center, on the frozen ray \(\xi=-R\), \(R>0\), its upper right entry is \[
+ b=i\kappa e_0+(2\kappa k_0-1+\kappa^2)s_0
+      +i\kappa(1-\kappa k_0)R+i(\kappa+k_0)R^{-1}.
+\] The real coefficient of \(s_0\) is at most \(-2/9\), so the real part of \(b\) is nonzero if \(\operatorname{Re}s_0\ne0\). Otherwise the surface identity implies \(|e_0|\ge4\) and \(k_0\ne0\), whence \(e_0\ge4\) and \(\kappa\operatorname{Im}s_0<0\). Then \(\kappa\operatorname{Im}b>0\). Both extreme Laurent coefficients are nonzero as well.
+
+With \(u=R/(1+R)\) the polynomial \(u(1-u)b\) has no zeros on \([0,1]\), and \(u(1-u)(R+R^{-1})=u^2+(1-u)^2\). Compactness therefore gives, on a fixed complex neighborhood of the parameters and for small angular perturbations of the ray, \[
+ |b|\ge m(R+R^{-1}),\qquad
+ |a|+|b|+|c|+|d_0|\le M(R+R^{-1})
+\tag{B8}\label{eq:B8}
+\] for fixed \(m,M>0\). Hereafter \(R=e^{-2\pi\operatorname{Re}y}\). Taking \(h_0\) sufficiently small makes these estimates valid for all the shifts used below, for instance \(|\operatorname{Im}y|\le3h\). A shift by \(ih\) changes each Laurent entry by at most \(O(h)(R+R^{-1})\).
+
+Define \[
+ \beta=b/b_-,\qquad \mathcal E=a+\beta (d_0)_-,\qquad
+ \mathcal N=\begin{pmatrix}\mathcal E&-\beta\\1&0\end{pmatrix},
+ \qquad P^{-1}=\begin{pmatrix}1&0\\(d_0)_-&-b_-\end{pmatrix}.
+\] On the real surface the inverse of a unimodular matrix is its adjugate, so \[
+ (P^{-1})_+(-UTU^{-1})=\mathcal N P^{-1}.
+\tag{B9}\label{eq:B9}
+\] Equivalently, for a column \((f,j)^{\mathsf T}=Uv\) of \eqref{eq:B3} we have \(f_-=(d_0)_-f-b_-j\) and \(f_+=af+bj\). Hence \(f_++\beta f_--\mathcal E f=0\). For complex parameters the definitions still make sense even where \eqref{eq:B9} is not asserted. Since \(a+d_0=-(\zeta-\xi-\xi^{-1})\), \eqref{eq:B8} implies uniformly for \(|\operatorname{Im}y|\le h\) that \[
+ \beta=1+O(h),\qquad
+ -\mathcal E=\zeta+R+R^{-1}+O(h)(R+R^{-1}).
+\tag{B10}\label{eq:B10}
+\] Indeed \(\mathcal E-(a+d_0)=(\beta-1)(d_0)_-+(d_0)_--d_0\).
+
+For \eqref{eq:B7} take \(U=I\) on the entire Harper family. Then \(b=1\), \(d_0=0\), \(P=P^{-1}=\operatorname{diag}(1,-1)\) and \(\beta=1\). For real \(r\), \(R=e^{-2\pi r}\) and \(|\sigma|\le h/2\), one has exactly \[
+ -\mathcal E(r+i\sigma)=
+       \zeta+e^{i\pi(h-2\sigma)}R+e^{-i\pi(h-2\sigma)}R^{-1}.
+\tag{B11}\label{eq:B11}
+\] In this case no growing lower bound for \(b\) is needed.
+
+\hypertarget{half-step-coercivity-and-exclusion-of-the-exceptional-case}{%
+\subsubsection{Half-step coercivity and exclusion of the exceptional case}\label{half-step-coercivity-and-exclusion-of-the-exceptional-case}}
+
+Let \(\mathcal V_h\) be the vector space of functions holomorphic on a neighborhood of \(|\operatorname{Im}r|\le h\), with a bound \(C e^{-3\pi|\operatorname{Re}r|}\) there on the closed strip; \(C\) can depend on the function. For \(\sigma=0,\pm h/2\) put \[
+\begin{aligned}
+ \mathcal L_\sigma f(r)&=f(r-ih)+\beta(r+i\sigma)f(r+ih)
+                           -\mathcal E(r+i\sigma)f(r),\\
+ \mathfrak a_\sigma(u,f)&=\int_{\mathbb R}\overline{u(r)}
+                                      \mathcal L_\sigma f(r)\,dr,\\
+ \mathcal H[f]&=\int_{\mathbb R}
+ \left(|f(r-ih/2)|^2+|f(r+ih/2)|^2+(R+R^{-1})|f(r)|^2\right)\,dr .
+\end{aligned}
+\] Moving contours as in \eqref{eq:B5} gives \[
+ \mathfrak a_\sigma(f,f)=\int_{\mathbb R}\left(
+ |f(r-ih/2)|^2+\beta(r+i\sigma-ih/2)|f(r+ih/2)|^2
+                -\mathcal E(r+i\sigma)|f(r)|^2\right)\,dr .
+\] The ratio in the translated integral is holomorphic and bounded on the intervening strip by \eqref{eq:B8}, or identically one. Moving the contour in \(f^* f\) also gives \(\|f\|_2^2=\int\overline{f(r-ih/2)}f(r+ih/2)\,dr\). Thus the two shifted squares contribute at least \(2\|f\|_2^2\) and \(\mathcal H[f]\ge4\|f\|_2^2\).
+
+Shrink the bounded window so \(\operatorname{Re}\zeta>-4+\delta\) for a fixed \(0<\delta\le1\). By \eqref{eq:B10}, \(\mathfrak a_\sigma(f,f)=\mathcal H[f]+\zeta\|f\|_2^2+O(h)\mathcal H[f]\). In the Harper half-plane the cosine in \eqref{eq:B11} is at least \(1/2\), and \(\operatorname{Re}\zeta>-1\). Consequently, in the respective domains, \[
+ \operatorname{Re}\mathfrak a_\sigma(f,f)\ge c\,\mathcal H[f],
+ \qquad c=\delta/8\ \text{or}\ 1/4 .
+\tag{B12}\label{eq:B12}
+\] For the bounded window we have decreased \(h_0\) once more. At real inputs the first component of \(Uv\) from \eqref{eq:B3} belongs to \(\mathcal V_h\) by \eqref{eq:B4} with strip width \(\alpha=1\). It solves \(\mathcal L_0 f=0\), so \eqref{eq:B12} forces \(f=0\). Then \(b_-j=(d_0)_-f-f_-=0\) on the real axis, impossible for the nowhere zero column. This proves ordinariness at every actual parameter in the two domains. The following estimates, unlike \eqref{eq:B4}, must be independent of the size of the chosen frame.
+
+\hypertarget{normalization-and-the-two-poles}{%
+\subsubsection{Normalization and the two poles}\label{normalization-and-the-two-poles}}
+
+Fix an actual input and take an ordinary frame \(A\) in the real basis. Write \(\Psi(z)=S_k A(z)\) in the raw basis, so \(\Psi(z+h)=T_p(e^{2\pi iz})\Psi(z)\). Define \[
+ C(y)=P(y)^{-1}U\Psi(z(y)),\qquad
+ \mathcal F(y)=\frac{\pi/h}{\sinh(\pi y/h)}\, C(y)C(0)^{-1}.
+\] Here \(P^{-1}\) denotes the polynomial matrix in \eqref{eq:B9}; the only matrix inverted in this formula for \(\mathcal F\) is \(C(0)\). By \eqref{eq:B9}, \(C_+=-\mathcal N C\), so \(\mathcal F_+=\mathcal N\mathcal F\). If \(f\) now denotes the first \textbf{row} of \(\mathcal F\), the second row is \(f_-\) and \[
+             f_++\beta f_- -\mathcal E f=0.
+\tag{B13}\label{eq:B13}
+\] These identities are used where the ratios are defined. In fact the second row of \(C\) is minus the shifted first row at \(y+ih\) by the adjugate identity, with no division by a Laurent entry.
+
+The only possible poles of \(f\) in \(|\operatorname{Im}y|\le3h/2\) are simple, with respective residues \[
+ d_{0}^{\,*}=(1,0),\qquad
+ d_{-ih}^{\,*}=(\mathcal E(0),-\beta(0)),\qquad
+ d_{ih}^{\,*}=(0,1).
+\tag{B14}\label{eq:B14}
+\] Indeed \(\mathcal F\) has residue \(I\) at zero. The forward shift gives the second displayed residue, and the second row at zero gives the third. In particular the residue at \(-ih\) has \textbf{no} extra minus sign. The first row of \(P^{-1}\) is constant, so the ordinary growth estimate following \eqref{eq:B4} bounds \(f\) at the two ends by \(C e^{-(\pi/h-3\pi)|\operatorname{Re}y|}\).
+
+For each \(\sigma=\pm h/2\) subtract exactly the two poles in \(|\operatorname{Im}y-\sigma|\le h\): \[
+ \mathcal S_\sigma(y)=\sum_{\lambda\in\{0,2i\sigma\}}
+      \frac{\exp[-(y-\lambda)^2/h^2]}{y-\lambda}\,d_\lambda^{\,*},
+ \qquad u_\sigma(r)=(f-\mathcal S_\sigma)(r+i\sigma).
+\] Each component of \(u_\sigma\) belongs to \(\mathcal V_h\) and satisfies \[
+ \mathcal L_\sigma u_\sigma(r)=D_\sigma(r),\quad
+ D_\sigma(r)=
+ \left[-\mathcal S_\sigma(y-ih)-\beta(y)\mathcal S_\sigma(y+ih)
+                  +\mathcal E(y)\mathcal S_\sigma(y)\right]_{y=r+i\sigma}.
+\tag{B15}\label{eq:B15}
+\] The right side involves just three point evaluations; we have not applied a contour argument to a polar function.
+
+Let \(K_0=1\) on the bounded window and \(K_0=1+|\zeta|\) for Harper. The residues \eqref{eq:B14} are holomorphic in the parameters and bounded by \(C K_0\). The three evaluation lines in \eqref{eq:B15} are at distance at least \(h/2\) from either pole. Thus each polar term has norm at most \(C K_0 h^{-1}e^{-r^2/h^2}\) there. By \eqref{eq:B10}--\eqref{eq:B11}, \[
+ \|D_\sigma(r)\|\le C K_0^2 h^{-1}
+        e^{2\pi|r|-r^2/h^2},\qquad
+ \|D_\sigma\|_2\le C K_0^2 h^{-1/2}.
+\tag{B16}\label{eq:B16}
+\] The latter follows by \(r=hu\) and Gaussian integration. The coefficient form and the pairing of \(D_\sigma\) with each fixed test function are holomorphic in the parameters by local domination. Neither requires a frame at any complex input.
+
+\hypertarget{interpolation-by-finite-linear-systems}{%
+\subsubsection{Interpolation by finite linear systems}\label{interpolation-by-finite-linear-systems}}
+
+For \(v\in\mathcal V_h\) and \(|\operatorname{Im}w|\le h/4\), \[
+             |v(w)|\le C h^{-1/2}\mathcal H[v]^{1/2}.
+\tag{B17}\label{eq:B17}
+\] Indeed apply the Cauchy formula on rectangles at heights \(\pm h/2\), let their vertical sides tend to infinity and use Cauchy--Schwarz on the horizontal sides. The squared \(L^2\) norm of either Cauchy kernel is bounded by \(4\pi/h\).
+
+Fix a side \(\sigma\) and one component of \eqref{eq:B15}. For any finite set \(\mathcal D\) of actual parameters in the domain, let \(V_{\mathcal D}\) be the span of the corresponding regularized solutions. Regard functions equal on the strip as identical. Keeping this space fixed, solve at every complex parameter \[
+ v_{\mathcal D}\in V_{\mathcal D},\qquad
+ \mathfrak a_\sigma(u,v_{\mathcal D})=
+      \int_{\mathbb R}\overline{u(r)}D_\sigma(r)\,dr
+                           \quad(u\in V_{\mathcal D}).
+\tag{B18}\label{eq:B18}
+\] The matrix in any fixed basis is holomorphic and has zero kernel by \eqref{eq:B12}. Thus the solution exists and depends holomorphically on the parameters. At each member of \(\mathcal D\) the actual solution is already in the chosen space and satisfies all the equations. Uniqueness makes the interpolation exact at that point. Testing with \(v_{\mathcal D}\) and using \eqref{eq:B12}, \eqref{eq:B16} gives \[
+ c\,\mathcal H[v_{\mathcal D}]
+ \le \|v_{\mathcal D}\|_2\|D_\sigma\|_2
+ \le \tfrac12\mathcal H[v_{\mathcal D}]^{1/2}\|D_\sigma\|_2 .
+\] For \(|\operatorname{Im}y-\sigma|\le h/4\) this and \eqref{eq:B17} bound \(\mathcal S_\sigma(y)+v_{\mathcal D}(y-i\sigma)\) componentwise by \(C K_0^2/h\), independently of \(\mathcal D\).
+
+For each required \(y\) the family of interpolants is relatively compact for locally uniform convergence, by the preceding bound and Montel's theorem. In its compact closure the constraints of agreeing with the actual row at individual real samples are closed. Every finite set of constraints is satisfied by \eqref{eq:B18}; the finite intersection property therefore gives one holomorphic interpolant agreeing at \textbf{all} actual inputs. It retains the same pointwise bound. This argument requires neither continuity of the real samples nor a uniqueness set in the complex domain. Equivalently, the local compactness used here follows by Cauchy estimates on smaller polydiscs and diagonal extraction on a compact exhaustion. Holomorphy along complex lines together with local boundedness would already suffice.
+
+\hypertarget{all-samples-in-a-common-basis}{%
+\subsubsection{All samples in a common basis}\label{all-samples-in-a-common-basis}}
+
+For \(|\operatorname{Re}y|\le h\) and \(-3h/4\le\operatorname{Im}y\le-h/4\) the two rows below lie in the respective interpolation strips. At actual inputs we have \[
+ \begin{aligned}
+ \mathcal B(y)&=\Psi(z(y))\Psi(x_0)^{-1}\\
+   &=\frac{h}{\pi}\sinh(\pi y/h)\,
+         U^{-1}P(y)
+         \begin{pmatrix} f(y)\\ f(y+ih)\end{pmatrix}
+         P(0)^{-1}U .
+ \end{aligned}
+\tag{B19}\label{eq:B19}
+\] The right side extends each such sample holomorphically using the interpolated rows. The factor \(h\sinh(\pi y/h)\) is \(O(h)\), and \(P(y),P(0)^{-1}\) are uniformly bounded by \eqref{eq:B8} or by their explicit Harper values. Thus every sample has size \(O(K_0^2)\). We have used the \textbf{same} right normalization at \(x_0\) for both sides and every sample. This will keep the conjugating matrix independent of the sampling point.
+
+Choose \(n\) nearest to \(1/h\) and put \(\ell=1/h-n\). For a real number \(r\in[0,h]\) take \[
+ y=r-ih(1-\ell)/2,\qquad y_*=r-ih(1+\ell)/2.
+\] Both lie in the strip for \eqref{eq:B19}, and \(z(y_*)+nh=z(y)+1\). Let \(T[z]=T(e^{2\pi iz})\) and \(w=e^{2\pi iz(y)/h}\). Form the matrix \[
+ \mathcal R(w)=
+ \left[\operatorname{adj}(\mathcal B(y))\,
+ T[z(y_*)+(n-1)h]\cdots T[z(y_*)]\,\mathcal B(y_*)\right]^{\mathsf T}.
+\tag{B20}\label{eq:B20}
+\] On the real surface \(\det\mathcal B(y)=1\), so the bracket is \(\mathcal B(y)^{-1}\Psi(z(y)+1)\Psi(x_0)^{-1}\). By \eqref{eq:F4} its transpose is a constant conjugate of \(T_q(w)\), with the same conjugacy for all samples. Indeed the right multiplier of \(\Psi\) is conjugated by the fixed \(\Psi(x_0)\) before transposition. Passing to the other signed representative only conjugates \(T_q\) by \(\operatorname{diag}(1,-1)\). At complex parameters we use the adjugate in \eqref{eq:B20}, without needing an invertibility statement there.
+
+For \(r=0,h/2,h\) the three nodes \(w_0,w_1,w_2\) have moduli \(1,e^{-\pi},e^{-2\pi}\) and a common unit phase. Interpolate uniquely as \[
+                  \mathcal R(w_j)=A'-w_j P'-w_j^{-1}Q'.
+\] The inverse interpolation matrix is bounded independently of \(h\): removing the common phase just multiplies two columns by unit factors, and the remaining matrix is constant and invertible. All entries of \(T[z]\) in the product are bounded on the local window since \(|\operatorname{Im}z|\le h\). As \(n\le 1/h+1\), \eqref{eq:B19}--\eqref{eq:B20} bound the three coefficients by \(e^{C/h}\). On actual inputs they are simultaneous conjugates of the Laurent coefficients of \(T_q\). Hence \[
+           g_h=\operatorname{tr}(P'Q')-1,\qquad
+           g_h(e,s,ik)=-(ik')^2=(k')^2 ,
+\tag{B21}\label{eq:B21}
+\] which proves \eqref{eq:B6} after enlarging \(K\). This invariant is unchanged by the sign change of the output.
+
+For Harper the same argument gives polynomial growth in \(|\zeta|\), since each of the \(n\) input matrices is affine in \(\zeta\) and each anchored sample has growth \(O((1+|\zeta|)^2)\). In fact only two samples are needed: at actual parameters \[
+ \det(\mathcal R(w_0)-\mathcal R(w_2))
+       =(ik')^2(w_0-w_2)(w_0^{-1}-w_2^{-1}).
+\] Dividing the negative determinant by the two nonzero differences gives \eqref{eq:B7}, with \(m_h=2n+8\) sufficient. This completes the proof of the window lemma. \(\square\)
+
+\subsection{Selecting the small branch}\label{selecting-the-small-branch}
+
+First take the Harper family and write \(g=g_h^{\rm H}\). For \(-1<E<1\) both \((E,-1,0)\) and \((-E,-1,0)\) are ordinary. The second input is \(\iota J\) of the first. The reciprocal rule \eqref{eq:A16} and the flip \eqref{eq:A10} therefore give \(g(E)g(-E)=1\): the output of \(J\) is obtained by \(D_{1/h}\), whose coupling is \(-1/k'\). In particular the reciprocal is used only where \(k'\ne0\). Analytic continuation gives \(g(\zeta)g(-\zeta)=1\) in \(|\operatorname{Re}\zeta|<1\). Also \(g(\bar\zeta)=\overline{g(\zeta)}\) by its real values on the real axis. Thus \(|g(ir)|=1\) for every real \(r\).
+
+For \(\epsilon>0\) apply the maximum modulus principle in the right half-disc of radius \(R\) to \(g(\zeta)/(1+\epsilon\zeta)^{m_h+1}\). On the imaginary diameter its modulus is at most one, and on the semicircle it tends uniformly to zero by \eqref{eq:B7}, since \(|1+\epsilon\zeta|\ge\epsilon R\). Letting \(R\to\infty\) and then \(\epsilon\downarrow0\) proves \[
+                    |g(\zeta)|\le1
+                    \quad(\operatorname{Re}\zeta\ge0).
+\tag{B22}\label{eq:B22}
+\] In particular the ordinary Harper output is on the side \(|k'|\le1\) for all nonnegative real energies. This last inequality is the only part of the half-plane estimate needed to select the branch below.
+
+\textbf{Growth through a passage.} Suppose \(p\longrightarrow_h q\) and the input recurrence \(u_{j+1}=T_p(e^{2\pi ijh})u_j\) has an orbit with \(\|u_n\|_\infty\ge c_0 e^{\lambda n}\) for \(n\ge0\), \(c_0>0\). If \(|k'|\le1\), then \[
+       \lambda\le h\log D_*,\qquad
+       D_*=2(|e'|+3),\qquad D_*|k'|\le16 .
+\tag{B23}\label{eq:B23}
+\] Indeed in the raw basis, by \eqref{eq:F4}, a single entire invertible matrix \(Z(z)\) realizes the left shift by \(T_p(e^{2\pi iz})\) and the right shift by \(T_q(e^{2\pi iz/h})^{\mathsf T}\). Hence \(u_n=Z(nh)Z(0)^{-1}u_0\). Write \(nh=x+m\), \(0\le x<1\), \(m=\lfloor nh\rfloor\). Evaluating \(Z(x+m)\) by \(m\) right shifts gives \(\|u_n\|_\infty\le C D_*^m\), because \(Z\) is bounded on \([0,1]\) and every output entry on the unit circle has modulus at most \(|e'|+3\). The constant may depend on the frame and on \(h\); dividing the logarithms by \(n\) removes it. Finally \(|e'||k'|\le2(1+(k')^2)\le4\) by the surface identity. This proves \eqref{eq:B23}, including the case \(k'=0\).
+
+For Harper input \(E\ge5\) the cone \(|u_2|\le|u_1|\) is invariant and the first component grows by at least two at each step: \(|E-2\cos(2\pi jh)|\ge3\). Starting at \((1,0)^{\mathsf T}\) and using \eqref{eq:B22}--\eqref{eq:B23} gives \[
+       g(E)\le 16^2 e^{-2(\log 2)/h}
+               \le e^{-(\log 2)/h}\qquad(h\le1/8).
+\tag{B24}\label{eq:B24}
+\]
+
+For completeness one can propagate this anchor all the way to zero. Let \(L=(\log 2)/h\), \(a=11/2\), \(\gamma=(2e^{44\pi})^{-1}\). In the rectangle \([5,6]+i[0,1/4]\) set \(Q(z)=1-4(z-a)^2+6iz\). Its real part is at most one on the bottom and nonpositive on the other three edges. Thus \(|g e^{LQ}|\le1\) by \eqref{eq:B22}, \eqref{eq:B24}. On \(a+i[0,1/16]\) we have \(\operatorname{Re}Q\ge1/2\), so reflection gives \(|g(a+iy)|\le e^{-L/2}\) for \(|y|\le1/16\). Next use \(P(z)=e^{8\pi z}-1\) on \([0,a]+i[-1/16,1/16]\). On the right edge \(\gamma\operatorname{Re}P\le1/2\), and on the other edges \(\operatorname{Re}P\le0\). Applying the maximum principle to \(g e^{L\gamma P}\) and using \(P(x)\ge x\) for \(x\ge0\), then \eqref{eq:B24} for \(x\ge a\), yields \[
+            0\le g(x)\le
+           \exp[-\gamma(\log 2)\min(x,1)/h]\qquad(x\ge0).
+\tag{B25}\label{eq:B25}
+\] No logarithm of \(g\) has been taken, so zeros cause no difficulty.
+
+\subsection{A uniform expansion rate outside the edge}\label{a-uniform-expansion-rate-outside-the-edge}
+
+Fix \(0<\eta<1\). We claim that for all sufficiently small admissible \(h\), depending on \(\eta\), \[
+ 4+\eta\le e\le5,\quad |k|\le1
+         \quad\Longrightarrow\quad (k')^2\le e^{-1/(4h)} .
+\tag{B26}\label{eq:B26}
+\] Crucially, the exponent \(1/4\) does \textbf{not} depend on \(\eta\). Take a finite cover by the windows of \eqref{eq:B6} of this compact set of actual inputs, and take \(h\) below all their thresholds. The squared output coupling is continuous there: on every real overlap both interpolants equal the same squared coupling by ordinary uniqueness. No common choice of frames is necessary.
+
+Use the vector maximum norm and its induced operator norm. Set \(\rho=e^{2\pi ih}\), \(T_j=T_p(\rho^j)\) and \(a_j=\operatorname{Re}\rho^j\). The two outer Laurent coefficients have entries bounded by one, so \(\|T_{j+1}-T_j\|_{\rm op}\le4|\rho-1|\). Take \(h\) small enough that this is at most \(\eta\). For \(u_0=(1,0)^{\mathsf T}\) and \(u_{j+1}=T_j u_j\), Cayley--Hamilton gives \[
+ u_{j+2}=(e-2a_j)u_{j+1}-u_j+(T_{j+1}-T_j)u_{j+1}.
+\] The first component at step one has modulus at least \(e-2-|k|\ge1\). Whenever \(\|u_j\|\le\|u_{j+1}\|\), we have \[
+ \|u_{j+2}\|\ge (3-2a_j)\|u_{j+1}\|
+ \ge \exp[(1-a_j)/4]\|u_{j+1}\| .
+\] For the last inequality use \((1+2w)e^{-w/4}\ge(1+2w)(1-w/4)\ge1\) on \(0\le w\le2\). The argument iterates. The sums of the \(a_j\) are bounded for fixed \(h\) since \(a_j=\operatorname{Re}[(\rho^{j+1}-\rho^j)/(\rho-1)]\). Thus \(\|u_n\|\ge c_h e^{n/4}\) for some \(c_h>0\). At every input whose output has \(|k'|\le1\), \eqref{eq:B23} gives \[
+             (k')^2\le 16^2 \exp[-1/(2h)]
+                         \le\exp[-1/(4h)]<1
+                              \qquad (h\le1/32).
+\tag{B27}\label{eq:B27}
+\]
+
+It remains to verify the premise \(|k'|\le1\) on this entire exterior set. Replace \(p\) by \(\iota p\) if necessary to have \(\operatorname{Re}s\le0\). This does not change the squared output by \eqref{eq:A10}. With \(e\) fixed, for \(0\le u\le1\) put \[
+ k_u=uk,\quad b_u=-\frac{e k_u}{2(1+k_u^2)},\quad
+ s_u=-\sqrt{1-b_u^2}+i b_u .
+\] Because \(1+u^2k^2-u(1+k^2)=(1-u)(1-uk^2)\ge0\), \(|b_u|\le|\operatorname{Im}s|\). The path is continuous, even at an end with \(\operatorname{Re}s=0\), and goes from \((e,-1,0)\) to \(p\). At its start \eqref{eq:B22} gives \(|k'|\le1\). If the squared output coupling were ever greater than or equal to one, continuity would give a point of equality, contradicting \eqref{eq:B27}. This proves \eqref{eq:B26}.
+
+\subsection{Propagation to a fixed real neighborhood of the edge}\label{propagation-to-a-fixed-real-neighborhood-of-the-edge}
+
+We first give the elementary complex-variable estimate which will preserve a fixed part of the exponent.
+
+\begin{lemma}[Slit estimate]\label{res:slit}
+Given \(K\ge0\) and \(R>0\) one can choose \(0<r<R\) independently of \(h\) so that, for \(f\) holomorphic on a neighborhood of the closed disc of radius \(R\), \[
+ \sup_{|z|\le R}|f(z)|\le e^{K/h},\qquad
+ \sup_{r\le x\le R}|f(x)|\le e^{-1/(4h)}
+ \quad\Longrightarrow\quad |f(0)|\le e^{-1/(8h)} .
+\tag{B28}\label{eq:B28}
+\]
+\end{lemma}
+Indeed take \(D_*=\max(1,K+1/4)\), \(a=1/(16D_*)\), \(r=Ra^2/4\) and \[
+ \phi(z)=\tfrac R4(a^2-z^2),\qquad
+ Q(z)=\tfrac14+D_*(z^2-2z).
+\] On \([0,1]+i[-1,1]\) we have \(|\phi(z)|\le R\). The left edge maps into \([r,R]\) and has \(\operatorname{Re}Q\le1/4\). On each other edge \(x^2-y^2-2x\le-1\), so \(\operatorname{Re}Q(x+iy)\le-K\). The function \(f(\phi(z))\exp(Q(z)/h)\) therefore has modulus at most one throughout the rectangle. At \(z=a\) we have \(\phi(a)=0\) and \(Q(a)\ge1/8\). This proves \eqref{eq:B28}. \(\square\)
+
+\textbf{Proof of \eqref{eq:B2}.} Fix a center \(p_0=(4,s_0,k_0)\) with \(|k_0|\le1\), and take a window \(\mathcal U,K,h_0\) from \eqref{eq:B6}. For a nearby actual point \(p=(e,s,k)\) use the entire curve in the ambient parameter space \[
+ \Gamma_p(z)=
+ \left(e\,\frac{\exp z+k^2\exp(-z)}{1+k^2},\ s,\ ik\exp(-z)\right).
+\tag{B29}\label{eq:B29}
+\] For real \(x\) it represents an actual input: substituting into the surface equation multiplies its left side by \((1+k^2e^{-2x})/(1+k^2)\). No division by \(k\) occurs. At the center and for \(x>0\) its coupling has modulus \(|k_0|e^{-x}<1\) and the energy is \[
+ 4\left(\cosh x+\frac{1-k_0^2}{1+k_0^2}\sinh x\right)
+                                      \ge4\cosh x>4 .
+\] In particular, at \(|k_0|=1\) the contact is quadratic, and no transverse energy coordinate has been assumed.
+
+First choose \(R>0\) so small that the whole closed disc in \eqref{eq:B29} stays in \(\mathcal U\) and the real segment \([0,R]\) has energy strictly below \(5\), for all \(p\) sufficiently near \(p_0\). This is possible by joint continuity. Choose \(r\) from \eqref{eq:B28} for this \(K,R\). At \(p_0\) the image of \([r,R]\) now has a strictly positive energy gap above four and coupling strictly below one in modulus. By compactness, shrinking the real neighborhood of \(p_0\) gives a \textbf{single} \(\eta>0\) such that all these real segments over \([r,R]\) have energy in \([4+\eta,5]\) and coupling of modulus at most one. Only now do we restrict \(h\) to be below both \(h_0\) and the threshold of \eqref{eq:B26} for this \(\eta\).
+
+Apply \eqref{eq:B28} to \(f(z)=g_h(\Gamma_p(z))\). The disc bound is \eqref{eq:B6}; on \([r,R]\) the real identification in that same formula and \eqref{eq:B26} give the smaller bound. The conclusion at zero is \eqref{eq:B2} for every actual \(p\) in the chosen real neighborhood. In the convention that a raw Harper input is recorded only at \(s=-1\), the redundant point \((e,1,0)\) can equally be restored by continuity: keep \(e\) fixed, take \(k\ne0\) tending to zero and choose the positive real part of \(s\) in the surface equation. Alternatively use the flip \eqref{eq:A10}.
+
+The set of centers at \(e=4\) is compact. A finite cover gives a common frequency threshold and an open neighborhood of this set. Inside \(|k|\le1\), \(|s|=1\), all actual parameters with \(|e-4|\) sufficiently small belong to that neighborhood: otherwise a convergent subsequence would limit to a missed center, since the surface is closed. Reducing the energy width and frequency threshold to their common minimum and to at most one gives the same number \(d\) in both places in \eqref{eq:B2}. \(\square\)
+
+\subsection{The common band for the label and height estimates}\label{the-common-band-for-the-label-and-height-estimates}
+
+We convert the real surface estimate to the precise plane variables used for the crossing. Put \[
+ a(y)=\frac{\pi}{2}-\arctan\frac{|\sin\pi y|}{4},\qquad
+ \mathcal E(x,y)=\tan((1-2x)a(y)),\qquad
+ l=4-3d/4,\quad u=4-d/2 ,
+\] where \(d\) is \textbf{fixed by \eqref{eq:B2}}. For any \(B>0\) use the closed band \[
+ \mathcal K_{B,d}=
+ \left\{(x,y):0\le x\le\tfrac12,\ |y|\le B,\quad
+     \arctan l\le(1-2x)a(y)\le\arctan u\right\}.
+\tag{B30}\label{eq:B30}
+\] The angle formulation avoids evaluating the tangent at a puncture. In particular \(2<l<u<4\).
+
+Reduce \(y\) by an integer to \(\bar y\in[-1/2,1/2]\). This preserves \(\mathcal E\) and, by \eqref{eq:B1}, \(Y_h\). For \(k=\tan(\pi\bar y/2)\) one has \(|k|\le1\) and \(a(\bar y)=C(k)\) in \eqref{eq:A4}, since \(|\sin\pi\bar y|=2|k|/(1+k^2)\). Take the positive panel section over \((x,\bar y)\). Its untwisted phase \(v\) satisfies \[
+ |v|=1,\qquad
+ 2(1+k^2)\operatorname{Im}v=-k\mathcal E(x,y),\qquad
+ s=v e^{i\delta_h(\bar y)} .
+\] On \(|\bar y|\le1/4\) the section has \(e=\mathcal E(x,y)\), including \(k=0\). Otherwise \(|k|\ge|\bar y|>1/4\) and \(|s-v|\le\delta_h(\bar y)\le\pi h/2\le2h\). Consequently \[
+                  |e-\mathcal E(x,y)|\le32h .
+\tag{B31}\label{eq:B31}
+\] For \(0<h<d/128\) the actual energy satisfies \(|e-4|\le d\). The input is therefore ordinary and its signed output satisfies \eqref{eq:B2}. By \eqref{eq:B1} the output height differs from \(\mathfrak y(k')=2\arctan(k')/\pi\) by an integer. Since \(|\mathfrak y(k')|\le |k'|\), we have proved \[
+  \sup_{(x,y)\in\mathcal K_{B,d}}
+       \operatorname{dist}\big(Y_h(x,y),\mathbb Z\big)
+               \le \exp[-1/(16h)] .
+\tag{W11}\label{eq:W11}
+\]
+
+This bound is independent of \(B\). Its use with the physical label does require a fixed \(B\): reducing \(y\) by \(j\) changes \(L_h\) by \(hj\) according to \eqref{eq:L3}, and \(|j|\le B+1\). In the crossing argument one takes \(B\) from the prefix estimate \eqref{eq:W9}. On precisely \eqref{eq:B30} the frozen profile calculation \eqref{eq:W10} supplies a gap \(c_0=(P(l)-P(u))/3>0\), fixed once \(d\) is fixed. For any desired output tolerance \(\varepsilon>0\) it then suffices to take \(h\) below \(d/128\) and the threshold in \eqref{eq:W10}, with \(e^{-1/(16h)}\le\varepsilon\) and \(c_0/h\ge 2C+3\) in the notation of the crossing argument. These restrictions shrink only the range of frequencies. Neither the band nor its two endpoint levels are chosen again when \(\varepsilon\) changes.
+
+\section{A transverse bound and the reflecting arc}\label{a-transverse-bound-and-the-reflecting-arc}
+
+We prove \hyperref[res:arc]{(W12)} without a uniform bound on the local Lipschitz constants of a sequence of renormalizations. The estimate that has to survive a long prefix is a bound on displacement transverse to the rational direction of the prefix.
+
+\subsection{One strip suffices}\label{one-strip-suffices}
+
+Write \(F_h(x,y)=(X,Y)\), \(N=\lfloor1/h\rfloor\), \(h'=G(h)\) and set \(C=4\). We have just proved \[
+ D=h(X+h'Y)-(x+hy),\qquad |D|\le (1+h)C,\qquad
+ |Y(x,0)-x|\le C .
+\] The scalar function \(W=Y-X/N\) is \(1\)-periodic in \(x\). It is open, being the composition of an open map and a nonzero linear functional. Since \[
+ hN W=Y-x-D-hy,\qquad 1/2\le hN\le1,\quad h\le hN,
+\] we have \(|W(x,0)|\le 5C\). The vertical deck translation adds \((1,0)\) to the image, so \(|W(x,1)|\le5C+1\). The global extrema on the strip \(0\le y\le1\) are attained by periodicity and cannot occur in its interior by openness. Applying the identity for \(W\) again and reducing \(y\) modulo one gives \[
+ |Y-x|\le 7C+2,\qquad |X-(Nx+y)|\le (9C+2)/h. \tag{W8}\label{eq:W8}
+\] For the second inequality use \(h(X-Nx-y)=D-hh'(Y-x)\). The use of the real bottom edge in the first inequality is essential: even for linear labels the label identity by itself does not bound the displacement transverse to a level line.
+
+\subsection{The prefix estimate}\label{the-prefix-estimate}
+
+Take \(h_i=G^i\omega\), \(N_i=\lfloor1/h_i\rfloor\) and \(q_{-1}=0\), \(q_0=1\), \(q_{i+1}=N_iq_i+q_{i-1}\). Starting at \(v_0(t)=(t,0)\) put \(v_{i+1}(t)=F_{h_i}(v_i(t))\). Thus \(v_i(0)=0\), \(v_i(1)=(q_i,q_{i-1})\). Write \(v_i=(x_i,y_i)\) and \(\rho_i=q_{i-1}/q_i\). We have \[
+ 0\le\rho_i\le1,\quad \rho_{i+1}(N_i+\rho_i)=1,\quad
+ \rho_{i+1}\rho_i\le\tfrac12,\quad \rho_{i+1}/h_i\le2 .
+\] For \(b_i=y_i-\rho_i x_i\) the linear part of the recurrence gives \(-\rho_{i+1}b_i\). By \eqref{eq:W8} the error is bounded by \(A=7C+2+2(9C+2)\). Hence \(|b_{i+2}|\le |b_i|/2+2A\). Since \(b_0=0\), \(|b_1|\le A\), we get \[
+ |y_i(t)-\rho_i x_i(t)|\le 4A \qquad(i\ge0,\ t\in\mathbb R). \tag{W9}\label{eq:W9}
+\] In particular, \(|y_i|\le B=4A+1\) whenever \(0\le x_i\le1/2\). This is the only prefix bound used in the small-frequency argument.
+
+\subsection{A frozen integral with a strict gap}\label{a-frozen-integral-with-a-strict-gap}
+
+Use \(a(y)=\pi/2-\arctan(|\sin\pi y|/4)\) and \(\mathcal E(x,y)=\tan((1-2x)a(y))\). Write \(l=4-3d/4\), \(u=4-d/2\) with \textbf{the same} \(d\) as in the band estimate. On the compact band \(0\le x\le1/2\), \(|y|\le B\), \(l\le\mathcal E\le u\), understood via the corresponding closed interval of angles, we have, uniformly, \[
+ L_h(x,y)=P(\mathcal E(x,y))+o(1),\qquad
+ P(e)=\frac1\pi\int_0^1\arccos\!\left(\min\{1,e/2-\cos(2\pi z)\}\right)\,dz
+ \quad (h\downarrow0).
+\] Indeed, first subtract an integer \(j\) from \(y\) to put it in \([-1/2,1/2]\). This preserves \(\mathcal E\) and changes the label by \(hj\) with \(|j|\le B+1\). The resulting compact band is disjoint from the punctures. By joint continuity it remains to compute the label at \(h=0\). There the phase has positive real part since \(2<e<4\) and the phase limit for each nonzero \(k\) occurs at \(|e|\ge4\). In the real basis the complex-linear part of the matrix has real part \(\tau=e/2-\cos(2\pi z)>0\) and strictly negative imaginary part, by the formula in the label construction. At frozen base point \(z\) the asymptotic lifted angle is \(-\arccos(\min(1,\tau))\): for \(\tau<1\) the matrix is conjugate by a positive determinant matrix to the negative rotation with this cosine, and for \(\tau\ge1\) it has a positive real eigenvalue. The branch is fixed by the single-step argument in \((-\pi/2,0)\) together with the angle defect bound; the negative elliptic sign follows from the sign of the imaginary part. Equivalently, Cayley--Hamilton gives, for \(\gamma=\arccos\tau\) in the elliptic case, \[
+ \operatorname{lin}(M^n)=\cos(n\gamma)+
+ i\operatorname{Im}(\operatorname{lin} M)\,\sin(n\gamma)/\sin\gamma .
+\] The lifted argument differs from \(-n\gamma\) by at most \(\pi/2\) (deform the positive axis ratio continuously to one); in the hyperbolic and parabolic cases it stays in the right half-plane. Averaging the power estimate gives the formula for \(P\).
+
+The integrand is decreasing in \(e\) and the decrease from \(l\) to \(u\) is strict near \(z=0\). Thus \(c_0=(P(l)-P(u))/3>0\). For all sufficiently small \(h\), uniformly for any two band points \(p,q\) with \(\mathcal E(p)=u\) and \(\mathcal E(q)=l\), \[
+ L_h(q)-L_h(p)\ge c_0. \tag{W10}\label{eq:W10}
+\]
+
+\subsection{A single crossing, including its orientation}\label{a-single-crossing-including-its-orientation}
+
+For fixed \(i\), take in \(v_i\) the first hit of \(x=1/2\) and the last preceding hit of \(x=0\). These exist by the endpoint values, and between them \(x\) stays in \([0,1/2]\). There the angle \((1-2x)a(y)\) goes from at least \(\arctan 4\) to zero. The same first and last hit procedure selects a closed subinterval of \((0,1)\) on which \(v_i\) stays in the band from \(\mathcal E=u\) to \(\mathcal E=l\). This avoids evaluating a tangent at a pole.
+
+Fix \(\delta>0\) and put \(\varepsilon=\min(1/100,\delta/4)\). For \(h_i\) small enough the band estimate \eqref{eq:W11} puts \(y_{i+1}\) within \(\varepsilon\) of an integer on the entire subinterval. The integer \(j\) is constant there by connectedness. If also \(c_0/h_i\ge 2C+3\), then \eqref{eq:W10} and the exact label scaling force the output label to increase by at least \(2C+3\). Since the two endpoint errors in the linear approximation total at most \(2C\) and the vertical contribution is at most one, \(x_{i+1}\) increases by at least two between the endpoints. Subtract from it the ceiling \(m\) of its initial value. By trimming again we have a subinterval \([b,u_*]\subset(0,1)\) on which \[
+ (x,y)=v_{i+1}(t)-(m,j)\in [1/100,99/100]\times[-\varepsilon,\varepsilon],
+\] with \(x\) running between the two indicated endpoints, not necessarily monotonically. Here \(a(y)\ge\pi/2-\pi/400\), so that \((1-2/100)a(y)>\arctan 8\) (use \(\arctan(1/8)>1/8-(1/8)^3/3\)). Consequently the endpoint energies are at least \(8\) and at most \(-8\), respectively, and \(|\tan(\pi y/2)|\le4\varepsilon\).
+
+\subsection{Why the arc has Lipschitz coordinates and reflects the spectrum}\label{why-the-arc-has-lipschitz-coordinates-and-reflects-the-spectrum}
+
+Return to the original energy variable \(E=\cot(\pi t)\) on this interval; its inverse is \(t=1/2-\arctan E/\pi\). The image \(J\) is a compact interval. Fix a base point of \(J\). For \(0\le j\le i+1\), we construct locally Lipschitz representatives \(p_j(E)\) near that point satisfying
+\[
+ \pi_{h_j}(p_j(E))\equiv_1\pm v_j(t(E)),\qquad
+ t(E)=\tfrac12-\pi^{-1}\arctan E .
+\]
+Start with \(p_0(E)=(E,1,0)\). To pass from \(j\) to \(j+1\), replace a representative by \(Jp\) (the horizontal involution) if necessary to obtain an ordinary passage at the point. The local stability theorem supplies Lipschitz continuation of its output. The deck relation and oddness propagate precisely the allowed ambiguity. At each step the neighborhood may shrink: there are only \(i+1\) passages. No differentiation of the inverse of a seam chart is involved.
+
+Use \(D\) if needed so that the final representative satisfies \(|k|\le1\) at the base point. By continuity its height has absolute value less than \(3/4\) nearby. The selected translated path has height less than \(1/4\), so no nonzero integer difference between these heights, even after sign reversal, is possible. By \eqref{eq:A6}, only the flip \(\iota\) and the horizontal change \(J\) remain, which preserve \(|e|,|k|\). On this window the twist is zero. Thus the absolute values of \(\mathcal E(x,y)\) and \(\tan(\pi y/2)\) agree locally with the absolute values of the representative's energy and coupling. A continuous real function on an interval with Lipschitz absolute value is Lipschitz with the same constant: across a sign change insert a zero between the two points. Compactness gives Lipschitz bounds on \(J\).
+
+In the final box \(|e|\le8\), \(|k|\le\min(1/8,\delta)\) the true panel point has \(s=s_+(e,k)\) of \eqref{eq:T2}. Finally, a bounded nonzero orbit at any output point passes backwards through each actual ordinary passage by the two-direction lattice argument. Between consecutive ordinary passages all changes of finite representative preserve the bounded-orbit property. An intermediate point cannot be a lattice point, since every lattice point maps to a lattice point and the final window contains none. At the initial point the flip sends \((E,1,0)\) to \((E,-1,0)\) in \eqref{eq:F23}; we obtain a bounded Harper orbit, hence \(E\) is in the spectrum. We have proved \hyperref[res:arc]{(W12)}. The three upper bounds imposed on \(h_i\) depend on the gap, the fixed band and \(\delta\), never on \(i\).
+
+\section{Logarithmic control of the slopes of rational centers}\label{logarithmic-control-of-the-slopes-of-rational-centers}
+
+The estimate needed for transfer concerns two different centers of the \emph{same} finite rotation. The constant must be independent of the period, even when a partial quotient of that rotation is large. We prove this estimate by comparing two normalized solutions, using opposite choices of the central phase. Their phase sets are disjoint, but the distance between the sets tends to zero as the period grows. The main issue is to bound the resulting singular sum without a loss proportional to the largest partial quotient.
+
+\subsection{Statement and notation}\label{statement-and-notation}
+
+Let \(r\) be rational, \(\eta=e^{2\pi\mathrm i r}\) of exact order \(q\ge1\). Use the positive chart for \(p=(e,s,k)\), with \(e,k\) real: \[
+t=\mathrm i k,\qquad \rho=\sqrt{1+k^2},\qquad
+s=\sqrt{1-b^2}+\mathrm i b,\qquad b=-ek/(2\rho^2),\quad |b|<1.
+\] Thus \(est+(1-t^2)(s^2-1)=0\). Write the transfer matrix as \[
+\begin{aligned}
+F(e,k;z)&=C-zP-z^{-1}Q,\\
+C&=\begin{pmatrix}e-st&s\\-s&st\end{pmatrix},\qquad
+P=\begin{pmatrix}1&0\\t&0\end{pmatrix},\qquad
+Q=\begin{pmatrix}1&-t\\0&0\end{pmatrix}.
+\end{aligned}
+\] Throughout, \(\partial_e,\partial_k\) include the dependence of \(s\) on both variables. A center is a zero of the constant Laurent coefficient \(P_{r,q}(e,k)\) of the trace of \(F(e,k;\eta^{q-1}z)\cdots F(e,k;z)\). This trace equals \(P_{r,q}(e,k)-z^q-z^{-q}\): cyclic permutation leaves it invariant under \(z\mapsto\eta z\), and \(P,Q\) are rank-one idempotents with \((-1)^q\eta^{\pm q(q-1)/2}=-1\). In particular the product has trace zero at a center whenever \(z^q=\pm\mathrm i\). It has determinant one, so its square is \(-I\).
+
+Fix \(M\ge1\). Assume there are positive integers \(a_j\) (\(j\ge0\)) and an index \(n\ge1\) such that \[
+\begin{gathered}
+q_0=1,\qquad q_1=a_0,\qquad q_{j+2}=a_{j+1}q_{j+1}+q_j,\qquad q_n=q,\\
+\sum_{j<m}\sqrt{a_j}\le M m\quad(m\ge1),\\
+\text{for }0\le j\le n\text{ there is }p_j\in\mathbb Z_{\ge0}
+\text{ with }\gcd(p_j,q_j)=1,\qquad |rq_j-p_j|\le 1/q_j .
+\end{gathered}
+\tag{Q1}\label{eq:Q1}
+\] For a convergent \(r\) of a target irrational \(\alpha\) satisfying \eqref{eq:T16}, the approximation bounds are verified in \eqref{eq:T17}. In particular the approximations in the last line concern \(r\) itself. No uniqueness convention on the final digit of a rational continued fraction is imposed.
+
+\begin{theorem}[Rational slope estimate]\label{res:slope}
+Suppose \(|k|\le1/8\) and \(g,f\) are differentiable at \(k\) and satisfy the center equation in a neighborhood of \(k\) in the positive chart. If \(\Delta=|g(k)-f(k)|>0\), then the estimate \eqref{eq:Q10} below bounds \(|g'(k)-f'(k)|\) by \(C(M)\,\Delta\log(32/\Delta)\). One can take \(C(M)\) affine in \(M\).
+\end{theorem}
+All other constants in the proof are absolute. We use the Euclidean norm on vectors in \(\mathbb C^2\) and the largest absolute entry \(\|\cdot\|_{\max}\) on matrices. In particular \(\|AB\|_{\max}\le2\|A\|_{\max}\|B\|_{\max}\).
+
+\subsection{Two turns of a center solution}\label{two-turns-of-a-center-solution}
+
+All centers in this strip have \(|e|<8\). Indeed at \(|e|\ge8\), for \(|z|=1\), \(|s|=1\) and \(|t|\le1/2\) the upper left entry has modulus at least \(11/2\), both off-diagonal entries have modulus at most \(3/2\) and the lower right at most \(1/2\). Hence \(|y|\le|x|\) implies that \(F(e,k;z)(x,y)^{\mathsf T}\) stays in this cone and its first coordinate has modulus at least \(4|x|\). At a center this is impossible after two turns at \(z^q=\mathrm i\). Consequently all calculations take place on the box \(|e|\le8\), \(|k|\le1/8\) where \(|b|\le1/2\).
+
+First take just one center \(e=g(k)\) and write \(F(z)=F(e,k;z)\). Choose \(z_0^q=\mathrm i\) or \(-\mathrm i\), put \(z_j=\eta^j z_0\), and write \(D_j=F(z_{j-1})\cdots F(z_0)\), \(D_0=I\), \(D=D_q\). The matrices \(F(z)\) on the circle preserve the real plane \[
+\mathcal P_k=\{(x,y)^{\mathsf T}:x-ty=\rho\bar x,\ y-tx=\rho\bar y\}.
+\] Indeed for the coordinate interchange matrix \(S\), \(F(z)(I+tS)=(I+tS)\overline{F(z)}\) by \(s-\bar s=-et/(1-t^2)\) and \(\bar z=z^{-1}\), and \((I-tS)(I+tS)=\rho^2 I\). Take \(v_0\) proportional over \(\mathbb R\) to \((\rho+1,t)^{\mathsf T}\in\mathcal P_k\), and let \(v_j=D_jv_0\). As \(D^2=-I\), we have \(v_{j+q}=D_j Dv_0\) for \(0\le j<q\) and \(v_{2q}=-v_0\). Normalize by a common real factor so that \(\sum_{j=0}^{2q-1}\|v_j\|^2=1\). Below indices run in \(\mathbb Z/(2q)\mathbb Z\); the sign on the last edge disappears in all quadratic expressions.
+
+Set \[
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+A_j=v_jv_j^{\mathsf T}J,\qquad
+L_A(V)=\sum_j\operatorname{tr}\big(A_j F(z_j)^{-1}V(z_j)\big).
+\] Here the transpose involves no conjugation. For \(v=(x,y)^{\mathsf T}\), \(vv^{\mathsf T}J=\left(\begin{smallmatrix}xy&-x^2\\y^2&-xy\end{smallmatrix}\right)\), so \(\sum_j\|A_j\|_{\max}\le1\). Since \(T^{\mathsf T}JT=J\) for \(T\in\mathrm{SL}_2(\mathbb C)\), \[
+A_{j+1}=F(z_j)A_jF(z_j)^{-1},\qquad L_A([H,F])=0
+\tag{Q2}\label{eq:Q2}
+\] for any constant matrix \(H\), where \([H,F]=HF-FH\). The second equality follows by summing \(\operatorname{tr}((A_{j+1}-A_j)H)\).
+
+Write \(\ell=g'(k)\) and \(V=\partial_k F+\ell\,\partial_e F\). We claim that \[
+L_A(V)=0,\qquad
+\beta L_A(\partial_e F)=\rho,\qquad
+\beta=-et-2s(1-t^2)=-2\rho^2\operatorname{Re}s .
+\tag{Q3}\label{eq:Q3}
+\] For the first identity, the derivative of the period trace along the given graph vanishes. The product rule writes this derivative as \[
+\sum_{j=0}^{q-1}\operatorname{tr}
+\big(D_j D D_j^{-1}F(z_j)^{-1} V(z_j)\big).
+\] For any \(v\in\mathbb C^2\) one has \(vv^{\mathsf T}J+(Dv)(Dv)^{\mathsf T}J=\det(v,Dv)D\): both sides act identically on \(v,Dv\) when these form a basis; if \(Dv=\pm\mathrm i v\), both sides vanish. Consequently \(A_j+A_{j+q}=\det(v_0,Dv_0)D_j D D_j^{-1}\) for \(j<q\). This proves \(L_A(V)=0\) for either choice of phase.
+
+For the second identity, differentiating the surface relation gives \(\beta\,\partial_e s=st\). Multiplication now gives the useful factorization \[
+\beta\,\partial_e F=F X_0+Y_0 F,\qquad
+X_0=\begin{pmatrix}-t&0\\-1&0\end{pmatrix},\qquad
+Y_0=\begin{pmatrix}0&1\\0&t\end{pmatrix}.
+\] Writing \(v_j=(x_j,y_j)^{\mathsf T}\), the two contributions to the \(j\)th summand of \(\beta L_A(\partial_e F)\) are \[
+\operatorname{tr}(A_jX_0)=x_j(x_j-ty_j)=\rho|x_j|^2,\qquad
+\operatorname{tr}(A_{j+1}Y_0)=\rho|y_{j+1}|^2.
+\] Summing gives \eqref{eq:Q3}. In particular \(|\beta|\le12\), \(\rho\ge1\), and \(|L_A(\partial_e F)|\ge1/12\), also at \(k=0\). It follows that \(|\ell|\le L\) for an absolute \(L\): for instance take \(L=48\sup\|F^{-1}\partial_k F\|_{\max}\) on the box times the unit circle, using \(|\operatorname{tr}(AB)|\le4\|A\|_{\max}\|B\|_{\max}\). The supremum is finite by smoothness and \(\det F=1\). This argument uses only the local center equation.
+
+\subsection{A Laurent variation with zero self-pairing}\label{a-laurent-variation-with-zero-self-pairing}
+
+We need a variation determined by the first cycle which can be tested against a second one. For \(z,x\ne0\) set \[
+R(z,x)=\tfrac12\big((z+x)P-(z^{-1}+x^{-1})Q\big),\qquad
+\mathcal D_A(z)=\sum_j\big(A_{j+1}R(z,z_j)-R(z,z_j)A_j\big).
+\] Off the diagonal, \[
+R(z,x)=K(x,z)(F(z)-F(x)),\qquad K(x,z)=\frac{x+z}{2(x-z)} .
+\] By \eqref{eq:Q2} the \(j\)th summand of \(\mathcal D_A\) then reduces to \(K(z_j,z)(A_{j+1}F(z)-F(z)A_j)\). In particular \(\operatorname{tr}(F(z)^{-1}\mathcal D_A(z))=0\) off the finite phase set since \(\operatorname{tr}A_j=0\). The identity extends across the phase set by the polynomial formula for \(R\) in \(z,z^{-1}\). Thus \(\mathcal D_A\) preserves the determinant to first order.
+
+We next show \(L_A(\mathcal D_A)=0\). For \(z_l\ne z_j\) the contribution from \(j\) tested at \(l\) is \[
+K(z_j,z_l)\big(\operatorname{tr}(A_{l+1}A_{j+1})
+                    -\operatorname{tr}(A_l A_j)\big).
+\] It sums to zero since the domain of summation and \(K\) are unchanged by simultaneous increment of the indices. For \(z_l=z_j=x\) we must instead use \(R\) itself. The contribution becomes \[
+\operatorname{tr}\big([A_l,A_j]F(x)^{-1}R(x,x)\big).
+\] Interchanging \(j,l\) negates this expression. This includes the repeated phases a full turn apart, whose associated matrices need not agree.
+
+\subsection{The mixed Wronskian sum}\label{the-mixed-wronskian-sum}
+
+Take now \(e=g(k)\), \(\widetilde e=f(k)\), \(F(z)=F(e,k;z)\) and \(\widetilde F(z)=F(\widetilde e,k;z)\). Keep the first cycle \(z_i,v_i,A_i\) with \(z_i^q=\mathrm i\) and construct the second cycle \(\zeta_j,w_j,B_j\) with \(\zeta_j^q=-\mathrm i\). The two sets are disjoint and satisfy \[
+d_{ij}:=|z_i-\zeta_j|\ge2/q,
+\] since \(|z_i^q-\zeta_j^q|\le q|z_i-\zeta_j|\). Define \[
+\begin{aligned}
+\mathcal I&=\sum_j\operatorname{tr}\big(
+ B_j F(\zeta_j)^{-1}\mathcal D_A(\zeta_j)\big),\\
+W_{ij}&=\det(v_i,w_j),\\
+P_{ij}&=\det(F(z_i)v_i,F(\zeta_j)w_j),\\
+R_{ij}&=\det(F(z_i)v_i,\widetilde F(\zeta_j)w_j).
+\end{aligned}
+\] In \(\mathcal I\) the inverse is evaluated at the first energy. This permits the same cancellation as in the off-diagonal calculation above. Since \(\operatorname{tr}(vv^{\mathsf T}J ww^{\mathsf T}J)=-\det(v,w)^2\), we obtain the exact formula \[
+\mathcal I=\sum_{i,j}K(z_i,\zeta_j)\big(W_{ij}^2-P_{ij}^2\big),
+\qquad R_{ij}^2=W_{i+1,j+1}^2 .
+\] For the first term in the off-diagonal trace difference one uses \(F(\zeta_j)B_j F(\zeta_j)^{-1}\) paired with \(A_{i+1}\), which accounts for \(P_{ij}\) rather than \(R_{ij}\). These are complex squares; the identity is used before taking absolute values.
+
+Let \(u_i=\|v_i\|\), \(v'_j=\|w_j\|\), \(m_{ij}=u_i v'_j\), \(D_{ij}=|W_{ij}|\). We have \(D_{ij}\le m_{ij}\) and \(\sum_i u_i^2=\sum_j(v'_j)^2=\sum_{i,j}m_{ij}^2=1\). Uniformly on the box and the circle, \[
+\|F(z)\|_{\max}\le11,\quad
+\|F(z)-F(\zeta)\|_{\max}\le11|z-\zeta|,\quad
+\|\widetilde F(\zeta)-F(\zeta)\|_{\max}\le11\Delta .
+\] Indeed the bounds on \(C,P,Q\) give the first two, and \(|\partial_e s|=|k|/(2\rho^2\operatorname{Re}s)\le1\) gives the third. Put \(c=8\cdot11^2\). Since \(W_{ij}=\det(F(z_i)v_i,F(z_i)w_j)\) and each coordinate of \(Tv\) has modulus at most \(2\|T\|_{\max}\|v\|\), bilinearity yields \[
+|W_{ij}-P_{ij}|\le c d_{ij}m_{ij},\qquad
+|R_{ij}-P_{ij}|\le c\Delta m_{ij}.
+\] In particular \[
+D_{ij}\le D_{i+1,j+1}+c(d_{ij}+\Delta)m_{ij}.
+\tag{Q4}\label{eq:Q4}
+\] We impose no bound on the concentration of either individual sequence of norms. To control the singular kernel we exploit \eqref{eq:Q4} and average the two sequences together.
+
+\subsection{Crossed averaging and the square-root digit bound}\label{crossed-averaging-and-the-square-root-digit-bound}
+
+Assume \(0<\Delta\le1\) and define \[
+\mathcal H(a)=\sum_{d_{ij}\le a}m_{ij}D_{ij}\qquad(a>0).
+\] We first prove that for any denominator \(Q_*=q_j\) in \eqref{eq:Q1}, \[
+\mathcal H(a)\le(4+2aQ_*)\big(Q_*^{-1}+2ca\big)
+       \qquad (\Delta\le a).
+\tag{Q5}\label{eq:Q5}
+\] To count visits, suppose \(|\eta^l z-\zeta|\le a\), \(0\le l<Q_*\), for two fixed unit numbers \(z,\zeta\). Write \(z/\zeta=e^{2\pi\mathrm i y}\). There is an integer \(m_l\) with \(|lr+y-m_l|\le a\), since \(|e^{2\pi\mathrm i x}-1|\ge4\operatorname{dist}(x,\mathbb Z)\). For the corresponding numerator \(p_j\) in \eqref{eq:Q1}, \[
+|lp_j-Q_*m_l+Q_*y|\le1+aQ_* .
+\] The integers \(lp_j-Q_*m_l\) are distinct modulo \(Q_*\) for distinct \(l\). An interval of length \(2+2aQ_*\) contains at most \(3+2aQ_*\) integers. Thus \(4+2aQ_*\) is an upper bound for the visit count in either variable.
+
+For a fixed pair with \(d_{ij}\le a\) this distance is unchanged under simultaneous translation. Iterating \eqref{eq:Q4} and using \(D\le m\) gives, for every \(0\le l<Q_*\), \[
+D_{ij}\le m_{i+l,j+l}+2ca\sum_{s=0}^{Q_*-1}m_{i+s,j+s}.
+\] Average over \(l\), multiply by \(m_{ij}\) and sum over these pairs. It suffices to prove \[
+\sum_{l<Q_*}\sum_{d_{ij}\le a}m_{ij}m_{i+l,j+l}\le4+2aQ_* .
+\] The crucial step is to cross the two factors before using the arithmetic-geometric mean inequality: \[
+2m_{ij}m_{i+l,j+l}\le
+ u_i^2(v'_{j+l})^2+u_{i+l}^2(v'_j)^2 .
+\] For the first term fix \(i\) and \(b=j+l\). The original distance constraint is now \(|\eta^l z_i-\zeta_b|\le a\), with at most \(4+2aQ_*\) choices of \(l\). Summation of \(u_i^2(v'_b)^2\) over \(i,b\) gives one. For the second term fix \(i+l\) and \(j\), using the visit count in the other variable. This proves \eqref{eq:Q5}.
+
+Dividing \eqref{eq:Q5} by \(a\) gives the bound \(4/(aQ_*)+(2+8c)+4caQ_*\). Given \(1/q_{j+1}\le a\le1/q_j\) and \(a\ge\Delta\), use first \(Q_*=q_j\), then \(Q_*=q_{j+1}\) and take the smaller estimate. With \(c_1=6+12c\), \[
+\frac{\mathcal H(a)}a\le c_1
+\left[1+\min\left(\frac1{a q_j},a q_{j+1}\right)\right].
+\tag{Q6}\label{eq:Q6}
+\] For \(a<1/q_n\) the sum is empty by separation of the two phase sets. The minimum in \eqref{eq:Q6} controls a large jump of denominators: using \(q_j\) alone down to scale \(1/q_{j+1}\) would incur the full ratio \(q_{j+1}/q_j\).
+
+Choose \(N\ge1\) such that \(2^{-N}<\Delta\le2^{-(N-1)}\). On the two sides of the crossover \(a=(q_jq_{j+1})^{-1/2}\), the two terms inside the minimum are geometric in opposite directions. The smaller one never exceeds \(\sqrt{q_{j+1}/q_j}\). Thus over any subset of the dyadic radii the sum of the minima for this block is at most \(4\sqrt{q_{j+1}/q_j}\), the sum of two geometric tails. The recurrence in \eqref{eq:Q1} gives \(q_{j+1}/q_j\le a_j+1\le 2a_j\), so this sum is at most \(8\sqrt{a_j}\).
+
+More explicitly, assign each nonempty scale \(2^{-l}\), \(l<N\), to one block \(1/q_{j+1}\le2^{-l}\le1/q_j\) with \(j<n\). Since \(q_{2N}\ge2^N\) and \(q_j\le2^l\), every chosen \(j\) is less than \(2N\). This also covers incomplete blocks, repeated endpoints and \(q_1=1\). Summing \eqref{eq:Q6} with the preceding geometric estimate and \eqref{eq:Q1} yields \[
+\begin{aligned}
+\sum_{l=0}^{N-1}2^l\mathcal H(2^{-l})
+ &\le c_1\left(N+8\sum_{j<2N}\sqrt{a_j}\right)\\
+ &\le c_1(1+16M)N
+ \le c_2(M)\log(32/\Delta),\\
+c_2(M)&=\frac{c_1(1+16M)}{\log 2}.
+\end{aligned}
+\tag{Q7}\label{eq:Q7}
+\] Here \(N\log 2\le\log(2/\Delta)\). In particular no bound on the terminal index \(n\) in terms of \(\Delta\) has been used.
+
+\subsection{Cancellation in the kernel}\label{cancellation-in-the-kernel}
+
+For \(0<\Delta\le1\) we claim \[
+|\mathcal I|\le c_3(M)\,\Delta\log(32/\Delta),\qquad
+c_3(M)=2c\left(\frac1{\log 2}+c_2(M)\right)+\frac{3c^2}{\log 2}.
+\tag{Q8}\label{eq:Q8}
+\] First note the dyadic majorization \[
+\frac1{\max(\Delta,d)}\le
+1+\sum_{l=0}^{N-1}2^l\mathbf 1_{\{d\le2^{-l}\}}\qquad(d>0).
+\] For \(d>1\) the initial one suffices. Otherwise the right side is \(2^{j+1}\) where \(j\) is the last included index with \(2^{-j}\ge d\). Either \(d>2^{-j-1}\) or \(j=N-1\) and \(\Delta>2^{-N}\). By \eqref{eq:Q7} and \(\sum m_{ij}D_{ij}\le1\) it follows that \[
+\sum_{i,j}\frac{m_{ij}D_{ij}}{\max(\Delta,d_{ij})}
+ \le 1+c_2(M)\log(32/\Delta).
+\]
+
+On the region \(d_{ij}>\Delta\) replace \(W_{ij}^2\) in the expression for \(\mathcal I\) by \(R_{ij}^2\). This does not change the sum: the region and \(K(z_i,\zeta_j)\) are invariant under simultaneous increment, and \(R_{ij}^2=W_{i+1,j+1}^2\). Taking absolute values before this substitution would lose the factor \(\Delta\). Define \(Y_{ij}=R_{ij}\) on this region and \(Y_{ij}=W_{ij}\) elsewhere. Suppressing the indices, we have \[
+|Y-P|\le c\min(\Delta,d)m,\qquad
+|Y+P|\le2D+3c\max(\Delta,d)m
+\] by \(|P|\le D+cdm\). Since \(|K|\le1/d\) and \(\min(\Delta,d)\max(\Delta,d)=\Delta d\), each modified summand satisfies \[
+|K(Y^2-P^2)|\le
+2c\Delta\frac{mD}{\max(\Delta,d)}+3c^2\Delta m^2.
+\] Summing and using \(\log(32/\Delta)\ge\log 2\) proves \eqref{eq:Q8}.
+
+\subsection{Recovering the two slopes}\label{recovering-the-two-slopes}
+
+Return to the first cycle with \(e=g(k)\) and \(\ell=g'(k)\). We show that there is a constant matrix \(H\), with \(\|H\|_{\max}\le50\), such that \[
+\mathcal D_A=\lambda\big(\partial_k F+\ell\,\partial_e F\big)+[H,F],
+\qquad \lambda=\frac{\mathrm i\rho}{2}.
+\tag{Q9}\label{eq:Q9}
+\] We derive this identity in a way that does not divide by \(k\). Write \(\mathcal D_A=\dot C-z\dot P-z^{-1}\dot Q\) and put \[
+U=\tfrac12\sum_j A_j=\begin{pmatrix}u&v\\w&-u\end{pmatrix},
+\qquad X=\sum_j z_j^{-1}A_j,\qquad Y=\sum_j z_j A_j .
+\]
+
+Expanding \(R\) gives \[
+\dot P=[P,U],\quad \dot Q=[U,Q],\quad
+2\dot C=\eta^{-1}YP-PY-\eta XQ+QX .
+\] Summing \(A_{j+1}F(z_j)=F(z_j)A_j\) gives \(2[U,C]=\eta^{-1}YP-PY+\eta XQ-QX\), hence \(\dot C=[U,C]+QX-\eta XQ\). Since \(U,X\) have maximum norm at most one, \(\|C\|_{\max}\le9\) and \(\|P\|_{\max},\|Q\|_{\max}\le1\), we have \(\|\dot C\|_{\max}\le40\). Choose \[
+H=\begin{pmatrix}a&-v\\w&0\end{pmatrix},\qquad
+a=\frac{\dot C_{12}+\dot C_{21}-(e-2st)(v+w)}{2s}.
+\] This gives the claimed bound on \(H\), using \(|s|=1\) and \(|e-2st|\le10\).
+
+Subtracting \([H,F]\) preserves the first-order determinant constraint. By this choice of \(H\) the residual has the form \[
+\mathcal D_A-[H,F]=
+ \begin{pmatrix}a_1&b_1-z^{-1}B\\-b_1-z A&d_1\end{pmatrix},
+\qquad
+A=2tu-2w+ta,\quad B=-2tu-2v+ta .
+\] Indeed, the off-diagonal entries of the constant coefficient sum to zero by the formula for \(a\), and its Laurent ends follow by subtracting \([H,P]\) and \([H,Q]\). The coefficients of \(z,z^{-1}\) in the first variation of the determinant give respectively \[
+-d_1+s A+t b_1=0,\qquad -d_1-s B+t b_1=0 .
+\] Thus \(A=-B\) and \(d_1=s A+t b_1\). The residual is precisely the parameter variation with \(\dot e=a_1+d_1\), \(\dot s=b_1\), \(\dot t=A\). The constant determinant equation says it is tangent to \(est+(1-t^2)(s^2-1)=0\), since this expression is \(\det F-1\). As the \(s\)-derivative of this relation is \(-\beta\ne0\), the residual must equal \(\dot e\,\partial_e F+\lambda\,\partial_k F\) with \(\mathrm i\lambda=A\). Here all tangent identities may use complex coefficients.
+
+The coefficient of the height variation is fixed by the normalization: \[
+\begin{aligned}
+\mathrm i\lambda
+ &= (A-B)/2=2tu+v-w\\
+ &=-\tfrac12\sum_j \big(x_j^2+y_j^2-2t x_jy_j\big)
+ =-\rho/2 ,
+\end{aligned}
+\] where the last step uses \(v_j\in\mathcal P_k\). Applying \(L_A\) to the residual and using the vanishing self-pairing, \eqref{eq:Q2} and \eqref{eq:Q3} gives \((\dot e-\lambda\ell)L_A(\partial_e F)=0\). The nonzero horizontal response proves \eqref{eq:Q9}.
+
+Finally let \(\widetilde\ell=f'(k)\) and hold fixed \(\ell,H,k,\lambda\) from the first cycle in \eqref{eq:Q9}. For \(|E|\le8\) consider \[
+\mathcal R(E,z)=F(E,k;z)^{-1}\left\{
+  \lambda(\partial_k F(E,k;z)+\ell\,\partial_e F(E,k;z))
+          +[H,F(E,k;z)]\right\}.
+\] Its derivative in \(E\) is bounded in maximum norm by an absolute constant \(R_0\) on the box with \(|\ell|\le L\), \(\|H\|_{\max}\le50\) and \(|z|=1\): the square root in \(s\) stays bounded away from zero, and the inverse is the adjugate. In particular this bound requires no estimate on derivatives of the selected \(H\) or \(\ell\).
+
+By \eqref{eq:Q9}, \(\mathcal I=\sum_j\operatorname{tr}(B_j\mathcal R(e,\zeta_j))\). Replacing \(e\) by \(\widetilde e\) costs at most \(4R_0\Delta\), because \(\sum_j\|B_j\|_{\max}\le1\). The new sum is exactly \[
+\lambda(\ell-\widetilde\ell)\,L_B(\partial_e\widetilde F)
+\] by \eqref{eq:Q2}--\eqref{eq:Q3} applied at the second energy. Since \(|\lambda|=\rho/2\) and \(|L_B(\partial_e\widetilde F)|\ge1/12\), this proves \[
+|\ell-\widetilde\ell|
+\le24\big(c_3(M)\Delta\log(32/\Delta)+4R_0\Delta\big)
+\quad(0<\Delta\le1).
+\] For \(1<\Delta\le16\) the uniform slope bound gives \(|\ell-\widetilde\ell|\le2L\) and \(\log(32/\Delta)\ge\log 2\). Consequently in both ranges we obtain \[
+\begin{gathered}
+|g'(k)-f'(k)|\le C(M)\,\Delta\log(32/\Delta),\\
+C(M)=24c_3(M)+\frac{96R_0+2L+1}{\log 2}.
+\end{gathered}
+\tag{Q10}\label{eq:Q10}
+\] The only arithmetic dependence occurs in the sum over denominator blocks in \eqref{eq:Q7}. \(\square\)
+
+\section{From a reflecting arc to the Hausdorff dimension of the full spectrum}\label{from-a-reflecting-arc-to-the-hausdorff-dimension-of-the-full-spectrum}
+
+Write \(Gx=x^{-1}-\lfloor x^{-1}\rfloor\) for \(0<x<1\), and let \(m\) denote Lebesgue measure on \((0,1)\). We use \(\omega\) for the original frequency and \(\alpha\) for the target frequency. At a return time \(i\) the notation is \[
+h=G^i\omega,\qquad h'=Gh,\qquad \alpha=h'=G^{i+1}\omega .
+\] For any frequency \(x\) let \(\Sigma_x=\sigma(H_{x,0})\) and \(d(x)=\dim_{\rm H}\Sigma_x\), where on \(\ell^2(\mathbb Z;\mathbb C)\) \[
+(H_{x,\theta}u)_j=u_{j+1}+u_{j-1}+V_{x,\theta}(j)u_j,\qquad
+V_{x,\theta}(j)=2\cos(2\pi(jx+\theta)).
+\tag{T1}\label{eq:T1}
+\] Our comparison maps \(\Sigma_\alpha\) into \(\Sigma_\omega\). The map need not be continuous; the estimate concerns its inverse on its image.
+
+\subsection{The geometric input and the conclusion}\label{the-geometric-input-and-the-conclusion}
+
+In this section \(M_p(z)\) denotes the raw Laurent matrix \(T_p(z)\) of \eqref{eq:F3}, with \(z\) a point of the unit circle, not the real-basis matrix evaluated at a real phase. For \(p=(e,s,k)\) put \(t=ik\) and \[
+M_p(z)=
+\begin{pmatrix}
+e-st-z-z^{-1} & s+t z^{-1}\\
+-s-tz & st
+\end{pmatrix}.
+\] The positive energy chart uses \(\operatorname{Re}s>0\), with no restriction on the sign of \(e\). In this chart write \[
+b(e,k)=-\frac{ek}{2(1+k^2)},\qquad
+s_+(e,k)=\sqrt{1-b(e,k)^2}+i b(e,k),\qquad
+M_{e,k}=M_{(e,s_+(e,k),k)}.
+\tag{T2}\label{eq:T2}
+\] We use this formula on \(|e|\le8\), \(|k|\le1/8\), where \(|b|\le1/2\). Then \(s=s_+(e,k)\) satisfies \(|s|=1\) and \(est+(1-t^2)(s^2-1)=0\), so \(\det M_{e,k}(z)=1\). Write \(\mathcal B_x(e,k)\) if for some real phase \(\theta\) there is a bounded sequence \(v:\mathbb Z\to\mathbb C^2\), with \(v_0\ne0\), satisfying \[
+v_{j+1}=M_{e,k}\big(e^{2\pi i(\theta+jx)}\big)v_j\qquad(j\in\mathbb Z).
+\tag{T3}\label{eq:T3}
+\]
+
+The conclusion of Section~\ref{a-transverse-bound-and-the-reflecting-arc} can now be stated precisely in the notation of this section.
+\begin{proposition}[Reflecting arc, W12]\label{res:arc}
+For \(m\)-almost every \(\omega\), for every \(0<\delta\le1/8\) there is \(H=H(\omega,\delta)>0\) such that for \textbf{every} \(i\ge0\) with \(h<H\) there are a compact interval \(J\) of original energies and two Lipschitz functions \(e,k:J\to\mathbb R\) with \[
+\min_J e\le-8,\qquad \max_J e\ge8,\qquad
+\sup_J |k|\le\delta .
+\tag{T4}\label{eq:T4}
+\] For \(u\in J\) with \(|e(u)|\le8\) they satisfy the reflection implication \[
+\mathcal B_\alpha(e(u),k(u))\quad\Longrightarrow\quad u\in\Sigma_\omega .
+\tag{T5}\label{eq:T5}
+\]
+\end{proposition}
+One may restrict to a subinterval between successive opposite levels \(-8,8\): starting at a point of one level, go to the first point of the other and take the last point of the starting level before it. Thus only the displayed box is needed. Neither the orientation of this interval nor the Lipschitz constants need be uniform in \(i\).
+
+\begin{theorem}[Transfer]\label{res:transfer}
+With the rational slope estimate \eqref{eq:Q10}, assertion \hyperref[res:arc]{(W12)} implies that there is a single \(\kappa\in[0,1]\) such that \[
+\text{for }m\text{-almost every }\omega,\qquad
+\dim_{\rm H}\sigma(H_{\omega,\theta})=\kappa
+\quad\text{for every }\theta\in\mathbb R .
+\tag{T6}\label{eq:T6}
+\]
+\end{theorem}
+We first establish the spectral facts and uniform continuation estimates needed to transfer an entire spectrum across one arc. We then select the return times at which the loss in the dimension comparison tends to zero.
+
+\subsection{The operator spectrum and bounded states}\label{the-operator-spectrum-and-bounded-states}
+
+The shifts in \eqref{eq:T1} are adjoints of each other, and the diagonal is real of norm at most two. Thus \(H_{x,\theta}\) is self-adjoint of norm at most four. Its spectrum is a nonempty compact subset of \([-4,4]\). More precisely, the complex spectrum is the image under \(\mathbb R\hookrightarrow\mathbb C\) of the real set of \(E\) for which \(E I-H_{x,\theta}\) is not invertible in the algebra of bounded complex-linear operators. This embedding is isometric, so either set gives the same Hausdorff dimension.
+
+For \(S_\ell u(j)=u(j+\ell)\) one has \[
+H_{x,\theta+\ell x}=S_\ell H_{x,\theta}S_\ell^{-1},\qquad
+H_{x,\theta+1}=H_{x,\theta},\qquad
+\|H_{x,\theta}-H_{x,\phi}\|\le4\pi|\theta-\phi|.
+\] For a fixed energy the set of phases at which it belongs to the spectrum is closed, by openness of the invertible group. If \(x\) is irrational, a nonempty such set contains a dense translate of \(\mathbb Zx+\mathbb Z\). Consequently \(\sigma(H_{x,\theta})=\Sigma_x\) for every phase at every irrational \(x\).
+
+\begin{lemma}[Bounded-state criterion]\label{res:bounded}
+For irrational \(x\) and \(E\in\mathbb R\), \[
+E\in\Sigma_x\quad\Longleftrightarrow\quad
+\begin{gathered}
+\exists\,\theta\in[0,1],\ u:\mathbb Z\to\mathbb C\ \text{such that}\\
+u_0=1,\quad \sup_j|u_j|\le2,\quad H_{x,\theta}u=Eu .
+\end{gathered}
+\tag{T7}\label{eq:T7}
+\] The last equation is understood at each site. For the reverse implication any bounded nonzero solution suffices.
+\end{lemma}
+
+\emph{Proof.} For such a solution and a square-summable sequence \(w\), set \(W_j=w_j u_{j+1}-w_{j+1}u_j\). Substitution gives \[
+W_j-W_{j-1}=\big((E I-H_{x,\theta})w\big)_j u_j .
+\tag{T8}\label{eq:T8}
+\] Both limits of \(W_j\) at infinity vanish. Thus if \(u_\ell\ne0\) there is no \(w\in\ell^2\) solving \((E I-H_{x,\theta})w=\delta_\ell\): summation of \eqref{eq:T8} would give \(0=u_\ell\). In particular the operator is not invertible at this phase, which proves the reverse implication.
+
+For the forward implication fix an integer \(R\ge1\). Self-adjointness and \(E\in\Sigma_x\) give \(v\in\ell^2\) with residual \(w=(E I-H_{x,0})v\) such that \[
+R^2(4R+1)\|w\|_2^2<\|v\|_2^2.
+\] Indeed a self-adjoint operator bounded below in norm has closed range, and the orthogonal complement of that range is its zero kernel. Define \[
+A_n=\max_{|j|\le R}|v_{n+j}|^2,\qquad
+B_n=\sum_{|j|\le2R}|w_{n+j}|^2.
+\] We have \(\|v\|_2^2\le\sum_n A_n\le(2R+1)\|v\|_2^2\) and \(\sum_n B_n=(4R+1)\|w\|_2^2\). Summing shows that for some \(n\), \[
+A_{n-R}+A_{n+R}+R^2 B_n<4A_n .
+\]
+
+Choose \(\ell\in[n-R,n+R]\cap\mathbb Z\) attaining \(A_n>0\). The windows centered at \(n-R\) and \(n+R\) cover \([n-2R,n+2R]\). On \(|j|\le R\) both \(|v_{\ell+j}|\) and \(R|w_{\ell+j}|\) are therefore at most \(2|v_\ell|\). Set \(u^{(R)}_j=v_{\ell+j}/v_\ell\) on this window and zero outside, and \(\theta_R=\{\ell x\}\). We have \(u^{(R)}_0=1\), \(\|u^{(R)}\|_\infty\le2\), and on \(|j|\le R-1\) the residual at phase \(\theta_R\) is at most \(2/R\). A subsequence converges in \([0,1]\times\prod_{j\in\mathbb Z}\{z\in\mathbb C:|z|\le2\}\). Passing to the limit at each fixed site proves \eqref{eq:T7}. \(\square\)
+
+\subsection{Rational centers approximate every spectral point}\label{rational-centers-approximate-every-spectral-point}
+
+Let \(r\) be rational and \(\eta=e^{2\pi i r}\) have exact order \(q\ge1\). For \(z\ne0\) form the period product, later factors on the left, \[
+D_{r,q}(e,k;z)=M_{e,k}(\eta^{q-1}z)\cdots M_{e,k}(z).
+\] The analogue of Chambers' formula \cite{C} for this family follows directly from cyclicity. There is a function \(P_{r,q}\) such that \[
+\operatorname{tr}D_{r,q}(e,k;z)
+ = P_{r,q}(e,k)-z^q-z^{-q}.
+\tag{T9}\label{eq:T9}
+\] Indeed the trace is Laurent of degrees between \(-q\) and \(q\), and cyclic permutation makes it invariant under \(z\mapsto\eta z\). The matrices multiplying \(-z\) and \(-z^{-1}\) in \(M\) are respectively \(\left(\begin{smallmatrix}1&0\\t&0\end{smallmatrix}\right)\) and \(\left(\begin{smallmatrix}1&-t\\0&0\end{smallmatrix}\right)\). Both are idempotents of trace one. The two extreme coefficients are \((-1)^q\eta^{\pm q(q-1)/2}=-1\), since the product of all \(q\)th roots of unity is \((-1)^{q-1}\). This proves \eqref{eq:T9}, including \(q=1\). A center is a zero of \(P_{r,q}\). Write \(Z_{r,q}=\{E\in\mathbb R:P_{r,q}(E,0)=0\}\); at \(k=0\) the chart is defined for every real energy.
+
+\begin{proposition}[Center approximation]\label{res:center}
+Let \(r_n\to\alpha\) with \(\alpha\) irrational and \(e^{2\pi i r_n}\) of order \(q_n\). Then \[
+E\in\Sigma_\alpha\quad\Longleftrightarrow\quad
+\exists\,(E_n)_n\in\prod_n Z_{r_n,q_n}\quad\text{with}\quad E_n\longrightarrow E .
+\tag{T10}\label{eq:T10}
+\]
+\end{proposition}
+
+\emph{Proof.} For \(q\ge1\) put \(\zeta_q=e^{i\pi/(2q)}\). Choose a phase \(\phi\) with \((e^{2\pi i\phi})^q=i\) and consider on \(\ell^2(\mathbb Z/q\mathbb Z)\) the self-adjoint matrix \[
+(T_{r,q,\phi}v)_j
+ =\zeta_q v_{j+1}+\zeta_q^{-1}v_{j-1}+V_{r,\phi}(j)v_j .
+\tag{T11}\label{eq:T11}
+\] Here the indices are cyclic; both hopping terms remain in the formula even for \(q=1,2\). If \(v\) is an eigenvector at \(E\), its periodic extension multiplied by \(\zeta_q^j\) solves the scalar equation at phase \(\phi\) and has multiplier \(i\) after \(q\) steps. With our sign convention the transfer vector of a solution \(u\) is \((u_j,-u_{j-1})^{\mathsf T}\) at \(k=0\). The period product has determinant one, so its eigenvalues are \(i,-i\). Its trace is zero, hence \eqref{eq:T9} gives \(E\in Z_{r,q}\). Conversely, at a center the period product at this phase has an \(i\)-eigenvector; the corresponding solution divided by \(\zeta_q^j\) is periodic and yields an eigenvector of \eqref{eq:T11}. In particular \(Z_{r,q}\) is finite and nonempty. Each eigenspace has dimension at most one, by the injective map to the \(i\)-eigenline of the period product. Thus \eqref{eq:T11} has \(q\) distinct real eigenvalues.
+
+Let \(E\in\Sigma_\alpha\) and take \(\theta,u\) from \eqref{eq:T7}. Necessarily \(q_n\to\infty\), since otherwise some fixed positive power of \(e^{2\pi i\alpha}\) would be one. Suppose along a subsequence that \(\operatorname{dist}(E,Z_{r_n,q_n})\ge\rho>0\). Use the phases \[
+\phi_n=\theta+\frac{1/4-\{q_n\theta\}}{q_n}.
+\] Then \(\phi_n\to\theta\) and \((e^{2\pi i\phi_n})^{q_n}=i\) exactly. The eigenvalue computation and the finite-dimensional spectral theorem give cyclic columns \[
+w^{(n)}=(E I-T_{r_n,q_n,\phi_n})^{-1}\delta_0,\qquad
+\|w^{(n)}\|_2\le\rho^{-1}.
+\] Extend the columns periodically to the integers. After another subsequence they converge at each site to a sequence \(w\). The extensions need not belong to \(\ell^2(\mathbb Z)\), but any fixed finite set \(F\subset\mathbb Z\) maps injectively to \(\mathbb Z/q_n\mathbb Z\) for all sufficiently large \(n\). Consequently \(\sum_{j\in F}|w_j|^2\le\rho^{-2}\), and hence \(w\in\ell^2\).
+
+For fixed \(j\), the cyclic source term eventually equals \(\mathbf 1_{\{j=0\}}\), while \(\zeta_{q_n}\to1\) and \(V_{r_n,\phi_n}(j)\to V_{\alpha,\theta}(j)\). The limiting equation is \((E I-H_{\alpha,\theta})w=\delta_0\), contradicting \eqref{eq:T8} because \(u_0=1\). Thus the distance to \(Z_{r_n,q_n}\) tends to zero along the whole sequence. Choosing nearest centers proves the forward implication.
+
+For the converse we record a compactness argument also valid at nonzero height. Whenever \(P_{r,q}(e,k)=0\) in the real chart, take \(z=\zeta_q\) in \eqref{eq:T9}. The product \(D\) has trace zero and determinant one, so \(D^2=-I\). The factors are \(q\)-periodic; any nonzero initial vector generates a \(4q\)-periodic two-sided solution of \eqref{eq:T3} at frequency \(r\). Translate it to a site of maximum norm, adding the corresponding multiple of \(r\) to the phase modulo one, and divide by the maximum. We have now obtained \[
+\theta\in[0,1],\qquad \|v_0\|=1,\qquad \|v_j\|\le1\quad(j\in\mathbb Z).
+\tag{T12}\label{eq:T12}
+\] The phase and these vectors lie in a compact product. Hence if \((r_n,e_n,k_n)\) tends to \((\alpha,e,k)\) through such centers, a limit of the normalized states satisfies \eqref{eq:T3} and \eqref{eq:T12}, by continuity at each site. The argument applies to ordinary subsequential limits and also to limits along a prescribed ultrafilter: in the latter case take the limit of the states in the same compact product along that filter. For \(k_n=0\) the first components give a bounded scalar solution at \(E=e\); it cannot vanish identically since the second component is its negative backward shift. The reverse implication in \eqref{eq:T7} finishes \eqref{eq:T10}. \(\square\)
+
+\subsection{Uniform continuation on the energy strip}\label{uniform-continuation-on-the-energy-strip}
+
+For every \(r,q\) as above the centers in the positive chart on \(I=[-1/8,1/8]\) form \(q\) disjoint graphs \[
+-8<g_{r,q,1}(k)<\cdots<g_{r,q,q}(k)<8 \qquad(k\in I).
+\tag{T13}\label{eq:T13}
+\] They are real analytic in the interior, and all are Lipschitz on \(I\) with a single constant \(L\) independent of the period and rotation. We give the details since an estimate depending on \(q\) would not suffice for the limiting argument.
+
+\emph{Proof.} First, for \(|e|\ge8\), \(|s|=1\), \(|k|\le1/2\) and \(|z|=1\), the moduli of the entries of \(M_p(z)\) satisfy \[
+|M_{11}|\ge11/2,\qquad |M_{12}|,|M_{21}|\le3/2,\qquad |M_{22}|\le1/2.
+\] On the cone \(|v_2|\le|v_1|\) the first coordinate expands by at least four and the image remains in the cone. This contradicts \(D^2=-I\) at a center with \(z^q=i\). Thus all real centers on the strip lie in \(|e|<8\), where \eqref{eq:T2} is real analytic in a neighborhood of the closed box.
+
+We compute the trace derivatives in a real basis. Write \(S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\), \(\lambda=k/(1+\sqrt{1+k^2})\), and \[
+R=\frac{I_2+i\lambda S}{\sqrt{1+\lambda^2}},\qquad
+R^2=\frac{I_2+ikS}{\sqrt{1+k^2}},\qquad \overline R=R^{-1}.
+\] For unit \(z\), substitution of \(s-\bar s=-iek/(1+k^2)\) gives \(M_{e,k}(z)(I_2+ikS)=(I_2+ikS)\overline{M_{e,k}(z)}\). Thus \(T(z)=R^{-1}M_{e,k}(z)R\) belongs to \(\mathrm{SL}_2(\mathbb R)\). In particular \(P_{r,q}\) is real valued. For \(a=e,k\) set \[
+X_a(z)=T(z)^{-1}\partial_a T(z),\qquad
+Q_a(z;v)=\det(v,X_a(z)v),\qquad v\in\mathbb R^2.
+\] The derivative in \(k\) includes that of the change of basis. The \(X_a\) have trace zero, so \(Q_a\) is represented by a symmetric matrix of determinant \(\det X_a\).
+
+Put \(c=\operatorname{Re}s_+(e,k)>0\). Since \(R\) does not depend on \(e\) and \(s_e=-ik s/(2(1+k^2)c)\), we obtain \[
+\det X_e=\det(\partial_e M_{e,k})
+ =t s_e+(1-t^2)s_e^2
+ =\frac{k^2}{4(1+k^2)c^2}.
+\] At \(k=0\) one has \(Q_e(z;v)=v_1^2\). For \(k\ne0\) the determinant is positive, so the form is definite; testing \(v=(1,0)^{\mathsf T}\) and continuing from \(k=0\) on either side shows it is positive definite. For all unit \(z,z'\) the two-step form \[
+Q_e(z;v)+Q_e(z';T(z)v)
+\] is strictly positive for \(v\ne0\), even at \(k=0\): if \(v_1=0\) then \((T(z)v)_1=v_2\) there. Compactness of the parameter box, the two unit circles and the real unit vector circle yields constants \(c_0>0\) and \(C_0<\infty\) such that \[
+Q_e(z;v)+Q_e(z';T(z)v)\ge c_0\|v\|^2,\qquad
+|Q_k(z;v)|\le C_0\|v\|^2.
+\tag{T14}\label{eq:T14}
+\]
+
+At a center take \(z_j=\eta^j\zeta_q\), \(T_j=T(z_j)\), \(D_0=I_2\), \(D_j=T_{j-1}\cdots T_0\) for \(j\ge1\), and \(D=D_q\). Here \(D^2=-I_2\). Choose \(\sigma=\pm1\) and a real vector \(v_0\) so that \(w_0=\sigma Dv_0\) satisfies \(\det(v_0,w_0)=1\): \(D\) has no real eigenline, so one can choose the sign and rescale. Put \(v_j=D_jv_0\), \(w_j=D_jw_0\). These bases have determinant one and \((v_q,w_q)=(\sigma w_0,-\sigma v_0)\). Differentiating the product at the center, with \(z_j\) fixed, gives \[
+\begin{aligned}
+\partial_a P_{r,q}
+ &=\sum_{j=0}^{q-1}\operatorname{tr}
+       \big(D_j D D_j^{-1}X_a(z_j)\big)\\
+ &=-\sigma\sum_{j=0}^{q-1}
+       \big[Q_a(z_j;v_j)+Q_a(z_j;w_j)\big].
+\end{aligned}
+\tag{T15}\label{eq:T15}
+\] Indeed, the \(j\)th product derivative before taking the trace is \(D D_j^{-1}X_a(z_j)D_j\). In the basis \((v_j,w_j)\) the conjugate \(D_j D D_j^{-1}\) is \(\sigma\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), which proves the second identity. The bases are used only to evaluate the derivative, not differentiated.
+
+Let \(N=\sum_{j<q}(\|v_j\|^2+\|w_j\|^2)>0\). Apply \eqref{eq:T14} with \(z'=z_{j+1}\) to both basis vectors and sum. Since \(z_q=z_0\) and the last basis is the first up to signs and interchange, every quadratic term occurs twice. Equations \eqref{eq:T14}--\eqref{eq:T15} imply \[
+|\partial_e P_{r,q}|\ge c_0N/2,\qquad
+|\partial_k P_{r,q}|\le C_0N .
+\] Thus each zero has a unique local analytic graph \(e=g(k)\), with \(|g'|\le L=2C_0/c_0\). This works also at a strip endpoint by local analyticity in a neighborhood of the box.
+
+Continue each local graph to both sides. At a finite endpoint of its maximal interval within \(I\), the Lipschitz bound gives a unique limiting energy, which is a center by continuity. The cone estimate excludes \(\pm8\), and the local graph there extends the continuation. Thus every center continues throughout \(I\), including its endpoints. Two graphs that meet agree locally, hence on \(I\) by connectedness and closedness of their equality set. Following any center back to zero and ordering the \(q\) elements of \(Z_{r,q}\) proves \eqref{eq:T13}. \(\square\)
+
+\subsection{A uniform comparison across one arc}\label{a-uniform-comparison-across-one-arc}
+
+For irrational \(\alpha\in(0,1)\) put \(x_j=G^j\alpha\) and \(a_j=\lfloor 1/x_j\rfloor\) (\(j\ge0\)). Fix \(M\ge1\) and impose the bound \[
+\sum_{j=0}^{m-1}\sqrt{a_j}\le M m\qquad(m\ge1).
+\tag{T16}\label{eq:T16}
+\] Use the convergents \(r_n=p_n/q_n\) for \(n\ge1\), with \((p_0,q_0)=(0,1)\), \((p_1,q_1)=(1,a_0)\), and \[
+(p_{n+2},q_{n+2})=a_{n+1}(p_{n+1},q_{n+1})+(p_n,q_n).
+\] These fractions are reduced, since \(p_{j+1}q_j-p_jq_{j+1}=(-1)^j\). The denominators are nondecreasing and \(q_{j+2}\ge2q_j\). The identity \(x_j^{-1}=a_j+x_{j+1}\) gives, by induction, \(\alpha q_{j+1}-p_{j+1}=-x_{j+1}(\alpha q_j-p_j)\). Hence \(|\alpha q_j-p_j|\le1\) and \(r_n\to\alpha\).
+
+For use in \eqref{eq:Q10}, every earlier denominator supplies a reduced approximation to the finite rotation \(r_n\): \[
+|r_nq_j-p_j|\le1/q_j\qquad(0\le j\le n).
+\tag{T17}\label{eq:T17}
+\] In fact, fixing \(j\), the quantities \(D_n=p_nq_j-p_jq_n\) satisfy the same recurrence in \(n\) as \(q_n\). At \(n=j,j+1\) one has \(q_j|D_n|\le q_n\) by the determinant identity, and the recurrence with positive coefficients propagates the inequality. Thus \eqref{eq:T16}--\eqref{eq:T17} verify the arithmetic hypotheses of \eqref{eq:Q10} for every \(n\ge1\), with the same \(M\) and the original infinite digit sequence, irrespective of the last digit of a finite prefix.
+
+By \eqref{eq:Q10} there is \(C=C(M)>0\) such that at every one of these rotations, any two distinct center graphs \(g,f\) on the strip satisfy in its interior \[
+|g'(k)-f'(k)|
+ \le C\,|g(k)-f(k)|\log\frac{32}{|g(k)-f(k)|}.
+\tag{T18}\label{eq:T18}
+\] Fix \(\varepsilon>0\) and choose \(\delta=\min\{1/8,\varepsilon/C\}\) and \(\gamma=\exp(-\varepsilon)\). For \(\Delta(k)=|g(k)-f(k)|\), \eqref{eq:T13} gives \(0<\Delta(k)\le16\). Therefore the absolute value of the derivative of \(\log\log(32/\Delta(k))\) is at most \(C\). For either sign of \(k\) with \(|k|\le\delta\) the mean value theorem yields \[
+\log\frac{32}{\Delta(0)}\ge
+\gamma\log\frac{32}{\Delta(k)},\qquad
+\Delta(0)\le32^{1-\gamma}\Delta(k)^\gamma
+           \le32\Delta(k)^\gamma.
+\tag{T19}\label{eq:T19}
+\] The last inequality holds for identical graphs as well.
+
+Now fix a single arc \eqref{eq:T4}--\eqref{eq:T5} with this height bound, and Lipschitz constants \(A,B\) for \(e,k\) respectively. Every rational center graph \(g\) intersects the arc, since \(e(u)-g(k(u))\) is continuous on \(J\) and has both signs by \eqref{eq:T4} and \eqref{eq:T13}. Take \emph{any} intersections \(u,v\) for two graphs \(g,f\) of the same rotation. Comparing them at the common height \(k(u)\) gives \[
+\begin{aligned}
+|g(k(u))-f(k(u))|
+ &\le |e(u)-e(v)|+|f(k(v))-f(k(u))|\\
+ &\le (A+LB)|u-v|.
+\end{aligned}
+\] Together with \eqref{eq:T19} this proves \[
+|g(0)-f(0)|\le32\big((A+LB)|u-v|\big)^\gamma .
+\tag{T20}\label{eq:T20}
+\] The scale \(A+LB\) is finite and independent of \(n\). No selection by orientation or uniqueness of intersection was used.
+
+\textbf{Simultaneous lift.} For each \(E\in\Sigma_\alpha\) choose centers \(E_n\in Z_{r_n,q_n}\) tending to \(E\) by \eqref{eq:T10}, choose their graphs \(g_{n,E}\) by \eqref{eq:T13}, and choose \(u_n(E)\in J\) with \[
+e(u_n(E))=g_{n,E}\big(k(u_n(E))\big).
+\] Extend the cofinite filter on the positive integers to an ultrafilter \(\mathcal U\). For each \(E\), the closed sets \(\overline{\{u_n(E):n\in A\}}\) for \(A\in\mathcal U\) have the finite intersection property in \(J\). At a point of their intersection every neighborhood contains \(u_n(E)\) on a set in \(\mathcal U\): otherwise the complementary index set belongs to \(\mathcal U\), a contradiction. This limit is unique since \(J\) is Hausdorff. We thus obtain one function on the entire spectrum: \[
+F(E)=\lim_{n\to\mathcal U}u_n(E)\in J .
+\] The two chart coordinates tend along \(\mathcal U\) to \(e(F(E)),k(F(E))\). The normalized states \eqref{eq:T12} at the intersections, taken along the same ultrafilter, witness \(\mathcal B_\alpha(e(F(E)),k(F(E)))\). Their phases may depend on \(E\). Reflection \eqref{eq:T5} now gives \(F(E)\in\Sigma_\omega\).
+
+For \emph{every} pair \(E,E'\in\Sigma_\alpha\), both defining limits hold along the same \(\mathcal U\), and the center energies converge in the ordinary sense. Since the inequality in \eqref{eq:T20} defines a closed relation in the four real entries, it persists in the limit: \[
+|E-E'|\le32\big((A+LB)|F(E)-F(E')|\big)^\gamma .
+\tag{T21}\label{eq:T21}
+\] A subsequence chosen separately for each initial energy would not by itself justify this step. We have used no measurability of the choices and no continuity assertion for \(F\).
+
+In particular \(F\) is injective and its inverse on \(F(\Sigma_\alpha)\) is \(\gamma\)-Hölder. To see the dimension estimate directly, take \(\tau>d(\omega)\) and cover \(\Sigma_\omega\) by sets \(U_j\) of arbitrarily small diameters with \(\sum_j(\operatorname{diam} U_j)^\tau\) arbitrarily small. The sets \(F^{-1}(U_j)\) cover \(\Sigma_\alpha\); by \eqref{eq:T21} their diameters are at most \(32(A+LB)^\gamma(\operatorname{diam} U_j)^\gamma\). Their total cost at exponent \(\tau/\gamma\) tends to zero. Letting \(\tau\) decrease to \(d(\omega)\) proves \[
+d(\alpha)\le e^\varepsilon d(\omega).
+\tag{T22}\label{eq:T22}
+\] This compares the Hausdorff dimensions of the spectra themselves, without discarding any set of energies. Although the scale in \eqref{eq:T21} may depend on the chosen arc, it has disappeared in \eqref{eq:T22}.
+
+Combining this argument with \hyperref[res:arc]{(W12)} gives the following order of choices. For almost every \(\omega\), for all \(M\ge1\) and \(\varepsilon>0\) there is \(H=H(\omega,\min\{1/8,\varepsilon/C(M)\})>0\) such that \eqref{eq:T22} holds at \textbf{all} indices \(i\) with \(G^i\omega<H\) for which the irrational target \(\alpha=G^{i+1}\omega\) satisfies \eqref{eq:T16}. It remains to find such indices while imposing a lower bound on \(d(\alpha)\).
+
+\subsection{Measurable targets and Gauss returns}\label{measurable-targets-and-gauss-returns}
+
+We first verify measurability for the zero-phase spectrum, without any continuity assumption on the spectrum in the frequency. For fixed \(u\) the map \(x\mapsto H_{x,0}u\) is norm continuous by dominated convergence: the squared coordinate differences are bounded by \(16|u_j|^2\). For an open \(U\subset\mathbb R\) set \(K=[-4,4]\setminus U\). Then \[
+\{x:\Sigma_x\subset U\}
+ =
+\bigcup_{N\ge1}\ \bigcap_{E\in K}\ \bigcap_{u\in\ell^2}
+\{x:\|u\|_2\le N\|(E I-H_{x,0})u\|_2\}.
+\tag{T23}\label{eq:T23}
+\] Indeed, the inverse varies continuously with \(E\) in the resolvent and is uniformly bounded on a compact subset thereof. Conversely the lower bound implies invertibility by self-adjointness. Each intersection on the right is closed, even with the two uncountable index sets.
+
+For \(a>0\) let \(\mathcal C_a(K')\) be the infimum of \(\sum_j(\operatorname{diam} U_j)^a\) over countable open covers of \(K'\). Its vanishing is equivalent to \(\mathcal H^a(K')=0\). For one direction, a total cost below \(\rho^a\) forces every diameter below \(\rho\). For the other, enlarge a countable cover of finite diameters to open sets by thickening the \(j\)th term so little that its cost increases by less than \(\epsilon 2^{-j-1}\), \(j\ge0\). For compact sets the condition \(\mathcal C_a(K')<b\) is a union of tests \(K'\subset\bigcup_j U_j\) over covers of cost below \(b\). These tests are open in the space of nonempty compact subsets of \([-4,4]\) with its Hausdorff metric. This space has a countable base (finite subsets of a countable dense set are dense among the nonempty compact sets), so a countable subfamily suffices for this union. By \eqref{eq:T23}, \(x\mapsto\mathcal C_a(\Sigma_x)\) is Borel. Finally \[
+\{x:d(x)<b\}
+ =\bigcup_{\substack{a\in\mathbb Q\\0<a<b}}
+   \{x:\mathcal C_a(\Sigma_x)=0\}.
+\] Thus \(d\) is Borel and takes values in \([0,1]\).
+
+The Gauss probability \[
+d\nu(x)=\frac{dx}{(1+x)\log 2}\qquad(0<x<1)
+\] is equivalent to \(m\). The inverse branches of \(G\) are \(\psi_b(y)=1/(b+y)\), \(b=1,2,\ldots\). Invariance follows from \[
+\sum_{b\ge1}\frac{|\psi_b'(y)|}{1+\psi_b(y)}
+ =\sum_{b\ge1}\left(\frac1{b+y}-\frac1{b+1+y}\right)
+ =\frac1{1+y}.
+\] Endpoints and all their iterated preimages form a null set.
+
+For completeness, if \(A=G^{-1}A\) modulo null sets, each inverse branch carries membership in \(A\) to membership in \(A\) and conversely almost everywhere. This also holds for every finite composition \(\psi\); the branches and their inverses on individual branch intervals are nonsingular. For a word of length \(n\) its image \(I_\psi=\psi((0,1))\) is a cylinder and \[
+\psi(y)=\frac{p_n+y p_{n-1}}{q_n+y q_{n-1}},\qquad
+|\psi'(y)|=(q_n+y q_{n-1})^{-2}
+\] by the convergent recurrence for that word. The derivative varies by a factor at most four. On every such cylinder, \[
+\frac{m(A^c\cap I_\psi)}{m(I_\psi)}\ge \tfrac14 m(A^c),
+\] where complements are relative to \((0,1)\). If \(m(A)>0\), take an irrational density point of \(A\). Its cylinders shrink to that point since \(q_n\to\infty\), and the left side tends to zero: each cylinder lies in the interval centered there of twice its length. Hence \(m(A^c)=0\), proving ergodicity.
+
+On irrationals define the cost \[
+K(x)=\max\left\{1,\ \sup_{n\ge1}\frac1n
+ \sum_{j=0}^{n-1}\sqrt{\big\lfloor 1/G^j x\big\rfloor}\right\}.
+\tag{T24}\label{eq:T24}
+\] We may put \(K=1\) on rationals and where this supremum is infinite; these exceptions are Borel, and the latter is null by the following argument. The digit observable \(x\mapsto\sqrt{\lfloor1/x\rfloor}\) is bounded by \(x^{-1/2}\) and hence integrable for \(\nu\). Birkhoff's theorem gives convergence to a finite limit of the averages in \eqref{eq:T24} almost everywhere. The averages are then bounded over \textbf{all} prefixes. Thus \(K\) is Borel and there is a conull set \(D\) of irrationals on which \eqref{eq:T16} holds with \(M=K(x)\). Invariance of \(\nu\) and its equivalence with \(m\) imply that almost every \(\omega\) has \(G^j\omega\in D\) simultaneously for all \(j\ge0\).
+
+\begin{lemma}[Small predecessors]\label{res:return}
+For each \emph{fixed} Borel set \(S\subset(0,1)\) of positive \(m\)-measure, for \(m\)-almost every \(\omega\) one has \[
+\forall B\in\mathbb N_{\ge1}\quad \forall N\in\mathbb N\quad
+\exists i\ge N:\qquad
+G^i\omega<1/B,\qquad G^{i+1}\omega\in S .
+\tag{T25}\label{eq:T25}
+\]
+\end{lemma}
+Indeed, \((0,1/B)\cap G^{-1}S\) contains \(\psi_B(S)\), whose Lebesgue measure is at least \(m(S)/(B+1)^2\). This predecessor set therefore has positive \(\nu\)-measure. Birkhoff's theorem applied to its indicator gives visits with positive limiting frequency for almost every original point. Intersecting over the countably many \(B\) proves \eqref{eq:T25}. The exceptional set may depend on \(S\).
+
+\subsection{Proof of the transfer theorem}\label{proof-of-the-transfer-theorem}
+
+Fix a real level \(\tau>0\). If \(m\{x:d(x)>\tau\}=0\), then \(d\le\tau\) almost everywhere. Otherwise choose a finite integer \(M\ge1\) with \[
+m(S)>0,\qquad S=\{x\in(0,1):d(x)>\tau,\ K(x)\le M\}.
+\tag{T26}\label{eq:T26}
+\] This is possible by countable exhaustion. Choose the conull set of original frequencies on which \hyperref[res:arc]{(W12)} holds, all iterates belong to \(D\), and \eqref{eq:T25} holds for this particular \(S\). The choices of \(M\) and \(S\) have been made before taking this conull set.
+
+Fix \(\omega\) in it. Given any \(\varepsilon>0\), choose \(C(M)\) from \eqref{eq:Q10}, set \(\delta=\min\{1/8,\varepsilon/C(M)\}\), and take \(H=H(\omega,\delta)\) from \hyperref[res:arc]{(W12)}. Choose an integer \(B\ge1\) with \(1/B<H\). By \eqref{eq:T25} there is an \(i\) with \[
+h=G^i\omega<1/B<H,\qquad \alpha=Gh\in S\cap D .
+\] Now \eqref{eq:T16} holds at \(\alpha\) with this same \(M\), and \hyperref[res:arc]{(W12)} supplies a reflecting arc at precisely this index. Applying \eqref{eq:T22} gives \[
+\tau<d(\alpha)\le e^\varepsilon d(\omega).
+\] Letting \(\varepsilon\) decrease to zero yields \(d(\omega)\ge\tau\). The index, the target and the arc were free to change with \(\varepsilon\); the source \(\omega\) was fixed.
+
+Set \(\kappa=\operatorname*{ess\,sup}_{m} d\). For every positive rational \(\tau<\kappa\) the second case applies, so \(d\ge\tau\) almost everywhere. The intersection of these countably many full-measure sets gives \(d\ge\kappa\) almost everywhere, also trivially if \(\kappa=0\). The reverse inequality holds almost everywhere by definition of the essential supremum. Intersecting once more with the irrationals and using phase independence proves \eqref{eq:T6}: the same conull set works for all phases, with no intersection over phases. Finally \(H_{\omega+\ell,\theta}=H_{\omega,\theta}\) for every integer \(\ell\), so countably many translates give the same assertion for Lebesgue-almost every real frequency. \(\square\)
+
+\clearpage
+\section{Formal verification and scope}\label{scope-of-the-proof-and-formal-verification}
+
+The proof of Theorem~\ref{thm:main} uses two uniform estimates of different
+kinds. The construction in Sections~2--7 supplies \eqref{eq:T4}--\eqref{eq:T5} for every
+sufficiently small predecessor, independently of the prefix length. In
+contrast, the constant in \eqref{eq:Q10} is uniform after imposing \eqref{eq:T16} on the
+\emph{target}. Their combination gives \eqref{eq:T22} at the visits selected by
+\eqref{eq:T25}. It does not assert either that individual Gauss steps preserve the
+dimension or that they act by bi-Lipschitz maps of spectra.
+
+\paragraph{Statement and source.}
+The accompanying sources use Lean 4.37.1 \cite{Lean} and Mathlib v4.37.1 \cite{Mathlib}.
+In \texttt{AA\_Statement.lean}, the declaration
+\texttt{critical\_almostMathieu\_dimension} states the result directly
+in terms of the complex sequence space, the coordinate action, the
+operator spectrum, Hausdorff dimension and restricted Lebesgue measure.
+For each phase it exhibits a bounded complex-linear operator. Its action
+on every vector at every index determines it uniquely. The corresponding
+statement for the named operator is
+\texttt{CriticalAMO.bellissard\_all\_phases} in \texttt{AA\_Solution.lean}.
+The frequency quantifier is outside the phase quantifier in both statements.
+
+\paragraph{A guide to the formal argument.}
+Starting at the conclusion, the argument can be traced through the
+following steps.
+\begin{itemize}
+\item The level-set argument in \texttt{AA\_GaussTransfer.lean} uses
+Lemma~\ref{res:return} to turn the one-sided dimension comparison into
+almost-sure equality. The comparison is applied in
+\texttt{AA\_DirectReduction.lean}.
+\item The construction in \texttt{AA\_CenterLift.lean} uses a single
+ultrafilter for all target energies. The uniform slope estimate of
+Theorem~\ref{res:slope} is proved in \texttt{AA\_WronskianSlope.lean}.
+The estimate is for pairs of centers; a bound on each individual
+slope would not give \eqref{eq:T21}.
+\item Proposition~\ref{res:arc} is obtained in
+\texttt{AA\_WindingReduction.lean} from a sequence of plane maps.
+The proof of existence in \texttt{AA\_Solution.lean} uses
+\texttt{actual\_step} in \texttt{AA\_ActualPlane.lean}: the same lift
+implements the label, the passage of bounded states and the local
+control of representatives.
+\end{itemize}
+
+\paragraph{Checking the proof.}
+The source distribution includes a pinned dependency manifest and a
+verification script. From its root, run \texttt{lake exe cache get} and
+then \texttt{sh verify.sh}. An independent statement check using only
+Mathlib imports compares the fully elaborated problem with the exported
+type. A separate procedure replays the transitive dependencies of the
+theorems in an initially empty Lean kernel environment. The permitted
+axioms are propositional extensionality, classical choice and quotient
+soundness. The replay uses the same Lean kernel. It verifies the formal
+proof, not each line of the exposition; some intermediate arguments
+differ. In particular the two external bounds used in
+Corollary~\ref{cor:bellissard} are not part of this formalization.
+
+\section*{Author's contribution and use of AI}
+\addcontentsline{toc}{section}{Author's contribution and use of AI}
+The author directed the work of OpenAI Codex agents, which developed
+the mathematical proof, wrote the Lean formalization, and drafted the
+manuscript. The author understands the main steps of the proof.
+The author takes full responsibility for the correctness of the results presented in this paper.
+
+\clearpage
+\begin{thebibliography}{ALSZ}
+\addcontentsline{toc}{section}{References}
+
+\bibitem[ALSZ]{ALSZ}
+A. Avila, Y. Last, M. Shamis and Q. Zhou,
+On the abominable properties of the almost Mathieu operator with
+well-approximated frequencies,
+\emph{Duke Math. J.} \textbf{173} (2024), no.~4, 603--672.
+\href{https://doi.org/10.1215/00127094-2023-0022}{doi:10.1215/00127094-2023-0022}.
+
+\bibitem[BJK]{BJK}
+S. Becker, S. Jitomirskaya and I. Krasovsky,
+Critical almost Mathieu operator: hidden singularity, gap continuity, and
+the Hausdorff dimension of the spectrum, preprint, revised 2026.
+\href{https://arxiv.org/abs/1909.04429v2}{arXiv:1909.04429v2}.
+
+\bibitem[BF]{BF}
+V. Buslaev and A. Fedotov,
+On the difference equations with periodic coefficients, preprint (2002).
+\href{https://arxiv.org/abs/math-ph/0206020}{arXiv:math-ph/0206020}.
+
+\bibitem[C]{C}
+W. G. Chambers,
+Linear-network model for magnetic breakdown in two dimensions,
+\emph{Phys. Rev.} \textbf{140} (1965), A135--A143.
+\href{https://doi.org/10.1103/PhysRev.140.A135}{doi:10.1103/PhysRev.140.A135}.
+
+\bibitem[DU]{Lean}
+L. de Moura and S. Ullrich,
+The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction --- CADE 28}, Springer, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem[F]{F}
+A. A. Fedotov,
+Monodromization method in the theory of almost-periodic equations,
+\emph{St. Petersburg Math. J.} \textbf{25} (2014), no.~2, 303--325.
+\href{https://doi.org/10.1090/S1061-0022-2014-01292-7}{doi:10.1090/S1061-0022-2014-01292-7}.
+
+\bibitem[M]{Mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+on Certified Programs and Proofs}, ACM, 2020, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem[QW]{QW}
+Y. Qu and P. Wang,
+Almost sure lower bound for the Hausdorff dimension of the spectrum of
+critical AMO, preprint (2026).
+\href{https://arxiv.org/abs/2611.33930v1}{arXiv:2611.33930v1}.
+
+\end{thebibliography}
+\end{document}

@@ -1,9 +1,10 @@
 # Physics
 
-Research preprints in quantum information, entanglement, quantum error correction, and tensor geometry.
+Research preprints in condensed matter physics, statistical mechanics, quantum information, and tensor geometry.
 
 ## Paper index
 
+- [A Proof of Bellissard’s Dimension Conjecture](papers/A%20Proof%20of%20Bellissard%E2%80%99s%20Dimension%20Conjecture/) · [PDF](papers/A%20Proof%20of%20Bellissard%E2%80%99s%20Dimension%20Conjecture/paper.pdf) · [Lean 4 proof](papers/A%20Proof%20of%20Bellissard%E2%80%99s%20Dimension%20Conjecture/build/anc/)
 - [Two-edge cuts in double random currents and axial Ising correlations](papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/)
 - [Sharp link-dimension thresholds for coherent routing of quantum erasure codes](papers/Sharp%20link-dimension%20thresholds%20for%20coherent%20routing%20of%20quantum%20erasure%20codes/)
 

@@ -16,5 +16,6 @@ Open First Principles evaluates changes to first-principles algorithms, starting
 
 Research manuscripts, source files, and citations by Xiarui Zhan.
 
+- [A Proof of Bellissard’s Dimension Conjecture](preprints/papers/A%20Proof%20of%20Bellissard%E2%80%99s%20Dimension%20Conjecture/) · [Lean 4 proof](preprints/papers/A%20Proof%20of%20Bellissard%E2%80%99s%20Dimension%20Conjecture/build/anc/)
 - [Two-edge cuts in double random currents and axial Ising correlations](preprints/papers/Two-edge%20cuts%20in%20double%20random%20currents%20and%20axial%20Ising%20correlations/)
 - [Sharp link-dimension thresholds for coherent routing of quantum erasure codes](preprints/papers/Sharp%20link-dimension%20thresholds%20for%20coherent%20routing%20of%20quantum%20erasure%20codes/)
